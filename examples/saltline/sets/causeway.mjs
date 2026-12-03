@@ -808,6 +808,9 @@ add(K.grain({ opacity: Number(process.env.GRAIN ?? 0.14), budget: b }), K.vignet
 // Drawn on top of the graded image so a modeller can read dimensions and materials straight off the page.
 // Kept lean on purpose: every text stroke adds edge energy outside the focal window (focal_edges, focal_contrast gates),
 // so the panels are a dark translucent ink (low contrast against the dusk sky) and the legend is one column.
+// Off by default (tool v2): key art is a picture, not a hand-off sheet. Scale, materials and the light setup belong
+// on the set sheet and the cast sheets. ANNOTATE=1 node causeway.mjs draws the overlay for a separate review copy.
+if (process.env.ANNOTATE) {
 add(b.flatten());
 const INKC = C.ink, PAP = C.paper;
 add(L('ann-panel'), L('ann'));
@@ -904,6 +907,7 @@ mats.forEach((m, i) => {
   for (const [t, x] of [['0', x0], ['1', x0 + s], ['2 m', x0 + 2 * s + 6]]) tx(t, x, gy + 49, 12, INKC, { font: 'bold', align: 'center' });
 }
 
+} // ANNOTATE
 const sc = K.realScene(W, H, { background: '#0e1220', save: '../out/set-causeway.png' });
 sc.push(S);
 sc.writeScene(join(here, 'causeway.scene.json'));

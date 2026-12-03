@@ -15,7 +15,7 @@ const IN = 24;
 const ORDER = ['front', 'side', 'back'];
 
 function rsprite(dir, relPath, guessH, aspect) {
-  const bb = pngBBox(resolve(dir, relPath));
+  const bb = pngBBox(resolve(dir, relPath), 96); // body only: soft glows and contact shadows do not count
   if (bb) return { path: relPath, real: true, ...bb };
   const gh = Math.round(guessH), gw = Math.round(guessH * aspect);
   return { path: relPath, real: false, x: 0, y: 0, w: gw, h: gh, width: gw, height: gh };
@@ -28,7 +28,7 @@ function put(k, layer, sp, sc, cx, baseY) {
   k.steps.push({ tool: 'load_image', path: '../' + sp.path, layer, x, y, width: w, height: h, placeholder: true });
   return { x, y, s };
 }
-const fmtM = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
+const fmtM = (v) => String(Math.round(v * 100) / 100); // 1.75 stays 1.75, 2.4 stays 2.4
 
 // flat human figure, H px tall, centred on cx, feet on baseY
 function human(k, layer, cx, baseY, H, color) {
@@ -76,26 +76,29 @@ export function realCast(concept, dir, cast, h) {
   const nV = vs.length;
   const withAt = (cast.callouts || []).some((c) => Array.isArray(c.at));
 
-  // --- right column: callouts (measured) then silhouette test
-  const Rw = 600, Wt = IW - Rw - 18, Rx = M + Wt + 18;
+  // --- layout: the turnaround takes the full width (three views of a wide machine need it);
+  // the callouts (two columns) and the silhouette test sit below it, side by side.
+  const SW = 600, Wt = IW, CW = IW - SW - 18, Rx = M, SX = M + CW + 18;
   const calls = cast.callouts || [];
   const FIN = (f) => String(f || '').toUpperCase();
   const chipSize = 13;
+  const Rw = Math.floor((CW - 2 * IN - 16) / 2) + 2 * IN; // one callout column, padded like a card
   const rowGeo = calls.map((c) => {
     const cw = Math.ceil(tw(FIN(c.finish), chipSize, 'bold') + 22);
     const textW = Rw - 2 * IN - 48 - (cw + 12) - 12 - 56 - 10;
     const pH = th(c.part, 17, 'bold', textW), mH = th(c.material, 15, 'sans', textW);
     return { cw, textW, pH, mH, rh: Math.max(60, Math.ceil(pH + mH + 22)) };
   });
-  const callH = 56 + rowGeo.reduce((a, r) => a + r.rh + 8, 0) + (calls.length ? 0 : 40) + IN - 8;
+  const half = Math.ceil(calls.length / 2);
+  const colH = (rows) => rows.reduce((a, r) => a + r.rh + 8, 0);
+  const callH = 56 + Math.max(colH(rowGeo.slice(0, half)), colH(rowGeo.slice(half))) + (calls.length ? 0 : 40) + IN - 8;
   const silSizes = [256, 128, 64];
   const silH = 48 + 256 + 38 + IN;
-  const turnH = Math.max(862, callH + 18 + silH);
+  const bottomH = Math.max(callH, silH);
 
   // --- turnaround card geometry and one shared scale
   const turnTop = y;
-  const baseY = turnTop + turnH - 58;
-  const Hmax = Math.min(640, turnH - 58 - 80);
+  const Hmax = 640;
   const avail = Wt - 2 * IN;
   const GV = withAt ? 72 : 44;
   const LP = withAt ? 104 : 64;
@@ -104,6 +107,9 @@ export function realCast(concept, dir, cast, h) {
   const maxVH = Math.max(1, ...vs.map((v) => v.h));
   const sc = Math.max(0.05, Math.min(2, Hmax / maxVH, (avail - B) / A, Hmax * heightM / (1.8 * front.h)));
   const ppm = sc * front.h / heightM; // px per metre
+  // the card is as tall as the tallest thing in it (views, ruler, 1.8 m figure) plus the title and labels
+  const turnH = Math.round(Math.max(maxVH * sc, Math.max(heightM, 1.8) * ppm) + 58 + 96);
+  const baseY = turnTop + turnH - 58;
   const humanH = 1.8 * ppm, humW = 0.32 * humanH;
   const total = A * sc + B;
   const x0 = M + IN + Math.max(0, (avail - total) / 2);
@@ -113,24 +119,21 @@ export function realCast(concept, dir, cast, h) {
   const endViews = vx - GV;
   const labX = endViews + 16;
   const humCx = labX + 78 + 24 + humW / 2;
-  y = turnTop + turnH + 18;
-  const rightTop = turnTop;
-  const callTop = rightTop, silTop = callTop + callH + 18;
-  void y;
-  const H = turnTop + turnH + M;
+  const callTop = turnTop + turnH + 18, silTop = callTop;
+  const H = callTop + bottomH + M;
+  // callout row positions: first half in the left column, the rest in the right column
+  const rowPos = []; { let ya = callTop + 56, yb = callTop + 56; rowGeo.forEach((g, i) => { if (i < half) { rowPos.push({ x: Rx, y: ya }); ya += g.rh + 8; } else { rowPos.push({ x: Rx + Rw - 2 * IN + 16, y: yb }); yb += g.rh + 8; } }); }
 
   // cards
   k.fillRect('cards', M, turnTop, Wt, turnH, '#ffffff', 16, 0.55);
-  k.fillRect('cards', Rx, callTop, Rw, callH, '#ffffff', 16, 0.55);
-  k.fillRect('cards', Rx, silTop, Rw, silH, '#ffffff', 16, 0.55);
+  k.fillRect('cards', Rx, callTop, CW, bottomH, '#ffffff', 16, 0.55);
+  k.fillRect('cards', SX, silTop, SW, bottomH, '#ffffff', 16, 0.55);
   // flat human, swatches, row backgrounds (all below the sprites)
   const hum = human; hum(k, 'cards2', humCx, baseY, humanH, ink);
-  let ry = callTop + 56;
   calls.forEach((c, i) => {
-    const g = rowGeo[i];
-    k.fillRect('cards2', Rx + IN, ry, Rw - 2 * IN, g.rh, paper, 12);
-    k.fillRect('cards2', Rx + Rw - IN - 56 + 4, ry + 8, 48, 28, k.col(c.color), 6);
-    ry += g.rh + 8;
+    const g = rowGeo[i], { x: cx0, y: ry } = rowPos[i];
+    k.fillRect('cards2', cx0 + IN, ry, Rw - 2 * IN, g.rh, paper, 12);
+    k.fillRect('cards2', cx0 + Rw - IN - 56 + 4, ry + 8, 48, 28, k.col(c.color), 6);
   });
 
   // --- sprites: turnaround, then the silhouette test (all loads before ink and text layers)
@@ -138,7 +141,7 @@ export function realCast(concept, dir, cast, h) {
   const silW = silSizes.map((s) => Math.round((front.w / front.h) * s));
   const silGap = 40;
   const silTotal = silW.reduce((a, b) => a + b, 0) + silGap * 2;
-  const silX0 = Rx + (Rw - silTotal) / 2;
+  const silX0 = SX + (SW - silTotal) / 2;
   const silBase = silTop + 48 + 256;
   let sx = silX0;
   const silCx = silSizes.map((s, i) => { const c = sx + silW[i] / 2; sx += silW[i] + silGap; return c; });
@@ -233,28 +236,26 @@ export function realCast(concept, dir, cast, h) {
   // --- callouts list
   title(k, 'CALLOUTS', Rx + IN, callTop + 14);
   k.text('text', 'part, material, finish, colour', Rx + IN + tw('CALLOUTS', 18, 'bold') + 18, callTop + 18, 13, { font: 'mono', opacity: 0.6 });
-  ry = callTop + 56;
   calls.forEach((c, i) => {
-    const g = rowGeo[i];
-    k.frame('ink', Rx + IN, ry, Rw - 2 * IN, g.rh, { radius: 12, size: 2, opacity: 0.5 });
-    k.fillEllipse('ink', Rx + IN + 24, ry + 30, 14, 14, gold);
-    k.steps.push({ tool: 'stroke', layer: 'ink', brush: 'pen', size: 2, color: ink, shape: 'ellipse', cx: Rx + IN + 24, cy: Math.round(ry + 30), rx: 14, ry: 14 });
-    k.text('text', String(i + 1), Rx + IN + 24, ry + 22, 15, { font: 'bold', align: 'center' });
-    const tx = Rx + IN + 48;
+    const g = rowGeo[i], { x: cx0, y: ry } = rowPos[i];
+    k.frame('ink', cx0 + IN, ry, Rw - 2 * IN, g.rh, { radius: 12, size: 2, opacity: 0.5 });
+    k.fillEllipse('ink', cx0 + IN + 24, ry + 30, 14, 14, gold);
+    k.steps.push({ tool: 'stroke', layer: 'ink', brush: 'pen', size: 2, color: ink, shape: 'ellipse', cx: cx0 + IN + 24, cy: Math.round(ry + 30), rx: 14, ry: 14 });
+    k.text('text', String(i + 1), cx0 + IN + 24, ry + 22, 15, { font: 'bold', align: 'center' });
+    const tx = cx0 + IN + 48;
     k.text('text', c.part, tx, ry + 9, 17, { font: 'bold', maxWidth: g.textW });
     k.text('text', c.material, tx, ry + 9 + g.pH + 4, 15, { font: 'sans', maxWidth: g.textW, opacity: 0.85 });
-    const swX = Rx + Rw - IN - 56 + 4;
+    const swX = cx0 + Rw - IN - 56 + 4;
     k.frame('ink', swX, ry + 8, 48, 28, { radius: 6, size: 2 });
-    k.text('text', c.color, Rx + Rw - IN - 6, ry + 39, 11, { font: 'mono', align: 'right', opacity: 0.8 });
+    k.text('text', c.color, cx0 + Rw - IN - 6, ry + 39, 11, { font: 'mono', align: 'right', opacity: 0.8 });
     chip(k, FIN(c.finish), swX - 12 - g.cw, ry + 10, { size: chipSize, fill: muted, textColor: paper, padX: 11 });
-    ry += g.rh + 8;
   });
   if (!calls.length) k.text('text', 'No callouts declared.', Rx + IN, callTop + 64, 16, { opacity: 0.6 });
 
   // --- silhouette test
-  title(k, 'SILHOUETTE TEST', Rx + IN, silTop + 14);
-  k.text('text', 'front view as solid ink', Rx + IN + tw('SILHOUETTE TEST', 18, 'bold') + 18, silTop + 18, 13, { font: 'mono', opacity: 0.6 });
-  k.line('ink', [[Rx + IN, silBase], [Rx + Rw - IN, silBase]], { size: 2, opacity: 0.4 });
+  title(k, 'SILHOUETTE TEST', SX + IN, silTop + 14);
+  k.text('text', 'front view as solid ink', SX + IN + tw('SILHOUETTE TEST', 18, 'bold') + 18, silTop + 18, 13, { font: 'mono', opacity: 0.6 });
+  k.line('ink', [[SX + IN, silBase], [SX + SW - IN, silBase]], { size: 2, opacity: 0.4 });
   if (!front.real) silSizes.forEach((s, i) => {
     k.frame('ink', silCx[i] - silW[i] / 2, silBase - s, silW[i], s, { radius: 4, size: 2, brush: 'dashed', opacity: 0.6 });
     if (s >= 256) k.text('text', 'no art yet', silCx[i], silBase - s / 2 - 8, 14, { font: 'mono', opacity: 0.6, align: 'center' });

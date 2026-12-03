@@ -64,3 +64,23 @@ test('realism rubric: own criteria and stricter pass rule', () => {
   assert.equal(pass({ ...rall(5), edge_control: 3, scale_metrics: 3, form_rendering: 3 }), false, 'three criteria at 3');
   assert.equal(pass({ ...rall(5), edge_control: 3, scale_metrics: 3 }), true);
 });
+
+test('realism rubric v2: N/A criteria per page type, same bar, new series supersedes v1', () => {
+  const v2 = (asset, page_type, scores, at = '2026-12-04T00:00:00Z') => ({ asset, round: 1, by: 'critic', rubric: 'realism-v2', page_type, scores, at });
+  const lvl = { ...rall(4), light_logic: null, form_rendering: null, depth_atmosphere: null, anatomy_proportion: null };
+  assert.deepEqual(validateEntry(v2('level-L1', 'level', lvl)), []);
+  assert.ok(validateEntry(v2('level-L1', 'level', rall(4))).some((e) => /does not apply/.test(e)), 'a score on an N/A criterion is refused');
+  assert.ok(validateEntry(v2('level-L1', 'poster', lvl)).some((e) => /page_type/.test(e)));
+  assert.ok(validateEntry(v2('sheet-a', 'cast-sheet', { ...rall(4), depth_atmosphere: null, light_logic: null })).some((e) => /light_logic/.test(e)), 'an applicable criterion cannot be null');
+  // the mean and the minimum use only the criteria that apply
+  const [s] = summarise([v2('sheet-a', 'cast-sheet', { ...rall(4), depth_atmosphere: null })]);
+  assert.equal(s.pass, true);
+  assert.equal(s.latest.min, 4);
+  // light_logic is not applied on a level map, but value_structure still is
+  assert.equal(summarise([v2('level-L1', 'level', { ...lvl, value_structure: 3 })])[0].pass, false);
+  // a v1 series for the same asset is kept but superseded
+  const v1 = { asset: 'sheet-a', round: 4, by: 'critic', rubric: 'realism', scores: rall(2), at: '2026-12-03T00:00:00Z' };
+  const both = summarise([v1, v2('sheet-a', 'cast-sheet', { ...rall(4), depth_atmosphere: null })]);
+  assert.equal(both.length, 2);
+  assert.deepEqual(both.map((x) => [x.rubric, x.superseded]).sort(), [['realism', true], ['realism-v2', false]]);
+});

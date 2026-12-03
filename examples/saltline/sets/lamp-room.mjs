@@ -466,7 +466,8 @@ if (want('D')) {
 // panel 188 px/m, keeper 106 px/m), a 3 m scale bar on the deck, numbered material callouts with a key,
 // and a small plan view. All in concept colours (paper and ink), on top of the finished picture.
 // =====================================================================================================
-if (STAGE === 'all' || STAGE === 'E') {
+// Off by default (tool v2): key art is a picture, not a hand-off sheet. ANNOTATE=1 draws it for a review copy.
+if ((STAGE === 'all' && process.env.ANNOTATE) || STAGE === 'E') {
   add(b.flatten());
   add(b.layer('ann-halo'), b.layer('ann'));
   const T = (t, x, y, size, o = {}) => {

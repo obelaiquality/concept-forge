@@ -70,6 +70,9 @@ The engine allows 32 layers, and the Background layer counts. One material costs
 - `draw_texture` `secondaryColor` paints an opaque base. Use `color` only.
 - `grain` is pixel noise. Above opacity 0.2 it looks like film noise.
 - `smudge` and `blur` brushes make blocky patches. Blur a layer or a selection instead.
+- Key art is a picture. Do not paint dimension lines, material legends or callout numbers into it: scale, materials and the light setup go on the set sheet and the cast sheets. Overlays also change the gate numbers (dark chips raise the near-band contrast), so they can hide a real depth fault.
+- Do not tune to a gate threshold. A value that sits on the line (`focal_contrast=1.25` against 1.25) fails after the next small change; leave a margin, or treat the `~` warn level as the target.
+- When you route review notes to fixers, send each note to the owner of the file that makes the fault. A layout fault on a cast sheet belongs to the sheet generator (`scripts/gen/sheets-real.mjs`), not to the artist of the sprite.
 - Edges: the hardest edges belong at the focus. Blur the far planes slightly (2-4 px) and keep the focal subject crisp. The `focal_edges` gate measures this.
 
 ## Review loop

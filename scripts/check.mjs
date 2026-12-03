@@ -203,7 +203,9 @@ function hexesIn(v, acc) {
   else if (v && typeof v === 'object') Object.values(v).forEach((x) => hexesIn(x, acc));
 }
 
-export function checkScenes(dir, palette) {
+// Realism scenes paint with mixes of the palette (shade ramps, light, grade), so a hex list is no measure
+// there: metrics.mjs checks the palette fit of the rendered image instead. Only parse errors are reported.
+export function checkScenes(dir, palette, { style = 'cartoon' } = {}) {
   const out = [];
   const allowed = new Set(['#ffffff', '#fff']);
   for (const v of Object.values(palette)) if (HEX.test(v)) allowed.add(v.toLowerCase());
@@ -217,7 +219,7 @@ export function checkScenes(dir, palette) {
     const hs = new Set();
     hexesIn(scene.steps || [], hs);
     const bad = [...hs].filter((h) => !(allowed.has(h) || (h.length === 9 && allowed.has(h.slice(0, 7)))));
-    if (bad.length) out.push({ level: 'WARN', group: 'scenes', msg: `${rel}: off-palette colours ${bad.join(' ')}` });
+    if (bad.length && style !== 'realism') out.push({ level: 'WARN', group: 'scenes', msg: `${rel}: off-palette colours ${bad.join(' ')}` });
   }
   return { findings: out, count };
 }
@@ -237,7 +239,7 @@ export function checkPath(target) {
     try { c = JSON.parse(readFileSync(join(d, 'concept.json'), 'utf8')); }
     catch (e) { concepts.push({ dir: d, id: basename(d), findings: [{ level: 'ERROR', group: 'top', msg: `concept.json is not valid JSON (${e.message})` }], levels: [], scenes: 0 }); continue; }
     const r = checkConcept(c, basename(d));
-    const s = checkScenes(d, r.palette);
+    const s = checkScenes(d, r.palette, { style: c.style });
     concepts.push({ dir: d, id: c.id || basename(d), findings: [...r.findings, ...s.findings], levels: r.levels, scenes: s.count });
   }
   const tally = (lvl) => concepts.reduce((a, c) => a + c.findings.filter((f) => f.level === lvl).length, 0);
