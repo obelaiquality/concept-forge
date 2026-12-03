@@ -1,0 +1,705 @@
+{
+ "canvas": {
+  "width": 960,
+  "height": 540
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "set"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/set-harbour.png",
+   "layer": "set",
+   "x": -20,
+   "y": -10,
+   "width": 998.4000000000001,
+   "height": 561.6
+  },
+  {
+   "tool": "add_layer",
+   "name": "cast"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/pom-front.png",
+   "layer": "cast",
+   "x": 455.68,
+   "y": 118,
+   "width": 368.64,
+   "height": 460.79999999999995
+  },
+  {
+   "tool": "add_layer",
+   "name": "wall"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "wall",
+   "color": "#f2dfb4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     -10,
+     438
+    ],
+    [
+     970,
+     438
+    ],
+    [
+     970,
+     550
+    ],
+    [
+     -10,
+     550
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "wall",
+   "color": "#f2dfb4",
+   "shape": "rounded_rectangle",
+   "x": -20,
+   "y": 430,
+   "width": 1000,
+   "height": 24,
+   "radius": 10
+  },
+  {
+   "tool": "add_layer",
+   "name": "wall-ink",
+   "below": "wall"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "wall",
+   "targetLayer": "wall-ink",
+   "size": 6,
+   "color": "#44302f"
+  },
+  {
+   "tool": "add_layer",
+   "name": "wall-shade",
+   "clipToBelow": true,
+   "above": "wall"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "wall-shade",
+   "color": "#d9b27f",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     -10,
+     470
+    ],
+    [
+     970,
+     470
+    ],
+    [
+     970,
+     550
+    ],
+    [
+     -10,
+     550
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "fx"
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     60,
+     438
+    ],
+    [
+     60,
+     470
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     230,
+     438
+    ],
+    [
+     230,
+     470
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     400,
+     438
+    ],
+    [
+     400,
+     470
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     570,
+     438
+    ],
+    [
+     570,
+     470
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     740,
+     438
+    ],
+    [
+     740,
+     470
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     910,
+     438
+    ],
+    [
+     910,
+     470
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     140,
+     473
+    ],
+    [
+     140,
+     505
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     310,
+     473
+    ],
+    [
+     310,
+     505
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     480,
+     473
+    ],
+    [
+     480,
+     505
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     650,
+     473
+    ],
+    [
+     650,
+     505
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     820,
+     473
+    ],
+    [
+     820,
+     505
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     0,
+     470
+    ],
+    [
+     960,
+     470
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9b27f",
+   "points": [
+    [
+     0,
+     505
+    ],
+    [
+     960,
+     505
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     815,
+     400
+    ],
+    [
+     815.1,
+     399
+    ],
+    [
+     815.1,
+     397.8
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     815.4,
+     393.8
+    ],
+    [
+     815.5,
+     392.3
+    ],
+    [
+     815.7,
+     390.7
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     816.1,
+     385.4
+    ],
+    [
+     816.2,
+     383.5
+    ],
+    [
+     816.4,
+     381.6
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     816.8,
+     375.4
+    ],
+    [
+     816.9,
+     373.3
+    ],
+    [
+     817.1,
+     371.1
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     817.5,
+     364.5
+    ],
+    [
+     817.6,
+     362.2
+    ],
+    [
+     817.7,
+     359.9
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     817.9,
+     353.1
+    ],
+    [
+     818,
+     350.9
+    ],
+    [
+     818,
+     348.7
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     818,
+     342.1
+    ],
+    [
+     818,
+     340
+    ],
+    [
+     817.9,
+     337.9
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     817.6,
+     330.9
+    ],
+    [
+     817.5,
+     328.5
+    ],
+    [
+     817.3,
+     326
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     816.7,
+     318.3
+    ],
+    [
+     816.5,
+     315.7
+    ],
+    [
+     816.3,
+     313.1
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     815.6,
+     305.2
+    ],
+    [
+     815.3,
+     302.5
+    ],
+    [
+     815.1,
+     300
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     814.3,
+     292.5
+    ],
+    [
+     814.1,
+     290.1
+    ],
+    [
+     813.8,
+     287.8
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     813.1,
+     281.3
+    ],
+    [
+     812.9,
+     279.3
+    ],
+    [
+     812.7,
+     277.4
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#44302f",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     810.3048645591292,
+     252.07999676793824
+    ],
+    [
+     824.5440022624432,
+     268.8134051913904
+    ],
+    [
+     799.4559977375568,
+     271.1865948086096
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#e8b94e",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     855,
+     284
+    ],
+    [
+     859.48,
+     295.52
+    ],
+    [
+     871,
+     300
+    ],
+    [
+     859.48,
+     304.48
+    ],
+    [
+     855,
+     316
+    ],
+    [
+     850.52,
+     304.48
+    ],
+    [
+     839,
+     300
+    ],
+    [
+     850.52,
+     295.52
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "points": [
+    [
+     855,
+     284
+    ],
+    [
+     859.48,
+     295.52
+    ],
+    [
+     871,
+     300
+    ],
+    [
+     859.48,
+     304.48
+    ],
+    [
+     855,
+     316
+    ],
+    [
+     850.52,
+     304.48
+    ],
+    [
+     839,
+     300
+    ],
+    [
+     850.52,
+     295.52
+    ],
+    [
+     855,
+     284
+    ]
+   ]
+  }
+ ],
+ "save": {
+  "png": "../out/p01.png"
+ }
+}

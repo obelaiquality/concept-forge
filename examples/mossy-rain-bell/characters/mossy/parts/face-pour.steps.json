@@ -1,0 +1,171 @@
+[
+ {
+  "tool": "add_layer",
+  "name": "face-cheeks",
+  "opacity": 0.3
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-cheeks",
+  "color": "#d9774b",
+  "shape": "ellipse",
+  "cx": 196,
+  "cy": 436,
+  "rx": 17,
+  "ry": 10
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-cheeks",
+  "color": "#d9774b",
+  "shape": "ellipse",
+  "cx": 346,
+  "cy": 436,
+  "rx": 17,
+  "ry": 10
+ },
+ {
+  "tool": "add_layer",
+  "name": "face-eyes"
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-eyes",
+  "color": "#3b2a25",
+  "shape": "ellipse",
+  "cx": 232,
+  "cy": 412,
+  "rx": 17,
+  "ry": 24
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-eyes",
+  "color": "#3b2a25",
+  "shape": "ellipse",
+  "cx": 312,
+  "cy": 412,
+  "rx": 17,
+  "ry": 24
+ },
+ {
+  "tool": "add_layer",
+  "name": "face-glint"
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-glint",
+  "color": "#ffffff",
+  "shape": "ellipse",
+  "cx": 229,
+  "cy": 412,
+  "rx": 7,
+  "ry": 8
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-glint",
+  "color": "#ffffff",
+  "shape": "ellipse",
+  "cx": 240,
+  "cy": 432,
+  "rx": 3.5,
+  "ry": 3.5
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-glint",
+  "color": "#ffffff",
+  "shape": "ellipse",
+  "cx": 309,
+  "cy": 412,
+  "rx": 7,
+  "ry": 8
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-glint",
+  "color": "#ffffff",
+  "shape": "ellipse",
+  "cx": 320,
+  "cy": 432,
+  "rx": 3.5,
+  "ry": 3.5
+ },
+ {
+  "tool": "add_layer",
+  "name": "face-lines"
+ },
+ {
+  "tool": "stroke",
+  "layer": "face-lines",
+  "brush": "ink",
+  "size": 6,
+  "color": "#3b2a25",
+  "points": [
+   [
+    212,
+    378,
+    0.45
+   ],
+   [
+    230,
+    374,
+    1
+   ],
+   [
+    248,
+    370,
+    0.45
+   ]
+  ],
+  "smooth": true
+ },
+ {
+  "tool": "stroke",
+  "layer": "face-lines",
+  "brush": "ink",
+  "size": 6,
+  "color": "#3b2a25",
+  "points": [
+   [
+    296,
+    370,
+    0.45
+   ],
+   [
+    314,
+    375,
+    1
+   ],
+   [
+    332,
+    380,
+    0.45
+   ]
+  ],
+  "smooth": true
+ },
+ {
+  "tool": "stroke",
+  "layer": "face-lines",
+  "brush": "ink",
+  "size": 4.5,
+  "color": "#3b2a25",
+  "points": [
+   [
+    256,
+    448
+   ],
+   [
+    276,
+    454
+   ],
+   [
+    296,
+    446
+   ]
+  ],
+  "smooth": true
+ }
+]

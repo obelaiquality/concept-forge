@@ -1,0 +1,531 @@
+{
+  "id": "tidy-kaiju",
+  "title": "Tidy Kaiju",
+  "logline": "Shy kaiju Pom sets a wrecked harbour right before the Squall Imp blows in.",
+  "tone_words": [
+    "cozy",
+    "gentle",
+    "sunny"
+  ],
+  "pillars": [
+    "Never step on anyone",
+    "Every lift is a small kindness",
+    "Soft puzzles, no fail screens"
+  ],
+  "core_loop": "lift a toppled thing -> set it back in its place -> unlock the next street to tidy",
+  "structure": "kishotenketsu",
+  "light": "top-left",
+  "palette": {
+    "paper": "#fbf3e4",
+    "ink": "#44302f",
+    "blush": "#f7b8c8",
+    "blush_shade": "#d98aae",
+    "mint": "#a9e0b8",
+    "mint_shade": "#5fb391",
+    "sea": "#8fd3d6",
+    "sea_shade": "#58a5c4",
+    "sky": "#bfe6f5",
+    "sky_shade": "#8cb8e0",
+    "sand": "#f2dfb4",
+    "sand_shade": "#d9b27f",
+    "coral": "#f58f7c",
+    "coral_shade": "#d1566b",
+    "gold": "#ffe08a",
+    "gold_shade": "#e8b94e",
+    "storm": "#7d7fb8",
+    "storm_shade": "#4b4a8a"
+  },
+  "cast": [
+    {
+      "id": "pom",
+      "name": "Pom",
+      "role": "hero",
+      "want": "Put the whole town back together before anyone wakes up",
+      "need": "Let the townsfolk see her and thank her",
+      "flaw": "Hides behind her own paws and will not be seen",
+      "lie": "If they see how big I am, they will be afraid",
+      "shape": "circle",
+      "contrast_shape": "triangle",
+      "head_count": 1.5,
+      "hook": "a tiny pointed tail-fin and two round ear tufts, with paws held up in front of her face",
+      "colors": [
+        "blush",
+        "blush_shade",
+        "mint",
+        "gold"
+      ],
+      "height_px": 340,
+      "views": {
+        "front": "out/pom-front.png",
+        "side": "out/pom-side.png",
+        "back": "out/pom-back.png"
+      },
+      "expressions": {
+        "shy": "out/pom-shy.png",
+        "happy": "out/pom-happy.png",
+        "worried": "out/pom-worried.png"
+      },
+      "poses": {
+        "lift": "out/pom-lift.png",
+        "tiptoe": "out/pom-tiptoe.png"
+      }
+    },
+    {
+      "id": "zig",
+      "name": "Zig the Squall Imp",
+      "role": "threat",
+      "want": "Blow the town flat again, because nobody invites him to the harbour fair",
+      "need": "To be invited in",
+      "flaw": "Sulks, then sweeps everything away in a huff",
+      "shape": "triangle",
+      "contrast_shape": "circle",
+      "head_count": 2.5,
+      "hook": "a zigzag lightning-bolt antenna and a puffed rain-cloud cape",
+      "colors": [
+        "storm",
+        "storm_shade",
+        "gold",
+        "sky"
+      ],
+      "height_px": 250,
+      "views": {
+        "front": "out/zig-front.png"
+      },
+      "expressions": {
+        "smug": "out/zig-smug.png",
+        "huffy": "out/zig-huffy.png",
+        "startled": "out/zig-startled.png"
+      }
+    },
+    {
+      "id": "pip",
+      "name": "Pip",
+      "role": "support",
+      "want": "Keep the lighthouse lamp lit",
+      "need": "To trust the big shy friend she has never met",
+      "flaw": "Bosses everyone, even a kaiju",
+      "shape": "square",
+      "contrast_shape": "circle",
+      "head_count": 2,
+      "hook": "an oversized yellow rain hat and a tiny hand lantern",
+      "colors": [
+        "gold",
+        "gold_shade",
+        "coral",
+        "sea"
+      ],
+      "height_px": 110,
+      "views": {
+        "front": "out/pip-front.png"
+      },
+      "expressions": {
+        "cheer": "out/pip-cheer.png",
+        "bossy": "out/pip-bossy.png",
+        "worried": "out/pip-worried.png"
+      }
+    }
+  ],
+  "sets": [
+    {
+      "id": "harbour",
+      "name": "Pastel Harbour",
+      "mood": [
+        "sunny",
+        "tidy-able",
+        "salty"
+      ],
+      "time": "morning after the storm",
+      "image": "out/set-harbour.png",
+      "palette_split": {
+        "dominant": "sea",
+        "secondary": "sand",
+        "accent": "coral"
+      },
+      "props": [
+        "stranded-boat",
+        "toppled-lighthouse"
+      ]
+    },
+    {
+      "id": "hilltop-lane",
+      "name": "Hilltop Lane",
+      "mood": [
+        "quiet",
+        "breezy",
+        "windswept"
+      ],
+      "time": "midday",
+      "image": "out/set-hilltop-lane.png",
+      "palette_split": {
+        "dominant": "mint",
+        "secondary": "sky",
+        "accent": "gold"
+      },
+      "props": [
+        "knocked-washing-line",
+        "squall-cloud"
+      ]
+    }
+  ],
+  "story_props": [
+    {
+      "id": "stranded-boat",
+      "prop": "A small blue boat wedged on a rooftop",
+      "implied_past": "The storm tide lifted it over the wall",
+      "player_infers": "The harbour needs its boats back",
+      "set": "harbour"
+    },
+    {
+      "id": "toppled-lighthouse",
+      "prop": "A striped lighthouse lying on its side, lamp still glowing",
+      "implied_past": "Someone kept the lamp lit through the storm",
+      "player_infers": "A keeper is still inside",
+      "set": "harbour"
+    },
+    {
+      "id": "knocked-washing-line",
+      "prop": "Washing strewn along the lane, one tiny hat caught on a lamp post",
+      "implied_past": "Gusts tore the line down",
+      "player_infers": "The wind is not finished",
+      "set": "hilltop-lane"
+    },
+    {
+      "id": "squall-cloud",
+      "prop": "A small dark cloud with a zigzag tail parked over the hill",
+      "implied_past": "The storm had an author",
+      "player_infers": "Something is sulking up there",
+      "set": "hilltop-lane"
+    }
+  ],
+  "beats": [
+    {
+      "n": 1,
+      "step": "ki",
+      "title": "Peek over the pier",
+      "player_does": "Lift one stranded boat back into the harbour",
+      "learns_feels": "Lifting is gentle; set it on the glowing spot",
+      "loop_change": "Introduce the lift-and-set verb",
+      "intensity": 1,
+      "minutes": 1,
+      "color": "sea",
+      "level": "L1",
+      "zone": "ki"
+    },
+    {
+      "n": 2,
+      "step": "ki",
+      "title": "Look out below",
+      "player_does": "Tiptoe around a tiny townsperson",
+      "learns_feels": "Tiny people block tiles; wait for them to move",
+      "loop_change": "Add the no-step rule",
+      "intensity": 2,
+      "minutes": 1,
+      "color": "gold",
+      "level": "L1",
+      "zone": "ki"
+    },
+    {
+      "n": 3,
+      "step": "sho",
+      "title": "Boat chain",
+      "player_does": "Move three boats in order to clear a street",
+      "learns_feels": "Plan the order of lifts",
+      "loop_change": "Chains of objects",
+      "intensity": 3,
+      "minutes": 2,
+      "color": "mint",
+      "level": "L1",
+      "zone": "sho"
+    },
+    {
+      "n": 4,
+      "step": "sho",
+      "title": "Washing line maze",
+      "player_does": "Weave between lines of washing and sleeping cats",
+      "learns_feels": "Space is tight, patience pays",
+      "loop_change": "Narrow lanes",
+      "intensity": 3,
+      "minutes": 2,
+      "color": "sky",
+      "level": "L1",
+      "zone": "sho"
+    },
+    {
+      "n": 5,
+      "step": "ten",
+      "title": "Squall returns",
+      "player_does": "Gusts knock a boat loose; catch it before it lands",
+      "learns_feels": "Lifting can also catch",
+      "loop_change": "Lifted objects can be caught mid-fall",
+      "intensity": 4,
+      "minutes": 2,
+      "color": "storm",
+      "level": "L1",
+      "zone": "ten"
+    },
+    {
+      "n": 6,
+      "step": "ten",
+      "title": "Lighthouse with a keeper",
+      "player_does": "Raise the tilted lighthouse with Pip still inside",
+      "learns_feels": "Slow, steady lifting beats speed",
+      "loop_change": "Heavy lift needs slow input",
+      "intensity": 5,
+      "minutes": 2,
+      "color": "coral",
+      "level": "L1",
+      "zone": "ten"
+    },
+    {
+      "n": 7,
+      "step": "ketsu",
+      "title": "Lamp relit",
+      "player_does": "Set the lighthouse upright on its base",
+      "learns_feels": "Pride, and the town looks up",
+      "loop_change": "Retire the gust hazard",
+      "intensity": 3,
+      "minutes": 1,
+      "color": "gold",
+      "level": "L1",
+      "zone": "ketsu"
+    },
+    {
+      "n": 8,
+      "step": "ketsu",
+      "title": "Tea on the pier",
+      "player_does": "Wave back at the townsfolk",
+      "learns_feels": "Calm, seen at last",
+      "loop_change": "Free roam, no gusts",
+      "intensity": 1,
+      "minutes": 1,
+      "color": "blush",
+      "level": "L1",
+      "zone": "ketsu"
+    }
+  ],
+  "storyboard": {
+    "columns": 4,
+    "panels": [
+      {
+        "id": "1.1",
+        "beat": 1,
+        "shot": "WS",
+        "angle": "eye",
+        "camera_move": "pan_right",
+        "subject_move": "Pom peeks over the sea wall",
+        "action": "Pom's eyes rise over the wall above a wrecked harbour",
+        "caption": "Morning after the storm.",
+        "color": "sea",
+        "image": "out/p01.png"
+      },
+      {
+        "id": "1.2",
+        "beat": 1,
+        "shot": "MS",
+        "angle": "eye",
+        "camera_move": "none",
+        "subject_move": "Pom raises a boat",
+        "action": "Pom lifts a stranded boat in both paws",
+        "caption": "Gently now.",
+        "color": "sky",
+        "image": "out/p02.png"
+      },
+      {
+        "id": "2.1",
+        "beat": 2,
+        "shot": "FS",
+        "angle": "high",
+        "camera_move": "tilt_down",
+        "subject_move": "Pom tiptoes past Pip",
+        "action": "Pom tiptoes around tiny Pip on the road",
+        "caption": "Watch the tiny feet.",
+        "color": "gold",
+        "image": "out/p03.png"
+      },
+      {
+        "id": "3.1",
+        "beat": 3,
+        "shot": "WS",
+        "angle": "high",
+        "camera_move": "pan_left",
+        "subject_move": "boats hop back one by one",
+        "action": "A row of boats floats back onto the water",
+        "caption": "One, two, three boats home.",
+        "color": "mint",
+        "image": "out/p04.png"
+      },
+      {
+        "id": "5.1",
+        "beat": 5,
+        "shot": "MS",
+        "angle": "low",
+        "camera_move": "dolly_in",
+        "subject_move": "Zig swells over the hill",
+        "action": "Zig the Squall Imp puffs up and aims a gust",
+        "caption": "Zig is not done yet.",
+        "color": "storm",
+        "image": "out/p05.png"
+      },
+      {
+        "id": "5.2",
+        "beat": 6,
+        "shot": "CU",
+        "angle": "eye",
+        "camera_move": "zoom_in",
+        "subject_move": "Pom holds the lighthouse",
+        "action": "Pom lifts the lighthouse; Pip waves from the window",
+        "caption": "Someone is still inside.",
+        "color": "coral",
+        "image": "out/p06.png"
+      },
+      {
+        "id": "6.1",
+        "beat": 7,
+        "shot": "WS",
+        "angle": "side-on",
+        "camera_move": "truck_right",
+        "subject_move": "lighthouse swings upright",
+        "action": "The lighthouse stands; its beam pushes Zig away",
+        "caption": "The lamp is lit.",
+        "color": "gold",
+        "image": "out/p07.png"
+      },
+      {
+        "id": "8.1",
+        "beat": 8,
+        "shot": "FS",
+        "angle": "eye",
+        "camera_move": "zoom_out",
+        "subject_move": "Pom waves",
+        "action": "Pom, smiling, waves paw-free at the cheering town",
+        "caption": "Seen at last.",
+        "color": "blush",
+        "image": "out/p08.png"
+      }
+    ]
+  },
+  "levels": [
+    {
+      "id": "L1",
+      "name": "Harbour Row",
+      "verb": "lift",
+      "view": "top-down",
+      "cell_m": 2,
+      "grid": [
+        "########################",
+        "#S..T...#.....~~~~....2#",
+        "#.........1...~~~~...*.#",
+        "#..##.........AAAA.....#",
+        "#.......#.....AAAA.....#",
+        "#.......#.....~~~~.....#",
+        "####################BB##",
+        "#.......#.......#......#",
+        "#.L.....#...*...#......#",
+        "#.......#..E....#......#",
+        "#..........^^..........#",
+        "#.................!....#",
+        "#..G....#.......#......#",
+        "########################"
+      ],
+      "zones": [
+        {
+          "step": "ki",
+          "label": "Learn to lift",
+          "x": 1,
+          "y": 1,
+          "w": 7,
+          "h": 5
+        },
+        {
+          "step": "sho",
+          "label": "Boat chain",
+          "x": 9,
+          "y": 1,
+          "w": 14,
+          "h": 5
+        },
+        {
+          "step": "ten",
+          "label": "Gusty lane",
+          "x": 9,
+          "y": 7,
+          "w": 14,
+          "h": 6
+        },
+        {
+          "step": "ketsu",
+          "label": "Lighthouse point",
+          "x": 1,
+          "y": 7,
+          "w": 7,
+          "h": 6
+        }
+      ],
+      "beats": [
+        {
+          "n": 1,
+          "x": 4,
+          "y": 2
+        },
+        {
+          "n": 2,
+          "x": 6,
+          "y": 4
+        },
+        {
+          "n": 3,
+          "x": 11,
+          "y": 2
+        },
+        {
+          "n": 4,
+          "x": 19,
+          "y": 3
+        },
+        {
+          "n": 5,
+          "x": 19,
+          "y": 9
+        },
+        {
+          "n": 6,
+          "x": 12,
+          "y": 11
+        },
+        {
+          "n": 7,
+          "x": 6,
+          "y": 10
+        },
+        {
+          "n": 8,
+          "x": 4,
+          "y": 11
+        }
+      ],
+      "sightlines": [
+        {
+          "from": [
+            12,
+            11
+          ],
+          "to": [
+            2,
+            8
+          ]
+        },
+        {
+          "from": [
+            19,
+            8
+          ],
+          "to": [
+            2,
+            8
+          ]
+        }
+      ],
+      "notes": "U route: ki, harbour channel, hatch street, gusty lane, lighthouse point. Key 1 (first boat) bridges channel A; key 2 (lamp lens) opens street B."
+    }
+  ]
+}

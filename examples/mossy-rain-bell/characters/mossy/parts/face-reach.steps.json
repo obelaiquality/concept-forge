@@ -1,0 +1,169 @@
+[
+ {
+  "tool": "add_layer",
+  "name": "face-cheeks",
+  "opacity": 0.3
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-cheeks",
+  "color": "#d9774b",
+  "shape": "ellipse",
+  "cx": 180,
+  "cy": 436,
+  "rx": 17,
+  "ry": 10
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-cheeks",
+  "color": "#d9774b",
+  "shape": "ellipse",
+  "cx": 332,
+  "cy": 436,
+  "rx": 17,
+  "ry": 10
+ },
+ {
+  "tool": "add_layer",
+  "name": "face-eyes"
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-eyes",
+  "color": "#3b2a25",
+  "shape": "ellipse",
+  "cx": 216,
+  "cy": 402,
+  "rx": 17,
+  "ry": 26
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-eyes",
+  "color": "#3b2a25",
+  "shape": "ellipse",
+  "cx": 296,
+  "cy": 402,
+  "rx": 17,
+  "ry": 26
+ },
+ {
+  "tool": "add_layer",
+  "name": "face-glint"
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-glint",
+  "color": "#ffffff",
+  "shape": "ellipse",
+  "cx": 210,
+  "cy": 384,
+  "rx": 7,
+  "ry": 8
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-glint",
+  "color": "#ffffff",
+  "shape": "ellipse",
+  "cx": 222,
+  "cy": 402,
+  "rx": 3.5,
+  "ry": 3.5
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-glint",
+  "color": "#ffffff",
+  "shape": "ellipse",
+  "cx": 290,
+  "cy": 384,
+  "rx": 7,
+  "ry": 8
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-glint",
+  "color": "#ffffff",
+  "shape": "ellipse",
+  "cx": 302,
+  "cy": 402,
+  "rx": 3.5,
+  "ry": 3.5
+ },
+ {
+  "tool": "add_layer",
+  "name": "face-lines"
+ },
+ {
+  "tool": "stroke",
+  "layer": "face-lines",
+  "brush": "ink",
+  "size": 6,
+  "color": "#3b2a25",
+  "points": [
+   [
+    196,
+    362,
+    0.45
+   ],
+   [
+    215,
+    357,
+    1
+   ],
+   [
+    234,
+    352,
+    0.45
+   ]
+  ],
+  "smooth": true
+ },
+ {
+  "tool": "stroke",
+  "layer": "face-lines",
+  "brush": "ink",
+  "size": 6,
+  "color": "#3b2a25",
+  "points": [
+   [
+    278,
+    352,
+    0.45
+   ],
+   [
+    297,
+    357,
+    1
+   ],
+   [
+    316,
+    362,
+    0.45
+   ]
+  ],
+  "smooth": true
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-lines",
+  "color": "#3b2a25",
+  "shape": "ellipse",
+  "cx": 256,
+  "cy": 448,
+  "rx": 11,
+  "ry": 14
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-lines",
+  "color": "#d9774b",
+  "shape": "ellipse",
+  "cx": 256,
+  "cy": 453,
+  "rx": 6,
+  "ry": 6
+ }
+]

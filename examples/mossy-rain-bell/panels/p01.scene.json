@@ -1,0 +1,465 @@
+{
+ "canvas": {
+  "width": 960,
+  "height": 540
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "set"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/set-sky-garden.png",
+   "layer": "set",
+   "x": -60,
+   "y": -40,
+   "width": 1088,
+   "height": 612
+  },
+  {
+   "tool": "add_layer",
+   "name": "shadow"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "shadow",
+   "color": "#c9966f",
+   "shape": "ellipse",
+   "cx": 420,
+   "cy": 484,
+   "rx": 70,
+   "ry": 9
+  },
+  {
+   "tool": "add_layer",
+   "name": "cast"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/mossy-reach.png",
+   "layer": "cast",
+   "x": 266.4,
+   "y": 120,
+   "width": 307.2,
+   "height": 384
+  },
+  {
+   "tool": "add_layer",
+   "name": "fx"
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 5,
+   "color": "#ffffff",
+   "points": [
+    [
+     420,
+     40,
+     0.1
+    ],
+    [
+     420,
+     80,
+     0.8
+    ],
+    [
+     420,
+     120,
+     1
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 3,
+   "color": "#ffffff",
+   "points": [
+    [
+     406,
+     20,
+     0.1
+    ],
+    [
+     406,
+     55,
+     0.8
+    ],
+    [
+     406,
+     90,
+     1
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 3,
+   "color": "#ffffff",
+   "points": [
+    [
+     434,
+     10,
+     0.1
+    ],
+    [
+     434,
+     45,
+     0.8
+    ],
+    [
+     434,
+     80,
+     1
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "d1"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "d1",
+   "color": "#5cc8f2",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     420,
+     134
+    ],
+    [
+     420,
+     134
+    ],
+    [
+     429,
+     148
+    ],
+    [
+     437,
+     163
+    ],
+    [
+     440,
+     177
+    ],
+    [
+     435,
+     190
+    ],
+    [
+     425,
+     196
+    ],
+    [
+     420,
+     197
+    ],
+    [
+     415,
+     196
+    ],
+    [
+     405,
+     190
+    ],
+    [
+     400,
+     177
+    ],
+    [
+     403,
+     163
+    ],
+    [
+     411,
+     148
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "d1-ink",
+   "below": "d1"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "d1",
+   "targetLayer": "d1-ink",
+   "size": 5,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "add_layer",
+   "name": "d1-shade",
+   "above": "d1",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "d1-shade",
+   "color": "#6fa9d6",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     420,
+     134
+    ],
+    [
+     420,
+     134
+    ],
+    [
+     429,
+     148
+    ],
+    [
+     437,
+     163
+    ],
+    [
+     440,
+     177
+    ],
+    [
+     435,
+     190
+    ],
+    [
+     425,
+     196
+    ],
+    [
+     420,
+     197
+    ],
+    [
+     415,
+     196
+    ],
+    [
+     405,
+     190
+    ],
+    [
+     400,
+     177
+    ],
+    [
+     403,
+     163
+    ],
+    [
+     411,
+     148
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "d1-shade",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     414,
+     130
+    ],
+    [
+     414,
+     130
+    ],
+    [
+     423,
+     145
+    ],
+    [
+     432,
+     159
+    ],
+    [
+     434,
+     174
+    ],
+    [
+     429,
+     186
+    ],
+    [
+     420,
+     193
+    ],
+    [
+     414,
+     194
+    ],
+    [
+     409,
+     193
+    ],
+    [
+     399,
+     186
+    ],
+    [
+     394,
+     174
+    ],
+    [
+     397,
+     159
+    ],
+    [
+     405,
+     145
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "d1-hi",
+   "above": "d1-shade",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "d1-hi",
+   "color": "#ffffff",
+   "shape": "ellipse",
+   "cx": 412.08,
+   "cy": 173.6,
+   "rx": 3.2399999999999998,
+   "ry": 9,
+   "rotation": 8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#f2c14e",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     472,
+     134
+    ],
+    [
+     476.48,
+     145.52
+    ],
+    [
+     488,
+     150
+    ],
+    [
+     476.48,
+     154.48
+    ],
+    [
+     472,
+     166
+    ],
+    [
+     467.52,
+     154.48
+    ],
+    [
+     456,
+     150
+    ],
+    [
+     467.52,
+     145.52
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 3,
+   "color": "#3b2a25",
+   "points": [
+    [
+     472,
+     134
+    ],
+    [
+     476.48,
+     145.52
+    ],
+    [
+     488,
+     150
+    ],
+    [
+     476.48,
+     154.48
+    ],
+    [
+     472,
+     166
+    ],
+    [
+     467.52,
+     154.48
+    ],
+    [
+     456,
+     150
+    ],
+    [
+     467.52,
+     145.52
+    ],
+    [
+     472,
+     134
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#3b2a25",
+   "shape": "ellipse",
+   "cx": 420,
+   "cy": 225,
+   "rx": 3.2,
+   "ry": 3.2
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#3b2a25",
+   "shape": "ellipse",
+   "cx": 420,
+   "cy": 241,
+   "rx": 3.2,
+   "ry": 3.2
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#3b2a25",
+   "shape": "ellipse",
+   "cx": 420,
+   "cy": 257,
+   "rx": 3.2,
+   "ry": 3.2
+  }
+ ],
+ "save": {
+  "png": "../out/p01.png"
+ }
+}

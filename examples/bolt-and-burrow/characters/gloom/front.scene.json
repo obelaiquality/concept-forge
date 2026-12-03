@@ -1,0 +1,1181 @@
+{
+ "canvas": {
+  "width": 512,
+  "height": 640
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "mound"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "mound",
+   "color": "#3a2780",
+   "shape": "ellipse",
+   "cx": 256,
+   "cy": 590,
+   "rx": 131.4,
+   "ry": 30
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "mound",
+   "color": "#3a2780",
+   "shape": "ellipse",
+   "cx": 140,
+   "cy": 588,
+   "rx": 52,
+   "ry": 24
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "mound",
+   "color": "#3a2780",
+   "shape": "ellipse",
+   "cx": 372,
+   "cy": 588,
+   "rx": 52,
+   "ry": 24
+  },
+  {
+   "tool": "add_layer",
+   "name": "mound-ink",
+   "below": "mound"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "mound",
+   "targetLayer": "mound-ink",
+   "size": 5,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "add_layer",
+   "name": "mound-shade",
+   "above": "mound",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "mound-shade",
+   "color": "#1c1f5c"
+  },
+  {
+   "tool": "erase",
+   "layer": "mound-shade",
+   "shape": "ellipse",
+   "cx": 242,
+   "cy": 580,
+   "rx": 131.4,
+   "ry": 30
+  },
+  {
+   "tool": "erase",
+   "layer": "mound-shade",
+   "shape": "ellipse",
+   "cx": 126,
+   "cy": 578,
+   "rx": 52,
+   "ry": 24
+  },
+  {
+   "tool": "erase",
+   "layer": "mound-shade",
+   "shape": "ellipse",
+   "cx": 358,
+   "cy": 578,
+   "rx": 52,
+   "ry": 24
+  },
+  {
+   "tool": "add_layer",
+   "name": "back"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "back",
+   "color": "#3a2780",
+   "shape": "polygon",
+   "points": [
+    [
+     183.1,
+     593
+    ],
+    [
+     168.5,
+     428.3
+    ],
+    [
+     209.2,
+     290
+    ],
+    [
+     259,
+     401.2
+    ],
+    [
+     274.9,
+     587
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "back",
+   "color": "#3a2780",
+   "shape": "polygon",
+   "points": [
+    [
+     240.9,
+     585.2
+    ],
+    [
+     253,
+     435.2
+    ],
+    [
+     315.4,
+     318
+    ],
+    [
+     346.5,
+     425.8
+    ],
+    [
+     332.3,
+     594.8
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "back",
+   "color": "#3a2780",
+   "shape": "polygon",
+   "points": [
+    [
+     140.1,
+     600
+    ],
+    [
+     107.5,
+     491.9
+    ],
+    [
+     122.8,
+     392
+    ],
+    [
+     177,
+     458
+    ],
+    [
+     213.5,
+     580
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "back",
+   "color": "#3a2780",
+   "shape": "polygon",
+   "points": [
+    [
+     300.1,
+     580
+    ],
+    [
+     328.6,
+     456
+    ],
+    [
+     396.4,
+     366
+    ],
+    [
+     410.2,
+     460.3
+    ],
+    [
+     377.5,
+     600
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "back",
+   "color": "#3a2780",
+   "shape": "polygon",
+   "points": [
+    [
+     216,
+     589.4
+    ],
+    [
+     215.8,
+     402.3
+    ],
+    [
+     261.4,
+     250
+    ],
+    [
+     296.1,
+     379.8
+    ],
+    [
+     296,
+     590.6
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "back-ink",
+   "below": "back"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "back",
+   "targetLayer": "back-ink",
+   "size": 5,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "add_layer",
+   "name": "back-shade",
+   "above": "back",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "back-shade",
+   "color": "#1c1f5c"
+  },
+  {
+   "tool": "erase",
+   "layer": "back-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     171.1,
+     583
+    ],
+    [
+     156.5,
+     418.3
+    ],
+    [
+     197.2,
+     280
+    ],
+    [
+     247,
+     391.2
+    ],
+    [
+     262.9,
+     577
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "back-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     228.9,
+     575.2
+    ],
+    [
+     241,
+     425.2
+    ],
+    [
+     303.4,
+     308
+    ],
+    [
+     334.5,
+     415.8
+    ],
+    [
+     320.3,
+     584.8
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "back-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     128.1,
+     590
+    ],
+    [
+     95.5,
+     481.9
+    ],
+    [
+     110.8,
+     382
+    ],
+    [
+     165,
+     448
+    ],
+    [
+     201.5,
+     570
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "back-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     288.1,
+     570
+    ],
+    [
+     316.6,
+     446
+    ],
+    [
+     384.4,
+     356
+    ],
+    [
+     398.2,
+     450.3
+    ],
+    [
+     365.5,
+     590
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "back-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     204,
+     579.4
+    ],
+    [
+     203.8,
+     392.3
+    ],
+    [
+     249.4,
+     240
+    ],
+    [
+     284.1,
+     369.8
+    ],
+    [
+     284,
+     580.6
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "main"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "main",
+   "color": "#b04fd6",
+   "shape": "polygon",
+   "points": [
+    [
+     190,
+     596
+    ],
+    [
+     184.7,
+     412.3
+    ],
+    [
+     256,
+     262
+    ],
+    [
+     316.7,
+     388.9
+    ],
+    [
+     322,
+     596
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "main",
+   "color": "#b04fd6",
+   "shape": "polygon",
+   "points": [
+    [
+     152.6,
+     604
+    ],
+    [
+     124.9,
+     458.4
+    ],
+    [
+     158.8,
+     330
+    ],
+    [
+     220.6,
+     423.7
+    ],
+    [
+     251.4,
+     588
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "main",
+   "color": "#b04fd6",
+   "shape": "polygon",
+   "points": [
+    [
+     258.5,
+     587.3
+    ],
+    [
+     281,
+     422.7
+    ],
+    [
+     360.4,
+     298
+    ],
+    [
+     391,
+     419.2
+    ],
+    [
+     365.1,
+     604.7
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "main",
+   "color": "#b04fd6",
+   "shape": "polygon",
+   "points": [
+    [
+     107.7,
+     611
+    ],
+    [
+     75.2,
+     542.9
+    ],
+    [
+     88.6,
+     470
+    ],
+    [
+     141.3,
+     504.1
+    ],
+    [
+     177.5,
+     581
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "main",
+   "color": "#b04fd6",
+   "shape": "polygon",
+   "points": [
+    [
+     334.6,
+     580
+    ],
+    [
+     367.3,
+     497.3
+    ],
+    [
+     436,
+     448
+    ],
+    [
+     445.1,
+     519
+    ],
+    [
+     407.8,
+     612
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "main",
+   "color": "#b04fd6",
+   "shape": "polygon",
+   "points": [
+    [
+     201.5,
+     610.1
+    ],
+    [
+     179.5,
+     565.9
+    ],
+    [
+     193,
+     516
+    ],
+    [
+     232,
+     536.1
+    ],
+    [
+     256.5,
+     585.9
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "main",
+   "color": "#b04fd6",
+   "shape": "polygon",
+   "points": [
+    [
+     260.9,
+     585.9
+    ],
+    [
+     280.5,
+     535.5
+    ],
+    [
+     328,
+     508
+    ],
+    [
+     338.2,
+     553.3
+    ],
+    [
+     315.9,
+     610.1
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "main-ink",
+   "below": "main"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "main",
+   "targetLayer": "main-ink",
+   "size": 6,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "add_layer",
+   "name": "main-shade",
+   "above": "main",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "main-shade",
+   "color": "#6a2a9c"
+  },
+  {
+   "tool": "erase",
+   "layer": "main-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     174,
+     588
+    ],
+    [
+     168.7,
+     404.3
+    ],
+    [
+     240,
+     254
+    ],
+    [
+     300.7,
+     380.9
+    ],
+    [
+     306,
+     588
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "main-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     136.6,
+     596
+    ],
+    [
+     108.9,
+     450.4
+    ],
+    [
+     142.8,
+     322
+    ],
+    [
+     204.6,
+     415.7
+    ],
+    [
+     235.4,
+     580
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "main-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     242.5,
+     579.3
+    ],
+    [
+     265,
+     414.7
+    ],
+    [
+     344.4,
+     290
+    ],
+    [
+     375,
+     411.2
+    ],
+    [
+     349.1,
+     596.7
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "main-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     91.7,
+     603
+    ],
+    [
+     59.2,
+     534.9
+    ],
+    [
+     72.6,
+     462
+    ],
+    [
+     125.3,
+     496.1
+    ],
+    [
+     161.5,
+     573
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "main-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     318.6,
+     572
+    ],
+    [
+     351.3,
+     489.3
+    ],
+    [
+     420,
+     440
+    ],
+    [
+     429.1,
+     511
+    ],
+    [
+     391.8,
+     604
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "main-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     185.5,
+     602.1
+    ],
+    [
+     163.5,
+     557.9
+    ],
+    [
+     177,
+     508
+    ],
+    [
+     216,
+     528.1
+    ],
+    [
+     240.5,
+     577.9
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "main-shade",
+   "shape": "polygon",
+   "points": [
+    [
+     244.9,
+     577.9
+    ],
+    [
+     264.5,
+     527.5
+    ],
+    [
+     312,
+     500
+    ],
+    [
+     322.2,
+     545.3
+    ],
+    [
+     299.9,
+     602.1
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "main-hi",
+   "above": "main-shade",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "main-hi",
+   "color": "#ece0c4",
+   "shape": "polygon",
+   "points": [
+    [
+     234.4,
+     540
+    ],
+    [
+     237,
+     523
+    ],
+    [
+     239.4,
+     505.9
+    ],
+    [
+     241.7,
+     488.8
+    ],
+    [
+     243.8,
+     471.7
+    ],
+    [
+     245.5,
+     454.6
+    ],
+    [
+     247.1,
+     437.5
+    ],
+    [
+     248.3,
+     420.4
+    ],
+    [
+     249.4,
+     403.2
+    ],
+    [
+     250.1,
+     386
+    ],
+    [
+     250.8,
+     368.8
+    ],
+    [
+     251.2,
+     351.6
+    ],
+    [
+     251.6,
+     334.4
+    ],
+    [
+     252,
+     317.2
+    ],
+    [
+     252.4,
+     300
+    ],
+    [
+     250.2,
+     317.1
+    ],
+    [
+     248,
+     334.1
+    ],
+    [
+     245.8,
+     351.2
+    ],
+    [
+     243.7,
+     368.3
+    ],
+    [
+     241.8,
+     385.4
+    ],
+    [
+     240,
+     402.5
+    ],
+    [
+     238.5,
+     419.6
+    ],
+    [
+     237.2,
+     436.8
+    ],
+    [
+     236.1,
+     453.9
+    ],
+    [
+     235.3,
+     471.1
+    ],
+    [
+     234.8,
+     488.3
+    ],
+    [
+     234.5,
+     505.5
+    ],
+    [
+     234.4,
+     522.8
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "main-hi",
+   "color": "#ece0c4",
+   "shape": "polygon",
+   "points": [
+    [
+     184,
+     480
+    ],
+    [
+     183.6,
+     471.3
+    ],
+    [
+     183.1,
+     462.6
+    ],
+    [
+     182.4,
+     453.9
+    ],
+    [
+     181.6,
+     445.3
+    ],
+    [
+     180.7,
+     436.7
+    ],
+    [
+     179.6,
+     428.1
+    ],
+    [
+     178.3,
+     419.5
+    ],
+    [
+     176.8,
+     411
+    ],
+    [
+     175.2,
+     402.4
+    ],
+    [
+     173.5,
+     393.9
+    ],
+    [
+     171.6,
+     385.4
+    ],
+    [
+     169.8,
+     377
+    ],
+    [
+     167.9,
+     368.5
+    ],
+    [
+     166,
+     360
+    ],
+    [
+     166.7,
+     368.7
+    ],
+    [
+     167.4,
+     377.3
+    ],
+    [
+     168.1,
+     386
+    ],
+    [
+     168.8,
+     394.6
+    ],
+    [
+     169.7,
+     403.3
+    ],
+    [
+     170.6,
+     411.9
+    ],
+    [
+     171.7,
+     420.5
+    ],
+    [
+     173,
+     429.1
+    ],
+    [
+     174.5,
+     437.6
+    ],
+    [
+     176.1,
+     446.1
+    ],
+    [
+     177.9,
+     454.6
+    ],
+    [
+     179.8,
+     463.1
+    ],
+    [
+     181.9,
+     471.6
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "core"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "core",
+   "color": "#7fe8c4",
+   "shape": "ellipse",
+   "cx": 256,
+   "cy": 470,
+   "rx": 56,
+   "ry": 66
+  },
+  {
+   "tool": "add_layer",
+   "name": "core-ink",
+   "below": "core"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "core",
+   "targetLayer": "core-ink",
+   "size": 6,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "add_layer",
+   "name": "core-shade",
+   "above": "core",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "core-shade",
+   "color": "#9fb3d6"
+  },
+  {
+   "tool": "erase",
+   "layer": "core-shade",
+   "shape": "ellipse",
+   "cx": 242,
+   "cy": 456,
+   "rx": 56,
+   "ry": 66
+  },
+  {
+   "tool": "add_layer",
+   "name": "core-hi",
+   "above": "core-shade",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "core-hi",
+   "color": "#ece0c4",
+   "shape": "ellipse",
+   "cx": 236,
+   "cy": 446,
+   "rx": 12,
+   "ry": 8,
+   "rotation": -35
+  },
+  {
+   "tool": "add_layer",
+   "name": "face"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "face",
+   "color": "#160e1c",
+   "shape": "ellipse",
+   "cx": 256,
+   "cy": 474,
+   "rx": 10.4,
+   "ry": 33.6
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "face",
+   "color": "#ece0c4",
+   "shape": "ellipse",
+   "cx": 250,
+   "cy": 458.8,
+   "rx": 5,
+   "ry": 7
+  },
+  {
+   "tool": "add_layer",
+   "name": "lines"
+  },
+  {
+   "tool": "stroke",
+   "layer": "lines",
+   "brush": "ink",
+   "size": 6,
+   "color": "#160e1c",
+   "points": [
+    [
+     212,
+     566
+    ],
+    [
+     234,
+     556
+    ],
+    [
+     256,
+     568
+    ],
+    [
+     278,
+     556
+    ],
+    [
+     300,
+     566
+    ]
+   ],
+   "smooth": false,
+   "taper": 0
+  }
+ ],
+ "save": {
+  "png": "../../out/gloom-front.png"
+ }
+}

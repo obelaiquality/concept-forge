@@ -1,0 +1,265 @@
+{
+ "canvas": {
+  "width": 960,
+  "height": 540
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "set"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/set-sunken-street.png",
+   "layer": "set",
+   "x": -56.000000000000114,
+   "y": -752.0000000000001,
+   "width": 2816,
+   "height": 1584.0000000000002
+  },
+  {
+   "tool": "add_layer",
+   "name": "cast"
+  },
+  {
+   "tool": "add_layer",
+   "name": "shadow",
+   "opacity": 0.45
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "shadow",
+   "color": "#160e1c",
+   "shape": "ellipse",
+   "cx": 400,
+   "cy": 562,
+   "rx": 230,
+   "ry": 20
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/bolt-relight.png",
+   "layer": "cast",
+   "x": 10,
+   "y": -340,
+   "width": 768,
+   "height": 960
+  },
+  {
+   "tool": "add_layer",
+   "name": "fx"
+  },
+  {
+   "tool": "draw_light",
+   "layer": "fx",
+   "kind": "pool",
+   "cx": 780,
+   "cy": 150,
+   "radius": 200,
+   "color": "#ff9a3c",
+   "intensity": 0.9,
+   "blend": "screen"
+  },
+  {
+   "tool": "add_layer",
+   "name": "fl"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fl",
+   "color": "#ff9a3c",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     786,
+     92
+    ],
+    [
+     786,
+     92
+    ],
+    [
+     794,
+     104
+    ],
+    [
+     800,
+     116
+    ],
+    [
+     802,
+     128
+    ],
+    [
+     799,
+     138
+    ],
+    [
+     790,
+     144
+    ],
+    [
+     786,
+     145
+    ],
+    [
+     782,
+     144
+    ],
+    [
+     773,
+     138
+    ],
+    [
+     770,
+     128
+    ],
+    [
+     772,
+     116
+    ],
+    [
+     778,
+     104
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "fl-ink",
+   "below": "fl"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "fl",
+   "targetLayer": "fl-ink",
+   "size": 3.5999999999999996,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "add_layer",
+   "name": "fl-core"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fl-core",
+   "color": "#ffd98a",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     786,
+     108
+    ],
+    [
+     786,
+     108
+    ],
+    [
+     790,
+     115
+    ],
+    [
+     794,
+     122
+    ],
+    [
+     796,
+     129
+    ],
+    [
+     793,
+     135
+    ],
+    [
+     789,
+     138
+    ],
+    [
+     786,
+     139
+    ],
+    [
+     783,
+     138
+    ],
+    [
+     779,
+     135
+    ],
+    [
+     776,
+     129
+    ],
+    [
+     778,
+     122
+    ],
+    [
+     782,
+     115
+    ]
+   ]
+  },
+  {
+   "tool": "draw_light",
+   "layer": "fx",
+   "kind": "sparkle",
+   "cx": 786,
+   "cy": 122,
+   "size": 80,
+   "color": "#ffd98a",
+   "blend": "add",
+   "intensity": 1
+  },
+  {
+   "tool": "draw_light",
+   "layer": "fx",
+   "kind": "sparkle",
+   "cx": 710,
+   "cy": 110,
+   "size": 26,
+   "color": "#ffd98a",
+   "blend": "add",
+   "intensity": 1
+  },
+  {
+   "tool": "draw_light",
+   "layer": "fx",
+   "kind": "sparkle",
+   "cx": 860,
+   "cy": 100,
+   "size": 26,
+   "color": "#ffd98a",
+   "blend": "add",
+   "intensity": 1
+  },
+  {
+   "tool": "draw_light",
+   "layer": "fx",
+   "kind": "sparkle",
+   "cx": 840,
+   "cy": 180,
+   "size": 26,
+   "color": "#ffd98a",
+   "blend": "add",
+   "intensity": 1
+  },
+  {
+   "tool": "draw_light",
+   "layer": "fx",
+   "kind": "sparkle",
+   "cx": 720,
+   "cy": 190,
+   "size": 26,
+   "color": "#ffd98a",
+   "blend": "add",
+   "intensity": 1
+  }
+ ],
+ "save": {
+  "png": "../out/p02.png"
+ }
+}

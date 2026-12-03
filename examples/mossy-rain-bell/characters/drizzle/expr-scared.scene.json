@@ -1,0 +1,99 @@
+{
+ "canvas": {
+  "width": 512,
+  "height": 640
+ },
+ "steps": [
+  {
+   "use": "parts/body.steps.json",
+   "s": 0.8,
+   "dx": 51.2,
+   "dy": 120
+  },
+  {
+   "use": "parts/face-scared.steps.json",
+   "s": 0.8,
+   "dx": 51.2,
+   "dy": 120
+  },
+  {
+   "tool": "add_layer",
+   "name": "fxv"
+  },
+  {
+   "tool": "stroke",
+   "layer": "fxv",
+   "brush": "pen",
+   "size": 5,
+   "color": "#3b2a25",
+   "points": [
+    [
+     96,
+     470
+    ],
+    [
+     70,
+     478
+    ]
+   ],
+   "smooth": false
+  },
+  {
+   "tool": "stroke",
+   "layer": "fxv",
+   "brush": "pen",
+   "size": 5,
+   "color": "#3b2a25",
+   "points": [
+    [
+     74,
+     520
+    ],
+    [
+     40,
+     528
+    ]
+   ],
+   "smooth": false
+  },
+  {
+   "tool": "stroke",
+   "layer": "fxv",
+   "brush": "pen",
+   "size": 5,
+   "color": "#3b2a25",
+   "points": [
+    [
+     416,
+     470
+    ],
+    [
+     442,
+     478
+    ]
+   ],
+   "smooth": false
+  },
+  {
+   "tool": "stroke",
+   "layer": "fxv",
+   "brush": "pen",
+   "size": 5,
+   "color": "#3b2a25",
+   "points": [
+    [
+     438,
+     520
+    ],
+    [
+     472,
+     528
+    ]
+   ],
+   "smooth": false
+  }
+ ],
+ "save": {
+  "png": "../../out/drizzle-scared.png"
+ }
+}

@@ -1,0 +1,374 @@
+{
+ "canvas": {
+  "width": 512,
+  "height": 640
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "feet"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "feet",
+   "color": "#4f8f62",
+   "shape": "ellipse",
+   "cx": 196,
+   "cy": 588,
+   "rx": 34,
+   "ry": 17,
+   "rotation": -6
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "feet",
+   "color": "#4f8f62",
+   "shape": "ellipse",
+   "cx": 392,
+   "cy": 552,
+   "rx": 34,
+   "ry": 17,
+   "rotation": -28
+  },
+  {
+   "tool": "add_layer",
+   "name": "feet-ink",
+   "below": "feet"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "feet",
+   "targetLayer": "feet-ink",
+   "size": 5,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "add_layer",
+   "name": "body"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "body",
+   "color": "#7bbf5a",
+   "shape": "ellipse",
+   "cx": 256,
+   "cy": 462,
+   "rx": 112,
+   "ry": 112
+  },
+  {
+   "tool": "add_layer",
+   "name": "body-ink",
+   "below": "body"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "body",
+   "targetLayer": "body-ink",
+   "size": 6,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "add_layer",
+   "name": "body-shade",
+   "above": "body",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "body-shade",
+   "color": "#4f8f62"
+  },
+  {
+   "tool": "erase",
+   "layer": "body-shade",
+   "shape": "ellipse",
+   "cx": 242,
+   "cy": 450,
+   "rx": 112,
+   "ry": 112
+  },
+  {
+   "tool": "add_layer",
+   "name": "body-hi",
+   "above": "body-shade",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "body-hi",
+   "color": "#c3e27f",
+   "shape": "ellipse",
+   "cx": 190,
+   "cy": 392,
+   "rx": 26,
+   "ry": 13,
+   "rotation": -38
+  },
+  {
+   "tool": "add_layer",
+   "name": "arms"
+  },
+  {
+   "tool": "stroke",
+   "layer": "arms",
+   "brush": "ink",
+   "size": 28,
+   "color": "#7bbf5a",
+   "points": [
+    [
+     210,
+     500,
+     1
+    ],
+    [
+     150,
+     524,
+     1
+    ],
+    [
+     104,
+     480,
+     1
+    ]
+   ],
+   "smooth": true,
+   "outline": "#3b2a25",
+   "outlineWidth": 4,
+   "join": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "arms",
+   "brush": "ink",
+   "size": 28,
+   "color": "#7bbf5a",
+   "points": [
+    [
+     320,
+     480,
+     1
+    ],
+    [
+     390,
+     470,
+     1
+    ],
+    [
+     420,
+     414,
+     1
+    ]
+   ],
+   "smooth": true,
+   "outline": "#3b2a25",
+   "outlineWidth": 4,
+   "join": true
+  },
+  {
+   "tool": "add_layer",
+   "name": "hands"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "hands",
+   "color": "#7bbf5a",
+   "shape": "ellipse",
+   "cx": 100,
+   "cy": 472,
+   "rx": 23,
+   "ry": 23
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "hands",
+   "color": "#7bbf5a",
+   "shape": "ellipse",
+   "cx": 424,
+   "cy": 404,
+   "rx": 23,
+   "ry": 23
+  },
+  {
+   "tool": "add_layer",
+   "name": "hands-ink",
+   "below": "hands"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "hands",
+   "targetLayer": "hands-ink",
+   "size": 4,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "add_layer",
+   "name": "hands-shade",
+   "above": "hands",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "hands-shade",
+   "color": "#4f8f62"
+  },
+  {
+   "tool": "erase",
+   "layer": "hands-shade",
+   "shape": "ellipse",
+   "cx": 92,
+   "cy": 465,
+   "rx": 23,
+   "ry": 23
+  },
+  {
+   "tool": "erase",
+   "layer": "hands-shade",
+   "shape": "ellipse",
+   "cx": 416,
+   "cy": 397,
+   "rx": 23,
+   "ry": 23
+  },
+  {
+   "use": "parts/sprout-side.steps.json",
+   "dy": 6
+  },
+  {
+   "use": "parts/face-run.steps.json"
+  },
+  {
+   "tool": "transform_layer",
+   "updates": [
+    {
+     "layer": "body",
+     "rotate": 14,
+     "anchor": [
+      256,
+      590
+     ]
+    },
+    {
+     "layer": "body-ink",
+     "rotate": 14,
+     "anchor": [
+      256,
+      590
+     ]
+    },
+    {
+     "layer": "body-shade",
+     "rotate": 14,
+     "anchor": [
+      256,
+      590
+     ]
+    },
+    {
+     "layer": "body-hi",
+     "rotate": 14,
+     "anchor": [
+      256,
+      590
+     ]
+    },
+    {
+     "layer": "arms",
+     "rotate": 14,
+     "anchor": [
+      256,
+      590
+     ]
+    },
+    {
+     "layer": "hands",
+     "rotate": 14,
+     "anchor": [
+      256,
+      590
+     ]
+    },
+    {
+     "layer": "hands-ink",
+     "rotate": 14,
+     "anchor": [
+      256,
+      590
+     ]
+    },
+    {
+     "layer": "hands-shade",
+     "rotate": 14,
+     "anchor": [
+      256,
+      590
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "fx"
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 5,
+   "color": "#3b2a25",
+   "points": [
+    [
+     84,
+     430
+    ],
+    [
+     28,
+     430
+    ]
+   ],
+   "smooth": false
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 5,
+   "color": "#3b2a25",
+   "points": [
+    [
+     60,
+     486
+    ],
+    [
+     -10,
+     486
+    ]
+   ],
+   "smooth": false
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 5,
+   "color": "#3b2a25",
+   "points": [
+    [
+     88,
+     540
+    ],
+    [
+     40,
+     540
+    ]
+   ],
+   "smooth": false
+  }
+ ],
+ "save": {
+  "png": "../../out/mossy-run.png"
+ }
+}

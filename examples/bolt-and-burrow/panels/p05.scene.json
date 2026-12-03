@@ -1,0 +1,107 @@
+{
+ "canvas": {
+  "width": 960,
+  "height": 540
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "set"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/set-lamp-hall.png",
+   "layer": "set",
+   "x": -540,
+   "y": -520,
+   "width": 1920,
+   "height": 1080
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "set",
+   "temperature": -25
+  },
+  {
+   "tool": "add_layer",
+   "name": "shadow",
+   "opacity": 0.45
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "shadow",
+   "color": "#160e1c",
+   "shape": "ellipse",
+   "cx": 300,
+   "cy": 500,
+   "rx": 170,
+   "ry": 16
+  },
+  {
+   "tool": "add_layer",
+   "name": "shadow2",
+   "opacity": 0.45
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "shadow2",
+   "color": "#160e1c",
+   "shape": "ellipse",
+   "cx": 700,
+   "cy": 500,
+   "rx": 100,
+   "ry": 12
+  },
+  {
+   "tool": "add_layer",
+   "name": "cast"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/bolt-handoff.png",
+   "layer": "cast",
+   "x": -32.8,
+   "y": -280,
+   "width": 665.6,
+   "height": 832
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/mull-neutral.png",
+   "layer": "cast",
+   "x": 465.6,
+   "y": -190,
+   "width": 588.8,
+   "height": 736
+  },
+  {
+   "tool": "add_layer",
+   "name": "fx"
+  },
+  {
+   "tool": "draw_light",
+   "layer": "fx",
+   "kind": "pool",
+   "cx": 480,
+   "cy": 440,
+   "radius": 90,
+   "color": "#ffd98a",
+   "intensity": 1,
+   "blend": "screen"
+  },
+  {
+   "tool": "draw_light",
+   "layer": "fx",
+   "kind": "sparkle",
+   "cx": 520,
+   "cy": 380,
+   "size": 40,
+   "color": "#ffd98a",
+   "blend": "add",
+   "intensity": 1
+  }
+ ],
+ "save": {
+  "png": "../out/p05.png"
+ }
+}

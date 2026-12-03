@@ -1,0 +1,21 @@
+{
+ "canvas": {
+  "width": 512,
+  "height": 640
+ },
+ "steps": [
+  {
+   "use": "parts/body.steps.json"
+  },
+  {
+   "use": "parts/sprout-up.steps.json",
+   "dy": 6
+  },
+  {
+   "use": "parts/face-neutral.steps.json"
+  }
+ ],
+ "save": {
+  "png": "../../out/mossy-front.png"
+ }
+}

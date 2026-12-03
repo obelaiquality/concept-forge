@@ -1,0 +1,1790 @@
+{
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "subject": "beat chart and pacing graph",
+  "background": "#f6eedd"
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "panels"
+  },
+  {
+   "tool": "add_layer",
+   "name": "bands",
+   "opacity": 1
+  },
+  {
+   "tool": "add_layer",
+   "name": "grid"
+  },
+  {
+   "tool": "add_layer",
+   "name": "line"
+  },
+  {
+   "tool": "add_layer",
+   "name": "dots"
+  },
+  {
+   "tool": "add_layer",
+   "name": "chips"
+  },
+  {
+   "tool": "add_layer",
+   "name": "ui"
+  },
+  {
+   "tool": "add_layer",
+   "name": "uitext"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 45,
+   "y": 26,
+   "width": 1840,
+   "height": 148,
+   "radius": 22,
+   "color": "#3b2a25",
+   "opacity": 0.25
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 20,
+   "width": 1840,
+   "height": 148,
+   "radius": 22,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Mossy and the Rain Bell",
+   "x": 72,
+   "y": 30,
+   "size": 46,
+   "font": "bold",
+   "color": "#f6eedd"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "A tiny moss sprite carries the last raindrops across a sun-baked sky garden to ring the Rain Bell before the Thistle Baron bottles the clouds.",
+   "x": 74,
+   "y": 100,
+   "size": 20,
+   "maxWidth": 1000,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#e3dacb"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "CORE LOOP",
+   "x": 1830,
+   "y": 34,
+   "size": 18,
+   "align": "right",
+   "font": "bold",
+   "color": "#d1c7b8"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1580,
+   "y": 68,
+   "width": 240,
+   "height": 78,
+   "radius": 14,
+   "color": "#f6eedd"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "reach higher clouds for more drops",
+   "x": 1700,
+   "y": 76,
+   "size": 18,
+   "align": "center",
+   "maxWidth": 226,
+   "lineHeight": 1.15,
+   "font": "round",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": ">",
+   "x": 1566,
+   "y": 92,
+   "size": 30,
+   "align": "center",
+   "font": "bold",
+   "color": "#f6eedd"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1312,
+   "y": 68,
+   "width": 240,
+   "height": 78,
+   "radius": 14,
+   "color": "#f6eedd"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "water a seed so it grows a bridge",
+   "x": 1432,
+   "y": 76,
+   "size": 18,
+   "align": "center",
+   "maxWidth": 226,
+   "lineHeight": 1.15,
+   "font": "round",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": ">",
+   "x": 1298,
+   "y": 92,
+   "size": 30,
+   "align": "center",
+   "font": "bold",
+   "color": "#f6eedd"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1096,
+   "y": 68,
+   "width": 188,
+   "height": 78,
+   "radius": 14,
+   "color": "#f6eedd"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "catch a raindrop",
+   "x": 1190,
+   "y": 76,
+   "size": 18,
+   "align": "center",
+   "maxWidth": 174,
+   "lineHeight": 1.15,
+   "font": "round",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "panels",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 196,
+   "width": 1776,
+   "height": 437,
+   "radius": 18,
+   "color": "#fbf7f0"
+  },
+  {
+   "tool": "stroke",
+   "layer": "panels",
+   "brush": "pen",
+   "size": 3,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 196,
+   "width": 1776,
+   "height": 437,
+   "radius": 18
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 202,
+   "y": 222,
+   "width": 413.5,
+   "height": 401,
+   "color": "#c8e8f1"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#5cc8f2"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "KI  intro",
+   "x": 408.75,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 619.5,
+   "y": 222,
+   "width": 413.5,
+   "height": 401,
+   "color": "#f8e6bc"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#f2c14e"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "SHO  develop",
+   "x": 826.25,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 1037,
+   "y": 222,
+   "width": 413.5,
+   "height": 401,
+   "color": "#dcc7dc"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#9a62b3"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "TEN  twist",
+   "x": 1243.75,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 1454.5,
+   "y": 222,
+   "width": 413.5,
+   "height": 401,
+   "color": "#d2e5c0"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#7bbf5a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "KETSU  conclude",
+   "x": 1661.25,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     593
+    ],
+    [
+     1870,
+     593
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1",
+   "x": 178,
+   "y": 580,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dashed",
+   "size": 1.5,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     516.75
+    ],
+    [
+     1870,
+     516.75
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2",
+   "x": 178,
+   "y": 503.75,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dashed",
+   "size": 1.5,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     440.5
+    ],
+    [
+     1870,
+     440.5
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "3",
+   "x": 178,
+   "y": 427.5,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dashed",
+   "size": 1.5,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     364.25
+    ],
+    [
+     1870,
+     364.25
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "4",
+   "x": 178,
+   "y": 351.25,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     288
+    ],
+    [
+     1870,
+     288
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "5",
+   "x": 178,
+   "y": 275,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "PACE",
+   "x": 110,
+   "y": 214,
+   "size": 18,
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "calm",
+   "x": 110,
+   "y": 605,
+   "size": 18,
+   "font": "round",
+   "color": "#7c6f65"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "peak",
+   "x": 110,
+   "y": 246,
+   "size": 18,
+   "font": "round",
+   "color": "#7c6f65"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     304.375,
+     607
+    ],
+    [
+     304.375,
+     609
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     513.125,
+     530.75
+    ],
+    [
+     513.125,
+     609
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     721.875,
+     454.5
+    ],
+    [
+     721.875,
+     609
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     930.625,
+     454.5
+    ],
+    [
+     930.625,
+     609
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     1139.375,
+     378.25
+    ],
+    [
+     1139.375,
+     609
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     1348.125,
+     302
+    ],
+    [
+     1348.125,
+     609
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     1556.875,
+     378.25
+    ],
+    [
+     1556.875,
+     609
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#3b2a25",
+   "opacity": 0.35,
+   "points": [
+    [
+     1765.625,
+     607
+    ],
+    [
+     1765.625,
+     609
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "line",
+   "brush": "pen",
+   "size": 11,
+   "color": "#ffffff",
+   "opacity": 0.9,
+   "smooth": true,
+   "points": [
+    [
+     304.375,
+     593
+    ],
+    [
+     513.125,
+     516.75
+    ],
+    [
+     721.875,
+     440.5
+    ],
+    [
+     930.625,
+     440.5
+    ],
+    [
+     1139.375,
+     364.25
+    ],
+    [
+     1348.125,
+     288
+    ],
+    [
+     1556.875,
+     364.25
+    ],
+    [
+     1765.625,
+     593
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "line",
+   "brush": "pen",
+   "size": 6,
+   "color": "#3b2a25",
+   "smooth": true,
+   "points": [
+    [
+     304.375,
+     593
+    ],
+    [
+     513.125,
+     516.75
+    ],
+    [
+     721.875,
+     440.5
+    ],
+    [
+     930.625,
+     440.5
+    ],
+    [
+     1139.375,
+     364.25
+    ],
+    [
+     1348.125,
+     288
+    ],
+    [
+     1556.875,
+     364.25
+    ],
+    [
+     1765.625,
+     593
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 304.375,
+   "cy": 593,
+   "rx": 19,
+   "ry": 19,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 304.375,
+   "cy": 593,
+   "rx": 15,
+   "ry": 15,
+   "color": "#a8dcf0"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "1",
+   "x": 304.375,
+   "y": 584,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 513.125,
+   "cy": 516.75,
+   "rx": 19,
+   "ry": 19,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 513.125,
+   "cy": 516.75,
+   "rx": 15,
+   "ry": 15,
+   "color": "#5cc8f2"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "2",
+   "x": 513.125,
+   "y": 507.75,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 721.875,
+   "cy": 440.5,
+   "rx": 19,
+   "ry": 19,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 721.875,
+   "cy": 440.5,
+   "rx": 15,
+   "ry": 15,
+   "color": "#ebcf98"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "3",
+   "x": 721.875,
+   "y": 431.5,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 930.625,
+   "cy": 440.5,
+   "rx": 19,
+   "ry": 19,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 930.625,
+   "cy": 440.5,
+   "rx": 15,
+   "ry": 15,
+   "color": "#7bbf5a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "4",
+   "x": 930.625,
+   "y": 431.5,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1139.375,
+   "cy": 364.25,
+   "rx": 19,
+   "ry": 19,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1139.375,
+   "cy": 364.25,
+   "rx": 15,
+   "ry": 15,
+   "color": "#9a62b3"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "5",
+   "x": 1139.375,
+   "y": 355.25,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1348.125,
+   "cy": 288,
+   "rx": 19,
+   "ry": 19,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1348.125,
+   "cy": 288,
+   "rx": 15,
+   "ry": 15,
+   "color": "#d9774b"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "6",
+   "x": 1348.125,
+   "y": 279,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1556.875,
+   "cy": 364.25,
+   "rx": 19,
+   "ry": 19,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1556.875,
+   "cy": 364.25,
+   "rx": 15,
+   "ry": 15,
+   "color": "#f2c14e"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "7",
+   "x": 1556.875,
+   "y": 355.25,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1765.625,
+   "cy": 593,
+   "rx": 19,
+   "ry": 19,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1765.625,
+   "cy": 593,
+   "rx": 15,
+   "ry": 15,
+   "color": "#c3e27f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "8",
+   "x": 1765.625,
+   "y": 584,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "stroke",
+   "layer": "dots",
+   "brush": "pen",
+   "size": 4,
+   "color": "#d9774b",
+   "shape": "ellipse",
+   "cx": 1348.125,
+   "cy": 288,
+   "rx": 26,
+   "ry": 26
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1306.125,
+   "y": 322,
+   "width": 84,
+   "height": 32,
+   "radius": 16,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "PEAK",
+   "x": 1348.125,
+   "y": 325,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#f6eedd"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "panels",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 673,
+   "width": 1776,
+   "height": 377,
+   "radius": 18,
+   "color": "#fbf7f0"
+  },
+  {
+   "tool": "stroke",
+   "layer": "panels",
+   "brush": "pen",
+   "size": 3,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 673,
+   "width": 1776,
+   "height": 377,
+   "radius": 18
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "COLOUR",
+   "x": 110,
+   "y": 689,
+   "size": 18,
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "SCRIPT",
+   "x": 110,
+   "y": 709,
+   "size": 18,
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#a8dcf0"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#1",
+   "x": 220,
+   "y": 696,
+   "size": 20,
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 390.75,
+   "y": 696,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "First drop",
+   "x": 210,
+   "y": 739,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Catch a falling drop and water a seed",
+   "x": 210,
+   "y": 812,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#574741"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Water grows bridges",
+   "x": 210,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5b3c71"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 416.75,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#5cc8f2"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 416.75,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#2",
+   "x": 428.75,
+   "y": 696,
+   "size": 20,
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 599.5,
+   "y": 696,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "A little cloud",
+   "x": 418.75,
+   "y": 739,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Meet Drizzle, who refills drops",
+   "x": 418.75,
+   "y": 812,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#574741"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Drops can be refilled",
+   "x": 418.75,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5b3c71"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#ebcf98"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#3",
+   "x": 637.5,
+   "y": 696,
+   "size": 20,
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 808.25,
+   "y": 696,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Hot tiles",
+   "x": 627.5,
+   "y": 739,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Cross sun tiles before the drop evaporates",
+   "x": 627.5,
+   "y": 812,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#574741"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Carrying has a timer",
+   "x": 627.5,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5b3c71"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 834.25,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#7bbf5a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 834.25,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#4",
+   "x": 846.25,
+   "y": 696,
+   "size": 20,
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 1017,
+   "y": 696,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Bridge chain",
+   "x": 836.25,
+   "y": 739,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Grow three seed bridges in a row",
+   "x": 836.25,
+   "y": 812,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#574741"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Planning drop routes",
+   "x": 836.25,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5b3c71"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#9a62b3"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#5",
+   "x": 1055,
+   "y": 696,
+   "size": 20,
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 1225.75,
+   "y": 696,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Pour it out",
+   "x": 1045,
+   "y": 739,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Pour your only drop onto a cloud jar",
+   "x": 1045,
+   "y": 812,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#574741"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Letting go frees more rain",
+   "x": 1045,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5b3c71"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1251.75,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#d9774b"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 1251.75,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#6",
+   "x": 1263.75,
+   "y": 696,
+   "size": 20,
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 1434.5,
+   "y": 696,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Thorn chase",
+   "x": 1253.75,
+   "y": 739,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Outrun the Baron's thorn vines",
+   "x": 1253.75,
+   "y": 812,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#574741"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Freed clouds fight back",
+   "x": 1253.75,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5b3c71"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#f2c14e"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#7",
+   "x": 1472.5,
+   "y": 696,
+   "size": 20,
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 1643.25,
+   "y": 696,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Ring the bell",
+   "x": 1462.5,
+   "y": 739,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Climb the vine tower and ring the Rain Bell",
+   "x": 1462.5,
+   "y": 812,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#574741"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Shared drops are stronger",
+   "x": 1462.5,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5b3c71"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1669.25,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#c3e27f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 1669.25,
+   "y": 687,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#8",
+   "x": 1681.25,
+   "y": 696,
+   "size": 20,
+   "font": "bold",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 1852,
+   "y": 696,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Rain returns",
+   "x": 1671.25,
+   "y": 739,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Walk the green garden in the rain",
+   "x": 1671.25,
+   "y": 812,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#574741"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Calm and relief",
+   "x": 1671.25,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5b3c71"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "8 beats  |  about 12 min",
+   "x": 1854,
+   "y": 1016,
+   "size": 18,
+   "align": "right",
+   "font": "round",
+   "color": "#3b2a25"
+  }
+ ],
+ "save": {
+  "png": "../out/beats.png",
+  "svg": "../out/beats.svg"
+ }
+}

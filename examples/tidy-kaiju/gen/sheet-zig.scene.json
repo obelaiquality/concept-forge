@@ -1,0 +1,857 @@
+{
+ "canvas": {
+  "width": 1600,
+  "height": 1895,
+  "subject": "Zig the Squall Imp character sheet",
+  "background": "#fbf3e4"
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "cards"
+  },
+  {
+   "tool": "add_layer",
+   "name": "cards2"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 40,
+   "width": 1520,
+   "height": 229.5,
+   "radius": 18,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 287.5,
+   "width": 1520,
+   "height": 132,
+   "radius": 16,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 437.5,
+   "width": 1520,
+   "height": 580,
+   "radius": 16,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 1035.5,
+   "width": 1520,
+   "height": 385,
+   "radius": 16,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 1438.5,
+   "width": 1520,
+   "height": 416,
+   "radius": 16,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/zig-front.png",
+   "layer": "turnaround",
+   "x": 339,
+   "y": -124,
+   "width": 922,
+   "height": 1152,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/zig-front.png",
+   "layer": "silhouette",
+   "x": 496,
+   "y": 682,
+   "width": 608,
+   "height": 760,
+   "placeholder": true
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "silhouette",
+   "brightness": -100,
+   "lightness": -100
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 182.4,
+   "y": 1486.5,
+   "width": 350.4,
+   "height": 328,
+   "radius": 10,
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 546.8,
+   "y": 1486.5,
+   "width": 455,
+   "height": 328,
+   "radius": 10,
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 1015.8,
+   "y": 1486.5,
+   "width": 401.8,
+   "height": 328,
+   "radius": 10,
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/zig-smug.png",
+   "layer": "expressions",
+   "x": 123,
+   "y": 1243,
+   "width": 470,
+   "height": 587,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/zig-huffy.png",
+   "layer": "expressions",
+   "x": 540,
+   "y": 1243,
+   "width": 470,
+   "height": 587,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/zig-startled.png",
+   "layer": "expressions",
+   "x": 982,
+   "y": 1246,
+   "width": 470,
+   "height": 587,
+   "placeholder": true
+  },
+  {
+   "tool": "add_layer",
+   "name": "guides"
+  },
+  {
+   "tool": "add_layer",
+   "name": "ink"
+  },
+  {
+   "tool": "add_layer",
+   "name": "text"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Zig the Squall Imp",
+   "x": 68,
+   "y": 60,
+   "size": 48,
+   "font": "round",
+   "align": "left",
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "rounded_rectangle",
+   "x": 613.3,
+   "y": 71,
+   "width": 86,
+   "height": 26,
+   "radius": 13,
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "THREAT",
+   "x": 656.3,
+   "y": 76.5,
+   "size": 15,
+   "font": "bold",
+   "align": "center",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "SHAPE  VS  CONTRAST",
+   "x": 1232,
+   "y": 56,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#f2dfb4",
+   "opacity": 0.9
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1256,
+     84
+    ],
+    [
+     1278,
+     121
+    ],
+    [
+     1234,
+     121
+    ]
+   ],
+   "color": "#7d7fb8"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "points": [
+    [
+     1256,
+     84
+    ],
+    [
+     1278,
+     121
+    ],
+    [
+     1234,
+     121
+    ],
+    [
+     1256,
+     84
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "vs",
+   "x": 1308,
+   "y": 92,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "ellipse",
+   "cx": 1366,
+   "cy": 104,
+   "rx": 20,
+   "ry": 20,
+   "color": "#4b4a8a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "ellipse",
+   "cx": 1366,
+   "cy": 104,
+   "rx": 20,
+   "ry": 20
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "triangle / circle",
+   "x": 1232,
+   "y": 136,
+   "size": 17,
+   "font": "sans",
+   "align": "left",
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "2.5 heads tall",
+   "x": 1232,
+   "y": 161.5,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "WANTS",
+   "x": 68,
+   "y": 138,
+   "size": 14,
+   "font": "mono",
+   "align": "left",
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Blow the town flat again, because nobody invites him to the harbour fair",
+   "x": 68,
+   "y": 160,
+   "size": 17,
+   "font": "sans",
+   "align": "left",
+   "color": "#fbf3e4",
+   "maxWidth": 360
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "NEEDS",
+   "x": 456,
+   "y": 138,
+   "size": 14,
+   "font": "mono",
+   "align": "left",
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "To be invited in",
+   "x": 456,
+   "y": 160,
+   "size": 17,
+   "font": "sans",
+   "align": "left",
+   "color": "#fbf3e4",
+   "maxWidth": 360
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "FLAW",
+   "x": 844,
+   "y": 138,
+   "size": 14,
+   "font": "mono",
+   "align": "left",
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Sulks, then sweeps everything away in a huff",
+   "x": 844,
+   "y": 160,
+   "size": 17,
+   "font": "sans",
+   "align": "left",
+   "color": "#fbf3e4",
+   "maxWidth": 360
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Hook: a zigzag lightning-bolt antenna and a puffed rain-cloud cape",
+   "x": 68,
+   "y": 236.5,
+   "size": 17,
+   "font": "round",
+   "align": "left",
+   "color": "#fbf3e4",
+   "maxWidth": 1464
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "PALETTE",
+   "x": 64,
+   "y": 301.5,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 64,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12,
+   "color": "#7d7fb8"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 64,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "storm",
+   "x": 66,
+   "y": 385.5,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "#7d7fb8",
+   "x": 418,
+   "y": 386.5,
+   "size": 13,
+   "font": "sans",
+   "align": "right",
+   "color": "#44302f",
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 436,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12,
+   "color": "#4b4a8a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 436,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "storm_shade",
+   "x": 438,
+   "y": 385.5,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "#4b4a8a",
+   "x": 790,
+   "y": 386.5,
+   "size": 13,
+   "font": "sans",
+   "align": "right",
+   "color": "#44302f",
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 808,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12,
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 808,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "gold",
+   "x": 810,
+   "y": 385.5,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "#ffe08a",
+   "x": 1162,
+   "y": 386.5,
+   "size": 13,
+   "font": "sans",
+   "align": "right",
+   "color": "#44302f",
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 1180,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12,
+   "color": "#bfe6f5"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1180,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "sky",
+   "x": 1182,
+   "y": 385.5,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "#bfe6f5",
+   "x": 1534,
+   "y": 386.5,
+   "size": 13,
+   "font": "sans",
+   "align": "right",
+   "color": "#44302f",
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "TURNAROUND",
+   "x": 64,
+   "y": 451.5,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "one shared baseline, one scale, head-count ruler",
+   "x": 208.6,
+   "y": 455.5,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#44302f",
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guides",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "points": [
+    [
+     60,
+     969.5
+    ],
+    [
+     1540,
+     969.5
+    ]
+   ],
+   "opacity": 0.55
+  },
+  {
+   "tool": "stroke",
+   "layer": "guides",
+   "brush": "dashed",
+   "size": 2,
+   "color": "#4b4a8a",
+   "points": [
+    [
+     60,
+     781.6
+    ],
+    [
+     1540,
+     781.6
+    ]
+   ],
+   "opacity": 0.5
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "1",
+   "x": 66,
+   "y": 765.6,
+   "size": 13,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f",
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guides",
+   "brush": "dashed",
+   "size": 2,
+   "color": "#4b4a8a",
+   "points": [
+    [
+     60,
+     593.7
+    ],
+    [
+     1540,
+     593.7
+    ]
+   ],
+   "opacity": 0.5
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "2",
+   "x": 66,
+   "y": 577.7,
+   "size": 13,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f",
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guides",
+   "brush": "dashed",
+   "size": 2,
+   "color": "#4b4a8a",
+   "points": [
+    [
+     60,
+     499.7
+    ],
+    [
+     1540,
+     499.7
+    ]
+   ],
+   "opacity": 0.5
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "2.5",
+   "x": 66,
+   "y": 483.7,
+   "size": 13,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f",
+   "opacity": 0.6
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "FRONT",
+   "x": 800,
+   "y": 981.5,
+   "size": 15,
+   "font": "bold",
+   "align": "center",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "SILHOUETTE TEST",
+   "x": 64,
+   "y": 1049.5,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "can you tell it from the other cast at a glance?",
+   "x": 262.2,
+   "y": 1053.5,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#44302f",
+   "opacity": 0.6
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "EXPRESSIONS",
+   "x": 182.4,
+   "y": 1452.5,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 182.4,
+   "y": 1486.5,
+   "width": 350.4,
+   "height": 328,
+   "radius": 10,
+   "opacity": 0.35
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "SMUG",
+   "x": 357.6,
+   "y": 1822.5,
+   "size": 14,
+   "font": "bold",
+   "align": "center",
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 546.8,
+   "y": 1486.5,
+   "width": 455,
+   "height": 328,
+   "radius": 10,
+   "opacity": 0.35
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "HUFFY",
+   "x": 774.3,
+   "y": 1822.5,
+   "size": 14,
+   "font": "bold",
+   "align": "center",
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1015.8,
+   "y": 1486.5,
+   "width": 401.8,
+   "height": 328,
+   "radius": 10,
+   "opacity": 0.35
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "STARTLED",
+   "x": 1216.7,
+   "y": 1822.5,
+   "size": 14,
+   "font": "bold",
+   "align": "center",
+   "color": "#44302f"
+  }
+ ],
+ "save": {
+  "png": "../out/sheet-zig.png"
+ }
+}

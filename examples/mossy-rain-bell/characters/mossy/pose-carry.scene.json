@@ -1,0 +1,246 @@
+{
+ "canvas": {
+  "width": 512,
+  "height": 640
+ },
+ "steps": [
+  {
+   "use": "parts/body-pose.steps.json"
+  },
+  {
+   "use": "parts/sprout-up.steps.json",
+   "dy": 6
+  },
+  {
+   "use": "parts/face-carry.steps.json"
+  },
+  {
+   "tool": "transform_layer",
+   "updates": [
+    {
+     "layer": "body-ink",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "body",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "body-shade",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "body-hi",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "drop-ink",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "drop",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "drop-shade",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "drop-hi",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "arms-ink",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "arms",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "arms-shade",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "sprout-ink",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "sprout",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "sprout-shade",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "face-cheeks",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "face-eyes",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "face-glint",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    },
+    {
+     "layer": "face-lines",
+     "rotate": 8,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -8
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "motion"
+  },
+  {
+   "tool": "stroke",
+   "layer": "motion",
+   "brush": "pen",
+   "size": 4,
+   "color": "#3b2a25",
+   "points": [
+    [
+     104,
+     470
+    ],
+    [
+     64,
+     470
+    ]
+   ],
+   "smooth": false
+  },
+  {
+   "tool": "stroke",
+   "layer": "motion",
+   "brush": "pen",
+   "size": 4,
+   "color": "#3b2a25",
+   "points": [
+    [
+     90,
+     512
+    ],
+    [
+     38,
+     512
+    ]
+   ],
+   "smooth": false
+  },
+  {
+   "tool": "stroke",
+   "layer": "motion",
+   "brush": "pen",
+   "size": 4,
+   "color": "#3b2a25",
+   "points": [
+    [
+     112,
+     552
+    ],
+    [
+     76,
+     552
+    ]
+   ],
+   "smooth": false
+  }
+ ],
+ "save": {
+  "png": "../../out/mossy-carry.png"
+ }
+}

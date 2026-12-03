@@ -1,0 +1,193 @@
+{
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "dz-face"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#d9774b",
+   "shape": "ellipse",
+   "cx": 178,
+   "cy": 536,
+   "rx": 17,
+   "ry": 10,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#d9774b",
+   "shape": "ellipse",
+   "cx": 334,
+   "cy": 536,
+   "rx": 17,
+   "ry": 10,
+   "opacity": 0.85
+  },
+  {
+   "tool": "stroke",
+   "layer": "dz-face",
+   "brush": "ink",
+   "size": 6,
+   "color": "#3b2a25",
+   "points": [
+    [
+     192,
+     496,
+     0.5
+    ],
+    [
+     214,
+     474,
+     1
+    ],
+    [
+     236,
+     496,
+     0.5
+    ]
+   ],
+   "taper": 0
+  },
+  {
+   "tool": "stroke",
+   "layer": "dz-face",
+   "brush": "ink",
+   "size": 6,
+   "color": "#3b2a25",
+   "points": [
+    [
+     276,
+     496,
+     0.5
+    ],
+    [
+     298,
+     474,
+     1
+    ],
+    [
+     320,
+     496,
+     0.5
+    ]
+   ],
+   "taper": 0
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#3b2a25",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     226,
+     538
+    ],
+    [
+     256,
+     536
+    ],
+    [
+     286,
+     538
+    ],
+    [
+     280,
+     566
+    ],
+    [
+     256,
+     574
+    ],
+    [
+     232,
+     566
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#d9774b",
+   "shape": "ellipse",
+   "cx": 256,
+   "cy": 566,
+   "rx": 15,
+   "ry": 8
+  },
+  {
+   "tool": "stroke",
+   "layer": "dz-face",
+   "brush": "ink",
+   "size": 4,
+   "color": "#3b2a25",
+   "points": [
+    [
+     190,
+     462,
+     0.4
+    ],
+    [
+     212,
+     454,
+     1
+    ],
+    [
+     234,
+     460,
+     0.4
+    ]
+   ],
+   "taper": 0
+  },
+  {
+   "tool": "stroke",
+   "layer": "dz-face",
+   "brush": "ink",
+   "size": 4,
+   "color": "#3b2a25",
+   "points": [
+    [
+     278,
+     460,
+     0.4
+    ],
+    [
+     300,
+     454,
+     1
+    ],
+    [
+     322,
+     462,
+     0.4
+    ]
+   ],
+   "taper": 0
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#3b2a25",
+   "shape": "ellipse",
+   "cx": 256,
+   "cy": 520,
+   "rx": 15,
+   "ry": 11
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#ffffff",
+   "shape": "ellipse",
+   "cx": 251,
+   "cy": 516,
+   "rx": 5,
+   "ry": 3
+  }
+ ]
+}

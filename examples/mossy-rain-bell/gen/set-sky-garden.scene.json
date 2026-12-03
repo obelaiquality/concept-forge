@@ -1,0 +1,771 @@
+{
+ "canvas": {
+  "width": 1600,
+  "height": 1102,
+  "subject": "The Dry Sky Garden set sheet",
+  "background": "#f6eedd"
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "cards"
+  },
+  {
+   "tool": "add_layer",
+   "name": "cards2"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 40,
+   "width": 1520,
+   "height": 112,
+   "radius": 18,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 170,
+   "width": 1520,
+   "height": 474,
+   "radius": 16,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 662,
+   "width": 1520,
+   "height": 156,
+   "radius": 16,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 836,
+   "width": 1520,
+   "height": 225.5,
+   "radius": 16,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/set-sky-garden.png",
+   "layer": "keyart",
+   "x": 60,
+   "y": 214,
+   "width": 728,
+   "height": 410,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/set-sky-garden.png",
+   "layer": "value",
+   "x": 812,
+   "y": 214,
+   "width": 728,
+   "height": 410,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/set-sky-garden.png",
+   "layer": "value2",
+   "x": 812,
+   "y": 214,
+   "width": 728,
+   "height": 410,
+   "placeholder": true,
+   "opacity": 0.5
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "value",
+   "grayscale": true
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "value",
+   "brightness": 2.7,
+   "contrast": 100
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "value2",
+   "grayscale": true
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "value2",
+   "brightness": -22,
+   "contrast": 100
+  },
+  {
+   "tool": "add_layer",
+   "name": "ink"
+  },
+  {
+   "tool": "add_layer",
+   "name": "text"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The Dry Sky Garden",
+   "x": 68,
+   "y": 56,
+   "size": 46,
+   "font": "round",
+   "align": "left",
+   "color": "#f6eedd"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "TIME OF DAY",
+   "x": 70,
+   "y": 122,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#f2c14e"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "late afternoon",
+   "x": 177,
+   "y": 119,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#f6eedd"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "MOOD",
+   "x": 1237,
+   "y": 66,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#f2c14e"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "rounded_rectangle",
+   "x": 1237,
+   "y": 90,
+   "width": 106,
+   "height": 28,
+   "radius": 14,
+   "color": "#f2c14e"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "parched",
+   "x": 1290,
+   "y": 96,
+   "size": 16,
+   "font": "bold",
+   "align": "center",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "rounded_rectangle",
+   "x": 1353,
+   "y": 90,
+   "width": 68,
+   "height": 28,
+   "radius": 14,
+   "color": "#f2c14e"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "airy",
+   "x": 1387,
+   "y": 96,
+   "size": 16,
+   "font": "bold",
+   "align": "center",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "rounded_rectangle",
+   "x": 1431,
+   "y": 90,
+   "width": 101,
+   "height": 28,
+   "radius": 14,
+   "color": "#f2c14e"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "hopeful",
+   "x": 1481.5,
+   "y": 96,
+   "size": 16,
+   "font": "bold",
+   "align": "center",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "KEY ART",
+   "x": 64,
+   "y": 182,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "VALUE STUDY",
+   "x": 816,
+   "y": 182,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "grayscale, 3 levels: does the read hold without colour?",
+   "x": 966.5,
+   "y": 185,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#3b2a25",
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 60,
+   "y": 214,
+   "width": 728,
+   "height": 410,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 812,
+   "y": 214,
+   "width": 728,
+   "height": 410,
+   "radius": 6
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "PALETTE SPLIT  70 / 20 / 10",
+   "x": 64,
+   "y": 674,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rectangle",
+   "x": 64,
+   "y": 702,
+   "width": 1030,
+   "height": 96,
+   "color": "#ebcf98"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "DOMINANT",
+   "x": 78,
+   "y": 712,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#3b2a25",
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "sand",
+   "x": 78,
+   "y": 732,
+   "size": 20,
+   "font": "bold",
+   "align": "left",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "70%  #ebcf98",
+   "x": 78,
+   "y": 762,
+   "size": 14,
+   "font": "sans",
+   "align": "left",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rectangle",
+   "x": 1094,
+   "y": 702,
+   "width": 294,
+   "height": 96,
+   "color": "#a8dcf0"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "SECONDARY",
+   "x": 1108,
+   "y": 712,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#3b2a25",
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "sky",
+   "x": 1108,
+   "y": 732,
+   "size": 20,
+   "font": "bold",
+   "align": "left",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "20%  #a8dcf0",
+   "x": 1108,
+   "y": 762,
+   "size": 14,
+   "font": "sans",
+   "align": "left",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rectangle",
+   "x": 1388,
+   "y": 702,
+   "width": 147,
+   "height": 96,
+   "color": "#7bbf5a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "ACCENT",
+   "x": 1402,
+   "y": 712,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#3b2a25",
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "moss",
+   "x": 1402,
+   "y": 732,
+   "size": 20,
+   "font": "bold",
+   "align": "left",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "10%  #7bbf5a",
+   "x": 1402,
+   "y": 762,
+   "size": 14,
+   "font": "sans",
+   "align": "left",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#3b2a25",
+   "shape": "rectangle",
+   "x": 64,
+   "y": 702,
+   "width": 1472,
+   "height": 96
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#3b2a25",
+   "points": [
+    [
+     1094,
+     702
+    ],
+    [
+     1094,
+     798
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#3b2a25",
+   "points": [
+    [
+     1389,
+     702
+    ],
+    [
+     1389,
+     798
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "STORY PROPS  -  what the set says without words",
+   "x": 64,
+   "y": 850,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "PROP",
+   "x": 112,
+   "y": 882,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#3b2a25",
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "IMPLIED PAST",
+   "x": 523,
+   "y": 882,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#3b2a25",
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "PLAYER INFERS",
+   "x": 1041,
+   "y": 882,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#3b2a25",
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 64,
+   "y": 906,
+   "width": 1472,
+   "height": 62.8,
+   "radius": 12,
+   "color": "#f6eedd"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 64,
+   "y": 906,
+   "width": 1472,
+   "height": 62.8,
+   "radius": 12,
+   "opacity": 0.5
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "ellipse",
+   "cx": 88,
+   "cy": 937.4,
+   "rx": 13,
+   "ry": 13,
+   "color": "#7bbf5a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "1",
+   "x": 88,
+   "y": 929.4,
+   "size": 15,
+   "font": "sans",
+   "align": "center",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "A cracked fountain with a ring of dried moss",
+   "x": 112,
+   "y": 918,
+   "size": 17,
+   "font": "round",
+   "align": "left",
+   "color": "#3b2a25",
+   "maxWidth": 375
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The garden once had running water",
+   "x": 523,
+   "y": 918,
+   "size": 16,
+   "font": "sans",
+   "align": "left",
+   "color": "#3b2a25",
+   "maxWidth": 482
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Mossy's family lived here when it rained",
+   "x": 1041,
+   "y": 918,
+   "size": 16,
+   "font": "sans",
+   "align": "left",
+   "color": "#3b2a25",
+   "maxWidth": 483
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "points": [
+    [
+     505,
+     916
+    ],
+    [
+     505,
+     958.8
+    ]
+   ],
+   "opacity": 0.25
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "points": [
+    [
+     1023,
+     916
+    ],
+    [
+     1023,
+     958.8
+    ]
+   ],
+   "opacity": 0.25
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 64,
+   "y": 978.8,
+   "width": 1472,
+   "height": 62.8,
+   "radius": 12,
+   "color": "#f6eedd"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "shape": "rounded_rectangle",
+   "x": 64,
+   "y": 978.8,
+   "width": 1472,
+   "height": 62.8,
+   "radius": 12,
+   "opacity": 0.5
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "ellipse",
+   "cx": 88,
+   "cy": 1010.1,
+   "rx": 13,
+   "ry": 13,
+   "color": "#7bbf5a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "2",
+   "x": 88,
+   "y": 1002.1,
+   "size": 15,
+   "font": "sans",
+   "align": "center",
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "A green bronze bell on a vine tower, its rope cut",
+   "x": 112,
+   "y": 990.8,
+   "size": 17,
+   "font": "round",
+   "align": "left",
+   "color": "#3b2a25",
+   "maxWidth": 375
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Someone cut the rope on purpose",
+   "x": 523,
+   "y": 990.8,
+   "size": 16,
+   "font": "sans",
+   "align": "left",
+   "color": "#3b2a25",
+   "maxWidth": 482
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The drought is not natural",
+   "x": 1041,
+   "y": 990.8,
+   "size": 16,
+   "font": "sans",
+   "align": "left",
+   "color": "#3b2a25",
+   "maxWidth": 483
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "points": [
+    [
+     505,
+     988.8
+    ],
+    [
+     505,
+     1031.5
+    ]
+   ],
+   "opacity": 0.25
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#3b2a25",
+   "points": [
+    [
+     1023,
+     988.8
+    ],
+    [
+     1023,
+     1031.5
+    ]
+   ],
+   "opacity": 0.25
+  }
+ ],
+ "save": {
+  "png": "../out/setsheet-sky-garden.png"
+ }
+}

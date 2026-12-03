@@ -1,0 +1,94 @@
+{
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "dz-face"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#d9774b",
+   "shape": "ellipse",
+   "cx": 300,
+   "cy": 536,
+   "rx": 15,
+   "ry": 9,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#3b2a25",
+   "shape": "ellipse",
+   "cx": 318,
+   "cy": 488,
+   "rx": 15,
+   "ry": 21
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#ffffff",
+   "shape": "ellipse",
+   "cx": 313.5,
+   "cy": 480.65,
+   "rx": 5.7,
+   "ry": 6.3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#ffffff",
+   "shape": "ellipse",
+   "cx": 322.5,
+   "cy": 496.4,
+   "rx": 2.4,
+   "ry": 2.52
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#3b2a25",
+   "shape": "ellipse",
+   "cx": 362,
+   "cy": 514,
+   "rx": 15,
+   "ry": 11
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dz-face",
+   "color": "#ffffff",
+   "shape": "ellipse",
+   "cx": 366,
+   "cy": 510,
+   "rx": 4,
+   "ry": 3
+  },
+  {
+   "tool": "stroke",
+   "layer": "dz-face",
+   "brush": "ink",
+   "size": 3.5,
+   "color": "#3b2a25",
+   "points": [
+    [
+     334,
+     548,
+     0.8
+    ],
+    [
+     348,
+     556,
+     1
+    ],
+    [
+     362,
+     546,
+     0.8
+    ]
+   ],
+   "taper": 0
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+export { Scene, part, ellipse as E, poly, smoothPoly, fill, stroke, addLayer as L, teardropPoints, shiftShape, round1, catmull, lens } from '../../../scripts/lib/kit.mjs';
+const HERE = dirname(fileURLToPath(import.meta.url));
+export const P = JSON.parse(readFileSync(join(HERE, '../concept.json'), 'utf8')).palette;
+import { lockPalette } from '../palette-lock.mjs';
+lockPalette(P);
+export const HERE_DIR = HERE;
+import { stroke, rrect as kr } from '../../../scripts/lib/kit.mjs';
+export const rr = kr;
+export const ink = (layer, pts, size = 4, color = P.ink, extra = {}) => stroke(layer, pts, color, size, { brush: 'ink', smooth: true, taper: 0, ...extra });
+export const limb = (layer, pts, size, color, ow = 4, extra = {}) => stroke(layer, pts.map(([x, y]) => [x, y, 1]), color, size, { brush: 'ink', smooth: true, taper: 0, outline: P.ink, outlineWidth: ow, join: true, ...extra });
+export const outlinePoly = (layer, pts, size = 3, color = P.ink) => stroke(layer, [...pts, pts[0]], color, size, { brush: 'ink', smooth: false, taper: 0 });
