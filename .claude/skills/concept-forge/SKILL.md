@@ -113,7 +113,7 @@ node FORGE/scripts/critique.mjs add examples/<id> --asset sheet-mossy --round 1 
   --notes "side view drifts in height; value groups muddy"
 ```
 
-Fix the two lowest criteria, rebuild, read the image again, and score the next round. Your own scores guide the fixes, but they are not evidence of a pass: in the first packs, an author who scored 8 of 8 pages as passing got 2 of 8 from a blind critic. Before you report a pass, run an independent critic (a subagent that sees only the page PNGs and the rubric, never your scores) and log its round with `--by critic`. The report shows the author-critic gap per page. Stop at a pass (mean 4.0 or more, no criterion under 3) or after 3 rounds. Fix only what the scores name: a review round that adds new features never converges. Run `check.mjs` again at the end.
+Fix the two lowest criteria, rebuild, read the image again, and score the next round. Your own scores guide the fixes, but they are not evidence of a pass: in the first packs, an author who scored 8 of 8 pages as passing got 2 of 8 from a blind critic. Before you report a pass, run an independent critic (a subagent that sees only the page PNGs and the rubric, never your scores) and log its round with `--by critic`. The report shows the author-critic gap per page. Stop at a pass (mean 4.0 or more, no criterion under 3) or after 3 rounds. Fix only what the scores name: a review round that adds new features never converges. Run `check.mjs` again at the end. When subagents do the fixes, the orchestrator looks at each changed PNG before the critics run: a fixer report is not evidence either.
 
 ### 9 Present
 

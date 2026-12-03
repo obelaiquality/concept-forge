@@ -44,6 +44,15 @@ The low scores were partly the art and partly the process. Four process faults:
 - Two fixes for faults that were already known: the lamp-room depth gate, and Tern drawn off model in the causeway key art.
 - 8 blind critics on rubric v2, plus a **consistency critic** that sees the cast sheets, the key art and the board together. A critic that sees one page cannot find a character that is off model on another page. The consistency critic found 7 such faults (for example, the keeper with no hood or head lamp in panel 3.1, and Tern's work lamp on the nose instead of the roof).
 - One fix round, with notes routed by owner, then the same critics again.
+- The consistency critic found 4 faults in round 2, down from 7. The keeper faults were gone. The 4 left are all about Tern: its mast and tracks in the causeway key art, and its scale against the causeway, the Dredger and the shed in three panels.
+- The level fixer changed the L1 map: some grid rows, and one zone width from 18 to 26 cells. One cast callout moved. No cast height changed (the keeper stays at 1.75 m).
+
+## After the last critic round
+
+Two pages changed after the v2 round 2 critics, so their v2 r2 scores are for the older image:
+
+- `beats`: the colour grade and three light beams were drawn over the beat text, which made the text soft. The text now goes on top, and the beams are gone. This is a bug fix in `scripts/gen/beats.mjs`, not an art change. The page was not scored again.
+- `sheet-keeper` did not change, but a review after the run found a fault that the critics did not name: the keeper reads as see-through. The hood looks like a green veil over the face, the elbow joints show as circles through the sleeves, and the back view shows front hardware (the chest buckle). The layers are opaque, so this is an art fault, not a transparency bug. It agrees with the probe: human figures are the weak subject.
 
 ## Honest reading
 

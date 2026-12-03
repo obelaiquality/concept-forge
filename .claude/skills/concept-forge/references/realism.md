@@ -75,6 +75,8 @@ The engine allows 32 layers, and the Background layer counts. One material costs
 - When you route review notes to fixers, send each note to the owner of the file that makes the fault. A layout fault on a cast sheet belongs to the sheet generator (`scripts/gen/sheets-real.mjs`), not to the artist of the sprite.
 - Edges: the hardest edges belong at the focus. Blur the far planes slightly (2-4 px) and keep the focal subject crisp. The `focal_edges` gate measures this.
 
+- After a fix round, look at each changed PNG yourself before the critics run. A fixer can report a fix that the picture does not show, or add a new fault (text under a grade, a figure that reads as see-through).
+
 ## Review loop
 
 Follow `critique-rubric-realism.md`: gates (`metrics.mjs --strict`), then a blind critic on the 12 criteria, then fix the two lowest, for up to 4 rounds. Log both the gate numbers and the scores for each round, so the improvement shows in numbers.

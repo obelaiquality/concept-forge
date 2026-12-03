@@ -76,8 +76,9 @@ function chart(concept) {
     L('bands'); L('tex-band', { blendMode: 'soft_light', clipToBelow: true, opacity: 0.8 });
     L('bsh', { blendMode: 'multiply' }); L('blit', { blendMode: 'screen', opacity: 0.6 });
     ['grid', 'nsh', 'nsh-hard'].forEach((n) => L(n, n.startsWith('nsh') ? { blendMode: 'multiply' } : {}));
-    ['line', 'dots', 'chips', 'bevel', 'ui', 'uitext'].forEach((n) => L(n));
+    ['line', 'dots', 'chips', 'bevel', 'ui'].forEach((n) => L(n));
     L('glow', { blendMode: 'screen' }); L('cool', { blendMode: 'multiply' }); L('grain', { blendMode: 'overlay', opacity: 0.14 });
+    L('uitext'); // text above the light, grade and grain, so it stays sharp and full contrast
   }
 
   // ---- header ----
@@ -389,8 +390,7 @@ function chart(concept) {
     // paint texture inside the panels and bands (soft_light, values kept), then the light: warm key glow top-right, cool fill bottom-left
     texLayers.forEach(([lyr, reg], k) => steps.push(...K.paintTexture({ layer: lyr, region: reg, strokes: 70, seed: 11 + k, sizes: [8, 16], angle: -0.12, wobble: 0.2, len: [60, 160], strokeOpacity: 0.3, budget: null }).slice(1)));
     steps.push({ tool: 'draw_gradient', layer: 'glow', type: 'radial', cx: W, cy: 0, r: 1300, r0: 0, stops: [{ offset: 0, color: rgba(KEY, 255) }, { offset: 0.5, color: rgba(KEY, 70) }, { offset: 1, color: rgba(KEY, 0) }], opacity: 0.6 });
-    // three soft shafts from the named key across the chart, along the shadow vector
-    for (const [tx, ty, rad] of [[1200, 560, 90], [820, 330, 70], [1560, 880, 80]]) steps.push({ tool: 'draw_light', layer: 'glow', kind: 'beam', x0: SRC[0], y0: SRC[1], x1: tx, y1: ty, radius: rad, coreWidth: rad * 0.35, color: '#ffd49c', intensity: 0.16, blend: 'add', taper: 0.2 });
+    // no light shafts across the page: a chart is not a scene, and the beams washed out the text and cards
     steps.push({ tool: 'draw_gradient', layer: 'cool', type: 'radial', cx: 0, cy: H, r: 1500, r0: 200, stops: [{ offset: 0, color: mix('#ffffff', FILLC, 0.5) }, { offset: 1, color: '#ffffff' }], opacity: 0.8 });
     steps.push({ tool: 'draw_texture', layer: 'grain', kind: 'grain', scale: 2, contrast: 1, color: '#000000', opacity: 0.5, seed: 2 });
   }

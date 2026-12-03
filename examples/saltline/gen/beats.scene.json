@@ -85,10 +85,6 @@
   },
   {
    "tool": "add_layer",
-   "name": "uitext"
-  },
-  {
-   "tool": "add_layer",
    "name": "glow",
    "blendMode": "screen"
   },
@@ -102,6 +98,10 @@
    "name": "grain",
    "blendMode": "overlay",
    "opacity": 0.14
+  },
+  {
+   "tool": "add_layer",
+   "name": "uitext"
   },
   {
    "tool": "draw_gradient",
@@ -26659,51 +26659,6 @@
     }
    ],
    "opacity": 0.6
-  },
-  {
-   "tool": "draw_light",
-   "layer": "glow",
-   "kind": "beam",
-   "x0": 1854,
-   "y0": 56,
-   "x1": 1200,
-   "y1": 560,
-   "radius": 90,
-   "coreWidth": 31.499999999999996,
-   "color": "#ffd49c",
-   "intensity": 0.16,
-   "blend": "add",
-   "taper": 0.2
-  },
-  {
-   "tool": "draw_light",
-   "layer": "glow",
-   "kind": "beam",
-   "x0": 1854,
-   "y0": 56,
-   "x1": 820,
-   "y1": 330,
-   "radius": 70,
-   "coreWidth": 24.5,
-   "color": "#ffd49c",
-   "intensity": 0.16,
-   "blend": "add",
-   "taper": 0.2
-  },
-  {
-   "tool": "draw_light",
-   "layer": "glow",
-   "kind": "beam",
-   "x0": 1854,
-   "y0": 56,
-   "x1": 1560,
-   "y1": 880,
-   "radius": 80,
-   "coreWidth": 28,
-   "color": "#ffd49c",
-   "intensity": 0.16,
-   "blend": "add",
-   "taper": 0.2
   },
   {
    "tool": "draw_gradient",
