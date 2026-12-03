@@ -9,8 +9,10 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { poly, fill, stroke, ellipse } from '../../../scripts/lib/kit.mjs';
 import * as K from '../../../scripts/lib/kit-real.mjs';
-import { notes } from './notes.mjs';
 import { SHADOW_DIR, SUN_HI } from './light.mjs';
+import * as SP from './sprite.mjs';
+const { place, sunForm } = SP;
+const grade = (c, layer, bb, o = {}) => SP.grade(c, layer, bb, { top: o.top, bot: o.bot });
 
 const here = dirname(fileURLToPath(import.meta.url));
 const W = 960, H = 540;
@@ -34,24 +36,6 @@ function writeScene(S, name) {
   sc.push(S); sc.writeScene(join(here, `${name}.scene.json`));
   console.log(name, 'steps', S.length);
 }
-const SPR = '../out/';
-// sprite placement from the measured sprite sheets: tern 1000x660 (tracks contact y 612, x centre 500), keeper 640x720 (feet y 661, x centre 320)
-const SPRITES = {
-  tern: { w: 1000, h: 660, cx: 500, fy: 612 }, keeper: { w: 640, h: 720, cx: 320, fy: 661 },
-};
-function place(c, file, kind, layer, { cx, floorY, s }) {
-  const k = SPRITES[kind];
-  c.add(c.L(layer), { tool: 'load_image', path: SPR + file, layer, x: +(cx - k.cx * s).toFixed(1), y: +(floorY - k.fy * s).toFixed(1), width: +(k.w * s).toFixed(1), height: +(k.h * s).toFixed(1) });
-  return { x0: cx - k.cx * s, y0: floorY - k.fy * s, x1: cx - k.cx * s + k.w * s, y1: floorY - k.fy * s + k.h * s };
-}
-// the sprites are flat lit: grade them into the scene light (clipped multiply) and add a sun-side rim (clipped screen)
-function grade(c, layer, bb, { top = '#ffe2c4', bot = '#7c7fa0', rim = '#ffc88a', rimOp = 0.5, rimSide = 'right', rimFrac = 0.34 } = {}) {
-  const pts = rectPts(bb.x0, bb.y0, bb.x1 - bb.x0, bb.y1 - bb.y0);
-  c.add(c.L(layer + '-grade', { blendMode: 'multiply', clipToBelow: true }), K.vGradient({ layer: layer + '-grade', y0: bb.y0, y1: bb.y1, points: pts, stops: [{ offset: 0, color: top }, { offset: 1, color: bot }] }));
-  const w = bb.x1 - bb.x0, edge = rimSide === 'right' ? bb.x1 : bb.x0, inner = rimSide === 'right' ? bb.x1 - w * rimFrac : bb.x0 + w * rimFrac;
-  c.add(c.L(layer + '-rim', { blendMode: 'screen', clipToBelow: true, opacity: rimOp }), K.hGradient({ layer: layer + '-rim', x0: edge, x1: inner, y: bb.y0, points: pts, stops: [{ offset: 0, color: rgba(rim, 255) }, { offset: 1, color: rgba(rim, 0) }] }));
-}
-
 // form(): give the flat Tern sprite a lit form. Sun from the upper right: bright front and roof, a cool core shadow on the
 // rear and under the guard, warm-road bounce at the base, and hard sun-struck edges along the roof, cab slope and mast.
 function form(c, layer, bb, { s, tx, fy, keyOp = 0.6, coreOp = 1 }) {
@@ -139,10 +123,10 @@ function p01() {
   skyAndFlats(c, {
     HOR, SUN, glowR: 300, glowInt: 0.8, cloudOp: 0.22,
     sky: [{ offset: 0, color: mix(mix(C.sk, C.haze, 0.5), C.hzS, 0.25) }, { offset: 0.5, color: mix(mix(C.sk, C.haze, 0.35), C.hzS, 0.5) }, { offset: 0.8, color: mix(C.hzS, C.hz, 0.55) }, { offset: 1, color: mix(C.hz, C.paper, 0.35) }],
-    flats: [{ offset: 0, color: mix(C.hz, C.paper, 0.4) }, { offset: 0.05, color: mix(C.hz, C.hzS, 0.4) }, { offset: 0.14, color: mix(C.hzS, C.sk, 0.55) }, { offset: 0.35, color: mix(C.sandS, C.sk, 0.3) }, { offset: 1, color: mix(C.sandS, C.ink, 0.5) }],
+    flats: [{ offset: 0, color: mix(C.hz, C.paper, 0.4) }, { offset: 0.05, color: mix(C.hz, C.hzS, 0.4) }, { offset: 0.14, color: mix(C.hzS, C.sk, 0.55) }, { offset: 0.35, color: mix(C.sandS, C.sk, 0.3) }, { offset: 1, color: mix(C.sandS, C.ink, 0.3) }],
   });
   glitter(c, { SUN, HOR, n: 110, depth: 150 });
-  refinery(c, { x0: 700, x1: 950, baseY: HOR + 2, scale: 0.8, color: mix(C.haze, C.hzS, 0.4), name: 'ref-far', seed: 7 });
+  refinery(c, { x0: 700, x1: 950, baseY: HOR + 2, scale: 0.8, color: mix(C.haze, C.hzS, 0.4), name: 'ref-far', seed: 7, blurPx: 3.6 });
   mistBand(c, { name: 'ref-mist', y: HOR - 40, h: 60, color: '#f3c296', opacity: 0.5, seed: 21 });
   // low sun: small hard disc and a hot core behind the tower
   add(L('sun'), fill('sun', poly(K.circlePts(KP[0], KP[1], 14, 40)), '#ffe8b8'), { tool: 'draw_light', layer: 'sun', kind: 'pool', cx: KP[0], cy: KP[1], radius: 90, innerRadius: 8, color: '#ffd9a0', coreColor: '#fff6e0', intensity: 1, blend: 'add', falloff: 2 });
@@ -212,22 +196,22 @@ function p01() {
   add({ tool: 'draw_light', layer: 'door', kind: 'pool', cx: 148, cy: 420, radius: 110, innerRadius: 4, color: '#e09050', intensity: 0.75, blend: 'add', falloff: 2.4 });
   add(b.flatten());
   // ramp: a steel plate sloping from the shed floor down onto the road
-  const ramp = [[96, 421], [200, 419], [338, 448], [186, 476]];
-  add(K.castShadow({ points: [[96, 424], [200, 422], [338, 452], [186, 484], [120, 470]], color: '#2b2438', contact: [300, 458], name: 'ramp-cast', budget: b }));
+  const ramp = [[96, 421], [210, 419], [424, 464], [226, 504]];
+  add(K.castShadow({ points: [[96, 424], [210, 422], [424, 468], [226, 512], [120, 480]], color: '#2b2438', contact: [380, 470], name: 'ramp-cast', budget: b }));
   add(K.metal({ layer: 'ramp', points: ramp, axis: 'v', base: '#6f7d84', streaks: 90, seed: 9, spec: false, budget: b }));
   add(L('ramp-detail'));
   for (let i = 1; i < 9; i++) { const t = i / 9; add(line('ramp-detail', [lerp(ramp[0], ramp[3], t), lerp(ramp[1], ramp[2], t)], '#14161d', 1.2, { opacity: 0.55 })); }
   add(line('ramp-detail', [ramp[0], ramp[1], ramp[2]], '#ffd9a8', 1.6, { opacity: 0.5 }), line('ramp-detail', [ramp[3], ramp[2]], '#ffd9a8', 1.2, { opacity: 0.4 }));
   add(b.flatten());
   // Tern on the ramp, cab to the right
-  const s = 0.32, tx = 262, fy = 450;
+  const s = 0.47, tx = 300, fy = 472;
   // a pale mist and sky-reflection patch behind Tern lifts the wall and sea so the dark hull reads as a shape against it
-  add(L('tern-back', { blendMode: 'screen' }), { tool: 'draw_gradient', layer: 'tern-back', type: 'radial', cx: tx + 60, cy: fy - 70, r: 190, shape: 'rectangle', x: 40, y: 250, width: 420, height: 220, stops: [{ offset: 0, color: rgba('#f0a35e', 210) }, { offset: 0.5, color: rgba('#c9654a', 90) }, { offset: 1, color: rgba('#c9654a', 0) }], opacity: 0.8 });
-  add(K.castShadow({ points: K.shadowHull([[tx - 112, fy - 1], [tx + 108, fy - 1], [tx + 108, fy + 4], [tx - 112, fy + 4]], [-130, 38]), color: '#1c1830', contact: [tx, fy], name: 'tern-cast', budget: b }));
-  add(K.occlusion({ points: K.ellipsePts(tx, fy, 100, 6, 30), blur: 4, name: 'tern-occl', budget: b }));
+  add(L('tern-back', { blendMode: 'screen' }), { tool: 'draw_gradient', layer: 'tern-back', type: 'radial', cx: tx + 80, cy: fy - 60, r: 220, shape: 'rectangle', x: 0, y: 150, width: 700, height: 390, stops: [{ offset: 0, color: rgba('#ffe6b8', 255) }, { offset: 0.45, color: rgba('#f09a5a', 170) }, { offset: 1, color: rgba('#c9654a', 0) }], opacity: 1 });
+  add(K.castShadow({ points: K.shadowHull([[tx - 165, fy - 1], [tx + 160, fy - 1], [tx + 160, fy + 4], [tx - 165, fy + 4]], [-170, 46]), color: '#1c1830', contact: [tx, fy], name: 'tern-cast', budget: b }));
+  add(K.occlusion({ points: K.ellipsePts(tx, fy, 150, 8, 30), blur: 4, name: 'tern-occl', budget: b }));
   const bb = place(c, 'tern-side.png', 'tern', 'tern', { cx: tx, floorY: fy, s });
-  grade(c, 'tern', bb, { top: '#fff0d8', bot: '#8a8ca8', rimOp: 0.95, rimFrac: 0.45 });
-  form(c, 'tern', bb, { s, tx, fy });
+  grade(c, 'tern', bb, { top: '#c8a896', bot: '#2c3050' });
+  form(c, 'tern', bb, { s, tx, fy, keyOp: 0.95, coreOp: 1 });
   // work lamp: small warm glow on the cab roof
   add(L('tern-fx', { blendMode: 'screen' }), { tool: 'draw_light', layer: 'tern-fx', kind: 'pool', cx: tx + 235 * s, cy: fy - 404 * s, radius: 22, innerRadius: 2, color: '#ffb14a', coreColor: '#fff0c0', intensity: 0.6, blend: 'add', falloff: 2.2 });
   // low sun streak on the road ahead of Tern
@@ -235,13 +219,7 @@ function p01() {
   add(K.shafts({ from: [KP[0], KP[1]], to: [[640, 380], [560, 500]], intensity: 0.16, radius: [60, 80], blur: 10, opacity: 0.5, budget: b }));
   add(K.dust({ area: { x: 200, y: 330, width: 560, height: 190 }, count: 40, budget: b }));
   add(b.flatten());
-  add(K.grain({ opacity: 0.14, budget: b }), K.vignette({ opacity: 0.55, w: W, h: H, budget: b }));
-  add(notes(b, [
-    { t: 'dim', x: 404, y0: 270, y1: 450, label: 'Tern 2.4 m', plate: true },
-    { t: 'bar', x: 520, y: 506, ppm: 66.5, m: 2, label: '2 m' },
-    { t: 'call', from: [337, 321], to: [270, 190], text: 'work lamp: glass, chrome', plate: true },
-    { t: 'call', from: [200, 400], to: [60, 500], text: 'track guard: rusted steel', plate: true },
-  ]));
+  add(K.grain({ opacity: 0.14, budget: b }), K.vignette({ opacity: 0.32, w: W, h: H, budget: b }));
   writeScene(c.S, 'p01');
 }
 
@@ -250,15 +228,14 @@ function p01() {
 // =====================================================================================================
 function p02() {
   const c = ctx(); const { add, L, b } = c;
-  const HOR = 361, SUN = [770, 350], VP = [570, HOR], KP = SUN_HI;  // SUN = horizon glow, KP = key at upper right
+  const HOR = 361, SUN = [850, 352], VP = [570, HOR], KP = SUN_HI;  // SUN = horizon glow, KP = key at upper right
   skyAndFlats(c, {
-    HOR, SUN, glowR: 380, glowInt: 0.8, cloudOp: 0.22, cloudSeed: 5,
+    HOR, SUN, glowR: 380, glowInt: 0.6, cloudOp: 0.14, cloudSeed: 5,
     sky: [{ offset: 0, color: mix(mix(C.sk, C.haze, 0.5), C.hzS, 0.1) }, { offset: 0.5, color: mix(mix(C.sk, C.haze, 0.4), C.hzS, 0.3) }, { offset: 0.8, color: mix(C.hzS, C.hz, 0.5) }, { offset: 1, color: mix(C.hz, C.paper, 0.4) }],
     flats: [{ offset: 0, color: mix(C.hz, C.paper, 0.35) }, { offset: 0.06, color: mix(C.hz, C.sand, 0.5) }, { offset: 0.2, color: mix(C.sand, C.sk, 0.45) }, { offset: 0.5, color: mix(C.sandS, C.sk, 0.25) }, { offset: 1, color: mix(C.sandS, C.ink, 0.4) }],
   });
   add(L('sun'), fill('sun', poly(K.circlePts(KP[0], KP[1], 13, 40)), '#ffe8b8'), { tool: 'draw_light', layer: 'sun', kind: 'pool', cx: KP[0], cy: KP[1], radius: 90, innerRadius: 8, color: '#ffd9a0', coreColor: '#fff6e0', intensity: 1, blend: 'add', falloff: 2 });
   add(L('sun-glare', { blendMode: 'screen' }), { tool: 'draw_gradient', layer: 'sun-glare', type: 'radial', cx: SUN[0], cy: SUN[1] - 4, r: 190, shape: 'rectangle', x: 480, y: 120, width: 480, height: 250, stops: [{ offset: 0, color: rgba('#fff4dc', 255) }, { offset: 0.25, color: rgba('#ffd9a0', 200) }, { offset: 0.6, color: rgba('#f0a35e', 70) }, { offset: 1, color: rgba('#f0a35e', 0) }], opacity: 0.9 });
-  add({ tool: 'draw_light', layer: 'sun-glare', kind: 'pool', cx: 400, cy: 352, radius: 230, innerRadius: 10, color: '#ffc27a', coreColor: '#ffe6bc', intensity: 0.85, blend: 'add', falloff: 2 });
   // stratus bars
   add(L('cbar'));
   { const R = rnd(21);
@@ -290,9 +267,9 @@ function p02() {
       add(line('road-detail', [[x, y], [x + ln * 0.5, y + 3 * R()], [x + ln, y - 2 + 4 * R()]], '#0e1016', 1.2, { opacity: 0.5 })); } }
   // wet puddles on the road reflect the dusk sky
   add(L('puddles'));
-  for (const [cx, cy, rx, ry] of [[640, 488, 130, 9], [800, 520, 100, 8], [520, 530, 70, 6], [880, 455, 60, 4], [60, 520, 60, 6]]) {
-    add({ tool: 'draw_gradient', layer: 'puddles', type: 'linear', x0: cx, y0: cy - ry, x1: cx, y1: cy + ry, shape: 'ellipse', cx, cy, rx, ry, stops: [{ offset: 0, color: '#f2bc92' }, { offset: 1, color: '#7a6a90' }] });
-    add(line('puddles', [[cx - rx * 0.7, cy - ry * 0.4], [cx + rx * 0.5, cy - ry * 0.4]], '#fff0d0', 1.4, { opacity: 0.5 }));
+  for (const [cx, cy, rx, ry] of [[640, 488, 150, 11], [820, 522, 120, 10], [500, 532, 90, 7], [880, 455, 70, 5], [70, 524, 70, 7], [340, 536, 110, 6]]) {
+    add({ tool: 'draw_gradient', layer: 'puddles', type: 'linear', x0: cx, y0: cy - ry, x1: cx, y1: cy + ry, shape: 'ellipse', cx, cy, rx, ry, stops: [{ offset: 0, color: '#ffd2a0' }, { offset: 1, color: '#8a7a9c' }] });
+    add(line('puddles', [[cx - rx * 0.7, cy - ry * 0.4], [cx + rx * 0.5, cy - ry * 0.4]], '#fff4dc', 1.8, { opacity: 0.8 }));
   }
   // the washed-out gap: dark trench with water, broken lips and rebar
   const gy0 = 403, gy1 = 430;
@@ -308,29 +285,30 @@ function p02() {
       add(fill('gap', poly([[x, gy1 + 1], [x + w * 0.4, gy1 - 3 - R() * 4], [x + w, gy1 + 1]]), '#2a2e3c', { opacity: 0.9 })); }
     for (let i = 0; i < 6; i++) { const x = gL(gy1) + 60 + R() * (gR(gy1) - gL(gy1) - 120), h = 6 + R() * 12;
       add(line('gap', [[x, gy1], [x + 2, gy1 - h * 0.6], [x + 6 + R() * 5, gy1 - h]], mix(C.rust, C.rustS, 0.4), 1.4, { opacity: 0.9, smooth: true })); } }
+  add(blur('gap', 1.4), blur('puddles', 1.1), blur('road-detail', 0.9));
+  add(b.flatten());
+  // a pale lit haze bank behind the keeper's head: the sky there is lit by the low sun through haze, so the dark hood reads against it
+  add(L('haze-bank', { blendMode: 'screen' }), { tool: 'draw_gradient', layer: 'haze-bank', type: 'radial', cx: 360, cy: 140, r: 210, shape: 'rectangle', x: 100, y: 0, width: 520, height: 330, stops: [{ offset: 0, color: rgba('#ffe0b8', 235) }, { offset: 0.5, color: rgba('#e8a878', 110) }, { offset: 1, color: rgba('#c9654a', 0) }], opacity: 0.85 });
   add(b.flatten());
   // Tern from behind (facing away toward the gap) with the keeper on its cargo deck, both nearly backlit by the low sun
-  const s = 0.62, tx = 285, fy = 506;
+  const s = 0.62, tx = 350, fy = 506;
   add(K.castShadow({ points: K.shadowHull([[tx - 170, fy - 4], [tx + 170, fy - 4], [tx + 170, fy + 2], [tx - 170, fy + 2]], [-150, 36]), color: '#0e0c1c', contact: [tx, fy - 2], name: 'tern-cast', budget: b }));
   add(K.occlusion({ points: K.ellipsePts(tx, fy, 175, 7, 30), blur: 5, name: 'tern-occl', budget: b }));
   const bb = place(c, 'tern-back.png', 'tern', 'tern', { cx: tx, floorY: fy, s });
-  grade(c, 'tern', bb, { top: '#d8b8a2', bot: '#4a4e74', rimOp: 0.6, rimFrac: 0.2 });
+  grade(c, 'tern', bb, { top: '#e8cdb8', bot: '#5c6086' });
+  sunForm(c, 'tern', bb, { side: 'right', keyOp: 0.75, rimW: 3, litFrac: 0.85, key: '#ffe2b8' });
+  add(L('tern-ink', { blendMode: 'multiply', clipToBelow: true }), stroke('tern-ink', SP.edgeLine(bb, 'left', { inset: 2.5, yFrom: 0.45 }), '#1a1830', 4, { opacity: 0.95 }));
   const deckY = fy - (612 - 290) * s, kx = tx + (410 - 500) * s;
   add(K.occlusion({ points: K.ellipsePts(kx, deckY, 34, 4, 20), blur: 3, name: 'keeper-occl', budget: b }));
   add(K.castShadow({ points: K.shadowHull([[kx - 16, deckY - 1], [kx + 16, deckY - 1], [kx + 16, deckY + 3], [kx - 16, deckY + 3]], [-70, 7]), color: '#0e0c1c', contact: [kx, deckY], name: 'keeper-cast', budget: b }));
-  const ks = 0.412, kb = place(c, 'keeper-back.png', 'keeper', 'keeper', { cx: kx, floorY: deckY + 1, s: ks });
-  grade(c, 'keeper', kb, { top: '#e8c0a0', bot: '#555a80', rimOp: 0.75, rimFrac: 0.3 });
+  const ks = 0.447, kb = place(c, 'keeper-back.png', 'keeper', 'keeper', { cx: kx, floorY: deckY + 1, s: ks });
+  grade(c, 'keeper', kb, { top: '#e8c0a0', bot: '#454a70' });
+  sunForm(c, 'keeper', kb, { side: 'right', keyOp: 0.85, rimW: 2.4, litFrac: 0.7 });
   add(b.flatten());
   add(K.shafts({ from: [KP[0], KP[1]], to: [[520, 400], [380, 330], [700, 470]], intensity: 0.2, radius: [80, 100, 70], blur: 10, opacity: 0.55, budget: b }));
   add(K.dust({ area: { x: 300, y: 300, width: 600, height: 200 }, count: 36, budget: b }));
   add(b.flatten());
-  add(K.grain({ opacity: 0.14, budget: b }), K.vignette({ opacity: 0.55, w: W, h: H, budget: b }));
-  add(notes(b, [
-    { t: 'dim', x: 150, y0: 72, y1: 305, label: '1.75 m', side: 'l' },
-    { t: 'dim', x: 460, y0: 160, y1: 502, label: 'Tern 2.4 m', ly: 200 },
-    { t: 'bar', x: 520, y: 462, ppm: 133, m: 2, label: '2 m' },
-    { t: 'call', from: [330, 350], to: [470, 300], text: 'deck: rusted painted steel', plate: true },
-  ]));
+  add(K.grain({ opacity: 0.14, budget: b }), K.vignette({ opacity: 0.3, w: W, h: H, budget: b }));
   writeScene(c.S, 'p02');
 }
 
@@ -355,6 +333,7 @@ function p03() {
   for (const x of [0, 190, 380, 570, 760, 950]) { add(line('wall-detail', [[x, 0], [x, FY]], '#0d1119', 5, { opacity: 0.4 }), line('wall-detail', [[x + 3, 0], [x + 3, FY]], '#7f8fa4', 1.4, { opacity: 0.2 })); }
   for (const y of [48, 118]) add(line('wall-detail', [[0, y], [W, y]], '#0d1119', 2.5, { opacity: 0.5 }));
   { const R = rnd(61); for (let i = 0; i < 70; i++) { const x = [3, 193, 383, 573, 763][Math.floor(R() * 5)] + (R() > 0.5 ? 9 : -9), y = 12 + R() * 370; add(fill('wall-detail', poly(K.circlePts(x, y, 1.6, 8)), '#9aa6b4', { opacity: 0.45 })); } }
+  add(blur('wall-detail', 1.6), blur('wall-rust', 2));
   // pipes along the wall
   add(K.metal({ layer: 'pipe1', points: K.roundedBoxPts(0, 90, W, 15, 7), axis: 'v', base: '#7d8794', streaks: 120, seed: 4, budget: b }));
   add(K.metal({ layer: 'pipe2', points: K.roundedBoxPts(0, 316, W, 11, 5), axis: 'v', base: '#6f7a86', streaks: 100, seed: 6, budget: b }));
@@ -414,25 +393,20 @@ function p03() {
   add(L('lamp-light', { blendMode: 'screen' }),
     { tool: 'draw_light', layer: 'lamp-light', kind: 'pool', cx: aim[0] + 14, cy: aim[1] + 10, radius: 190, innerRadius: 20, color: '#ffb860', coreColor: '#ffe9bc', intensity: 0.9, blend: 'add', falloff: 2.1 },
     { tool: 'draw_light', layer: 'lamp-light', kind: 'beam', x0: LAMP[0] - 8, y0: LAMP[1], x1: aim[0] + 30, y1: aim[1] + 30, radius: 95, coreWidth: 30, color: '#ffc880', intensity: 0.5, blend: 'add', taper: 0.25 },
-    { tool: 'draw_light', layer: 'lamp-light', kind: 'pool', cx: 330, cy: FY + 70, radius: 250, innerRadius: 20, color: '#ffa860', coreColor: '#ffd9a0', intensity: 1.0, blend: 'add', falloff: 2.0 },
+    { tool: 'draw_light', layer: 'lamp-light', kind: 'pool', cx: 330, cy: FY + 70, radius: 250, innerRadius: 20, color: '#ffa860', coreColor: '#ffd9a0', intensity: 1.35, blend: 'add', falloff: 2.0 },
     { tool: 'draw_light', layer: 'lamp-light', kind: 'pool', cx: 560, cy: FY + 100, radius: 170, innerRadius: 10, color: '#ffa860', intensity: 0.7, blend: 'add', falloff: 2.0 });
   add(blur('lamp-light', 3));
   // keeper
   add(K.castShadow({ points: [[KX - 80, KFY - 3], [KX + 70, KFY - 3], [KX + 30, KFY + 22], [KX - 150, KFY + 30]], color: '#14121c', contact: [KX - 5, KFY], name: 'keeper-cast', budget: b }));
   add(K.occlusion({ points: K.ellipsePts(KX - 6, KFY, 52, 6, 24), blur: 4, name: 'keeper-occl', budget: b }));
   const kb = place(c, 'keeper-side.png', 'keeper', 'keeper', { cx: KX, floorY: KFY, s: KS });
-  grade(c, 'keeper', kb, { top: '#ffd8a8', bot: '#6a6a88', rim: '#ffd9a8', rimOp: 0.5, rimSide: 'left', rimFrac: 0.3 });
+  grade(c, 'keeper', kb, { top: '#ffd8a8', bot: '#4a4a68' });
+  sunForm(c, 'keeper', kb, { side: 'left', keyOp: 0.42, litFrac: 0.6, key: '#ffe0a8', key2: '#c98a40', rim: '#fff0d0', rimW: 2.4 });
   add(L('lamp-glow', { blendMode: 'screen' }), { tool: 'draw_light', layer: 'lamp-glow', kind: 'pool', cx: LAMP[0] - 4, cy: LAMP[1] + 2, radius: 34, innerRadius: 3, color: '#ffc070', coreColor: '#fff4d8', intensity: 0.9, blend: 'add', falloff: 2.2 });
   add(b.flatten());
   add(K.dust({ area: { x: 220, y: 90, width: 400, height: 330 }, count: 55, size: [1.2, 3], budget: b }));
   add(b.flatten());
-  add(K.grain({ opacity: 0.14, budget: b }), K.vignette({ opacity: 0.6, w: W, h: H, budget: b }));
-  add(notes(b, [
-    { t: 'dim', x: 660, y0: 108, y1: 487, label: 'Keeper 1.75 m' },
-    { t: 'hdim', x0: 112, x1: 358, y: 128, label: '1.1 m' },
-    { t: 'call', from: [560, 250], to: [690, 200], text: 'waxed oilskin coat' },
-    { t: 'call', from: [128, 300], to: [40, 420], text: 'enclosure: painted steel, rusted' },
-  ]));
+  add(K.grain({ opacity: 0.14, budget: b }), K.vignette({ opacity: 0.7, w: W, h: H, budget: b }));
   writeScene(c.S, 'p03');
 }
 
@@ -448,16 +422,16 @@ function p04() {
   skyAndFlats(c, {
     HOR, SUN: [655, 150], glowR: 300, glowInt: 0.45, cloudOp: 0.16, cloudSeed: 9, sheen: 0.25, litCloud: false,
     sky: [{ offset: 0, color: hazeTop }, { offset: 0.6, color: mix(C.haze, C.paper, 0.2) }, { offset: 1, color: mix(C.haze, C.paper, 0.5) }],
-    flats: [{ offset: 0, color: mix(C.haze, C.paper, 0.45) }, { offset: 0.1, color: mix(C.haze, C.sand, 0.3) }, { offset: 0.3, color: mix(C.sand, C.haze, 0.2) }, { offset: 0.55, color: mix(C.sand, C.sandS, 0.6) }, { offset: 0.8, color: mix(C.sandS, C.ink, 0.55) }, { offset: 1, color: mix(C.sandS, C.ink, 0.78) }],
+    flats: [{ offset: 0, color: mix(C.haze, C.paper, 0.45) }, { offset: 0.1, color: mix(C.haze, C.sand, 0.3) }, { offset: 0.3, color: mix(C.sand, C.haze, 0.2) }, { offset: 0.55, color: mix(C.sand, C.haze, 0.2) }, { offset: 0.8, color: mix(C.sand, C.sandS, 0.35) }, { offset: 1, color: mix(C.sandS, C.sand, 0.3) }],
   });
   // tidal flats: sand ripples (dark, horizontal) and shallow channels that mirror the haze
   add(L('ripples'));
   { const R = rnd(81);
     for (let i = 0; i < 90; i++) { const y = HOR + 24 + Math.pow(R(), 0.75) * (H - HOR - 24), t = (y - HOR) / (H - HOR), x = R() * W, ln = (30 + R() * 90) * (0.4 + t * 1.2);
       add(line('ripples', [[x, y], [x + ln, y + (R() - 0.5) * 2]], mix(C.sandS, C.ink, 0.6), 0.8 + t * 2.4, { opacity: 0.25 + 0.25 * t }), line('ripples', [[x + 2, y - 1.4 - t * 1.4], [x + ln * 0.8, y - 1.4 - t * 1.4]], mix(C.haze, C.sand, 0.4), 0.6 + t * 1.2, { opacity: 0.25 })); } }
-  add(blur('ripples', 0.5));
+  add(blur('ripples', 1.4));
   // shallow pools that mirror the pale sky: wide and flat, a dark bank line along each near edge
-  add(L('channels'));
+  add(L('channels', { opacity: 0.8 }));
   { const R = rnd(83);
     for (const [cx, cy, rx] of [[140, 214, 70], [330, 232, 90], [860, 220, 80], [800, 252, 110], [90, 290, 130], [270, 330, 170], [880, 340, 150], [770, 410, 190], [110, 440, 200], [420, 505, 140], [900, 505, 150], [560, 238, 38]]) {
       const ry = rx * (0.1 + 0.05 * ((cy - HOR) / (H - HOR))), pts = K.ellipsePts(cx, cy, rx, ry, 36).map(([x, y]) => [x + (R() - 0.5) * rx * 0.12, y + (R() - 0.5) * ry * 0.35]);
@@ -468,10 +442,10 @@ function p04() {
   refinery(c, { x0: 70, x1: 400, baseY: HOR + 2, scale: 0.75, color: mix(C.haze, C.sand, 0.22), name: 'ref-far', seed: 13, blurPx: 2.2 });
   mistBand(c, { name: 'ref-mist', y: HOR - 36, h: 60, color: '#e6d8c8', opacity: 0.6, seed: 23 });
   // islet and the lit beacon at the vanishing point
-  add(K.plane({ name: 'islet', points: [[560, HOR + 7], [590, HOR + 1], [625, HOR - 2], [660, HOR - 1], [700, HOR - 2], [735, HOR + 3], [760, HOR + 7]], top: mix(C.sandS, C.haze, 0.35), bottom: mix(C.sandS, C.haze, 0.2), blur: 1.4, budget: b }));
-  beaconTower(c, { x: 647, baseY: HOR - 2, h: 70, w: 15, SUN: [900, 60], lit: true });
+  add(K.plane({ name: 'islet', points: [[560, HOR + 7], [590, HOR + 1], [625, HOR - 2], [660, HOR - 1], [700, HOR - 2], [735, HOR + 3], [760, HOR + 7]], top: mix(C.sandS, C.ink, 0.4), bottom: mix(C.sandS, C.ink, 0.3), blur: 1.0, budget: b }));
+  beaconTower(c, { x: 647, baseY: HOR - 2, h: 70, w: 15, SUN: [900, 60], lit: true, dark: 0.92 });
   add(L('beacon-glow', { blendMode: 'screen' }),
-    { tool: 'draw_light', layer: 'beacon-glow', kind: 'pool', cx: BEACON[0] + 7, cy: HOR - 76, radius: 120, innerRadius: 4, color: '#ffb14a', coreColor: '#fff2cc', intensity: 1, blend: 'add', falloff: 2.2 },
+    { tool: 'draw_light', layer: 'beacon-glow', kind: 'pool', cx: BEACON[0] + 7, cy: HOR - 76, radius: 150, innerRadius: 4, color: '#ffb14a', coreColor: '#fff2cc', intensity: 1.4, blend: 'add', falloff: 2.0 },
     { tool: 'draw_light', layer: 'beacon-glow', kind: 'pool', cx: BEACON[0] + 7, cy: HOR - 76, radius: 22, innerRadius: 2, color: '#fff6dc', coreColor: '#ffffff', intensity: 1, blend: 'add', falloff: 2 });
   // the lit road: wet causeway, gold where the beacon light lands
   const hw = 0.3, cxAt = (y) => VP[0] - 360 * (y - HOR) / (H - HOR);
@@ -484,32 +458,25 @@ function p04() {
   add(line('road-detail', [[VP[0] - 3, HOR + 1], [road[0][0] + 2, H + 6]], '#ffe0b0', 1, { opacity: 0.4 }));
   for (let i = 0; i < 12; i++) { const t = 0.03 + Math.pow(i / 12, 1.5) * 0.95, y = HOR + (H - HOR) * t, x = cxAt(y), ln = 3 + 26 * t; add(line('road-detail', [[x - 1, y], [x + 1 - ln * 0.35, y + ln]], '#e8d4b4', 0.8 + 2 * t, { opacity: 0.45 })); }
   add(b.flatten());
-  // Tern on the road, heading for the beacon (backlit, long shadow toward camera)
-  const s = 0.17, tx = cxAt(402), fy = 414;
-  add(K.castShadow({ points: [[tx - 62, fy - 2], [tx + 50, fy - 2], [tx + 12, fy + 24], [tx - 96, fy + 26]], color: '#2b2438', contact: [tx, fy], name: 'tern-cast', budget: b }));
-  add(K.occlusion({ points: K.ellipsePts(tx, fy, 60, 4, 24), blur: 2, name: 'tern-occl', budget: b }));
-  const bb = place(c, 'tern-side.png', 'tern', 'tern', { cx: tx, floorY: fy, s });
-  grade(c, 'tern', bb, { top: '#d8bca0', bot: '#555a7c', rimOp: 0.7, rimFrac: 0.3 });
-  form(c, 'tern', bb, { s, tx, fy, keyOp: 0.5 });
-  // high angle: a lit top face on the cargo box and cab roof, and the work lamp reaching ahead
+  // Tern on the road seen from behind, heading for the beacon (backlit by it, long soft shadow toward camera)
+  const s = 0.33, fy = 484, tx = cxAt(fy);
+  add(K.castShadow({ points: K.shadowHull([[tx - 90, fy - 2], [tx + 90, fy - 2], [tx + 90, fy + 3], [tx - 90, fy + 3]], [-26, 50]), color: '#2b2438', contact: [tx, fy], name: 'tern-cast', budget: b }));
+  add(K.occlusion({ points: K.ellipsePts(tx, fy, 92, 6, 24), blur: 3, name: 'tern-occl', budget: b }));
+  const bb = place(c, 'tern-back.png', 'tern', 'tern', { cx: tx, floorY: fy, s });
+  grade(c, 'tern', bb, { top: '#8a746c', bot: '#1c1e34' });
+  sunForm(c, 'tern', bb, { side: 'right', keyOp: 0.45, litFrac: 0.7, key: '#ffe2b8', rimW: 2.4 });
+  add(L('tern-ink', { blendMode: 'multiply', clipToBelow: true }), stroke('tern-ink', SP.edgeLine(bb, 'left', { inset: 1.8, yFrom: 0.45 }), '#1a1830', 3, { opacity: 0.9 }));
+  // beacon light from ahead: a thin gold rim along the roof and shoulders of Tern
   const k = (px, py) => [tx + (px - 500) * s, fy + (py - 612) * s];
-  add(L('tern-top'),
-    fill('tern-top', poly([k(165, 288), k(580, 288), [k(580, 288)[0] + 7, k(580, 288)[1] - 9], [k(165, 288)[0] + 7, k(165, 288)[1] - 9]]), '#b4c2c0'),
-    fill('tern-top', poly([k(580, 240), k(742, 240), [k(742, 240)[0] + 6, k(742, 240)[1] - 8], [k(580, 240)[0] + 6, k(580, 240)[1] - 8]]), '#c4d0cc'));
-  add(L('tern-fx', { blendMode: 'screen' }), { tool: 'draw_light', layer: 'tern-fx', kind: 'pool', cx: k(735, 208)[0] + 4, cy: k(735, 208)[1], radius: 18, innerRadius: 2, color: '#ffb14a', coreColor: '#fff0c0', intensity: 0.8, blend: 'add', falloff: 2.2 });
   // wake: darker wet tracks behind Tern
   add(L('wake', { blendMode: 'multiply' }), line('wake', [[tx - 50, fy + 6], [cxAt(fy + 50) - 12, fy + 50], [cxAt(fy + 110) - 20, fy + 110]], '#28222c', 3, { opacity: 0.5, smooth: true }), line('wake', [[tx - 46, fy + 2], [cxAt(fy + 50) - 4, fy + 48], [cxAt(fy + 110) - 6, fy + 108]], '#28222c', 3, { opacity: 0.4, smooth: true }));
   add(b.flatten());
   // beacon shaft down the road toward Tern, glitter on the wet flats, dust
   add(K.shafts({ from: [BEACON[0] + 7, HOR - 74], to: [[500, 420], [300, 540], [760, 470]], color: '#ffd49c', intensity: 0.26, radius: [60, 90, 60], blur: 10, opacity: 0.55, budget: b }));
-  glitter(c, { SUN: [655, HOR], HOR: HOR + 6, n: 230, depth: 330, seed: 17, strength: 1.9 });
+  glitter(c, { SUN: [655, HOR], HOR: HOR + 6, n: 110, depth: 300, seed: 17, strength: 1.2 });
   add(K.dust({ area: { x: 300, y: 200, width: 500, height: 300 }, count: 30, budget: b }));
   add(b.flatten());
   add(K.grain({ opacity: 0.14, budget: b }), K.vignette({ opacity: 0.55, w: W, h: H, budget: b }));
-  add(notes(b, [
-    { t: 'dim', x: 508, y0: 328, y1: 414, label: 'Tern 2.4 m', plate: true },
-    { t: 'call', from: [655, 130], to: [640, 50], text: 'beacon tower: lens lit', align: 'right', plate: true, plateOp: 0.2 },
-  ]));
   writeScene(c.S, 'p04');
 }
 

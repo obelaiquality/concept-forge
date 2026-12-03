@@ -27,6 +27,21 @@ concept-forge is a Claude Code skill plus a small zero-dependency toolchain arou
 - **A blind critic, not self-grading.** Each page is scored against a rubric (10 criteria for cartoon, 12 for realism) and logged to `critique.jsonl`. The pass that counts comes from a critic agent that sees only the page PNG and the rubric. The report prints the author-critic gap for each page: in the first packs, authors scored 8 of 8 pages as passing where the blind critic passed 2.
 - **Reproducible.** `repro.mjs` builds a concept twice from nothing in two fresh copies and compares every PNG by hash.
 
+## Results, as measured
+
+Every page below was scored by a blind critic: a separate agent that sees only the page image and the rubric. The pass bar is a mean of 4.0 of 5 with no criterion under 3 (realism adds stricter rules). The open site, `site/index.html`, shows every page and its score history.
+
+| Concept | Track | Image gates | Critic passes | Rounds |
+|---|---|---|---|---|
+| Mossy and the Rain Bell (pilot) | cartoon | 12/12 | 6 of 8 pages | 3 |
+| Bolt & Burrow | cartoon | 13/13 | 2 of 8 pages | 3 |
+| Tidy Kaiju | cartoon | 13/13 | 1 of 8 pages | 3 |
+| Saltline | realism | 13/13 | 0 of 8 pages (mean 3.05 -> 3.43) | 4 + one pass after tool fixes |
+
+The low pass counts are the point of the blind critic. The authors of the two later cartoon packs scored their own pages much higher (one team reported 8 of 8). The realism test is written up in [`examples/saltline/EVIDENCE.md`](examples/saltline/EVIDENCE.md): what the engine cannot do (human figures), and four faults it found in the tool itself (review notes sent to the wrong owner, rubric criteria that did not fit the page type, fixers that painted annotations into key art to lift a score, and pictures tuned to sit exactly on a gate threshold). All four are fixed.
+
+Two clean builds of the same concept give byte-identical PNGs (`repro.mjs`, checked on the pilot and on Tidy Kaiju).
+
 ## Quick start
 
 ```bash

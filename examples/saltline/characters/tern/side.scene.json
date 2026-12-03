@@ -212,31 +212,31 @@
    "stops": [
     {
      "offset": 0,
-     "color": "#bfbda7"
+     "color": "#c7c0aa"
     },
     {
      "offset": 0.18,
-     "color": "#8da497"
+     "color": "#9caa9c"
     },
     {
      "offset": 0.4,
-     "color": "#5a8a86"
+     "color": "#70938d"
     },
     {
      "offset": 0.58,
-     "color": "#4b7174"
+     "color": "#5b7878"
     },
     {
      "offset": 0.7,
-     "color": "#3c5861"
+     "color": "#455c63"
     },
     {
      "offset": 0.8,
-     "color": "#223741"
+     "color": "#273843"
     },
     {
      "offset": 1,
-     "color": "#2c444e"
+     "color": "#334650"
     }
    ]
   },
@@ -1750,8 +1750,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.56,
-   "contrast": 2.2,
+   "threshold": 0.6300000000000001,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 13,
@@ -1806,6 +1806,714 @@
    "y": 383.585,
    "width": 408.40000000000003,
    "height": 65.115
+  },
+  {
+   "tool": "add_layer",
+   "name": "cargo-wear",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 7.456799999999999,
+   "color": "#7a3524",
+   "points": [
+    [
+     399.8100752,
+     447.7
+    ],
+    [
+     415.54491720000004,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     399.8100752,
+     442.7
+    ],
+    [
+     412.39794880000005,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     407.6774962,
+     442.7
+    ],
+    [
+     408.6774962,
+     393.915082305
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 5.125444,
+   "color": "#7a3524",
+   "points": [
+    [
+     271.5001884,
+     447.7
+    ],
+    [
+     301.99991040000003,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     271.5001884,
+     442.7
+    ],
+    [
+     295.899966,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 8.979724000000001,
+   "color": "#7a3524",
+   "points": [
+    [
+     339.9084136,
+     447.7
+    ],
+    [
+     355.8510996,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     339.9084136,
+     442.7
+    ],
+    [
+     352.6625624,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     347.8797566,
+     442.7
+    ],
+    [
+     348.8797566,
+     416.17948527
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 5.396496,
+   "color": "#7a3524",
+   "points": [
+    [
+     304.4192704,
+     447.7
+    ],
+    [
+     319.7195744,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     304.4192704,
+     442.7
+    ],
+    [
+     316.6595136,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 5.649376,
+   "color": "#7a3524",
+   "points": [
+    [
+     392.42007720000004,
+     447.7
+    ],
+    [
+     420.8448172,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     392.42007720000004,
+     442.7
+    ],
+    [
+     415.15986920000006,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     406.63244720000006,
+     442.7
+    ],
+    [
+     407.63244720000006,
+     424.13703025
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 5.006156,
+   "color": "#7a3524",
+   "points": [
+    [
+     321.93064560000005,
+     447.7
+    ],
+    [
+     344.57701560000004,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     321.93064560000005,
+     442.7
+    ],
+    [
+     340.04774160000005,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 7.197164,
+   "color": "#7a3524",
+   "points": [
+    [
+     239.6560152,
+     447.7
+    ],
+    [
+     266.1757872,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     239.6560152,
+     442.7
+    ],
+    [
+     260.8718328,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     252.9159012,
+     442.7
+    ],
+    [
+     253.9159012,
+     396.15070454
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 6.070456,
+   "color": "#7a3524",
+   "points": [
+    [
+     199.52213880000002,
+     447.7
+    ],
+    [
+     215.58770080000002,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     199.52213880000002,
+     442.7
+    ],
+    [
+     212.37458840000002,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 8.518364,
+   "color": "#7a3524",
+   "points": [
+    [
+     409.67048480000005,
+     447.7
+    ],
+    [
+     434.88952880000005,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     409.67048480000005,
+     442.7
+    ],
+    [
+     429.84572000000003,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     422.2800068000001,
+     442.7
+    ],
+    [
+     423.2800068000001,
+     396.19122054
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 5.699396,
+   "color": "#7a3524",
+   "points": [
+    [
+     338.91641000000004,
+     447.7
+    ],
+    [
+     370.373192,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     338.91641000000004,
+     442.7
+    ],
+    [
+     364.08183560000003,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 6.30026,
+   "color": "#7a3524",
+   "points": [
+    [
+     547.3817396000001,
+     447.7
+    ],
+    [
+     570.7397816,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     547.3817396000001,
+     442.7
+    ],
+    [
+     566.0681732,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     559.0607606000001,
+     442.7
+    ],
+    [
+     560.0607606000001,
+     418.4349097
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 5.86404,
+   "color": "#7a3524",
+   "points": [
+    [
+     307.7032148,
+     447.7
+    ],
+    [
+     319.5044908,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     307.7032148,
+     442.7
+    ],
+    [
+     317.1442356,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     313.6038528,
+     442.7
+    ],
+    [
+     314.6038528,
+     410.2739744
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 5.55,
+   "color": "#7a3524",
+   "points": [
+    [
+     250.0416272,
+     447.7
+    ],
+    [
+     272.5972052,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     250.0416272,
+     442.7
+    ],
+    [
+     268.0860896,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 7.279468,
+   "color": "#7a3524",
+   "points": [
+    [
+     480.91668160000006,
+     447.7
+    ],
+    [
+     497.6032536000001,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     480.91668160000006,
+     442.7
+    ],
+    [
+     494.26593920000005,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     489.25996760000004,
+     442.7
+    ],
+    [
+     490.25996760000004,
+     426.15969026
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 8.419144,
+   "color": "#7a3524",
+   "points": [
+    [
+     279.6935092,
+     447.7
+    ],
+    [
+     304.3429452,
+     447.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     279.6935092,
+     442.7
+    ],
+    [
+     299.413058,
+     442.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cargo-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     292.0182272,
+     442.7
+    ],
+    [
+     293.0182272,
+     407.84362214
+    ]
+   ],
+   "opacity": 0.6
   },
   {
    "tool": "add_layer",
@@ -2023,31 +2731,31 @@
    "stops": [
     {
      "offset": 0,
-     "color": "#bfbda7"
+     "color": "#c7c0aa"
     },
     {
      "offset": 0.18,
-     "color": "#8da497"
+     "color": "#9caa9c"
     },
     {
      "offset": 0.4,
-     "color": "#5a8a86"
+     "color": "#70938d"
     },
     {
      "offset": 0.58,
-     "color": "#4b7174"
+     "color": "#5b7878"
     },
     {
      "offset": 0.7,
-     "color": "#3c5861"
+     "color": "#455c63"
     },
     {
      "offset": 0.8,
-     "color": "#223741"
+     "color": "#273843"
     },
     {
      "offset": 1,
-     "color": "#2c444e"
+     "color": "#334650"
     }
    ]
   },
@@ -2459,8 +3167,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.6,
-   "contrast": 2.2,
+   "threshold": 0.6699999999999999,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 16,
@@ -2515,6 +3223,660 @@
    "y": 296.85,
    "width": 424.70000000000005,
    "height": 9.450000000000001
+  },
+  {
+   "tool": "add_layer",
+   "name": "lid-wear",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 5.384208,
+   "color": "#7a3524",
+   "points": [
+    [
+     467.71698510000004,
+     305.3
+    ],
+    [
+     490.28623910000005,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     467.71698510000004,
+     300.3
+    ],
+    [
+     485.77238830000005,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 8.531268,
+   "color": "#7a3524",
+   "points": [
+    [
+     439.13212690000006,
+     305.3
+    ],
+    [
+     463.27378290000007,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     439.13212690000006,
+     300.3
+    ],
+    [
+     458.44545170000004,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 7.16014,
+   "color": "#7a3524",
+   "points": [
+    [
+     535.6502983,
+     305.3
+    ],
+    [
+     558.9466683,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     535.6502983,
+     300.3
+    ],
+    [
+     554.2873943000001,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     547.2984833,
+     300.3
+    ],
+    [
+     548.2984833,
+     291.43657115
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 7.214668,
+   "color": "#7a3524",
+   "points": [
+    [
+     328.4289755,
+     305.3
+    ],
+    [
+     346.36310549999996,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     328.4289755,
+     300.3
+    ],
+    [
+     342.7762795,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 6.916188,
+   "color": "#7a3524",
+   "points": [
+    [
+     212.03144650000002,
+     305.3
+    ],
+    [
+     236.65067050000002,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     212.03144650000002,
+     300.3
+    ],
+    [
+     231.7268257,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 8.880863999999999,
+   "color": "#7a3524",
+   "points": [
+    [
+     518.2766707000001,
+     305.3
+    ],
+    [
+     531.9627647000001,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     518.2766707000001,
+     300.3
+    ],
+    [
+     529.2255459,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     525.1197177,
+     300.3
+    ],
+    [
+     526.1197177,
+     290.62661585
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 5.605648,
+   "color": "#7a3524",
+   "points": [
+    [
+     352.4763389,
+     305.3
+    ],
+    [
+     370.57775289999995,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     352.4763389,
+     300.3
+    ],
+    [
+     366.95747009999997,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 5.207664,
+   "color": "#7a3524",
+   "points": [
+    [
+     566.0919449,
+     305.3
+    ],
+    [
+     594.9481809,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     566.0919449,
+     300.3
+    ],
+    [
+     589.1769337000001,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     580.5200629000001,
+     300.3
+    ],
+    [
+     581.5200629000001,
+     293.11617110000003
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 6.210416,
+   "color": "#7a3524",
+   "points": [
+    [
+     197.4676341,
+     305.3
+    ],
+    [
+     218.2896621,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     197.4676341,
+     300.3
+    ],
+    [
+     214.1252565,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 7.956784,
+   "color": "#7a3524",
+   "points": [
+    [
+     324.8118056,
+     305.3
+    ],
+    [
+     348.4844996,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     324.8118056,
+     300.3
+    ],
+    [
+     343.7499608,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     336.6481526,
+     300.3
+    ],
+    [
+     337.6481526,
+     289.92716045000003
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 6.535788,
+   "color": "#7a3524",
+   "points": [
+    [
+     425.76087210000003,
+     305.3
+    ],
+    [
+     447.0996761,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     425.76087210000003,
+     300.3
+    ],
+    [
+     442.83191530000005,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 5.14284,
+   "color": "#7a3524",
+   "points": [
+    [
+     478.03889390000006,
+     305.3
+    ],
+    [
+     499.6627359000001,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     478.03889390000006,
+     300.3
+    ],
+    [
+     495.33796750000005,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 5.894408,
+   "color": "#7a3524",
+   "points": [
+    [
+     398.5388762,
+     305.3
+    ],
+    [
+     421.4255382,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     398.5388762,
+     300.3
+    ],
+    [
+     416.8482058,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     409.9822072,
+     300.3
+    ],
+    [
+     410.9822072,
+     293.08645505
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 5.031784,
+   "color": "#7a3524",
+   "points": [
+    [
+     192.0654501,
+     305.3
+    ],
+    [
+     198.3049101,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     192.0654501,
+     300.3
+    ],
+    [
+     197.0570181,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 6.513712,
+   "color": "#7a3524",
+   "points": [
+    [
+     391.17500290000004,
+     305.3
+    ],
+    [
+     421.9903909,
+     305.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     391.17500290000004,
+     300.3
+    ],
+    [
+     415.8273133,
+     300.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "lid-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     406.58269690000003,
+     300.3
+    ],
+    [
+     407.58269690000003,
+     290.8499162
+    ]
+   ],
+   "opacity": 0.6
   },
   {
    "tool": "add_layer",
@@ -3801,8 +5163,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.62,
-   "contrast": 2.2,
+   "threshold": 0.69,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 19,
@@ -5732,8 +7094,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.62,
-   "contrast": 2.2,
+   "threshold": 0.69,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 22,
@@ -8446,31 +9808,31 @@
    "stops": [
     {
      "offset": 0,
-     "color": "#bfbda7"
+     "color": "#c7c0aa"
     },
     {
      "offset": 0.18,
-     "color": "#8da497"
+     "color": "#9caa9c"
     },
     {
      "offset": 0.4,
-     "color": "#5a8a86"
+     "color": "#70938d"
     },
     {
      "offset": 0.58,
-     "color": "#4b7174"
+     "color": "#5b7878"
     },
     {
      "offset": 0.7,
-     "color": "#3c5861"
+     "color": "#455c63"
     },
     {
      "offset": 0.8,
-     "color": "#223741"
+     "color": "#273843"
     },
     {
      "offset": 1,
-     "color": "#2c444e"
+     "color": "#334650"
     }
    ]
   },
@@ -9706,8 +11068,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.58,
-   "contrast": 2.2,
+   "threshold": 0.6499999999999999,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 30,
@@ -9762,6 +11124,408 @@
    "y": 356.83500000000004,
    "width": 254.29999999999995,
    "height": 87.16499999999999
+  },
+  {
+   "tool": "add_layer",
+   "name": "cab-wear",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 7.106415999999999,
+   "color": "#7a3524",
+   "points": [
+    [
+     646.6344878,
+     443
+    ],
+    [
+     675.4942078,
+     443
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     646.6344878,
+     438
+    ],
+    [
+     669.7222638,
+     438
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 8.444452,
+   "color": "#7a3524",
+   "points": [
+    [
+     624.8809029,
+     443
+    ],
+    [
+     637.5897609,
+     443
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     624.8809029,
+     438
+    ],
+    [
+     635.0479893,
+     438
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     631.2353319,
+     438
+    ],
+    [
+     632.2353319,
+     374.812049815
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 8.885424,
+   "color": "#7a3524",
+   "points": [
+    [
+     728.9798794000001,
+     443
+    ],
+    [
+     741.9547694,
+     443
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     728.9798794000001,
+     438
+    ],
+    [
+     739.3597914000001,
+     438
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 6.944564,
+   "color": "#7a3524",
+   "points": [
+    [
+     687.6619783,
+     443
+    ],
+    [
+     708.6099763,
+     443
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     687.6619783,
+     438
+    ],
+    [
+     704.4203767,
+     438
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 7.1957439999999995,
+   "color": "#7a3524",
+   "points": [
+    [
+     767.2738992,
+     443
+    ],
+    [
+     788.2171392,
+     443
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     767.2738992,
+     438
+    ],
+    [
+     784.0284912,
+     438
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 7.770932,
+   "color": "#7a3524",
+   "points": [
+    [
+     673.0056521,
+     443
+    ],
+    [
+     694.9835101,
+     443
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     673.0056521,
+     438
+    ],
+    [
+     690.5879385000001,
+     438
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     683.9945811,
+     438
+    ],
+    [
+     684.9945811,
+     406.505263185
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 7.924396,
+   "color": "#7a3524",
+   "points": [
+    [
+     655.7483455,
+     443
+    ],
+    [
+     672.7596835,
+     443
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     655.7483455,
+     438
+    ],
+    [
+     669.3574159,
+     438
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     664.2540145,
+     438
+    ],
+    [
+     665.2540145,
+     373.392151335
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 7.260448,
+   "color": "#7a3524",
+   "points": [
+    [
+     612.0697775,
+     443
+    ],
+    [
+     618.8425235,
+     443
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     612.0697775,
+     438
+    ],
+    [
+     617.4879743,
+     438
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     615.4561505,
+     438
+    ],
+    [
+     616.4561505,
+     431.683105875
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 8.416664,
+   "color": "#7a3524",
+   "points": [
+    [
+     709.0969253000001,
+     443
+    ],
+    [
+     733.5259073000001,
+     443
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "cab-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     709.0969253000001,
+     438
+    ],
+    [
+     728.6401109000001,
+     438
+    ]
+   ],
+   "opacity": 0.8
   },
   {
    "tool": "add_layer",
@@ -9839,31 +11603,31 @@
    "stops": [
     {
      "offset": 0,
-     "color": "#bfbda7"
+     "color": "#c7c0aa"
     },
     {
      "offset": 0.18,
-     "color": "#8da497"
+     "color": "#9caa9c"
     },
     {
      "offset": 0.4,
-     "color": "#5a8a86"
+     "color": "#70938d"
     },
     {
      "offset": 0.58,
-     "color": "#4b7174"
+     "color": "#5b7878"
     },
     {
      "offset": 0.7,
-     "color": "#3c5861"
+     "color": "#455c63"
     },
     {
      "offset": 0.8,
-     "color": "#223741"
+     "color": "#273843"
     },
     {
      "offset": 1,
-     "color": "#2c444e"
+     "color": "#334650"
     }
    ]
   },
@@ -9879,8 +11643,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.62,
-   "contrast": 2.2,
+   "threshold": 0.69,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 33,
@@ -9935,6 +11699,336 @@
    "y": 245.08,
    "width": 184.29999999999995,
    "height": 5.22000000000001
+  },
+  {
+   "tool": "add_layer",
+   "name": "visor-wear",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 6.841036,
+   "color": "#7a3524",
+   "points": [
+    [
+     753.5638231999999,
+     249.3
+    ],
+    [
+     763.3118791999999,
+     249.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     753.5638231999999,
+     244.3
+    ],
+    [
+     761.3622679999999,
+     244.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 8.732244,
+   "color": "#7a3524",
+   "points": [
+    [
+     634.5747671,
+     249.3
+    ],
+    [
+     653.7433771000001,
+     249.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     634.5747671,
+     244.3
+    ],
+    [
+     649.9096551,
+     244.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     644.1590721,
+     244.3
+    ],
+    [
+     645.1590721,
+     238.68059998
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 6.38442,
+   "color": "#7a3524",
+   "points": [
+    [
+     619.3224677,
+     249.3
+    ],
+    [
+     637.4953816999999,
+     249.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     619.3224677,
+     244.3
+    ],
+    [
+     633.8607989,
+     244.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 8.6755,
+   "color": "#7a3524",
+   "points": [
+    [
+     718.3243731,
+     249.3
+    ],
+    [
+     734.7414551,
+     249.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     718.3243731,
+     244.3
+    ],
+    [
+     731.4580387,
+     244.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 8.03558,
+   "color": "#7a3524",
+   "points": [
+    [
+     746.7832418999999,
+     249.3
+    ],
+    [
+     758.4757078999999,
+     249.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     746.7832418999999,
+     244.3
+    ],
+    [
+     756.1372146999998,
+     244.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     752.6294748999999,
+     244.3
+    ],
+    [
+     753.6294748999999,
+     240.06156838
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 7.3022480000000005,
+   "color": "#7a3524",
+   "points": [
+    [
+     672.7882663,
+     249.3
+    ],
+    [
+     700.5891363000001,
+     249.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     672.7882663,
+     244.3
+    ],
+    [
+     695.0289623,
+     244.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     686.6887013,
+     244.3
+    ],
+    [
+     687.6887013,
+     237.75551274
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 6.426512,
+   "color": "#7a3524",
+   "points": [
+    [
+     594.5811142,
+     249.3
+    ],
+    [
+     615.3608142,
+     249.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     594.5811142,
+     244.3
+    ],
+    [
+     611.2048742,
+     244.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "visor-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     604.9709642,
+     244.3
+    ],
+    [
+     605.9709642,
+     239.05148504000002
+    ]
+   ],
+   "opacity": 0.6
   },
   {
    "tool": "add_layer",
@@ -10034,6 +12128,50 @@
    "blendMode": "screen",
    "clipToBelow": true,
    "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "glint",
+   "color": "#7ea0cc",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     609.7,
+     269
+    ],
+    [
+     719.3,
+     269
+    ],
+    [
+     747.3,
+     301.7
+    ],
+    [
+     609.7,
+     301.7
+    ]
+   ],
+   "opacity": 0.4
+  },
+  {
+   "tool": "stroke",
+   "layer": "glint",
+   "brush": "pen",
+   "size": 1.5,
+   "color": "#e9f4ff",
+   "points": [
+    [
+     609.6666666666666,
+     301.66666666666663
+    ],
+    [
+     747.3333333333334,
+     301.66666666666663
+    ]
+   ],
+   "opacity": 0.8
   },
   {
    "tool": "stroke",
@@ -11434,8 +13572,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.6,
-   "contrast": 2.2,
+   "threshold": 0.6699999999999999,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 40,
@@ -11490,6 +13628,264 @@
    "y": 298.17,
    "width": 55.99999999999994,
    "height": 10.52999999999999
+  },
+  {
+   "tool": "add_layer",
+   "name": "mast-plate-wear",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 7.334932,
+   "color": "#7a3524",
+   "points": [
+    [
+     538.3363919999999,
+     307.7
+    ],
+    [
+     549.2901979999999,
+     307.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     538.3363919999999,
+     302.7
+    ],
+    [
+     547.0994367999999,
+     302.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     543.8132949999999,
+     302.7
+    ],
+    [
+     544.8132949999999,
+     291.74606756
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 6.230296,
+   "color": "#7a3524",
+   "points": [
+    [
+     562.5613199999999,
+     307.7
+    ],
+    [
+     577.3022339999999,
+     307.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     562.5613199999999,
+     302.7
+    ],
+    [
+     574.3540512,
+     302.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     569.9317769999999,
+     302.7
+    ],
+    [
+     570.9317769999999,
+     291.79557611
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 7.039132,
+   "color": "#7a3524",
+   "points": [
+    [
+     550.002928,
+     307.7
+    ],
+    [
+     556.758696,
+     307.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     550.002928,
+     302.7
+    ],
+    [
+     555.4075424,
+     302.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     553.380812,
+     302.7
+    ],
+    [
+     554.380812,
+     295.614008
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 6.934916,
+   "color": "#7a3524",
+   "points": [
+    [
+     513.124072,
+     307.7
+    ],
+    [
+     530.1791939999999,
+     307.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     513.124072,
+     302.7
+    ],
+    [
+     526.7681696,
+     302.7
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     521.651633,
+     302.7
+    ],
+    [
+     522.651633,
+     297.26077949
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 5.026508,
+   "color": "#7a3524",
+   "points": [
+    [
+     528.95096,
+     307.7
+    ],
+    [
+     552.175622,
+     307.7
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-plate-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     528.95096,
+     302.7
+    ],
+    [
+     547.5306896,
+     302.7
+    ]
+   ],
+   "opacity": 0.8
   },
   {
    "tool": "add_layer",
@@ -18164,8 +20560,8 @@
    "kind": "clouds",
    "scale": 22,
    "octaves": 4,
-   "threshold": 0.5,
-   "contrast": 2.2,
+   "threshold": 0.5700000000000001,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 51,
@@ -18220,6 +20616,1164 @@
    "y": 453.1,
    "width": 707,
    "height": 18.900000000000002
+  },
+  {
+   "tool": "add_layer",
+   "name": "guard-wear",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 7.492932,
+   "color": "#7a3524",
+   "points": [
+    [
+     204.434051,
+     471
+    ],
+    [
+     231.75938100000002,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     204.434051,
+     466
+    ],
+    [
+     226.294315,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 7.931484,
+   "color": "#7a3524",
+   "points": [
+    [
+     288.086998,
+     471
+    ],
+    [
+     303.465016,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     288.086998,
+     466
+    ],
+    [
+     300.38941239999997,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 6.287364,
+   "color": "#7a3524",
+   "points": [
+    [
+     609.4764720000001,
+     471
+    ],
+    [
+     625.682096,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     609.4764720000001,
+     466
+    ],
+    [
+     622.4409712,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 7.511244,
+   "color": "#7a3524",
+   "points": [
+    [
+     682.107289,
+     471
+    ],
+    [
+     706.7950490000001,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     682.107289,
+     466
+    ],
+    [
+     701.8574970000001,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     694.451169,
+     466
+    ],
+    [
+     695.451169,
+     451.165218
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 5.975252,
+   "color": "#7a3524",
+   "points": [
+    [
+     665.4623879999999,
+     471
+    ],
+    [
+     680.80892,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     665.4623879999999,
+     466
+    ],
+    [
+     677.7396135999999,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     673.1356539999999,
+     466
+    ],
+    [
+     674.1356539999999,
+     459.7900314
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 7.902524,
+   "color": "#7a3524",
+   "points": [
+    [
+     619.742819,
+     471
+    ],
+    [
+     626.480309,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     619.742819,
+     466
+    ],
+    [
+     625.1328110000001,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 8.393296,
+   "color": "#7a3524",
+   "points": [
+    [
+     314.574753,
+     471
+    ],
+    [
+     332.98634699999997,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     314.574753,
+     466
+    ],
+    [
+     329.3040282,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     323.78055,
+     466
+    ],
+    [
+     324.78055,
+     455.1095955
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 6.238888,
+   "color": "#7a3524",
+   "points": [
+    [
+     201.163469,
+     471
+    ],
+    [
+     228.22141499999998,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     201.163469,
+     466
+    ],
+    [
+     222.8098258,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     214.692442,
+     466
+    ],
+    [
+     215.692442,
+     454.205031
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 5.074612,
+   "color": "#7a3524",
+   "points": [
+    [
+     385.449382,
+     471
+    ],
+    [
+     411.2443,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     385.449382,
+     466
+    ],
+    [
+     406.0853164,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 6.065428,
+   "color": "#7a3524",
+   "points": [
+    [
+     459.096158,
+     471
+    ],
+    [
+     489.17,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     459.096158,
+     466
+    ],
+    [
+     483.1552316,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     474.133079,
+     466
+    ],
+    [
+     475.133079,
+     456.6526692
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 6.567504,
+   "color": "#7a3524",
+   "points": [
+    [
+     424.53092799999996,
+     471
+    ],
+    [
+     436.546002,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     424.53092799999996,
+     466
+    ],
+    [
+     434.14298719999994,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 6.04344,
+   "color": "#7a3524",
+   "points": [
+    [
+     511.737257,
+     471
+    ],
+    [
+     535.054765,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     511.737257,
+     466
+    ],
+    [
+     530.3912634,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     523.396011,
+     466
+    ],
+    [
+     524.396011,
+     452.8517931
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 5.774932,
+   "color": "#7a3524",
+   "points": [
+    [
+     518.782512,
+     471
+    ],
+    [
+     543.791424,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     518.782512,
+     466
+    ],
+    [
+     538.7896416,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     531.286968,
+     466
+    ],
+    [
+     532.286968,
+     447.47542980000003
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 8.55128,
+   "color": "#7a3524",
+   "points": [
+    [
+     452.576204,
+     471
+    ],
+    [
+     483.261384,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     452.576204,
+     466
+    ],
+    [
+     477.124348,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 6.902068,
+   "color": "#7a3524",
+   "points": [
+    [
+     398.763606,
+     471
+    ],
+    [
+     408.94557599999996,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     398.763606,
+     466
+    ],
+    [
+     406.909182,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 5.176048,
+   "color": "#7a3524",
+   "points": [
+    [
+     798.524737,
+     471
+    ],
+    [
+     810.431391,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     798.524737,
+     466
+    ],
+    [
+     808.0500602,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     804.4780639999999,
+     466
+    ],
+    [
+     805.4780639999999,
+     456.9159021
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 6.582908,
+   "color": "#7a3524",
+   "points": [
+    [
+     460.24008399999997,
+     471
+    ],
+    [
+     467.90933599999994,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     460.24008399999997,
+     466
+    ],
+    [
+     466.3754856,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     464.07471,
+     466
+    ],
+    [
+     465.07471,
+     448.8951999
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 6.2510200000000005,
+   "color": "#7a3524",
+   "points": [
+    [
+     830.535576,
+     471
+    ],
+    [
+     840.5305539999999,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     830.535576,
+     466
+    ],
+    [
+     838.5315584,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     835.533065,
+     466
+    ],
+    [
+     836.533065,
+     455.1945027
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 8.626932,
+   "color": "#7a3524",
+   "points": [
+    [
+     512.512129,
+     471
+    ],
+    [
+     519.6402429999999,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     512.512129,
+     466
+    ],
+    [
+     518.2146202,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 7.316371999999999,
+   "color": "#7a3524",
+   "points": [
+    [
+     550.806077,
+     471
+    ],
+    [
+     570.109549,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     550.806077,
+     466
+    ],
+    [
+     566.2488546,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 6.64506,
+   "color": "#7a3524",
+   "points": [
+    [
+     826.3338749999999,
+     471
+    ],
+    [
+     857.834493,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     826.3338749999999,
+     466
+    ],
+    [
+     851.5343694,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     842.0841839999999,
+     466
+    ],
+    [
+     843.0841839999999,
+     460.1374806
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 7.0947,
+   "color": "#7a3524",
+   "points": [
+    [
+     733.37398,
+     471
+    ],
+    [
+     762.071148,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     733.37398,
+     466
+    ],
+    [
+     756.3317144,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 5.33316,
+   "color": "#7a3524",
+   "points": [
+    [
+     854.609633,
+     471
+    ],
+    [
+     879.7370530000001,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     854.609633,
+     466
+    ],
+    [
+     874.711569,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     867.173343,
+     466
+    ],
+    [
+     868.173343,
+     454.9638597
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 5.234272,
+   "color": "#7a3524",
+   "points": [
+    [
+     397.206792,
+     471
+    ],
+    [
+     416.282088,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     397.206792,
+     466
+    ],
+    [
+     412.4670288,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     406.74444,
+     466
+    ],
+    [
+     407.74444,
+     457.3068045
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 7.9096720000000005,
+   "color": "#7a3524",
+   "points": [
+    [
+     630.9911890000001,
+     471
+    ],
+    [
+     645.4334670000001,
+     471
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     630.9911890000001,
+     466
+    ],
+    [
+     642.5450114,
+     466
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "guard-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     638.2123280000001,
+     466
+    ],
+    [
+     639.2123280000001,
+     458.3292189
+    ]
+   ],
+   "opacity": 0.6
   },
   {
    "tool": "add_layer",
@@ -19584,8 +23138,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.62,
-   "contrast": 2.2,
+   "threshold": 0.69,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 54,
@@ -19640,6 +23194,1146 @@
    "y": 546.885,
    "width": 676.5999999999999,
    "height": 65.115
+  },
+  {
+   "tool": "add_layer",
+   "name": "trk-wear",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 6.8313120000000005,
+   "color": "#7a3524",
+   "points": [
+    [
+     481.559267,
+     611
+    ],
+    [
+     503.502597,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     481.559267,
+     606
+    ],
+    [
+     499.113931,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     492.53093199999995,
+     606
+    ],
+    [
+     493.53093199999995,
+     599.78904188
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 7.156104,
+   "color": "#7a3524",
+   "points": [
+    [
+     678.7577199999998,
+     611
+    ],
+    [
+     705.6855099999998,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     678.7577199999998,
+     606
+    ],
+    [
+     700.2999519999998,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 8.884356,
+   "color": "#7a3524",
+   "points": [
+    [
+     766.1115161999999,
+     611
+    ],
+    [
+     790.4010861999999,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     766.1115161999999,
+     606
+    ],
+    [
+     785.5431721999998,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     778.2563011999998,
+     606
+    ],
+    [
+     779.2563011999998,
+     553.68821515
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 8.701392,
+   "color": "#7a3524",
+   "points": [
+    [
+     638.9797293999999,
+     611
+    ],
+    [
+     663.5002313999998,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     638.9797293999999,
+     606
+    ],
+    [
+     658.5961309999999,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 6.449728,
+   "color": "#7a3524",
+   "points": [
+    [
+     652.6666707999999,
+     611
+    ],
+    [
+     681.0653587999999,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     652.6666707999999,
+     606
+    ],
+    [
+     675.3856212,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     666.8660147999999,
+     606
+    ],
+    [
+     667.8660147999999,
+     554.347562405
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 8.887744,
+   "color": "#7a3524",
+   "points": [
+    [
+     652.8608549999999,
+     611
+    ],
+    [
+     667.5030469999999,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     652.8608549999999,
+     606
+    ],
+    [
+     664.5746085999999,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     660.1819509999999,
+     606
+    ],
+    [
+     661.1819509999999,
+     561.77855132
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 7.082616,
+   "color": "#7a3524",
+   "points": [
+    [
+     339.90629099999995,
+     611
+    ],
+    [
+     353.39215899999994,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     339.90629099999995,
+     606
+    ],
+    [
+     350.69498539999995,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 6.458428,
+   "color": "#7a3524",
+   "points": [
+    [
+     772.757758,
+     611
+    ],
+    [
+     796.8730499999999,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     772.757758,
+     606
+    ],
+    [
+     792.0499916,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 6.124336,
+   "color": "#7a3524",
+   "points": [
+    [
+     631.0418582,
+     611
+    ],
+    [
+     650.2853481999999,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     631.0418582,
+     606
+    ],
+    [
+     646.4366502,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     640.6636032,
+     606
+    ],
+    [
+     641.6636032,
+     600.540056585
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 7.4012720000000005,
+   "color": "#7a3524",
+   "points": [
+    [
+     430.0273811999999,
+     611
+    ],
+    [
+     450.7889591999999,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     430.0273811999999,
+     606
+    ],
+    [
+     446.6366435999999,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 7.835788,
+   "color": "#7a3524",
+   "points": [
+    [
+     490.03571179999994,
+     611
+    ],
+    [
+     521.2696218,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     490.03571179999994,
+     606
+    ],
+    [
+     515.0228397999999,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     505.65266679999996,
+     606
+    ],
+    [
+     506.65266679999996,
+     595.00724227
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 5.602072,
+   "color": "#7a3524",
+   "points": [
+    [
+     301.11140019999993,
+     611
+    ],
+    [
+     331.0276301999999,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     301.11140019999993,
+     606
+    ],
+    [
+     325.0443841999999,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     316.06951519999996,
+     606
+    ],
+    [
+     317.06951519999996,
+     575.83365301
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 8.494212000000001,
+   "color": "#7a3524",
+   "points": [
+    [
+     585.2915194,
+     611
+    ],
+    [
+     595.8844454,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     585.2915194,
+     606
+    ],
+    [
+     593.7658602,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     590.5879824,
+     606
+    ],
+    [
+     591.5879824,
+     601.049140125
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 7.989663999999999,
+   "color": "#7a3524",
+   "points": [
+    [
+     379.8635806,
+     611
+    ],
+    [
+     402.6604126,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     379.8635806,
+     606
+    ],
+    [
+     398.1010462,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     391.2619966,
+     606
+    ],
+    [
+     392.2619966,
+     598.272376065
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 6.358476,
+   "color": "#7a3524",
+   "points": [
+    [
+     201.135631,
+     611
+    ],
+    [
+     214.503381,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     201.135631,
+     606
+    ],
+    [
+     211.82983099999998,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     207.819506,
+     606
+    ],
+    [
+     208.819506,
+     598.923772055
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 6.733112,
+   "color": "#7a3524",
+   "points": [
+    [
+     225.6596746,
+     611
+    ],
+    [
+     253.8395206,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     225.6596746,
+     606
+    ],
+    [
+     248.20355139999998,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     239.7495976,
+     606
+    ],
+    [
+     240.7495976,
+     559.147290345
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 7.191196,
+   "color": "#7a3524",
+   "points": [
+    [
+     379.80201,
+     611
+    ],
+    [
+     395.688926,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     379.80201,
+     606
+    ],
+    [
+     392.5115428,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 8.995688,
+   "color": "#7a3524",
+   "points": [
+    [
+     242.9014724,
+     611
+    ],
+    [
+     266.6476424,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     242.9014724,
+     606
+    ],
+    [
+     261.8984084,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     254.7745574,
+     606
+    ],
+    [
+     255.7745574,
+     586.497920015
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 7.764092,
+   "color": "#7a3524",
+   "points": [
+    [
+     368.611046,
+     611
+    ],
+    [
+     390.023456,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     368.611046,
+     606
+    ],
+    [
+     385.740974,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     379.317251,
+     606
+    ],
+    [
+     380.317251,
+     556.377616585
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 7.638204,
+   "color": "#7a3524",
+   "points": [
+    [
+     335.7134008,
+     611
+    ],
+    [
+     351.9641608,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     335.7134008,
+     606
+    ],
+    [
+     348.7140088,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 8.331768,
+   "color": "#7a3524",
+   "points": [
+    [
+     663.1830645999999,
+     611
+    ],
+    [
+     669.3117385999999,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     663.1830645999999,
+     606
+    ],
+    [
+     668.0860037999998,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     666.2474015999999,
+     606
+    ],
+    [
+     667.2474015999999,
+     551.43106879
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 6.359,
+   "color": "#7a3524",
+   "points": [
+    [
+     377.47991879999995,
+     611
+    ],
+    [
+     408.9063328,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     377.47991879999995,
+     606
+    ],
+    [
+     402.62104999999997,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     393.19312579999996,
+     606
+    ],
+    [
+     394.19312579999996,
+     586.273461375
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 5.65882,
+   "color": "#7a3524",
+   "points": [
+    [
+     175.01751779999998,
+     611
+    ],
+    [
+     195.39291779999996,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     175.01751779999998,
+     606
+    ],
+    [
+     191.31783779999998,
+     606
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 7.31526,
+   "color": "#7a3524",
+   "points": [
+    [
+     785.7613333999998,
+     611
+    ],
+    [
+     816.7246093999997,
+     611
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     785.7613333999998,
+     606
+    ],
+    [
+     810.5319541999997,
+     606
+    ]
+   ],
+   "opacity": 0.8
   },
   {
    "tool": "add_layer",
@@ -23138,8 +27832,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.6,
-   "contrast": 2.2,
+   "threshold": 0.6699999999999999,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 57,
@@ -23194,6 +27888,1074 @@
    "y": 545.015,
    "width": 639.4000000000001,
    "height": 48.28499999999998
+  },
+  {
+   "tool": "add_layer",
+   "name": "trk-frame-wear",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 5.402748,
+   "color": "#7a3524",
+   "points": [
+    [
+     726.3744548,
+     592.3
+    ],
+    [
+     737.4905788,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     726.3744548,
+     587.3
+    ],
+    [
+     735.267354,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     731.9325167999999,
+     587.3
+    ],
+    [
+     732.9325167999999,
+     546.898051165
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 8.655796,
+   "color": "#7a3524",
+   "points": [
+    [
+     626.0251006000001,
+     592.3
+    ],
+    [
+     651.9385786000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     626.0251006000001,
+     587.3
+    ],
+    [
+     646.755883,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     638.9818396000001,
+     587.3
+    ],
+    [
+     639.9818396000001,
+     554.025539505
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 5.14322,
+   "color": "#7a3524",
+   "points": [
+    [
+     466.91041060000003,
+     592.3
+    ],
+    [
+     497.45550260000005,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     466.91041060000003,
+     587.3
+    ],
+    [
+     491.3464842,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 7.732368,
+   "color": "#7a3524",
+   "points": [
+    [
+     279.052133,
+     592.3
+    ],
+    [
+     309.185125,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     279.052133,
+     587.3
+    ],
+    [
+     303.1585266,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     294.11862900000006,
+     587.3
+    ],
+    [
+     295.11862900000006,
+     552.8917916099999
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 8.868928,
+   "color": "#7a3524",
+   "points": [
+    [
+     625.0078152000001,
+     592.3
+    ],
+    [
+     636.1522792000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     625.0078152000001,
+     587.3
+    ],
+    [
+     633.9233864000001,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 7.289784,
+   "color": "#7a3524",
+   "points": [
+    [
+     496.1917336,
+     592.3
+    ],
+    [
+     512.5197396,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     496.1917336,
+     587.3
+    ],
+    [
+     509.25413840000004,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     504.3557366,
+     587.3
+    ],
+    [
+     505.3557366,
+     550.45770184
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 8.032976,
+   "color": "#7a3524",
+   "points": [
+    [
+     797.0972100000001,
+     592.3
+    ],
+    [
+     809.5207700000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     797.0972100000001,
+     587.3
+    ],
+    [
+     807.0360580000001,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     803.3089900000001,
+     587.3
+    ],
+    [
+     804.3089900000001,
+     569.618751055
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 7.652048000000001,
+   "color": "#7a3524",
+   "points": [
+    [
+     464.85090320000006,
+     592.3
+    ],
+    [
+     480.05173120000006,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     464.85090320000006,
+     587.3
+    ],
+    [
+     477.01156560000004,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     472.45131720000006,
+     587.3
+    ],
+    [
+     473.45131720000006,
+     555.6324804
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 5.732788,
+   "color": "#7a3524",
+   "points": [
+    [
+     744.3825164000002,
+     592.3
+    ],
+    [
+     755.4472904000002,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     744.3825164000002,
+     587.3
+    ],
+    [
+     753.2343356000002,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 6.5117080000000005,
+   "color": "#7a3524",
+   "points": [
+    [
+     685.8435282,
+     592.3
+    ],
+    [
+     715.2626902000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     685.8435282,
+     587.3
+    ],
+    [
+     709.3788578,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     700.5531092,
+     587.3
+    ],
+    [
+     701.5531092,
+     581.1787433799999
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 5.42484,
+   "color": "#7a3524",
+   "points": [
+    [
+     318.25118940000004,
+     592.3
+    ],
+    [
+     345.32608740000006,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     318.25118940000004,
+     587.3
+    ],
+    [
+     339.9111078,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     331.7886384,
+     587.3
+    ],
+    [
+     332.7886384,
+     577.623749525
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 5.611388,
+   "color": "#7a3524",
+   "points": [
+    [
+     492.87196880000005,
+     592.3
+    ],
+    [
+     506.8166848000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     492.87196880000005,
+     587.3
+    ],
+    [
+     504.02774160000007,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 7.2016,
+   "color": "#7a3524",
+   "points": [
+    [
+     612.0356680000001,
+     592.3
+    ],
+    [
+     641.8675020000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     612.0356680000001,
+     587.3
+    ],
+    [
+     635.9011352000001,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     626.9515850000001,
+     587.3
+    ],
+    [
+     627.9515850000001,
+     555.21501902
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 5.702392,
+   "color": "#7a3524",
+   "points": [
+    [
+     804.2859842,
+     592.3
+    ],
+    [
+     833.2639002000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     804.2859842,
+     587.3
+    ],
+    [
+     827.4683170000001,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 8.125604,
+   "color": "#7a3524",
+   "points": [
+    [
+     515.7113368,
+     592.3
+    ],
+    [
+     539.9485688,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     515.7113368,
+     587.3
+    ],
+    [
+     535.1011224,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 8.826444,
+   "color": "#7a3524",
+   "points": [
+    [
+     784.9108854000001,
+     592.3
+    ],
+    [
+     801.5498254000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     784.9108854000001,
+     587.3
+    ],
+    [
+     798.2220374000001,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 8.042104,
+   "color": "#7a3524",
+   "points": [
+    [
+     666.5732910000002,
+     592.3
+    ],
+    [
+     674.8342510000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     666.5732910000002,
+     587.3
+    ],
+    [
+     673.1820590000002,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 5.463704,
+   "color": "#7a3524",
+   "points": [
+    [
+     520.4448150000001,
+     592.3
+    ],
+    [
+     526.4876630000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     520.4448150000001,
+     587.3
+    ],
+    [
+     525.2790934000001,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     523.4662390000001,
+     587.3
+    ],
+    [
+     524.4662390000001,
+     556.69220739
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 6.813136,
+   "color": "#7a3524",
+   "points": [
+    [
+     424.92229140000006,
+     592.3
+    ],
+    [
+     437.1261254000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     424.92229140000006,
+     587.3
+    ],
+    [
+     434.6853586000001,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 6.715004,
+   "color": "#7a3524",
+   "points": [
+    [
+     237.86901840000002,
+     592.3
+    ],
+    [
+     255.0800364,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     237.86901840000002,
+     587.3
+    ],
+    [
+     251.6378328,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     246.47452740000003,
+     587.3
+    ],
+    [
+     247.47452740000003,
+     556.603915585
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 5.549264,
+   "color": "#7a3524",
+   "points": [
+    [
+     769.69892,
+     592.3
+    ],
+    [
+     793.9632180000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     769.69892,
+     587.3
+    ],
+    [
+     789.1103584,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     781.8310690000001,
+     587.3
+    ],
+    [
+     782.8310690000001,
+     560.587900205
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 6.316768,
+   "color": "#7a3524",
+   "points": [
+    [
+     713.9553886000001,
+     592.3
+    ],
+    [
+     730.1630406000002,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     713.9553886000001,
+     587.3
+    ],
+    [
+     726.9215102000001,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 6.26996,
+   "color": "#7a3524",
+   "points": [
+    [
+     542.139657,
+     592.3
+    ],
+    [
+     563.1427490000001,
+     592.3
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     542.139657,
+     587.3
+    ],
+    [
+     558.9421306,
+     587.3
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "trk-frame-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     552.641203,
+     587.3
+    ],
+    [
+     553.641203,
+     556.843216045
+    ]
+   ],
+   "opacity": 0.6
   },
   {
    "tool": "merge_layers",
@@ -23719,8 +29481,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.55,
-   "contrast": 2.2,
+   "threshold": 0.6200000000000001,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 63,
@@ -23775,6 +29537,228 @@
    "y": 542.1500000000001,
    "width": 49,
    "height": 22.05
+  },
+  {
+   "tool": "add_layer",
+   "name": "wheel1-wear",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 8.833852,
+   "color": "#7a3524",
+   "points": [
+    [
+     314.786185,
+     563.2
+    ],
+    [
+     328.517623,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     314.786185,
+     558.2
+    ],
+    [
+     325.7713354,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 5.018416,
+   "color": "#7a3524",
+   "points": [
+    [
+     279.118007,
+     563.2
+    ],
+    [
+     298.45325099999997,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     279.118007,
+     558.2
+    ],
+    [
+     294.5862022,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     288.785629,
+     558.2
+    ],
+    [
+     289.785629,
+     542.30608055
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 5.824736,
+   "color": "#7a3524",
+   "points": [
+    [
+     293.56551,
+     563.2
+    ],
+    [
+     322.27859,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     293.56551,
+     558.2
+    ],
+    [
+     316.535974,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     307.92205,
+     558.2
+    ],
+    [
+     308.92205,
+     545.2314075
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 8.163716,
+   "color": "#7a3524",
+   "points": [
+    [
+     321.08636,
+     563.2
+    ],
+    [
+     342.12034,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     321.08636,
+     558.2
+    ],
+    [
+     337.913544,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 5.630312,
+   "color": "#7a3524",
+   "points": [
+    [
+     296.04432199999997,
+     563.2
+    ],
+    [
+     318.63661199999996,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel1-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     296.04432199999997,
+     558.2
+    ],
+    [
+     314.11815399999995,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
   },
   {
    "tool": "add_layer",
@@ -24394,8 +30378,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.55,
-   "contrast": 2.2,
+   "threshold": 0.6200000000000001,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 69,
@@ -24450,6 +30434,246 @@
    "y": 542.1500000000001,
    "width": 48.99999999999994,
    "height": 22.05
+  },
+  {
+   "tool": "add_layer",
+   "name": "wheel3-wear",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 5.388784,
+   "color": "#7a3524",
+   "points": [
+    [
+     474.264587,
+     563.2
+    ],
+    [
+     499.719347,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     474.264587,
+     558.2
+    ],
+    [
+     494.628395,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     486.991967,
+     558.2
+    ],
+    [
+     487.991967,
+     542.3405349000001
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 6.299392,
+   "color": "#7a3524",
+   "points": [
+    [
+     493.323284,
+     563.2
+    ],
+    [
+     515.30291,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     493.323284,
+     558.2
+    ],
+    [
+     510.9069848,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 8.376312,
+   "color": "#7a3524",
+   "points": [
+    [
+     509.34500999999995,
+     563.2
+    ],
+    [
+     525.0191679999999,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     509.34500999999995,
+     558.2
+    ],
+    [
+     521.8843363999999,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     517.1820889999999,
+     558.2
+    ],
+    [
+     518.1820889999999,
+     543.83616925
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 6.286192,
+   "color": "#7a3524",
+   "points": [
+    [
+     509.444578,
+     563.2
+    ],
+    [
+     537.743478,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     509.444578,
+     558.2
+    ],
+    [
+     532.083698,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     523.594028,
+     558.2
+    ],
+    [
+     524.594028,
+     545.41760505
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 5.311552,
+   "color": "#7a3524",
+   "points": [
+    [
+     477.818067,
+     563.2
+    ],
+    [
+     493.898709,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel3-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     477.818067,
+     558.2
+    ],
+    [
+     490.6825806,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
   },
   {
    "tool": "add_layer",
@@ -25069,8 +31293,8 @@
    "kind": "clouds",
    "scale": 34,
    "octaves": 4,
-   "threshold": 0.55,
-   "contrast": 2.2,
+   "threshold": 0.6200000000000001,
+   "contrast": 2.6,
    "color": "#b3562f",
    "opacity": 1,
    "seed": 75,
@@ -25125,6 +31349,246 @@
    "y": 542.1500000000001,
    "width": 49,
    "height": 22.05
+  },
+  {
+   "tool": "add_layer",
+   "name": "wheel5-wear",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 8.806852,
+   "color": "#7a3524",
+   "points": [
+    [
+     669.541204,
+     563.2
+    ],
+    [
+     684.119826,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     669.541204,
+     558.2
+    ],
+    [
+     681.2041016,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 5.864248,
+   "color": "#7a3524",
+   "points": [
+    [
+     670.847936,
+     563.2
+    ],
+    [
+     702.046096,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     670.847936,
+     558.2
+    ],
+    [
+     695.806464,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     686.447016,
+     558.2
+    ],
+    [
+     687.447016,
+     539.4934977
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 5.193424,
+   "color": "#7a3524",
+   "points": [
+    [
+     668.013433,
+     563.2
+    ],
+    [
+     694.700125,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     668.013433,
+     558.2
+    ],
+    [
+     689.3627865999999,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 5.697828,
+   "color": "#7a3524",
+   "points": [
+    [
+     696.057064,
+     563.2
+    ],
+    [
+     702.651762,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     696.057064,
+     558.2
+    ],
+    [
+     701.3328223999999,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     699.354413,
+     558.2
+    ],
+    [
+     700.354413,
+     542.6316390000001
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 6.069892,
+   "color": "#7a3524",
+   "points": [
+    [
+     666.659269,
+     563.2
+    ],
+    [
+     675.029377,
+     563.2
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 3,
+   "color": "#b3562f",
+   "points": [
+    [
+     666.659269,
+     558.2
+    ],
+    [
+     673.3553554,
+     558.2
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "stroke",
+   "layer": "wheel5-wear",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#b3562f",
+   "points": [
+    [
+     670.844323,
+     558.2
+    ],
+    [
+     671.844323,
+     547.7779424
+    ]
+   ],
+   "opacity": 0.6
   },
   {
    "tool": "add_layer",
@@ -25690,6 +32154,10 @@
    "all": true
   },
   {
+   "tool": "adjust_layer",
+   "blur": 0.9
+  },
+  {
    "tool": "add_layer",
    "name": "body-cast",
    "blendMode": "multiply",
@@ -25801,6 +32269,32 @@
    "opacity": 0.85
   },
   {
+   "tool": "draw_gradient",
+   "layer": "body-cast",
+   "color": "#2a3350",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     696,
+     238.7
+    ],
+    [
+     780,
+     238.7
+    ],
+    [
+     769.5,
+     250.3
+    ],
+    [
+     685.5,
+     250.3
+    ]
+   ],
+   "opacity": 0.85
+  },
+  {
    "tool": "adjust_layer",
    "layer": "body-cast",
    "blur": 3
@@ -25827,7 +32321,7 @@
       190,
       182,
       176,
-      235
+      120
      ]
     },
     {
@@ -25836,7 +32330,7 @@
       190,
       182,
       176,
-      110
+      50
      ]
     },
     {
@@ -25854,29 +32348,37 @@
    "tool": "add_layer",
    "name": "core-shadow",
    "blendMode": "multiply",
-   "opacity": 0.85,
+   "opacity": 0.9,
    "clipToBelow": true
   },
   {
    "tool": "draw_gradient",
    "layer": "core-shadow",
    "type": "linear",
-   "x0": 1655.0000000000002,
-   "y0": 75.33333333333337,
-   "x1": 126.66666666666663,
-   "y1": 588.6666666666666,
+   "x0": 803.3333333333334,
+   "y0": 145.33333333333331,
+   "x1": 196.66666666666663,
+   "y1": 553.6666666666666,
    "stops": [
     {
      "offset": 0,
      "color": "#ffffff"
     },
     {
-     "offset": 0.5,
-     "color": "#e4e6ee"
+     "offset": 0.4,
+     "color": "#ffffff"
+    },
+    {
+     "offset": 0.52,
+     "color": "#a4b0cc"
+    },
+    {
+     "offset": 0.8,
+     "color": "#6c7ca4"
     },
     {
      "offset": 1,
-     "color": "#8d9ab8"
+     "color": "#46567e"
     }
    ]
   },
@@ -25884,34 +32386,34 @@
    "tool": "add_layer",
    "name": "key-wash",
    "blendMode": "screen",
-   "opacity": 0.8,
+   "opacity": 0.85,
    "clipToBelow": true
   },
   {
    "tool": "draw_gradient",
    "layer": "key-wash",
-   "type": "radial",
-   "cx": 906,
-   "cy": 168.66666666666669,
-   "r": 250,
-   "r0": 0,
+   "type": "linear",
+   "x0": 803.3333333333334,
+   "y0": 168.66666666666669,
+   "x1": 439.3333333333333,
+   "y1": 402,
    "stops": [
     {
      "offset": 0,
      "color": [
       255,
-      196,
-      138,
-      255
+      200,
+      140,
+      235
      ]
     },
     {
-     "offset": 0.5,
+     "offset": 0.45,
      "color": [
-      201,
-      101,
-      74,
-      120
+      240,
+      150,
+      100,
+      100
      ]
     },
     {
@@ -25927,9 +32429,63 @@
   },
   {
    "tool": "add_layer",
+   "name": "lamp-spill",
+   "blendMode": "screen",
+   "opacity": 0.9,
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lamp-spill",
+   "type": "radial",
+   "cx": 789.3333333333334,
+   "cy": 216.66666666666663,
+   "r": 221.66666666666666,
+   "r0": 0,
+   "stops": [
+    {
+     "offset": 0,
+     "color": [
+      255,
+      224,
+      170,
+      255
+     ]
+    },
+    {
+     "offset": 0.22,
+     "color": [
+      255,
+      190,
+      110,
+      190
+     ]
+    },
+    {
+     "offset": 0.55,
+     "color": [
+      255,
+      150,
+      80,
+      60
+     ]
+    },
+    {
+     "offset": 1,
+     "color": [
+      255,
+      140,
+      80,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
    "name": "falloff",
    "blendMode": "multiply",
-   "opacity": 0.9,
+   "opacity": 0.8,
    "clipToBelow": true
   },
   {
@@ -25938,21 +32494,53 @@
    "type": "radial",
    "cx": 789.3333333333334,
    "cy": 210.66666666666663,
-   "r": 620,
-   "r0": 70,
+   "r": 700,
+   "r0": 90,
    "stops": [
     {
      "offset": 0,
      "color": "#ffffff"
     },
     {
-     "offset": 0.45,
-     "color": "#cdd1de"
+     "offset": 0.5,
+     "color": "#e6e9f0"
     },
     {
      "offset": 1,
-     "color": "#7683a2"
+     "color": "#aab4cf"
     }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "rubber-down",
+   "blendMode": "multiply",
+   "opacity": 0.75,
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "rubber-down",
+   "color": "#6a6f80",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     0,
+     467.3333333333333
+    ],
+    [
+     1000,
+     467.3333333333333
+    ],
+    [
+     1000,
+     616
+    ],
+    [
+     0,
+     616
+    ]
    ]
   },
   {
@@ -26196,7 +32784,7 @@
    "type": "radial",
    "cx": 789.3333333333334,
    "cy": 210.66666666666663,
-   "r": 130,
+   "r": 70,
    "r0": 0,
    "stops": [
     {
@@ -26209,21 +32797,21 @@
      ]
     },
     {
-     "offset": 0.12,
+     "offset": 0.15,
      "color": [
       255,
       200,
       120,
-      200
+      190
      ]
     },
     {
-     "offset": 0.4,
+     "offset": 0.5,
      "color": [
       255,
       177,
       74,
-      70
+      45
      ]
     },
     {
@@ -26450,6 +33038,188 @@
    "cy": 210.66666666666663,
    "rx": 4,
    "ry": 11.666666666666668
+  },
+  {
+   "tool": "add_layer",
+   "name": "lamp-crisp"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lamp-crisp",
+   "color": "#2a2d33",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     768.3,
+     192
+    ],
+    [
+     771.4,
+     192.4
+    ],
+    [
+     774.2,
+     193.6
+    ],
+    [
+     776.6,
+     195.4
+    ],
+    [
+     778.4,
+     197.8
+    ],
+    [
+     779.6,
+     200.6
+    ],
+    [
+     780,
+     203.7
+    ],
+    [
+     780,
+     217.7
+    ],
+    [
+     779.6,
+     220.7
+    ],
+    [
+     778.4,
+     223.5
+    ],
+    [
+     776.6,
+     225.9
+    ],
+    [
+     774.2,
+     227.8
+    ],
+    [
+     771.4,
+     228.9
+    ],
+    [
+     768.3,
+     229.3
+    ],
+    [
+     707.7,
+     229.3
+    ],
+    [
+     704.6,
+     228.9
+    ],
+    [
+     701.8,
+     227.8
+    ],
+    [
+     699.4,
+     225.9
+    ],
+    [
+     697.6,
+     223.5
+    ],
+    [
+     696.4,
+     220.7
+    ],
+    [
+     696,
+     217.7
+    ],
+    [
+     696,
+     203.7
+    ],
+    [
+     696.4,
+     200.6
+    ],
+    [
+     697.6,
+     197.8
+    ],
+    [
+     699.4,
+     195.4
+    ],
+    [
+     701.8,
+     193.6
+    ],
+    [
+     704.6,
+     192.4
+    ],
+    [
+     707.7,
+     192
+    ]
+   ],
+   "opacity": 0
+  },
+  {
+   "tool": "stroke",
+   "layer": "lamp-crisp",
+   "brush": "pen",
+   "size": 2.2,
+   "color": "#f4f6f4",
+   "points": [
+    [
+     700.6666666666667,
+     192
+    ],
+    [
+     773,
+     192
+    ]
+   ],
+   "opacity": 0.95
+  },
+  {
+   "tool": "stroke",
+   "layer": "lamp-crisp",
+   "brush": "pen",
+   "size": 2,
+   "color": "#14161a",
+   "points": [
+    [
+     700.6666666666667,
+     225.83333333333331
+    ],
+    [
+     773,
+     225.83333333333331
+    ]
+   ],
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lamp-crisp",
+   "color": "#14161a",
+   "shape": "ellipse",
+   "cx": 780,
+   "cy": 210.66666666666663,
+   "rx": 7,
+   "ry": 19.133333333333336
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lamp-crisp",
+   "color": "#fffbe8",
+   "shape": "ellipse",
+   "cx": 780.5,
+   "cy": 210.66666666666663,
+   "rx": 5,
+   "ry": 15.400000000000002
   }
  ],
  "save": {

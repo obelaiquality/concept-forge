@@ -4,7 +4,7 @@ import { solve, corners, CELL } from '../lib/level.mjs';
 import { stepColors } from './board.mjs';
 import * as K from '../lib/kit-real.mjs';
 
-const W = 1920, H = 1080;
+const W = 1920;
 const FONT = 'round';
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -87,11 +87,12 @@ function sheet(concept, level) {
   // ---- layout ----
   // realism: a label lane above the map frame (zone pills no longer sit on the map), a taller beat strip
   const R = concept.style === 'realism';
+  const H = R ? 1200 : 1080; // realism: a taller page, so the map, the beat strip and the notes each get room
   const KEY = pal.dusk_horizon || '#f0a35e', FILLC = pal.dusk_sky || '#4d6a8f', FILLS = pal.dusk_sky_shade || '#2f405f', HAZE = pal.haze || '#c7b8a8';
   const LIGHT = [W, 0];
   const LV = [-0.8, 0.6]; // key vector: shadows run down-left
   const rgba = (col, a) => [...hex(col), a];
-  const mapX = 40, mapTop = R ? 172 : 140, stripH = R ? 178 : 150;
+  const mapX = 40, mapTop = R ? 192 : 140, stripH = R ? 216 : 150;
   const PAD = R ? 16 : 0; // realism: a ring of sea around the grid, so the beacon never sits on the frame edge
   const availW = 1260, availH = R ? H - 24 - (stripH + 8) - (PAD + 10) - mapTop : H - 40 - stripH - 16 - mapTop;
   const c = Math.floor(Math.min(availW / g.w, availH / g.h));
@@ -151,9 +152,9 @@ function sheet(concept, level) {
     L('sh-far', { blendMode: 'multiply' }); L('sh-near', { blendMode: 'multiply' });
     for (const n of ['grid', 'floor']) L(n);
     L('tex-floor', { blendMode: 'soft_light', clipToBelow: true, opacity: 0.85 });
-    for (const n of ['kfloor', 'pits', 'zones', 'water', 'haze']) L(n);
+    for (const n of ['kfloor', 'pool', 'pits', 'zones', 'water', 'haze']) L(n);
     L('wallsh', { blendMode: 'multiply' });
-    for (const n of ['walls', 'hazards', 'paths', 'objects', 'objtext', 'sights', 'beats', 'beattext', 'zonelbl', 'ui', 'uitext']) L(n);
+    for (const n of ['walls', 'hazards', 'cover', 'paths', 'objects', 'objtext', 'sights', 'beats', 'beattext', 'zonelbl', 'ui', 'uitext']) L(n);
     L('glow', { blendMode: 'screen' }); L('cool', { blendMode: 'multiply' }); L('grain', { blendMode: 'overlay', opacity: 0.08 });
   } else for (const n of ['grid', 'floor', 'kfloor', 'pits', 'zones', 'walls', 'water', 'hazards', 'paths', 'objects', 'objtext', 'sights', 'beats', 'beattext', 'zonelbl', 'ui', 'uitext']) L(n);
   steps.find((s) => s.name === 'zones').opacity = R ? 0.18 : 0.3;
@@ -184,7 +185,7 @@ function sheet(concept, level) {
   };
   const floorRuns = runs((ch) => !['#', '~', ' ', '_'].includes(ch));
   // realism: three clear value groups, act by act, light to dark toward the beacon (the beacon is the only bright thing in the last act)
-  const ZF = [mix(PAPER, KEY, 0.14), mix(mix(pal.sand || '#6f7d84', PAPER, 0.42), FILLC, 0.08), mix(pal.sand_shade || '#3f4d5a', pal.sand || '#6f7d84', 0.12)];
+  const ZF = [mix(PAPER, KEY, 0.14), mix(mix(pal.sand || '#6f7d84', PAPER, 0.6), KEY, 0.05), mix(mix(pal.sand_shade || '#3f4d5a', pal.sand || '#6f7d84', 0.45), PAPER, 0.12)];
   const zoneIdx = (cellX) => Math.max(0, zones.findIndex((z) => cellX >= z.x && cellX < z.x + z.w));
   const floorOf = (cellX) => ZF[Math.min(zoneIdx(cellX), ZF.length - 1)];
   for (const r of floorRuns) {
@@ -231,12 +232,12 @@ function sheet(concept, level) {
         if (!clear) continue;
         const px0 = ox + pcx * c, py0 = oy + pcy * c, rx = prx * c, ry = pry * c;
         const blob = []; for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, w = 1 + 0.16 * Math.sin(a * 3 + pcx) + 0.08 * Math.sin(a * 5 + pcy); blob.push([px0 + Math.cos(a) * rx * w, py0 + Math.sin(a) * ry * w]); }
-        lin('kfloor', px0 + rx, py0 - ry, px0 - rx, py0 + ry, blob, [{ offset: 0, color: mix('#fff1d4', FILLC, 0.45) }, { offset: 0.5, color: mix(FILLC, FILLS, 0.4) }, { offset: 1, color: mix(FILLS, INK, 0.45) }], { opacity: 0.8 });
-        steps.push({ tool: 'stroke', layer: 'kfloor', brush: 'pen', size: 1.8, color: '#fffaf0', opacity: 0.7, points: [[px0 + rx * 0.2, py0 - ry * 0.55], [px0 + rx * 0.75, py0 - ry * 0.3]] });
-        steps.push({ tool: 'stroke', layer: 'kfloor', brush: 'pen', size: 1.2, color: mix(INK, FILLS, 0.4), opacity: 0.5, points: blob.slice(7, 14) });
+        lin('pool', px0 + rx, py0 - ry, px0 - rx, py0 + ry, blob, [{ offset: 0, color: mix('#fff1d4', FILLC, 0.5) }, { offset: 0.4, color: mix(FILLC, FILLS, 0.55) }, { offset: 1, color: mix(INK, '#000000', 0.25) }], { opacity: 0.94 });
+        steps.push({ tool: 'stroke', layer: 'pool', brush: 'pen', size: 2.2, color: '#fffaf0', opacity: 0.8, points: [[px0 + rx * 0.2, py0 - ry * 0.55], [px0 + rx * 0.75, py0 - ry * 0.3]] });
+        steps.push({ tool: 'stroke', layer: 'pool', brush: 'pen', size: 1.2, color: mix(INK, FILLS, 0.4), opacity: 0.5, points: blob.slice(7, 14) });
       }
       // value falloff across the arena: cooler and darker at the far (left) end, lifting toward the beacon
-      lin('haze', ax0, ay0, ax1 - 8 * c, ay0, [[ax0, ay0], [ax1, ay0], [ax1, ay1], [ax0, ay1]], [{ offset: 0, color: rgba(mix(FILLS, INK, 0.35), 190) }, { offset: 0.6, color: rgba(mix(FILLS, INK, 0.35), 70) }, { offset: 1, color: rgba(mix(FILLS, INK, 0.35), 0) }]);
+      lin('haze', ax0, ay0, ax1 - 8 * c, ay0, [[ax0, ay0], [ax1, ay0], [ax1, ay1], [ax0, ay1]], [{ offset: 0, color: rgba(mix(FILLS, INK, 0.35), 95) }, { offset: 0.6, color: rgba(mix(FILLS, INK, 0.35), 30) }, { offset: 1, color: rgba(mix(FILLS, INK, 0.35), 0) }]);
       // the north wall shades the floor below it: dark at the foot, gone in about three cells
       lin('wallsh', ax0, ay0, ax0, ay0 + 4 * c, [[ax0 + c, ay0], [ax1 - 4 * c, ay0], [ax1 - 4 * c, ay0 + 4 * c], [ax0 + c, ay0 + 4 * c]], [{ offset: 0, color: rgba('#3c3a4e', 215) }, { offset: 1, color: rgba('#3c3a4e', 0) }]);
     }
@@ -245,7 +246,7 @@ function sheet(concept, level) {
   for (const z of zones) {
     const col = stepColor(pal, z.step);
     rect('zones', ox + z.x * c, oy + z.y * c, z.w * c, z.h * c, col);
-    outline('zonelbl', 'rectangle', { x: ox + z.x * c, y: oy + z.y * c, width: z.w * c, height: z.h * c }, mix(col, INK, 0.45), 3, { brush: 'dashed' });
+    outline('zonelbl', 'rectangle', { x: ox + z.x * c, y: oy + z.y * c, width: z.w * c, height: z.h * c }, mix(col, INK, 0.45), 3, { brush: 'dashed', ...(R ? { opacity: 0.3 } : {}) });
   }
   const HZ = mix(HAZE, '#fff1d4', 0.6);
   if (false) { // (replaced by the per-act floor value ramp above)
@@ -298,18 +299,19 @@ function sheet(concept, level) {
       const hatch = [];
       for (let t = s / 3; t < 2 * s; t += s / 3) { const a0 = Math.max(0, t - s), a1 = Math.min(t, s); hatch.push([[x0 + a0, y0 + t - a0], [x0 + a1, y0 + t - a1]]); }
       steps.push({ tool: 'stroke', layer, brush: 'pen', size: 1.5, color: '#ffffff', opacity: 0.55, strokes: hatch });
-    } else if (ch === 'c' && R) { // low cover: a small crate that sits quietly on its act's floor (the high cover and the goal carry the weight)
-      const b = s * 0.56, sh = layer === 'ui' ? 0 : 1;
-      const cc = layer === 'ui' ? C.crate : mix(mix(C.crate, pal.rust || '#b3562f', 0.4), floorOf(Math.floor((x - ox) / c)), 0.1);
-      if (sh) polyFill('wallsh', rpts(x - b / 2 - 3, y - b / 2 + 4, b, b, 2), '#4c4a60', { opacity: 0.6 });
-      lin(layer, x + b / 2, y - b / 2, x - b / 2, y + b / 2, rpts(x - b / 2, y - b / 2, b, b, 2), [{ offset: 0, color: mix(cc, '#fff1d4', 0.4) }, { offset: 1, color: mix(cc, FILLS, 0.3) }]);
-      steps.push({ tool: 'stroke', layer, brush: 'pen', size: 1, color: mix(cc, INK, 0.5), opacity: 0.4, points: [[x - b / 2, y - b / 2], [x + b / 2, y + b / 2]] });
-      steps.push({ tool: 'stroke', layer, brush: 'pen', size: 1, color: mix(cc, INK, 0.5), opacity: 0.4, points: [[x + b / 2, y - b / 2], [x - b / 2, y + b / 2]] });
-    } else if (ch === 'H' && R) { // high cover: a taller dark slab, long hard shadow, lit top edge
-      const b = s * 0.94, sh = layer === 'ui' ? 0 : 1;
-      if (sh) polyFill('wallsh', K.shadowHull([[x - b / 2, y - b / 2], [x + b / 2, y - b / 2], [x + b / 2, y + b / 2], [x - b / 2, y + b / 2]], [-b * 0.7, b * 0.8]), '#3c3a4e', { opacity: 0.9 });
-      lin(layer, x + b / 2, y - b / 2, x - b / 2, y + b / 2, rpts(x - b / 2, y - b / 2, b, b, 2), [{ offset: 0, color: mix(C.tall, '#fff1d4', 0.3) }, { offset: 0.6, color: C.tall }, { offset: 1, color: mix(C.tall, INK, 0.55) }]);
-      bevelRect(layer, x - b / 2, y - b / 2, b, b, { r: 2, size: 1.5, hl: 0.85, dk: 0.7 });
+    } else if (ch === 'c' && R) { // low cover: a light rusted crate, knee high, short soft shadow: the lightest thing on the floor besides the road
+      const b = s * 0.8, sh = layer === 'ui' ? 0 : 1, ly2 = layer === 'objects' && sh ? 'cover' : layer;
+      const cc = layer === 'ui' ? C.crate : mix(mix(C.crate, pal.rust || '#b3562f', 0.3), '#fff1d4', 0.18);
+      if (sh) polyFill('wallsh', rpts(x - b / 2 - 3, y - b / 2 + 4, b, b, 2), '#4c4a60', { opacity: 0.5 });
+      lin(ly2, x + b / 2, y - b / 2, x - b / 2, y + b / 2, rpts(x - b / 2, y - b / 2, b, b, 2), [{ offset: 0, color: mix(cc, '#fff1d4', 0.45) }, { offset: 1, color: mix(cc, FILLS, 0.22) }]);
+      steps.push({ tool: 'stroke', layer: ly2, brush: 'pen', size: 1, color: mix(cc, INK, 0.5), opacity: 0.4, points: [[x - b / 2, y - b / 2], [x + b / 2, y + b / 2]] });
+      steps.push({ tool: 'stroke', layer: ly2, brush: 'pen', size: 1, color: mix(cc, INK, 0.5), opacity: 0.4, points: [[x + b / 2, y - b / 2], [x - b / 2, y + b / 2]] });
+    } else if (ch === 'H' && R) { // high cover: a full-cell dark slab, head high, long shadow, lit top face: the darkest thing on the floor
+      const b = s * 1.0, sh = layer === 'ui' ? 0 : 1, ly2 = layer === 'objects' && sh ? 'cover' : layer, hc = mix(C.tall, INK, 0.45);
+      if (sh) polyFill('wallsh', K.shadowHull([[x - b / 2, y - b / 2], [x + b / 2, y - b / 2], [x + b / 2, y + b / 2], [x - b / 2, y + b / 2]], [-b * 0.8, b * 0.95]), '#3c3a4e', { opacity: 0.9 });
+      lin(ly2, x + b / 2, y - b / 2, x - b / 2, y + b / 2, rpts(x - b / 2, y - b / 2, b, b, 2), [{ offset: 0, color: mix(hc, '#fff1d4', 0.2) }, { offset: 0.5, color: hc }, { offset: 1, color: mix(hc, '#000000', 0.4) }]);
+      polyFill(ly2, [[x - b / 2 + 2, y - b / 2 + 2], [x + b / 2 - 2, y - b / 2 + 2], [x + b / 2 - 2, y - b / 2 + b * 0.3], [x - b / 2 + 2, y - b / 2 + b * 0.3]], mix(hc, '#fff1d4', 0.34));
+      bevelRect(ly2, x - b / 2, y - b / 2, b, b, { r: 2, size: 1.5, hl: 0.85, dk: 0.7 });
     } else if (ch === 'c') {
       const b = s * 0.62;
       rrect(layer, x - b / 2, y - b / 2, b, b, 3, C.crate);
@@ -385,7 +387,7 @@ function sheet(concept, level) {
       bevelRect('objects', bx, by, bw, bh, { r: 3, size: 2, hl: 0.9, dk: 0.6 });
       const mx = bx + bw / 2, my = by + bh / 2, tr = Math.min(bw, bh) * 0.36;
       if (R) { // the beacon seen from above: a lit round tower on the plinth, its long shadow raking the arena floor (down-left, the key vector), the landmark triangle below it
-        const ty = by + bh * 0.3, trad = bw * 0.5, tl = c * 9, sv = [LV[0] * tl, LV[1] * tl];
+        const ty = by + bh * 0.3, trad = bw > c * 4 ? bw * 0.32 : bw * 0.5, tl = c * 9, sv = [LV[0] * tl, LV[1] * tl];
         const hull = K.shadowHull(K.circlePts(mx, ty, trad, 28), sv), dl = Math.hypot(sv[0], sv[1]);
         lin('wallsh', mx, ty, mx + sv[0], ty + sv[1], hull, [{ offset: 0, color: rgba('#2a2840', 255) }, { offset: 0.6, color: rgba('#3c3a4e', 200) }, { offset: 1, color: rgba('#4c4a60', 0) }]);
         lin('haze', mx, ty, mx + sv[0], ty + sv[1], hull, [{ offset: 0, color: rgba('#2a2840', 170) }, { offset: 0.7, color: rgba('#3c3a4e', 90) }, { offset: 1, color: rgba('#4c4a60', 0) }]);
@@ -403,9 +405,9 @@ function sheet(concept, level) {
       steps.push({ tool: 'stroke', layer: 'objects', brush: 'pen', size: 2, color: INK, closed: true, points: tri });
       glyph('objtext', 'L', mx, my + tr * 0.35, Math.round(tr * 0.9), C.land);
       }
-      steps.push({ tool: 'draw_gradient', layer: 'glow', type: 'radial', cx: mx, cy: by + 4, r: c * 6, r0: 0, stops: [{ offset: 0, color: rgba(KEY, 255) }, { offset: 0.35, color: rgba(KEY, 90) }, { offset: 1, color: rgba(KEY, 0) }], opacity: 0.45 });
+      steps.push({ tool: 'draw_gradient', layer: 'glow', type: 'radial', cx: mx, cy: by + 4, r: c * 6, r0: 0, stops: [{ offset: 0, color: rgba(KEY, 255) }, { offset: 0.35, color: rgba(KEY, 90) }, { offset: 1, color: rgba(KEY, 0) }], opacity: 0.3 });
       // the beam the beacon throws back down the road: a warm cone that leads the eye from the road to the goal
-      lin('glow', bx, my, bx - c * 12, my, [[bx, my - c * 0.8], [bx - c * 12, my - c * 3.4], [bx - c * 12, my + c * 3.4], [bx, my + c * 0.8]], [{ offset: 0, color: rgba(KEY, 190) }, { offset: 1, color: rgba(KEY, 0) }], { opacity: 0.5 });
+      lin('glow', bx, my, bx - c * 12, my, [[bx, my - c * 0.8], [bx - c * 12, my - c * 3.4], [bx - c * 12, my + c * 3.4], [bx, my + c * 0.8]], [{ offset: 0, color: rgba(KEY, 190) }, { offset: 1, color: rgba(KEY, 0) }], { opacity: 0.34 });
     }
   }
 
@@ -500,7 +502,7 @@ function sheet(concept, level) {
       steps.push({ tool: 'stroke', layer: 'beats', brush: 'pen', size: 5, color: '#ffffff', points: [[sx, sy], [ex, ey]] });
       steps.push({ tool: 'stroke', layer: 'beats', brush: 'pen', size: 2.5, color: '#000000', points: [[sx, sy], [ex, ey]] });
     }
-    ell('beats', bx, by, br + 2, '#ffffff'); ell('beats', bx, by, br, '#000000');
+    ell('beats', bx, by, R ? br + 1.2 : br + 2, '#ffffff'); ell('beats', bx, by, br, R ? mix(INK, '#000000', 0.5) : '#000000');
     glyph('beattext', String(b.n), bx, by, Math.round(br * 1.25), '#ffffff');
   }
 
@@ -508,13 +510,13 @@ function sheet(concept, level) {
   const pillH = 24;
   if (R) { // realism: a label lane above the map frame, one pill per act, sized to the act's width
     zones.forEach((z) => {
-      const col = stepColor(pal, z.step), zx = ox + z.x * c + 3, zw = z.w * c - 6, ly = 113, lh = 38;
+      const col = stepColor(pal, z.step), zx = ox + z.x * c + 3, zw = z.w * c - 6, ly = 126, lh = 38;
       lin('zonelbl', zx + zw, ly, zx, ly + lh, rpts(zx, ly, zw, lh, 10), [{ offset: 0, color: mix(PAPER, '#ffffff', 0.5) }, { offset: 1, color: mix(PAPER, FILLC, 0.2) }]);
       rrect('zonelbl', zx + 4, ly + 4, 8, lh - 8, 4, col);
       outline('zonelbl', 'rounded_rectangle', { x: zx, y: ly, width: zw, height: lh, radius: 10 }, INK, 2);
       steps.push({ tool: 'stroke', layer: 'zonelbl', brush: 'pen', size: 3, color: mix(col, INK, 0.3), opacity: 0.8, points: [[zx + 10, ly + lh + 2], [zx + zw - 10, ly + lh + 2]] });
-      text('uitext', stepTag(z.step), zx + 20, ly + 5, 14, INK, { font: 'bold' });
-      text('uitext', wrapText(z.label, 12, zw - 30, 1)[0] || '', zx + 20, ly + 21, 12, mix(INK, PAPER, 0.15));
+      text('uitext', stepTag(z.step), zx + 20, ly + 4, 14, INK, { font: 'bold' });
+      text('uitext', wrapText(z.label, 13, zw - 30, 1)[0] || '', zx + 20, ly + 21, 13, mix(INK, PAPER, 0.15));
     });
   } else for (const z of zones) {
     const col = stepColor(pal, z.step);
@@ -529,13 +531,13 @@ function sheet(concept, level) {
   }
 
   // ---- title band ----
-  if (R) slab(40, 20, W - 80, 88, 22, mix(INK, FILLC, 0.3), INK, 0.5);
+  if (R) slab(40, 20, W - 80, 100, 22, mix(INK, FILLC, 0.3), INK, 0.5);
   else { rrect('ui', 45, 26, W - 80, 96, 22, INK, { opacity: 0.25 });
   rrect('ui', 40, 20, W - 80, 96, 22, INK); }
-  if (R) text('uitext', level.name, 74, 27, 46, mix(INK, '#000000', 0.5), { font: 'bold', prose: true });
-  text('uitext', level.name, 72, R ? 24 : 28, 46, PAPER, { font: 'bold', prose: true });
+  if (R) text('uitext', level.name, 74, 36, 42, mix(INK, '#000000', 0.5), { font: 'bold', prose: true });
+  text('uitext', level.name, 72, R ? 34 : 28, R ? 42 : 46, PAPER, { font: 'bold', prose: true });
   const stepNames = zones.map((z) => `${stepTag(z.step)} ${z.label}`).join('   >   ');
-  text('uitext', `Verb: ${level.verb}    |    ${level.view}    |    1 cell = ${level.cell_m} m    |    ${g.w * level.cell_m} x ${g.h * level.cell_m} m`, 74, R ? 80 : 86, 17, mix(PAPER, INK, 0.1));
+  text('uitext', `Verb: ${level.verb}    |    ${level.view}    |    1 cell = ${level.cell_m} m    |    ${g.w * level.cell_m} x ${g.h * level.cell_m} m`, 74, R ? 90 : 86, 17, mix(PAPER, INK, 0.1));
   // zone chips on the right of the band
   let chipX = W - 80;
   for (const z of [...zones].reverse()) {
@@ -543,30 +545,30 @@ function sheet(concept, level) {
     const lab = stepTag(z.step);
     const w = Math.round(lab.length * 13 + 30);
     chipX -= w + 10;
-    rrect('ui', chipX, R ? 34 : 40, w, 38, 19, col);
-    text('uitext', lab, chipX + w / 2, R ? 41 : 47, 22, INK, { align: 'center', font: 'bold' });
+    rrect('ui', chipX, R ? 40 : 40, w, 38, 19, col);
+    text('uitext', lab, chipX + w / 2, R ? 47 : 47, 22, INK, { align: 'center', font: 'bold' });
   }
-  text('uitext', `${level.id}  ·  ${concept.title}`, W - 80, R ? 80 : 86, 18, mix(PAPER, INK, 0.1), { align: 'right' });
+  text('uitext', `${level.id}  ·  ${concept.title}`, W - 80, R ? 90 : 86, 18, mix(PAPER, INK, 0.1), { align: 'right' });
 
   // ---- bottom strip: beat key ----
   panel(fx, stripY, fw, stripBottom - stripY, 16);
-  text('uitext', 'BEATS IN THIS LEVEL', fx + 18, stripY + (R ? 8 : 10), 16, INK, { font: 'bold' });
+  text('uitext', 'BEATS IN THIS LEVEL', fx + 18, stripY + (R ? 10 : 10), R ? 17 : 16, INK, { font: 'bold' });
   const beatInfo = (level.beats || []).map((b) => {
     const cb = (concept.beats || []).find((q) => q.n === b.n);
     return { n: b.n, title: cb?.title || `Beat ${b.n}`, step: cb?.step, doing: cb?.player_does || '' };
   });
   const cols = Math.min(4, Math.max(1, beatInfo.length));
   const colW = (fw - (R ? 30 : 30)) / cols, nRows = Math.max(1, Math.ceil(beatInfo.length / cols));
-  const rowsTop = stripY + (R ? 30 : 34), rowH = Math.min(78, Math.floor((stripBottom - (R ? 12 : 8) - rowsTop) / nRows));
-  const dSize = 12, dLh = R ? 15 : 16, dOff = R ? 21 : 22;
+  const rowsTop = stripY + (R ? 34 : 34), rowH = Math.min(R ? 96 : 78, Math.floor((stripBottom - (R ? 12 : 8) - rowsTop) / nRows));
+  const dSize = R ? 14 : 12, dLh = R ? 18 : 16, dOff = R ? 25 : 22;
   const maxDesc = Math.max(1, Math.min(3, Math.floor((rowH - dOff - 2) / dLh)));
   beatInfo.forEach((b, i) => {
     const col = i % cols, row = Math.floor(i / cols);
     const bx = fx + 18 + col * colW, by = rowsTop + row * rowH;
     ell('ui', bx + 13, by + 13, 13, '#000000');
     glyph('uitext', String(b.n), bx + 13, by + 13, 16, '#ffffff');
-    const [tl] = wrapText(b.title, 17, colW - 46, 1);
-    text('uitext', tl || '', bx + 34, by + 1, 17, INK, { font: 'bold', prose: true });
+    const [tl] = wrapText(b.title, R ? 18 : 17, colW - 46, 1);
+    text('uitext', tl || '', bx + 34, by + 1, R ? 18 : 17, INK, { font: 'bold', prose: true });
     wrapText(b.doing, dSize, colW - 46, maxDesc).forEach((ln, k) => text('uitext', ln, bx + 34, by + dOff + k * dLh, dSize, mix(INK, PAPER, 0.25), { prose: true }));
   });
 
@@ -623,7 +625,7 @@ function sheet(concept, level) {
       outline('ui', 'rounded_rectangle', { x: sx - 13, y: sy - 13, width: 26, height: 26, radius: 4 }, INK, 2);
     }
     else sym(k, sx, sy, s * 1.2, 'ui', 'uitext', 14);
-    text('uitext', lab, sx + (R ? 26 : 30), sy - (R ? 8 : 10), R ? 14 : 18, INK);
+    text('uitext', lab, sx + (R ? 24 : 30), sy - (R ? 8 : 10), R ? 13 : 18, INK);
   });
   py += legH + 22;
 
@@ -685,13 +687,14 @@ function sheet(concept, level) {
   const nH = stripBottom - py;
   panel(px, py, pw, nH);
   text('uitext', 'DESIGN NOTES', px + 20, py + 12, 20, INK, { font: 'bold' });
-  const nW = pw - 44, nTop = py + 48, nBottom = py + nH - 12 - (R ? 74 : 0), nAvail = nBottom - nTop;
-  const fSize = 12, fLh = 17, gap = 8;
-  const findings = res.warnings.map((w) => wrapText(w, fSize, nW - 14));
+  const SK = 128; // realism: height of the surfaces key at the foot of the notes panel
+  const nW = pw - 44, nTop = py + 48, nBottom = py + nH - 12 - (R ? SK : 0), nAvail = nBottom - nTop;
+  const fSize = R ? 14 : 12, fLh = R ? 20 : 17, gap = R ? 14 : 8;
+  const findings = res.warnings.map((w) => wrapText(w, fSize, nW - (R ? 40 : 14)));
   const total = findings.length;
   let plan = null;
-  for (const size of R ? [20, 19, 18, 17, 16, 15, 14, 13] : [18, 17, 16, 15, 14, 13]) {
-    const lines = wrapText(level.notes || '', size, R ? nW * 0.92 : nW), lh = Math.round(size * 1.4);
+  for (const size of R ? [16, 15, 14, 13] : [18, 17, 16, 15, 14, 13]) {
+    const lines = wrapText(level.notes || '', size, R ? nW * 0.95 : nW), lh = Math.round(size * (R ? 1.5 : 1.4));
     const used = lines.length * lh;
     const room = Math.floor((nAvail - (total && used ? used + gap : used)) / fLh);
     let k = 0;
@@ -708,26 +711,40 @@ function sheet(concept, level) {
   if (total) {
     if (plan.lines.length) ty += gap;
     const col = mix(INK, PAPER, 0.2);
+    if (R) { // the validator findings sit in a tinted callout right under the notes, at a readable size
+      const nl = findings.slice(0, plan.k).reduce((a, f) => a + f.length, 0) + (plan.k < total ? 1 : 0);
+      const bh = 34 + nl * fLh;
+      rrect('ui', px + 20, ty - 4, pw - 40, bh, 10, mix(KEY, '#ffffff', 0.78));
+      rrect('ui', px + 20, ty - 4, 6, bh, 3, mix(pal.rust || KEY, KEY, 0.3));
+      text('uitext', 'VALIDATOR', px + 38, ty + 2, 13, mix(INK, PAPER, 0.1), { font: 'bold' });
+      ty += 24;
+      for (let i = 0; i < plan.k; i++) findings[i].forEach((ln) => { text('uitext', ln, px + 38, ty, fSize, INK); ty += fLh; });
+      if (plan.k < total) text('uitext', `+${total - plan.k} more`, px + 38, ty, fSize, INK, { font: 'bold' });
+    } else {
     for (let i = 0; i < plan.k; i++) {
       findings[i].forEach((ln, j) => { text('uitext', (j ? '  ' : '- ') + ln, px + 22, ty, fSize, col); ty += fLh; });
     }
     if (plan.k < total) text('uitext', `+${total - plan.k} more`, px + 22, ty, fSize, col, { font: 'bold' });
+    }
   }
 
-  if (R) { // surface and light key: what each floor material is, and which way the shadows run
-    const ky = py + nH - 70, kx = px + 22, kw = Math.floor((pw - 44) / 4);
-    steps.push({ tool: 'stroke', layer: 'ui', brush: 'pen', size: 1.5, color: INK, opacity: 0.3, points: [[px + 20, ky - 8], [px + pw - 20, ky - 8]] });
-    text('uitext', 'SURFACES AND LIGHT', kx, ky, 14, INK, { font: 'bold' });
-    const sy = ky + 38, sw = 30;
-    const sw1 = (i, draw, lab) => { const sx = kx + i * kw; draw(sx, sy); text('uitext', lab, sx + sw / 2 + 10, sy - 8, 13, INK); };
-    sw1(0, (sx, yy) => { lin('ui', sx + 15, yy - 15, sx - 15, yy + 15, rpts(sx - 15, yy - 15, 30, 30, 4), [{ offset: 0, color: mix(ZF[1], '#fff1d4', 0.2) }, { offset: 1, color: mix(ZF[1], FILLS, 0.3) }]); steps.push({ tool: 'stroke', layer: 'ui', brush: 'pen', size: 1.5, color: mix(INK, FILLS, 0.4), opacity: 0.6, points: [[sx - 15, yy + 3], [sx + 15, yy + 3]] }); }, 'Slab pad, joints');
-    sw1(1, (sx, yy) => { lin('ui', sx + 15, yy - 15, sx - 15, yy + 15, rpts(sx - 15, yy - 15, 30, 30, 4), [{ offset: 0, color: mix('#fff1d4', FILLC, 0.45) }, { offset: 0.5, color: mix(FILLC, FILLS, 0.4) }, { offset: 1, color: mix(FILLS, INK, 0.45) }]); steps.push({ tool: 'stroke', layer: 'ui', brush: 'pen', size: 1.8, color: '#fffaf0', opacity: 0.8, points: [[sx - 3, yy - 8], [sx + 9, yy - 4]] }); }, 'Wet tide pool');
-    sw1(2, (sx, yy) => { const cc2 = mix(C.crate, pal.rust || '#b3562f', 0.4); lin('ui', sx + 15, yy - 15, sx - 15, yy + 15, rpts(sx - 15, yy - 15, 30, 30, 4), [{ offset: 0, color: mix(cc2, '#fff1d4', 0.4) }, { offset: 1, color: mix(cc2, FILLS, 0.3) }]); }, 'Rusted cover');
-    sw1(3, (sx, yy) => { steps.push({ tool: 'stroke', layer: 'ui', brush: 'pen', size: 5, color: mix(INK, FILLS, 0.35), points: [[sx + 14, yy - 12], [sx - 8, yy + 8]] }); arrow('ui', sx + 4, yy - 4, sx - 15, yy + 13, 11, mix(INK, FILLS, 0.35)); }, 'Shadows run down-left');
+  if (R) { // surface and light key: what each material is, six clearly different swatches, and which way the shadows run
+    const ky = py + nH - SK + 4, kx = px + 22, kw = Math.floor((pw - 44) / 3);
+    steps.push({ tool: 'stroke', layer: 'ui', brush: 'pen', size: 1.5, color: INK, opacity: 0.3, points: [[px + 20, ky - 6], [px + pw - 20, ky - 6]] });
+    text('uitext', 'SURFACES AND LIGHT', kx, ky + 2, 14, INK, { font: 'bold' });
+    const sw = 38, half = sw / 2;
+    const sw1 = (i, draw, lab) => { const col = i % 3, row = Math.floor(i / 3); const sx = kx + col * kw + half, sy = ky + 44 + row * 46; draw(sx, sy); text('uitext', lab, sx + half + 10, sy - 8, 14, INK); };
+    const box = (sx, yy, stops) => lin('ui', sx + half, yy - half, sx - half, yy + half, rpts(sx - half, yy - half, sw, sw, 4), stops);
+    sw1(0, (sx, yy) => { box(sx, yy, [{ offset: 0, color: mix(ZF[1], '#fff1d4', 0.2) }, { offset: 1, color: mix(ZF[1], FILLS, 0.3) }]); steps.push({ tool: 'stroke', layer: 'ui', brush: 'pen', size: 1.5, color: mix(INK, FILLS, 0.4), opacity: 0.6, points: [[sx - half, yy + 4], [sx + half, yy + 4]] }, { tool: 'stroke', layer: 'ui', brush: 'pen', size: 1.5, color: mix(INK, FILLS, 0.4), opacity: 0.6, points: [[sx + 5, yy - half], [sx + 5, yy + half]] }); }, 'Slab pad, joints');
+    sw1(1, (sx, yy) => { box(sx, yy, [{ offset: 0, color: mix('#fff1d4', FILLC, 0.5) }, { offset: 0.4, color: mix(FILLC, FILLS, 0.55) }, { offset: 1, color: mix(INK, '#000000', 0.25) }]); steps.push({ tool: 'stroke', layer: 'ui', brush: 'pen', size: 2.2, color: '#fffaf0', opacity: 0.85, points: [[sx - 4, yy - 10], [sx + 10, yy - 5]] }); }, 'Wet tide pool');
+    sw1(2, (sx, yy) => { const cc2 = mix(mix(C.crate, pal.rust || '#b3562f', 0.3), '#fff1d4', 0.18); box(sx, yy, [{ offset: 0, color: mix(cc2, '#fff1d4', 0.45) }, { offset: 1, color: mix(cc2, FILLS, 0.22) }]); steps.push({ tool: 'stroke', layer: 'ui', brush: 'pen', size: 1.2, color: mix(cc2, INK, 0.5), opacity: 0.5, points: [[sx - half, yy - half], [sx + half, yy + half]] }, { tool: 'stroke', layer: 'ui', brush: 'pen', size: 1.2, color: mix(cc2, INK, 0.5), opacity: 0.5, points: [[sx + half, yy - half], [sx - half, yy + half]] }); }, 'Low cover');
+    sw1(3, (sx, yy) => { const hc = mix(C.tall, INK, 0.45); box(sx, yy, [{ offset: 0, color: mix(hc, '#fff1d4', 0.2) }, { offset: 0.5, color: hc }, { offset: 1, color: mix(hc, '#000000', 0.4) }]); polyFill('ui', [[sx - half + 2, yy - half + 2], [sx + half - 2, yy - half + 2], [sx + half - 2, yy - half + 12], [sx - half + 2, yy - half + 12]], mix(hc, '#fff1d4', 0.34)); }, 'High cover');
+    sw1(4, (sx, yy) => { box(sx, yy, [{ offset: 0, color: mix(mix(INK, FILLS, 0.2), '#ffffff', 0.14) }, { offset: 1, color: mix(INK, FILLS, 0.3) }]); }, 'Wall');
+    sw1(5, (sx, yy) => { steps.push({ tool: 'stroke', layer: 'ui', brush: 'pen', size: 5, color: mix(INK, FILLS, 0.35), points: [[sx + 14, yy - 12], [sx - 8, yy + 8]] }); arrow('ui', sx + 4, yy - 4, sx - 15, yy + 13, 11, mix(INK, FILLS, 0.35)); }, 'Shadows down-left');
   }
 
   if (R) {
-    steps.push({ tool: 'adjust_layer', layer: 'sh-far', blur: 20 }, { tool: 'adjust_layer', layer: 'sh-near', blur: 6 }, { tool: 'adjust_layer', layer: 'wallsh', blur: 2.5 });
+    steps.push({ tool: 'adjust_layer', layer: 'sh-far', blur: 20 }, { tool: 'adjust_layer', layer: 'sh-near', blur: 6 }, { tool: 'adjust_layer', layer: 'wallsh', blur: 2.5 }, { tool: 'adjust_layer', layer: 'pool', blur: 1.3 }, { tool: 'adjust_layer', layer: 'kfloor', blur: 1 }, { tool: 'adjust_layer', layer: 'cover', blur: 0.7 });
     texLayers.forEach(([lyr, reg], k) => steps.push(...K.paintTexture({ layer: lyr, region: reg, strokes: 90, seed: 21 + k, sizes: [6, 12], angle: -0.2, wobble: 0.3, len: [40, 120], strokeOpacity: 0.3 }).slice(1)));
     steps.push({ tool: 'draw_gradient', layer: 'glow', type: 'radial', cx: W, cy: 0, r: 1300, r0: 0, stops: [{ offset: 0, color: rgba(KEY, 255) }, { offset: 0.5, color: rgba(KEY, 70) }, { offset: 1, color: rgba(KEY, 0) }], opacity: 0.2 });
     steps.push({ tool: 'draw_gradient', layer: 'cool', type: 'radial', cx: 0, cy: H, r: 1500, r0: 200, stops: [{ offset: 0, color: mix('#ffffff', FILLC, 0.5) }, { offset: 1, color: '#ffffff' }], opacity: 0.42 });

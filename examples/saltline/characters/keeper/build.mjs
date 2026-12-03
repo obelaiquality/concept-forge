@@ -32,13 +32,7 @@ function build(view) {
   const mid = (a, c, t) => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t];
 
   // ---------- 1. boots and trousers (one layer: lower) ----------
-  // contact shadows on the ground: hard and dark under each boot, wide and soft toward the shadow side (key is upper right, so the cast falls left)
-  add(b.layer('ground'));
-  { const feet = side ? [[-0.15, 0.62], [0.1, 0.62]] : [[-0.33, 0.5], [0.33, 0.5]];
-    add(fill('ground', poly(ell(side ? -0.65 : -0.55, 0.0, side ? 1.9 : 1.55, 0.14, 40)), '#0a0c10', { opacity: 0.38 }));
-    add({ tool: 'adjust_layer', layer: 'ground', blur: 18 });
-    for (const [c, rx] of feet) add(fill('ground', poly(ell(c - 0.12, 0.0, rx * (side ? 0.9 : 0.8), 0.045, 28)), '#07090c', { opacity: 0.8 }));
-    add({ tool: 'adjust_layer', layer: 'ground', blur: 4 }); }
+  // contact shadows come last (see the floor block): one hard cast shadow, no oval blobs
   add(b.layer('lower'));
   if (side) { // facing left; far leg a little behind
     const boot = (o, base) => P([[-0.2 + o, 2.05], [0.2 + o, 2.05], [0.22 + o, 0.9], [0.27 + o, 0.3], [0.3 + o, 0.05], [-0.55 + o, 0.05], [-0.62 + o, 0.2], [-0.4 + o, 0.5], [-0.24 + o, 0.9]]);
@@ -52,14 +46,18 @@ function build(view) {
     add(sline('lower', [[-0.22, 2.0], [0.22, 2.0]], K.lighten(PAL.rubber, 0.3), 2.5, { opacity: 0.6 })); // top edge
   } else {
     for (const s of [-1, 1]) {
-      add(K.litForm({ layer: 'lower', points: cap([0.3 * s, 3.9], [0.3 * s, 1.6], 0.3, 0.2), base: TROUS, create: false, ...lf }));
-      const c = 0.33 * s;
-      const boot = P([[c - 0.27, 2.05], [c + 0.27, 2.05], [c + 0.25, 1.1], [c + 0.3, 0.5], [c + 0.36, 0.2], [c + 0.36, 0.05], [c - 0.36, 0.05], [c - 0.36, 0.2], [c - 0.3, 0.5], [c - 0.25, 1.1]]);
+      add(K.litForm({ layer: 'lower', points: cap([0.33 * s, 3.9], [0.34 * s, 1.6], 0.27, 0.2), base: TROUS, create: false, ...lf }));
+      const c = 0.35 * s;
+      const boot = P([[c - 0.25, 2.05], [c + 0.25, 2.05], [c + 0.27, 1.96], [c + 0.23, 1.9], [c + 0.21, 1.3], [c + 0.19, 0.8], [c + 0.25, 0.5], [c + 0.31, 0.3], [c + 0.31, 0.1], [c + 0.27, 0.04], [c - 0.27, 0.04], [c - 0.31, 0.1], [c - 0.31, 0.3], [c - 0.25, 0.5], [c - 0.19, 0.8], [c - 0.21, 1.3], [c - 0.23, 1.9], [c - 0.27, 1.96]]);
       add(K.litForm({ layer: 'lower', points: boot, base: PAL.rubber, create: false, smooth: true, mode: 'linear', ...lf }));
-      add(sline('lower', [[c - 0.36, 0.14], [c + 0.36, 0.14]], '#0e0f11', 4, { opacity: 0.8 }));
+      add(sline('lower', [[c - 0.3, 0.13], [c + 0.3, 0.13]], '#0e0f11', 4.5, { opacity: 0.85 })); // welt
+      add(sline('lower', [[c - 0.27, 0.02], [c + 0.27, 0.02]], K.lighten(PAL.rubber, 0.25), 1.5, { opacity: 0.6 })); // sole edge
+      add(sline('lower', [[c - 0.22, 1.9], [c + 0.22, 1.9]], '#0e0f11', 2.5, { opacity: 0.7 })); // cuff fold
+      add(sline('lower', [[c - 0.2, 0.85], [c + 0.2, 0.85]], '#0e0f11', 2, { opacity: 0.35 })); // ankle crease
       if (front) add(K.litForm({ layer: 'lower', points: ell(c, 0.26, 0.3, 0.19, 24), base: K.lighten(PAL.rubber, 0.08), create: false, mode: 'radial', ...lf })); // toe cap
       add(sline('lower', [[c - 0.26, 1.95], [c + 0.26, 1.95]], K.lighten(PAL.rubber, 0.3), 2.5, { opacity: 0.6 }));
-      add(sline('lower', [[c + 0.18, 1.9], [c + 0.22, 0.6]], K.lighten(PAL.rubber, 0.4), 2, { opacity: 0.45 })); // wet sheen on lit edge
+      add(sline('lower', [[c + 0.15, 1.85], [c + 0.17, 0.9]], K.lighten(PAL.rubber, 0.55), 3.5, { opacity: 0.55 })); // wet sheen on lit edge
+      add(sline('lower', [[c + 0.16, 1.82], [c + 0.18, 0.95]], '#ffffff', 1.2, { opacity: 0.6 }));
     }
   }
   add(K.bounce({ layer: 'lower-bounce', points: P([[-1, 2.1], [1, 2.1], [1, 0], [-1, 0]]), at: [CX, FLOOR], r: 130, color: K.mix(PAL.sand, PAL.haze, 0.35), opacity: 0.55, budget: b }));
@@ -71,16 +69,16 @@ function build(view) {
   if (side) {
     coat = P([[-0.05, 6.14], [-0.4, 6.05], [-0.58, 5.8], [-0.66, 5.2], [-0.7, 4.3], [-0.74, 3.5], [-0.84, 2.8], [-0.95, 2.4], [0.1, 2.34], [1.02, 2.4], [0.95, 3.0], [0.86, 3.9], [0.78, 4.7], [0.8, 5.4], [0.7, 5.9], [0.4, 6.1]]);
   } else {
-    const half = [[0, 6.12], [0.4, 6.08], [0.85, 5.95], [1.02, 5.7], [0.98, 5.0], [0.9, 4.4], [0.92, 3.8], [1.0, 3.1], [1.14, 2.45], [0.55, 2.37], [0, 2.42]];
+    const half = [[0, 6.12], [0.4, 6.08], [0.85, 5.95], [1.02, 5.7], [0.98, 5.0], [0.93, 4.4], [0.95, 3.8], [1.0, 3.1], [1.05, 2.45], [0.55, 2.37], [0, 2.42]];
     coat = P(mirror(half));
   }
   add(K.litForm({ layer: 'coat', points: coat, base: PAL.oilskin, create: false, smooth: true, mode: 'linear', ...lf }));
   // sleeves
   const sleeve = (s, o = {}) => {
     if (side) {
-      return [cap([0.0, 5.8], [-0.12, 4.5], 0.3, 0.24), cap([-0.12, 4.5], [-0.24, 3.4], 0.24, 0.19)];
+      return [cap([0.0, 5.8], [-0.12, 4.5], 0.25, 0.2), cap([-0.12, 4.5], [-0.24, 3.4], 0.2, 0.155)];
     }
-    return [cap([1.0 * s, 5.78], [1.3 * s, 4.5], 0.3, 0.24), cap([1.3 * s, 4.5], [1.57 * s, 3.3], 0.24, 0.19)];
+    return [cap([1.0 * s, 5.78], [1.2 * s, 4.5], 0.25, 0.2), cap([1.2 * s, 4.5], [1.36 * s, 3.35], 0.2, 0.155)];
   };
   const hands = [];
   if (side) {
@@ -90,8 +88,8 @@ function build(view) {
   }
   // paint texture, folds, sheen, rim, bounce (clipped to the coat layer)
   add(K.paintTexture({ layer: 'coat-paint', region: coat, strokes: 110, seed: 11, sizes: [6, 13], angle: Math.PI / 2 + 0.1, wobble: 0.3, len: [30, 80], opacity: 0.45, strokeOpacity: 0.3, budget: b }));
-  add(K.bounce({ layer: 'coat-sheen', points: coat, at: [side ? X(0.7) : X(0.85), Y(5.7)], r: 150, color: K.mix(KEY, PAL.oilskin, 0.3), opacity: 0.28, budget: b }));
-  add(K.bounce({ layer: 'coat-ground', points: coat, at: [CX, FLOOR - 120], r: 190, color: K.mix(PAL.sand, PAL.haze, 0.3), opacity: 0.4, budget: b }));
+  add(K.bounce({ layer: 'coat-sheen', points: coat, at: [side ? X(0.7) : X(0.85), Y(5.7)], r: 150, color: K.mix(KEY, PAL.oilskin, 0.3), opacity: 0.12, budget: b }));
+  add(K.bounce({ layer: 'coat-ground', points: coat, at: [CX, FLOOR - 120], r: 190, color: K.mix(PAL.sand, PAL.haze, 0.3), opacity: 0.22, budget: b }));
   add(K.rimLight({ layer: 'coat-rim', points: coat, side: [1, -0.25], color: K.mix(KEY, '#ffffff', 0.1), width: 3, opacity: 0.55, budget: b }));
   // cast shadows on the coat (clipped to the coat layer): hood on shoulders, arm on torso, satchel and belt on coat. Key is upper right, so shadows fall down-left.
   add(b.layer('cast', { blendMode: 'multiply', clipToBelow: true }));
@@ -128,14 +126,17 @@ function build(view) {
   }
   // cuffs and gloves
   add(b.layer('hands'));
-  const cuff = (s) => {
-    const a = side ? [-0.24, 3.4] : [1.57 * s, 3.3];
-    add(K.litForm({ layer: 'hands', points: ell(a[0], a[1] - 0.04, 0.2, 0.12, 20, 0), base: K.darken(PAL.oilskin_shade, 0.1), create: false, ...lf }));
-    const gl = side ? [-0.26, 3.0] : [1.62 * s, 3.0];
-    add(K.litForm({ layer: 'hands', points: ell(gl[0], gl[1], 0.15, 0.27, 20, 0), base: LEATHER, create: false, mode: 'radial', ...lf }));
+  const glove = (layer, wx, wy, dir) => { // wrist at (wx, wy), mitt hanging down with a thumb toward the body
+    add(K.litForm({ layer, points: ell(wx, wy - 0.02, 0.19, 0.11, 20, 0), base: K.darken(PAL.oilskin_shade, 0.1), create: false, ...lf }));
+    add(K.litForm({ layer, points: P([[wx - 0.14, wy - 0.05], [wx + 0.14, wy - 0.05], [wx + 0.16, wy - 0.4], [wx + 0.11, wy - 0.62], [wx - 0.1, wy - 0.62], [wx - 0.15, wy - 0.4]]), base: LEATHER, create: false, smooth: true, mode: 'radial', ...lf }));
+    add(K.litForm({ layer, points: cap([wx - 0.12 * dir, wy - 0.15], [wx - 0.2 * dir, wy - 0.4], 0.06, 0.05, 6), base: K.lighten(LEATHER, 0.05), create: false, ...lf }));
+    add(sline(layer, [[wx - 0.1, wy - 0.58], [wx + 0.1, wy - 0.58]], '#1a0f0a', 1.6, { opacity: 0.5 }));
+    add(sline(layer, [[wx - 0.06, wy - 0.5], [wx - 0.06, wy - 0.6]], '#1a0f0a', 1.3, { opacity: 0.5 }));
+    add(sline(layer, [[wx + 0.05, wy - 0.5], [wx + 0.05, wy - 0.6]], '#1a0f0a', 1.3, { opacity: 0.5 }));
   };
+  const cuff = (s) => { glove('hands', 1.36 * s, 3.33, s); };
   if (!side) { cuff(-1); cuff(1); }
-  if (!side) for (const s of [-1, 1]) add(sline('folds', [[1.22 * s, 4.62], [1.38 * s, 4.5]], K.darken(PAL.oilskin_shade, 0.6), 4, { opacity: 0.4 }));
+  if (!side) for (const s of [-1, 1]) add(sline('folds', [[1.08 * s, 4.62], [1.22 * s, 4.5]], K.darken(PAL.oilskin_shade, 0.6), 4, { opacity: 0.4 }));
 
   // ---------- 3. belt, strap, satchel, hooks ----------
   add(b.layer('belt'));
@@ -188,21 +189,22 @@ function build(view) {
     add(fill('arm-shadow', poly(sleeve(1)[0].map(([x, y]) => [x - 8, y + 2])), '#1a2018', { opacity: 0.5 }), fill('arm-shadow', poly(sleeve(1)[1].map(([x, y]) => [x - 8, y + 2])), '#1a2018', { opacity: 0.5 }), { tool: 'adjust_layer', layer: 'arm-shadow', blur: 5 });
     add(b.layer('arm'));
     sleeve(1).forEach((p) => add(K.litForm({ layer: 'arm', points: p, base: K.lighten(PAL.oilskin, 0.1), create: false, ...lf })));
-    add(K.litForm({ layer: 'arm', points: ell(-0.24, 3.36, 0.2, 0.12, 20, 0), base: K.darken(PAL.oilskin_shade, 0.1), create: false, ...lf }));
-    add(K.litForm({ layer: 'arm', points: ell(-0.26, 3.0, 0.15, 0.27, 20, 0), base: LEATHER, create: false, mode: 'radial', ...lf }));
+    glove('arm', -0.24, 3.36, -1);
     add(K.rimLight({ layer: 'arm-rim', points: sleeve(1)[0], side: [1, -0.3], color: KEY, width: 3, opacity: 0.6, budget: b }));
   }
   // belt hooks (forged steel S-hooks)
   add(b.layer('hooks'));
   const hookAt = (d, y0, len = 0.62, curl = 1) => {
-    // ring on the belt, shank, and an open J-curl at the bottom (curl: which way it opens)
-    add(K.litForm({ layer: 'hooks', points: ell(d, y0 - 0.03, 0.07, 0.07, 14), base: STEEL, create: false, mode: 'radial', ...lf }));
-    add(K.metal({ layer: 'hooks', points: cap([d, y0 - 0.08], [d, y0 - len], 0.034, 0.03, 5), axis: 'h', base: STEEL, streaks: 0, spec: false, create: false }));
-    const cx = d + 0.1 * curl, cy = y0 - len;
-    add(K.metal({ layer: 'hooks', points: cap([d, cy], [cx, cy - 0.06], 0.032, 0.03, 4), axis: 'h', base: STEEL, streaks: 0, spec: false, create: false }));
-    add(stroke('hooks', P([[d, cy], [d + 0.07 * curl, cy - 0.13], [d + 0.16 * curl, cy - 0.1], [d + 0.2 * curl, cy + 0.02], [d + 0.15 * curl, cy + 0.11]]), K.darken(STEEL, 0.25), 5.5, { smooth: true }));
-    add(stroke('hooks', P([[d, cy], [d + 0.07 * curl, cy - 0.13], [d + 0.16 * curl, cy - 0.1], [d + 0.2 * curl, cy + 0.02], [d + 0.15 * curl, cy + 0.11]]), K.lighten(STEEL, 0.55), 1.6, { smooth: true, opacity: 0.85 }));
-    add(stroke('hooks', P([[d + 0.03, y0 - 0.1], [d + 0.03, y0 - len + 0.04]]), K.lighten(STEEL, 0.75), 1.3, { opacity: 0.8 }));
+    const J = (x, y) => [d + x * curl, y];
+    const jpts = [J(0, y0 - len), J(0.07, y0 - len - 0.13), J(0.17, y0 - len - 0.12), J(0.22, y0 - len + 0.0), J(0.16, y0 - len + 0.11)];
+    add(K.litForm({ layer: 'hooks', points: ell(d, y0 - 0.05, 0.09, 0.09, 16), base: STEEL, create: false, mode: 'radial', ...lf }));
+    add(stroke('hooks', P([[d, y0 - 0.1], [d, y0 - len]]), '#0e0f11', 8, { smooth: false, opacity: 0.9 })); // dark edge under the shank
+    add(stroke('hooks', P([[d, y0 - 0.1], [d, y0 - len]]), K.mix(STEEL, PAL.sand_shade, 0.3), 5, { smooth: false }));
+    add(stroke('hooks', P(jpts), '#0e0f11', 8, { smooth: true, opacity: 0.9 }));
+    add(stroke('hooks', P(jpts), K.mix(STEEL, PAL.sand_shade, 0.3), 5, { smooth: true }));
+    add(stroke('hooks', P([[d + 0.025, y0 - 0.12], [d + 0.025, y0 - len + 0.02]]), K.lighten(STEEL, 0.8), 2, { opacity: 0.95 }));
+    add(stroke('hooks', P(jpts.slice(1, 4).map(([x, y]) => [x, y + 0.025])), K.lighten(STEEL, 0.8), 1.8, { smooth: true, opacity: 0.95 }));
+    add(stroke('hooks', P([[d - 0.05, y0 - 0.03], [d - 0.02, y0 - 0.07]]), '#ffffff', 2, { opacity: 0.9 }));
   };
   if (front) { hookAt(-0.52, 3.98, 0.62, 1); hookAt(-0.3, 3.98, 0.5, -1); hookAt(0.52, 3.98, 0.7, 1); AT.hooks = [Math.round(X(-0.52)), Math.round(Y(3.55))]; }
   if (side) { hookAt(-0.35, 3.98, 0.62, -1); hookAt(-0.1, 3.98, 0.5, 1); }
@@ -214,23 +216,47 @@ function build(view) {
   if (side) {
     hood = P([[0.0, 7.64], [0.4, 7.58], [0.62, 7.28], [0.72, 6.85], [0.7, 6.4], [0.86, 6.1], [0.84, 5.8], [0.35, 5.72], [-0.2, 5.8], [-0.46, 6.1], [-0.56, 6.45], [-0.66, 6.8], [-0.6, 7.25], [-0.34, 7.56]]);
   } else {
-    hood = P(mirror([[0, 7.64], [0.34, 7.58], [0.56, 7.3], [0.65, 6.9], [0.66, 6.5], [0.86, 6.2], [1.06, 5.9], [0.92, 5.6], [0.4, 5.66], [0, 5.74]]));
+    hood = P(mirror([[0, 7.68], [0.3, 7.62], [0.52, 7.36], [0.62, 6.95], [0.62, 6.5], [0.66, 6.2], [0.74, 5.96], [0.62, 5.76], [0.3, 5.72], [0, 5.78]]));
   }
   add(K.litForm({ layer: 'hood', points: hood, base: K.mix(PAL.oilskin, PAL.oilskin_shade, 0.15), create: false, smooth: true, mode: 'radial', ...lf }));
   add(K.paintTexture({ layer: 'hood-paint', region: hood, strokes: 30, seed: 5, sizes: [5, 10], angle: Math.PI / 2, wobble: 0.6, len: [20, 50], opacity: 0.4, budget: b }));
   add(K.rimLight({ layer: 'hood-rim', points: hood, side: [1, -0.35], color: KEY, width: 3, opacity: 0.6, budget: b }));
   add(b.layer('hood-detail'));
   if (front) {
-    // face opening: deep shadow, hint of chin and the cool-warm reflected light
-    const open = ell(0, 6.86, 0.3, 0.42, 36);
+    // face opening: a dim lit face (brow in brim shadow, cheeks and nose warmed by the head lamp), a rust gaiter over the jaw
+    const open = ell(0, 6.86, 0.3, 0.42, 48);
+    const upper = (yh) => open.filter(([, y]) => y <= Y(yh));
+    const lower = (yh) => open.filter(([, y]) => y >= Y(yh));
+    const SKIN = K.mix(PAL.rust, PAL.haze, 0.3);
     add(b.layer('hood-in'));
-    add(K.litForm({ layer: 'hood-in', points: open, base: '#17120f', shade: '#120e0c', core: '#0c0a09', highlight: K.mix(PAL.oilskin_shade, PAL.ink, 0.6), create: false, mode: 'radial', ...lf, light: [CX - 300, FLOOR - 600] }));
-    add(sline('hood-detail', mirror([[0, 7.34], [0.16, 7.31], [0.27, 7.18], [0.3, 6.9], [0.26, 6.55], [0.15, 6.46], [0, 6.44]]).slice(0, 7).map(([a, c]) => [a, c]), K.darken(PAL.oilskin_shade, 0.4), 4, { opacity: 0.7 }));
+    add(K.litForm({ layer: 'hood-in', points: open, base: K.mix(SKIN, PAL.ink, 0.45), shade: K.mix(SKIN, PAL.ink, 0.75), core: '#1b100c', highlight: K.mix(SKIN, KEY, 0.35), create: false, smooth: true, mode: 'radial', ...lf, light: [CX + 6, Y(6.95)] }));
+    add(K.litForm({ layer: 'hood-in', points: [...lower(6.6), ...[]], base: K.mix(PAL.rust_shade, CANVAS, 0.2), create: false, mode: 'linear', ...lf, light: [CX + 20, Y(6.7)] }));
+    add(b.layer('face-shade', { blendMode: 'multiply' }));
+    add(fill('face-shade', poly(upper(7.12)), '#140c09', { opacity: 0.8 })); // brim shadow on the brow
+    add(fill('face-shade', poly(P([[-0.26, 7.02], [0.26, 7.02], [0.24, 6.9], [-0.24, 6.9]])), '#140c09', { opacity: 0.6 })); // eye sockets
+    add(fill('face-shade', poly(P([[-0.3, 6.9], [-0.12, 6.9], [-0.1, 6.62], [-0.3, 6.6]])), '#140c09', { opacity: 0.5 })); // far cheek
+    add({ tool: 'adjust_layer', layer: 'face-shade', blur: 2.5 });
+    add(b.layer('face-lit', { blendMode: 'screen' }));
+    add(sline('face-lit', [[0.02, 6.98], [0.04, 6.78]], K.mix(KEY, '#000000', 0.4), 3, { opacity: 0.8 })); // nose bridge
+    add(sline('face-lit', [[0.14, 6.9], [0.2, 6.74]], K.mix(KEY, '#000000', 0.55), 3, { opacity: 0.6 })); // cheek
+    add({ tool: 'adjust_layer', layer: 'face-lit', blur: 1.5 });
+    add(sline('hood-detail', open.concat([open[0]]).map(([x, y]) => [(x - CX) / U, (FLOOR - y) / U]).filter(([, h]) => h > 6.9), '#0b0806', 5, { opacity: 0.85, smooth: true })); // brim underside
+    add(sline('hood-detail', open.concat([open[0]]).map(([x, y]) => [(x - CX) / U, (FLOOR - y) / U + 0.025]).filter(([, h]) => h > 6.95), K.mix(KEY, PAL.oilskin, 0.35), 2, { opacity: 0.8, smooth: true })); // lamp-lit brim edge
+    add(sline('hood-detail', [[-0.33, 6.4], [-0.35, 6.7], [-0.33, 7.1]], K.darken(PAL.oilskin_shade, 0.5), 3, { opacity: 0.6, smooth: true })); // hood seam
+    add(sline('hood-detail', [[0.33, 6.4], [0.35, 6.7], [0.33, 7.1]], K.darken(PAL.oilskin_shade, 0.5), 3, { opacity: 0.6, smooth: true }));
   }
   if (side) {
     const open = P([[-0.3, 7.3], [-0.5, 7.2], [-0.6, 6.9], [-0.56, 6.5], [-0.4, 6.4], [-0.15, 6.45], [-0.02, 6.7], [-0.04, 7.0], [-0.12, 7.22]]);
+    const SKIN = K.mix(PAL.rust, PAL.haze, 0.3);
     add(b.layer('hood-in'));
-    add(K.litForm({ layer: 'hood-in', points: open, base: '#17120f', shade: '#120e0c', core: '#0c0a09', highlight: K.mix(PAL.oilskin_shade, PAL.ink, 0.6), create: false, smooth: true, mode: 'radial', ...lf, light: [CX - 300, FLOOR - 600] }));
+    add(K.litForm({ layer: 'hood-in', points: open, base: K.mix(SKIN, PAL.ink, 0.45), shade: K.mix(SKIN, PAL.ink, 0.75), core: '#1b100c', highlight: K.mix(SKIN, KEY, 0.35), create: false, smooth: true, mode: 'radial', ...lf, light: [X(-0.45), Y(7.0)] }));
+    add(K.litForm({ layer: 'hood-in', points: P([[-0.6, 6.72], [-0.03, 6.68], [-0.15, 6.45], [-0.4, 6.4], [-0.56, 6.5]]), base: K.mix(PAL.rust_shade, CANVAS, 0.2), create: false, mode: 'linear', ...lf, light: [X(-0.3), Y(6.7)] }));
+    add(b.layer('face-shade', { blendMode: 'multiply' }));
+    add(fill('face-shade', poly(P([[-0.55, 7.22], [-0.3, 7.32], [-0.1, 7.2], [-0.05, 7.05], [-0.3, 7.08], [-0.58, 7.0]])), '#140c09', { opacity: 0.8 }));
+    add({ tool: 'adjust_layer', layer: 'face-shade', blur: 2.5 });
+    add(b.layer('face-lit', { blendMode: 'screen' }));
+    add(sline('face-lit', [[-0.1, 6.96], [-0.06, 6.78]], K.mix(KEY, '#000000', 0.4), 3, { opacity: 0.8 }));
+    add({ tool: 'adjust_layer', layer: 'face-lit', blur: 1.5 });
     add(sline('hood-detail', [[-0.58, 7.15], [-0.62, 6.85], [-0.58, 6.5], [-0.45, 6.38]], K.darken(PAL.oilskin_shade, 0.4), 4, { opacity: 0.7 }));
   }
   if (back) {
@@ -268,25 +294,28 @@ function build(view) {
   // ---------- 5. flatten, then one clipped value pass: cool shade on the side away from the key, warm lift on the key side ----------
   add(b.flatten());
   add(b.layer('shade', { blendMode: 'multiply', clipToBelow: true }));
-  add(K.hGradient({ layer: 'shade', x0: X(1.2), x1: X(-1.5), y: Y(4), stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.34, color: '#fbf6f2' }, { offset: 0.5, color: K.mix(PAL.sky_shade, '#ffffff', 0.45) }, { offset: 1, color: K.mix(PAL.sky_shade, '#000000', 0.45) }], opacity: 0.85 }));
-  add(b.layer('lift', { blendMode: 'screen', clipToBelow: true }));
-  add(K.hGradient({ layer: 'lift', x0: X(1.4), x1: X(0.0), y: Y(4), stops: [{ offset: 0, color: K.mix(KEY, '#000000', 0.35) }, { offset: 0.7, color: K.mix(KEY, '#000000', 0.8) }, { offset: 1, color: '#000000' }], opacity: 0.6 }));
+  add(K.hGradient({ layer: 'shade', x0: X(1.2), x1: X(-1.5), y: Y(4), stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.34, color: '#fbf6f2' }, { offset: 0.5, color: K.mix(PAL.sky_shade, '#ffffff', 0.45) }, { offset: 1, color: K.mix(PAL.sky_shade, '#000000', 0.45) }], opacity: 0.6 }));
   // the head lamp lights the hood and shoulders around it: a warm patch that dies off quickly (back view: none)
-  if (!back) add(K.bounce({ layer: 'lamp-lit', points: P([[-2, 8], [2, 8], [2, 5.7], [-2, 5.7]]), at: front ? [X(0), Y(7.28)] : [X(-0.62), Y(7.27)], r: 50, color: K.mix(PAL.gold, '#ffffff', 0.15), opacity: 0.5, budget: b }));
+  if (!back) add(K.bounce({ layer: 'lamp-lit', points: P([[-2, 8], [2, 8], [2, 5.7], [-2, 5.7]]), at: front ? [X(0), Y(7.3)] : [X(-0.62), Y(7.27)], r: 78, color: K.mix(PAL.gold, PAL.rust, 0.2), opacity: 0.75, budget: b }));
   // ---------- 6. material and depth passes (after the flatten, clipped to the figure) ----------
   const RG = (c, a) => K.hex ? c : c;
   add(b.layer('wax-spec', { blendMode: 'screen', clipToBelow: true }));
   const SPEC = K.mix(KEY, '#ffffff', 0.5);
   const specLines = side
     ? [[[0.6, 5.2], [0.66, 4.6], [0.72, 4.1]], [[0.2, 4.7], [0.24, 4.3]], [[0.25, 6.0], [0.5, 5.85], [0.7, 5.5]], [[0.3, 3.4], [0.34, 2.9]]]
-    : [[[0.66, 5.3], [0.72, 4.8], [0.78, 4.3]], [[0.2, 3.7], [0.23, 3.2]], [[0.5, 6.0], [0.8, 5.85], [0.94, 5.5]], [[1.16, 5.5], [1.28, 4.9]], [[1.0, 3.4], [1.07, 2.8]], [[-0.55, 5.95], [-0.35, 6.03], [-0.15, 6.06]]];
+    : [[[0.66, 5.3], [0.72, 4.8], [0.78, 4.3]], [[0.2, 3.7], [0.23, 3.2]], [[0.5, 6.0], [0.8, 5.85], [0.94, 5.5]], [[1.1, 5.5], [1.2, 4.9]], [[1.0, 3.4], [1.07, 2.8]], [[-0.55, 5.95], [-0.35, 6.03], [-0.15, 6.06]]];
   specLines.forEach((l, i) => { add(sline('wax-spec', l, SPEC, 3.4, { opacity: 0.35 })); add(sline('wax-spec', l.map(([a, c]) => [a - 0.02, c]), SPEC, 1.1, { opacity: 0.8 })); });
   add({ tool: 'adjust_layer', layer: 'wax-spec', blur: 1 });
+  // broad oilskin sheen: a hard-edged band of sky-and-key reflection down the lit shoulder, arm and chest, with a sharp core
+  add(b.layer('sheen', { blendMode: 'screen', clipToBelow: true }));
+  { const band = side ? [[0.45, 5.95], [0.62, 5.8], [0.76, 5.3], [0.8, 4.5], [0.7, 4.5], [0.62, 5.2], [0.5, 5.75]] : [[0.72, 6.0], [0.92, 5.85], [1.02, 5.3], [1.0, 4.5], [0.9, 4.5], [0.9, 5.2], [0.76, 5.75]];
+    add(fill('sheen', poly(P(band)), K.mix(KEY, '#000000', 0.55), { opacity: 0.6 }));
+    add({ tool: 'adjust_layer', layer: 'sheen', blur: 1.5 }); }
   add(b.layer('wear', { blendMode: 'normal', clipToBelow: true }));
   const SCUFF = K.mix(PAL.oilskin, PAL.haze, 0.5), SALT = K.mix(PAL.haze, PAL.oilskin, 0.35);
   const scuffs = side
     ? [[[0.55, 5.9], [0.7, 5.7]], [[-0.1, 4.45], [0.0, 4.3]], [[-0.6, 3.3], [-0.5, 3.1]], [[0.75, 3.0], [0.85, 2.7]]]
-    : [[[0.55, 5.95], [0.8, 5.8]], [[1.28, 4.55], [1.4, 4.3]], [[-1.28, 4.55], [-1.36, 4.3]], [[-0.9, 3.0], [-0.8, 2.7]], [[0.9, 3.0], [1.0, 2.7]]];
+    : [[[0.55, 5.95], [0.8, 5.8]], [[1.2, 4.55], [1.3, 4.2]], [[-1.2, 4.55], [-1.3, 4.2]], [[-0.9, 3.0], [-0.8, 2.7]], [[0.9, 3.0], [1.0, 2.7]]];
   scuffs.forEach((l) => add(stroke('wear', P(l), SCUFF, 9, { brush: 'dry_brush', opacity: 0.3, smooth: true })));
   add(stroke('wear', P(side ? [[-0.9, 2.5], [0.0, 2.46], [0.95, 2.5]] : [[-1.1, 2.5], [0, 2.46], [1.1, 2.5]]), SALT, 5, { brush: 'dry_brush', opacity: 0.35, smooth: true }));
   add(b.layer('boot-dull', { blendMode: 'multiply', clipToBelow: true }));
@@ -295,37 +324,42 @@ function build(view) {
   add(b.layer('terminator', { blendMode: 'multiply', clipToBelow: true }));
   { const tx = side ? -0.25 : (front ? -0.42 : -0.42);
     add(fill('terminator', poly(P([[-2.2, 8], [tx, 8], [tx - 0.06, 5.0], [tx + 0.05, 2.4], [tx - 0.02, 0.1], [-2.2, 0.1]])), K.mix(PAL.sky_shade, '#000000', 0.2), { opacity: 0.6 }));
-    add({ tool: 'adjust_layer', layer: 'terminator', blur: 1.8 }); }
+    add({ tool: 'adjust_layer', layer: 'terminator', blur: 0.8 }); }
   // lit-side lift (hard) so the key side reads as its own light group
   add(b.layer('keylit', { blendMode: 'screen', clipToBelow: true }));
   { const kx = side ? 0.45 : 0.55;
     add(fill('keylit', poly(P([[kx, 7.7], [2.2, 7.7], [2.2, 2.4], [kx + 0.1, 2.4], [kx - 0.05, 5.0]])), K.mix(KEY, '#000000', 0.78), { opacity: 0.7 }));
-    add({ tool: 'adjust_layer', layer: 'keylit', blur: 2.2 }); }
+    add({ tool: 'adjust_layer', layer: 'keylit', blur: 1.0 }); }
   // the satchel is a supporting accent: pull it down a step so the lamp wins the eye
   if (!side || true) { add(b.layer('quiet', { blendMode: 'multiply', clipToBelow: true }));
     add(fill('quiet', poly(rbox(sx0 - 0.02, sy0 + 0.02, sx1 + 0.02, sy1 - 0.02, 0.08)), K.mix(PAL.rust_shade, '#ffffff', 0.45), { opacity: 0.7 })); }
+  // hard contour: a thin dark edge on the shadow side of every big form, so no edge is a soft blend
+  add(b.layer('contour', { blendMode: 'normal', clipToBelow: false }));
+  { const loop = (pts) => { const q = pts.concat([pts[0]]); return q; };
+    const INK = K.mix(PAL.ink, PAL.oilskin_shade, 0.3);
+    add(stroke('contour', loop(coat), INK, 1.8, { opacity: 0.7, smooth: true }));
+    add(stroke('contour', loop(hood), INK, 1.8, { opacity: 0.7, smooth: true }));
+    add(stroke('contour', loop(sat), '#1a0f0a', 1.8, { opacity: 0.85, smooth: true }));
+    if (!side) for (const s of [-1, 1]) sleeve(s).forEach((p) => add(stroke('contour', loop(p), INK, 1.5, { opacity: 0.55, smooth: true })));
+    else sleeve(1).forEach((p) => add(stroke('contour', loop(p), INK, 1.5, { opacity: 0.55, smooth: true }))); }
   // head lamp: a hard bright core and a wide warm halo, the one brightest thing on the sheet
   if (!back) { const gc2 = front ? [X(0), Y(7.28)] : [X(-0.76), Y(7.27)];
     add(b.layer('lamp-halo', { blendMode: 'screen' }));
-    add({ tool: 'draw_light', layer: 'lamp-halo', kind: 'pool', cx: gc2[0], cy: gc2[1], radius: 95, innerRadius: 6, color: K.mix(PAL.gold, PAL.rust, 0.25), coreColor: '#fff3d0', intensity: 0.7, blend: 'add', falloff: 2.2 });
+    add({ tool: 'draw_light', layer: 'lamp-halo', kind: 'pool', cx: gc2[0], cy: gc2[1], radius: 60, innerRadius: 6, color: K.mix(PAL.gold, PAL.rust, 0.25), coreColor: '#fff3d0', intensity: 0.6, blend: 'add', falloff: 2.2 });
     add({ tool: 'draw_light', layer: 'lamp-halo', kind: 'pool', cx: gc2[0], cy: gc2[1], radius: 26, innerRadius: 4, color: '#fff3d0', coreColor: '#ffffff', intensity: 0.95, blend: 'add', falloff: 1.4 }); }
-  const HZ = K.mix(PAL.haze, PAL.sky, 0.35), A = (c, a) => c + Math.round(a).toString(16).padStart(2, '0');
-  add(b.layer('aerial', { blendMode: 'normal', clipToBelow: true }));
-  add(K.vGradient({ layer: 'aerial', y0: Y(2.6), y1: Y(0.1), stops: [{ offset: 0, color: A(HZ, 0) }, { offset: 1, color: A(HZ, 150) }], opacity: 0.22 }));
-  add(b.layer('ground-mist'));
-  add(fill('ground-mist', poly(ell(0, -0.2, 1.9, 0.3, 48)), K.mix(HZ, '#ffffff', 0.15), { opacity: 0.4 }));
-  add({ tool: 'adjust_layer', layer: 'ground-mist', blur: 14 });
+  const A = null;
   // clean the hood rim over the face void for the front (lamp over hood already drawn)
-  // floor plane and hard cast shadow, drawn last in their own layers (a screen patch and a multiply wedge) so the figure passes never tint them.
-  // Key is upper right, so the shadow runs left along the floor. Only the part below the floor line is used: the figure stays clean.
-  const lowerHalf = (d, rx, ry, n = 48) => { const o = []; for (let i = 0; i <= n; i++) { const t = Math.PI * i / n; o.push([d + rx * Math.cos(t), -ry * Math.sin(t) * 0 - ry * Math.sin(t) * 1]); } return P(o.map(([x, y]) => [x, y + 0.06])); };
-  add(b.layer('floor', { blendMode: 'screen' }));
-  add(fill('floor', poly(lowerHalf(0.3, 3.0, 0.6)), K.mix(PAL.haze, '#000000', 0.62), { opacity: 0.7 }));
-  add(fill('floor', poly(lowerHalf(0.6, 1.6, 0.34)), K.mix(KEY, '#000000', 0.7), { opacity: 0.6 }));
-  add({ tool: 'adjust_layer', layer: 'floor', blur: 14 });
-  add(b.layer('ground-hard', { blendMode: 'multiply' }));
-  add(fill('ground-hard', poly(P(side ? [[-0.7, 0.07], [0.5, 0.07], [-0.5, -0.1], [-2.9, -0.2], [-3.0, -0.02]] : [[-0.7, 0.07], [0.7, 0.07], [0.5, -0.1], [-2.8, -0.2], [-2.9, -0.04]])), '#1a2230', { opacity: 0.75 }));
-  add({ tool: 'adjust_layer', layer: 'ground-hard', blur: 2.5 });
+  // floor: contact occlusion under each boot, then ONE cast shadow from the key (upper right): hard at the feet, softer with distance. Drawn last so the figure passes never tint it.
+  const FS = '#101622';
+  add(b.layer('cast-soft', { blendMode: 'multiply' }));
+  add(fill('cast-soft', poly(P(side ? [[0.7, 0.08], [0.2, 0.1], [-1.0, 0.06], [-2.7, 0.02], [-3.0, -0.14], [-2.6, -0.28], [-1.0, -0.3], [0.4, -0.22], [0.8, -0.08]] : [[0.75, 0.08], [0.2, 0.1], [-1.0, 0.06], [-2.6, 0.02], [-2.9, -0.14], [-2.6, -0.27], [-1.0, -0.3], [0.4, -0.22], [0.8, -0.08]])), FS, { opacity: 0.5 }));
+  add({ tool: 'adjust_layer', layer: 'cast-soft', blur: 8 });
+  add(b.layer('cast-hard', { blendMode: 'multiply' }));
+  add(fill('cast-hard', poly(P(side ? [[0.7, 0.08], [0.2, 0.1], [-1.0, 0.06], [-1.4, -0.12], [-1.0, -0.3], [0.4, -0.22], [0.8, -0.08]] : [[0.75, 0.08], [0.2, 0.1], [-1.0, 0.06], [-1.4, -0.12], [-1.0, -0.3], [0.4, -0.22], [0.8, -0.08]])), FS, { opacity: 0.8 }));
+  add({ tool: 'adjust_layer', layer: 'cast-hard', blur: 3 });
+  add(b.layer('occl', { blendMode: 'multiply' }));
+  for (const [c, rx] of (side ? [[-0.05, 0.6], [0.12, 0.6]] : [[-0.35, 0.34], [0.35, 0.34]])) add(fill('occl', poly(ell(c, 0.0, rx, 0.07, 24)), '#05070a', { opacity: 0.9 }));
+  add({ tool: 'adjust_layer', layer: 'occl', blur: 2 });
   const out = [...S];
   return { steps: out, budget: b };
 }

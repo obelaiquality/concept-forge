@@ -44,6 +44,12 @@ const xR = (y) => xC(y) + hw * (y - HOR);
 const lat = (y, u) => xC(y) + u * hw * (y - HOR);   // u -1 left edge .. +1 right edge
 const ppm = (y) => (y - HOR) / 4.5;                 // pixels per metre at ground row y
 const zy = (z) => HOR + 4500 / z;                   // ground row of depth z (m)
+// world <-> screen on the ground plane (camera 4.5 m up, focal 1000 px, principal x 960), so shadows follow one sun
+const wp = (X, Z) => [960 + 1000 * X / Z, HOR + 4500 / Z];
+const unp = ([x, y]) => { const Z = 4500 / (y - HOR); return [(x - 960) * Z / 1000, Z]; };
+const SHD = [-0.475, -0.88];                         // ground direction away from the sun (the sun sits at screen (1500, 508))
+const SHL = 1.7;                                     // shadow length per metre of height (low dusk sun)
+const shp = (X, Z, h) => wp(X + SHD[0] * SHL * h, Z + SHD[1] * SHL * h);   // where the top of a post of height h lands on the ground
 
 // =============================================================== STAGE A1: sky, sea, far planes
 add(K.sky({ y1: HOR, budget: b, stops: [
@@ -311,6 +317,18 @@ add(L('road-edge'));
     add(line('road-edge', [[x, y], [x + sd * (6 + R() * 28) * s / 40, y + R() * 3]], mix(C.sandS, C.ink, 0.6), 0.8 + s / 50, { opacity: 0.4 }));
   }
 }
+// hard cast shadows of every rail post and dead lamp post, all running away from the sun point: ticks across the deck
+add(L('post-cast', { blendMode: 'multiply' }));
+{
+  const cast = (x, y, h, wpx, arm) => {
+    const [X, Z] = unp([x, y]), tip = shp(X, Z, h), f = wp(X, Z);
+    add(line('post-cast', [f, tip], '#0b0a14', Math.max(1.3, wpx), { opacity: 0.8 }));
+    if (arm) { const a = shp(X - arm, Z, h + 0.2); add(line('post-cast', [tip, a], '#0b0a14', Math.max(1.1, wpx * 0.8), { opacity: 0.8 }), fill('post-cast', ellipse(a[0], a[1], Math.max(2, wpx * 2.2), Math.max(1.2, wpx * 0.9)), '#0b0a14', { opacity: 0.8 })); }
+  };
+  for (const sd of [-1, 1]) for (const z of [8.2, 10, 12, 14, 16.5, 19.5, 23, 27, 32, 38, 46, 56, 70]) { const y = zy(z); if (y < 1086) cast(lat(y, sd * 1.03), y, 0.95, 0.09 * ppm(y), 0); }
+  for (const [z, sd] of [[26, -1], [30, 1], [44, -1], [52, 1], [90, -1], [110, 1]]) { const y = zy(z); cast(lat(y, sd * 1.06), y, 5.2, 0.14 * ppm(y), sd * 1.6); }
+}
+add(blur('post-cast', 1.2));
 // puddles on the flats and on the road: sharp-edged mirrors of the dusk sky
 add(L('puddle-halo'));
 add(L('puddles'));
@@ -323,8 +341,10 @@ add(L('puddles'));
     const shape = (k) => Array.from({ length: 56 }, (_, i) => { const t = (i / 56) * Math.PI * 2, r = ph(t) * k; return [cx + Math.cos(t) * rx * r, cy + Math.sin(t) * ry * r]; });
     const pts = shape(1), warm = Math.max(0, 1 - Math.abs(cx - 1450) / 1100);
     add(fill('puddle-halo', poly(shape(1.14)), mix(C.sandS, C.ink, 0.8), { opacity: 0.7 }));
-    add(vg('puddles', pts, [{ offset: 0, color: mix(C.hz, C.paper, 0.6 + 0.25 * warm) }, { offset: 0.3, color: mix(C.hzS, C.haze, 0.5 + 0.2 * (1 - warm)) }, { offset: 0.7, color: mix(C.sk, C.haze, 0.35) }, { offset: 1, color: mix(C.sk, C.skS, 0.4) }]));
-    add(line('puddles', pts.filter((p) => p[1] < cy - ry * 0.2), '#ffe2b8', Math.max(1, ry * 0.12), { opacity: 0.55 }));
+    add(vg('puddles', pts, [{ offset: 0, color: mix(C.hz, C.paper, 0.55 + 0.25 * warm + (cy > 900 ? 0.18 : 0)) }, { offset: 0.3, color: mix(C.hzS, C.haze, 0.4 + 0.2 * (1 - warm)) }, { offset: 0.7, color: mix(C.sk, C.haze, 0.12) }, { offset: 1, color: mix(C.skS, C.sk, 0.25) }]));
+    add(line('puddles', pts.filter((p) => p[1] > cy + ry * 0.35), mix(C.skS, C.ink, 0.5), Math.max(1.5, ry * 0.16), { opacity: 0.55 })); // dark near rim: the mirror sinks into the wet sand
+    add(line('puddles', [[cx - rx * 0.55, cy - ry * 0.05], [cx + rx * 0.2, cy - ry * 0.05]], mix(C.skS, C.ink, 0.5), Math.max(1.2, ry * 0.22), { opacity: 0.45 })); // reflected dusk cloud bar
+    add(line('puddles', pts.filter((p) => p[1] < cy - ry * 0.2), '#ffe2b8', Math.max(1, ry * 0.14), { opacity: cy > 900 ? 0.85 : 0.55 }));
     for (let k = 0; k < 5; k++) { const yy = cy - ry * (0.45 - k * 0.22); add(line('puddles', [[cx - rx * (0.7 - k * 0.08), yy], [cx + rx * (0.5 + k * 0.1), yy]], k % 2 ? '#fff0d2' : '#4d6a8f', 0.9 + ry * 0.04, { opacity: 0.16 + 0.1 * (k % 2) })); }
   }
 }
@@ -336,6 +356,10 @@ add(b.flatten());
 
 // =============================================================== STAGE B: beacon tower (silhouette, hard edges)
 const TX = 1344, TB = 548, TT = 344, TS = 1.42;
+// pale-gold halo of the horizon glow right behind the tower: the tower silhouette reads darker against it
+add(L('tower-halo', { blendMode: 'screen' }));
+add({ tool: 'draw_light', layer: 'tower-halo', kind: 'pool', cx: TX + 40, cy: 420, radius: 270, innerRadius: 30, color: '#ffd08a', coreColor: '#fff6dc', intensity: 1.0, blend: 'add', falloff: 1.8 });
+add(b.flatten());
 const towerStart = S.length;
 const tw = (y) => 22 - 8 * ((TB - y) / (TB - TT));
 {
@@ -420,13 +444,13 @@ const D = [121, 70];
 const TERN_L = [SUN[0], SUN[1]];
 const part = (f) => ({ x: 0, ...f });
 const tr = (f) => [D[0] * f, D[1] * f];
-const trackW = 34, trackH = 46;
+const trackW = 34, trackH = 56;
 const trackL = { x: vx, baseY: vy, w: trackW, h: trackH, d: D };
 const trackR = { x: vx + 124, baseY: vy, w: trackW, h: trackH, d: D };
-const bodyY = vy - 34;
-const cargo = { x: vx + 6 + D[0] * 0.38, baseY: bodyY - D[1] * 0.38, w: 146, h: 82, d: [D[0] * 0.62, D[1] * 0.62], taper: 3 };
-const cab = { x: vx + 8, baseY: bodyY, w: 142, h: 58, d: [D[0] * 0.4, D[1] * 0.4], taper: 8 };
-const hood = { x: vx + 8, baseY: bodyY, w: 142, h: 30, d: [D[0] * 0.4, D[1] * 0.4], taper: 0 };
+const bodyY = vy - 62;
+// cast sheet: a low flat cargo slab (about 1.1 m) with the cab raised at the front end (1.45 m), mast to 2.4 m
+const cargo = { x: vx + 6 + D[0] * 0.38, baseY: bodyY - D[1] * 0.38, w: 146, h: 34, d: [D[0] * 0.62, D[1] * 0.62], taper: 0 };
+const cab = { x: vx + 8, baseY: bodyY, w: 142, h: 68, d: [D[0] * 0.4, D[1] * 0.4], taper: 5 };
 const CF = K.extrudedBox(cargo), AF = K.extrudedBox(cab), TRR = K.extrudedBox(trackR), TRL = K.extrudedBox(trackL);
 const keyD = [-0.92, 0.39];
 // light logic made explicit: faces turned from the sun take the cool dusk fill, faces toward it take warm sun
@@ -437,20 +461,32 @@ const shadeFaces = (name, F, o = {}) => [
 ];
 
 // -- shadows, occlusion, wet reflection
+// every cast shadow is projected from world coordinates along the one sun direction (away from the sun point), so
+// the Tern, the keeper, the mast and the posts all point the same way and the deck reads the key light.
 const foot = [[vx, vy], [vx + 158, vy], [vx + 158 + D[0], vy - D[1]], [vx + D[0], vy - D[1]]];
-add(K.castShadow({ points: K.shadowHull(foot, [-215, 92]), color: '#3f3a50', contact: [vx + 70, vy], name: 'tern-cast', far: { blur: 14 }, near: { blur: 5, scale: 0.6 }, budget: b }));
-add(K.occlusion({ points: K.shadowHull(foot.map(([x, y]) => [x, y]), [-14, 6]), blur: 6, name: 'tern-occl', budget: b }));
-// round 3: a hard, dark cast shadow of the whole machine laid on the deck, so the key direction reads at a glance
-add(L('tern-cast-hard', { blendMode: 'multiply' }));
-add(fill('tern-cast-hard', poly(K.shadowHull(foot, [-130, 56])), '#1d1a2c', { opacity: 0.6 }));
-add(blur('tern-cast-hard', 4));
-add(L('tern-cast-core', { blendMode: 'multiply' }));
-add(fill('tern-cast-core', poly(K.shadowHull(foot.map(([x, y]) => [x, y + 2]), [-45, 20])), '#0d0b16', { opacity: 0.7 }));
-add(blur('tern-cast-core', 4));
-// mast shadow, a thin dark wedge
+const [fFL, fFR, fBR, fBL] = foot.map(unp);
+const along = (a, c, t) => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t];
+const ternShadowPts = [];
+for (const [t, h] of [[0, 1.45], [0.42, 1.45], [0.45, 1.12], [1, 1.12]]) for (const [a, c] of [[fFL, fBL], [fFR, fBR]]) { const p = along(a, c, t); ternShadowPts.push(shp(p[0], p[1], h)); }
+for (const q of foot) ternShadowPts.push(q);
+const ternShadow = K.shadowHull(ternShadowPts, [0, 0]);
+add(K.castShadow({ points: ternShadow, color: '#2c2a40', contact: [vx + 80, vy], name: 'tern-cast', far: { blur: 9, opacity: 0.8 }, near: { blur: 4, scale: 0.55, opacity: 0.9 }, budget: b }));
+add(K.occlusion({ points: K.shadowHull(foot.map(([x, y]) => [x, y]), [-14, 6]), blur: 5, name: 'tern-occl', budget: b }));
+// mast and work-lamp shadow: a thin hard wedge from the mast foot
+const mastGnd = [vx + 22 + D[0] * 0.28, vy - D[1] * 0.28 - 4], [mX, mZ] = unp(mastGnd), mTip = shp(mX, mZ, 2.4);
 add(L('mast-shadow', { blendMode: 'multiply' }));
-add(fill('mast-shadow', poly([[vx + 40, vy - 4], [vx + 46, vy - 4], [vx - 330, vy + 190], [vx - 342, vy + 186]]), '#3f3a50', { opacity: 0.65 }));
-add(blur('mast-shadow', 2.5));
+add(line('mast-shadow', [mastGnd, mTip], '#0b0a14', 3.2, { opacity: 0.8 }));
+add(line('mast-shadow', [shp(mX - 0.25, mZ, 1.9), shp(mX + 0.25, mZ, 1.9)], '#0b0a14', 2, { opacity: 0.8 }));
+add(blur('mast-shadow', 1.6));
+// the keeper's shadow (the keeper stands at KX, KF, declared with the figure below): drawn here so it lies under the Tern layers
+const KX = 806, KF = 920, KH = 1.75 * ppm(KF);
+{
+  const [kX, kZ] = unp([KX, KF]), P = [];
+  for (const [h, w] of [[0, 0.3], [0.9, 0.2], [1.5, 0.27], [1.78, 0.13]]) for (const sg of [-1, 1]) P.push(shp(kX + sg * w, kZ, h));
+  P.push(...K.ellipsePts(KX, KF, 0.3 * KH / 7.5 * 1.3, 4, 16));
+  add(L('keeper-cast', { blendMode: 'multiply' }), fill('keeper-cast', poly(K.shadowHull(P, [0, 0])), '#0b0a14', { opacity: 0.8 }));
+  add(blur('keeper-cast', 1.6));
+}
 // reflections in the wet road
 add(L('tern-refl'));
 {
@@ -514,17 +550,17 @@ add(b.flatten());
 // -- cargo block (tarp bundle on a steel bed), then cab
 add(L('hull-bg'));
 add(fill('hull-bg', poly([[vx + 4, bodyY + 2], [vx + 152, bodyY + 2], [vx + 152 + 6, bodyY - 6], [vx + 4, bodyY - 6]]), '#0b0d12', { opacity: 0.6 }));
-add(K.litBox({ layer: 'cargo', box: cargo, light: TERN_L, base: mix(C.sig, C.sigS, 0.25), key: KEY, fill: FILL, streaks: 90, seed: 14, bounce: { at: [vx + 100, bodyY + 6], r: 140, color: '#7a8a96', opacity: 0.4 }, budget: b }));
+add(K.litBox({ layer: 'cargo', box: cargo, light: TERN_L, base: mix(mix(C.sig, C.sk, 0.2), C.sigS, 0.4), key: KEY, fill: FILL, streaks: 24, seed: 14, bounce: { at: [vx + 100, bodyY + 6], r: 140, color: '#7a8a96', opacity: 0.4 }, budget: b }));
 // weathering on the cargo faces: rust bloom, chipped paint, grime
 add(L('cargo-wear', { blendMode: 'normal', clipToBelow: true }));
 {
   const R = rnd(81);
-  for (const f of [CF.side, CF.front]) {
+  for (const f of [CF.side, CF.front, CF.top]) {
     const bb = K.bbox(f);
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 75; i++) {
       const x = bb.x0 + R() * bb.w, y = bb.y0 + (0.35 + R() * 0.65) * bb.h;
       if (!K.pointInPoly([x, y], f)) continue;
-      add(fill('cargo-wear', ellipse(x, y, 3 + R() * 9, 2 + R() * 5), R() > 0.3 ? mix(C.rust, C.rustS, R()) : mix(C.sigS, C.haze, 0.55), { opacity: 0.35 + R() * 0.4 }));
+      add(fill('cargo-wear', ellipse(x, y, 4 + R() * 12, 2.5 + R() * 6), R() > 0.2 ? mix(C.rust, C.rustS, R()) : mix(C.sigS, C.haze, 0.55), { opacity: 0.35 + R() * 0.4 }));
     }
     for (let i = 0; i < 16; i++) { // rust drips from seams
       const x = bb.x0 + R() * bb.w, y = bb.y0 + R() * bb.h * 0.5;
@@ -534,61 +570,55 @@ add(L('cargo-wear', { blendMode: 'normal', clipToBelow: true }));
   }
   add(blur('cargo-wear', 0.6));
 }
-add(shadeFaces('cargo', CF, { cool: 0.55 }));
+add(shadeFaces('cargo', CF, { cool: 0.55, warm: 0.16, top: 0.1 }));
 add(L('cargo-detail'));
 {
   const S2 = CF.side, F2 = CF.front, T2 = CF.top;
   // panel seams and rivets on the side face
-  for (let i = 1; i < 5; i++) { const f = i / 5; add(line('cargo-detail', [lerp(S2[0], S2[1], f), lerp(S2[3], S2[2], f)], '#0b1417', 1.3, { opacity: 0.7 })); add(line('cargo-detail', [lerp(S2[0], S2[1], f + 0.012), lerp(S2[3], S2[2], f + 0.012)], '#ffd0a0', 0.8, { opacity: 0.3 })); }
+  for (let i = 1; i < 4; i++) { const f = i / 4; add(line('cargo-detail', [lerp(S2[0], S2[1], f), lerp(S2[3], S2[2], f)], '#0b1417', 1.3, { opacity: 0.7 })); add(line('cargo-detail', [lerp(S2[0], S2[1], f + 0.012), lerp(S2[3], S2[2], f + 0.012)], '#ffd0a0', 0.8, { opacity: 0.3 })); }
   for (let i = 0; i < 26; i++) { const f = (i + 0.5) / 26, a = lerp(lerp(S2[3], S2[2], f), lerp(S2[0], S2[1], f), 0.08); add(line('cargo-detail', [a, [a[0] + 0.5, a[1]]], '#e8c9a4', 1.7, { opacity: 0.6 })); }
-  // tarp bundle on the bed: lit boxes of oilskin with nylon straps
-  const bundle = { x: cargo.x + 14, baseY: cargo.baseY - cargo.h + 2 - 0.1 * cargo.d[1], w: 110, h: 30, d: [cargo.d[0] * 0.78, cargo.d[1] * 0.78], taper: 8 };
-  const crate = { x: cargo.x + 100, baseY: cargo.baseY - cargo.h - 2 - 0.2 * cargo.d[1], w: 36, h: 26, d: [cargo.d[0] * 0.44, cargo.d[1] * 0.44], taper: 3 };
-  // straps over the faces of the cargo block itself
-  for (const f of [0.22, 0.62]) {
-    add(line('cargo-detail', [lerp(S2[0], S2[1], f), lerp(S2[3], S2[2], f)], mix(C.oilS, C.ink, 0.35), 4, { opacity: 0.95 }));
-    add(line('cargo-detail', [lerp(S2[0], S2[1], f - 0.006), lerp(S2[3], S2[2], f - 0.006)], '#7b8a55', 1, { opacity: 0.5 }));
-    add(line('cargo-detail', [lerp(T2[3], T2[2], f), lerp(T2[0], T2[1], f)].map(([x, y]) => [x, y]), mix(C.oilS, C.ink, 0.35), 4, { opacity: 0.95 }));
-    add(fill('cargo-detail', poly(rect(lerp(S2[3], S2[2], f)[0] - 3, lerp(S2[3], S2[2], f)[1] + 22, 6, 7)), '#8a8e96', { opacity: 0.9 }));
+  // straps: two dark nylon bands wrapped across the side face with grey buckles (cast sheet), flat steel deck on top
+  for (const f of [0.34, 0.62]) {
+    const a0 = lerp(S2[3], S2[0], f), a1 = lerp(S2[2], S2[1], f);
+    add(line('cargo-detail', [a0, a1], mix(C.oilS, C.ink, 0.45), 5, { opacity: 0.9 }));
+    add(line('cargo-detail', [[a0[0], a0[1] - 2.4], [a1[0], a1[1] - 2.4]], '#7b8a55', 0.8, { opacity: 0.35 }));
+    const bk = lerp(a0, a1, 0.3 + f * 0.2);
+    add(fill('cargo-detail', poly(rect(bk[0] - 5, bk[1] - 4, 10, 8)), '#8a8e96', { opacity: 0.9 }));
   }
-  add(...[bundle, crate].flatMap((bx, i) => K.litBox({ layer: 'cargo-load' + i, box: bx, light: TERN_L, base: i === 0 ? C.oil : mix(C.rust, C.rustS, 0.5), key: KEY, fill: FILL, bevel: i === 1, streaks: 0, budget: b })));
-  const BF = K.extrudedBox(bundle);
-  for (const f of [0.12, 0.34, 0.58, 0.8]) {
-    add(L('bundle-strap' + f));
-    add(line('bundle-strap' + f, [lerp(BF.side[3], BF.side[2], f), lerp(BF.side[0], BF.side[1], f)], mix(C.oilS, C.ink, 0.5), 3.4, { opacity: 0.9 }));
-    add(line('bundle-strap' + f, [lerp(BF.top[3], BF.top[2], f), lerp(BF.top[0], BF.top[1], f)], mix(C.oilS, C.ink, 0.5), 3.4, { opacity: 0.9 }));
-  }
+  // deck lip: a thin raised rail around the cargo roof, no load on it
+  add(line('cargo-detail', [CF.top[0], CF.top[1], CF.top[2], CF.top[3], CF.top[0]], '#10161e', 1.6, { opacity: 0.8 }));
+  add(line('cargo-detail', [lerp(CF.top[3], CF.top[0], 0.06), lerp(CF.top[2], CF.top[1], 0.06)], '#9fb2b8', 1, { opacity: 0.4 }));
 }
 add(b.flatten());
 
 // cab with windshield, headlamps and work lamp
-add(K.litBox({ layer: 'cab', box: cab, light: TERN_L, base: mix(C.sig, C.sigS, 0.1), key: KEY, fill: FILL, streaks: 70, seed: 33, bounce: { at: [vx + 80, bodyY + 4], r: 120, color: '#7a8a96', opacity: 0.35 }, budget: b }));
+add(K.litBox({ layer: 'cab', box: cab, light: TERN_L, base: mix(mix(C.sig, C.sk, 0.2), C.sigS, 0.05), key: KEY, fill: FILL, streaks: 70, seed: 33, bounce: { at: [vx + 80, bodyY + 4], r: 120, color: '#7a8a96', opacity: 0.35 }, budget: b }));
 add(shadeFaces('cab', AF, { cool: 0.5 }));
 add(L('cab-detail'));
 {
   const F = AF.front, S3 = AF.side, T3 = AF.top;
   // windshield on the front face: dark glass reflecting the horizon glow
   const gl = [lerp(F[3], F[2], 0.08), lerp(F[2], F[3], 0.08)];
-  const wx0 = F[3][0] + 10, wx1 = F[2][0] - 10, wy0 = F[3][1] + 6, wy1 = F[3][1] + 30;
+  const wx0 = F[3][0] + 10, wx1 = F[2][0] - 10, wy0 = F[3][1] + 7, wy1 = F[3][1] + 36;
   const glass = [[wx0 + 3, wy0 + 2], [wx1 - 3, wy0 + 2], [wx1, wy1], [wx0, wy1]];
   add(vg('cab-detail', glass, [{ offset: 0, color: '#d98c5a' }, { offset: 0.4, color: '#7a6670' }, { offset: 1, color: '#15202a' }]));
   add(line('cab-detail', [[wx0 + 3, wy0 + 2], [wx1 - 3, wy0 + 2], [wx1, wy1], [wx0, wy1], [wx0 + 3, wy0 + 2]], '#0b0d12', 2.2));
   add(line('cab-detail', [[(wx0 + wx1) / 2, wy0 + 2], [(wx0 + wx1) / 2, wy1]], '#0b0d12', 1.6));
   add(line('cab-detail', [[wx0 + 12, wy1 - 1], [wx0 + 50, wy0 + 6]], '#ffe3bc', 1, { opacity: 0.5 }));
   // grille / bumper
-  add(fill('cab-detail', poly(rect(F[0][0] + 12, F[0][1] - 24, F[1][0] - F[0][0] - 24, 14)), '#0b0d12'));
-  for (let x = F[0][0] + 16; x < F[1][0] - 14; x += 5) add(line('cab-detail', [[x, F[0][1] - 23], [x, F[0][1] - 11]], '#4c5a66', 1.1, { opacity: 0.8 }));
+  add(fill('cab-detail', poly(rect(F[0][0] + 34, F[0][1] - 28, F[1][0] - F[0][0] - 68, 17)), '#0b0d12'));
+  for (let x = F[0][0] + 38; x < F[1][0] - 36; x += 5) add(line('cab-detail', [[x, F[0][1] - 27], [x, F[0][1] - 12]], '#4c5a66', 1.1, { opacity: 0.8 }));
   add(fill('cab-detail', poly(rect(F[0][0] + 4, F[0][1] - 8, F[1][0] - F[0][0] - 8, 7)), mix(C.rustS, C.ink, 0.3)));
   add(line('cab-detail', [[F[0][0] + 4, F[0][1] - 8], [F[1][0] - 4, F[0][1] - 8]], '#e8904a', 1.1, { opacity: 0.6 }));
   // headlamps: round glass with gold-warm filament, set in dark bezels
-  for (const hx of [F[0][0] + 14, F[1][0] - 14]) {
-    add(fill('cab-detail', ellipse(hx, F[0][1] - 34, 8, 8), '#0b0d12'));
-    add(fill('cab-detail', ellipse(hx, F[0][1] - 34, 6, 6), '#ffe4a8'));
-    add(fill('cab-detail', ellipse(hx, F[0][1] - 34, 3, 3), '#fff8e6'));
+  for (const hx of [F[0][0] + 16, F[1][0] - 16]) {
+    add(fill('cab-detail', ellipse(hx, F[0][1] - 20, 7, 7), '#0b0d12'));
+    add(fill('cab-detail', ellipse(hx, F[0][1] - 20, 5, 5), '#d9b078'));
+    add(fill('cab-detail', ellipse(hx, F[0][1] - 20, 2.4, 2.4), '#f3dcae'));
   }
   // cab side window and door seam on the lit side
   const sw = [lerp(S3[3], S3[2], 0.2), lerp(S3[3], S3[2], 0.78)];
-  add(fill('cab-detail', poly([[sw[0][0], sw[0][1] + 5], [sw[1][0], sw[1][1] + 5], [sw[1][0], sw[1][1] + 25], [sw[0][0], sw[0][1] + 25]]), '#10161e'));
+  add(fill('cab-detail', poly([[sw[0][0], sw[0][1] + 7], [sw[1][0], sw[1][1] + 7], [sw[1][0], sw[1][1] + 32], [sw[0][0], sw[0][1] + 32]]), '#10161e'));
   add(line('cab-detail', [[sw[0][0], sw[0][1] + 5], [sw[1][0], sw[1][1] + 5]], '#ffb577', 1.1, { opacity: 0.55 }));
   add(line('cab-detail', [lerp(S3[0], S3[1], 0.5), lerp(S3[3], S3[2], 0.5)], '#0b1417', 1.3, { opacity: 0.7 }));
   // roof rack and work lamp bar
@@ -596,9 +626,9 @@ add(L('cab-detail'));
   add(line('cab-detail', [T3[3], T3[0]], '#ffc58a', 1.2, { opacity: 0.7 }));
   // wear on the cab: rust from the lower edge and paint chips
   const R = rnd(91);
-  for (let i = 0; i < 40; i++) {
-    const f = F, x = f[0][0] + R() * (f[1][0] - f[0][0]), y = f[0][1] - R() * 18;
-    add(fill('cab-detail', ellipse(x, y, 2 + R() * 5, 1.5 + R() * 3), mix(C.rust, C.rustS, R()), { opacity: 0.35 + R() * 0.35 }));
+  for (let i = 0; i < 22; i++) {
+    const f = F, x = f[0][0] + R() * (f[1][0] - f[0][0]), y = f[0][1] - 18 - R() * 40;
+    add(fill('cab-detail', ellipse(x, y, 2 + R() * 4, 1 + R() * 2), mix(C.rust, C.rustS, R()), { opacity: 0.25 + R() * 0.3 }));
   }
 }
 // round 3 form pass: the machine is back-lit, so the front faces fall into core shadow, the roof of the cab is
@@ -607,20 +637,27 @@ add(L('tern-core', { blendMode: 'multiply' }));
 {
   const cool = [{ offset: 0, color: rgba('#3a4a72', 40) }, { offset: 0.55, color: rgba('#1c2440', 150) }, { offset: 1, color: rgba('#0e1226', 235) }];
   for (const F of [AF.front, CF.front]) {
-    add(K.vGradient({ layer: 'tern-core', y0: F[3][1], y1: F[0][1], points: F, stops: cool, opacity: 0.7 }));
+    add(K.vGradient({ layer: 'tern-core', y0: F[3][1], y1: F[0][1], points: F, stops: cool, opacity: 0.55 }));
     add(K.hGradient({ layer: 'tern-core', x0: F[0][0], x1: F[1][0], y: F[0][1], points: F, stops: [{ offset: 0, color: rgba('#0e1226', 200) }, { offset: 0.6, color: rgba('#1c2440', 40) }, { offset: 1, color: rgba('#1c2440', 0) }], opacity: 0.8 }));
   }
   // side faces: darkest where they turn away from the sun at the near edge, opening up toward the far end
   for (const F of [AF.side, CF.side]) {
     add(K.hGradient({ layer: 'tern-core', x0: F[0][0], x1: F[1][0], y: F[0][1], points: F, stops: [{ offset: 0, color: rgba('#161c34', 170) }, { offset: 0.5, color: rgba('#2a3350', 40) }, { offset: 1, color: rgba('#2a3350', 0) }], opacity: 0.8 }));
   }
-  // cargo shades the cab roof: hard wedge from the cargo foot across the roof
-  const T = AF.top, shade = [T[3], lerp(T[3], T[2], 0.7), lerp(T[0], T[1], 0.7), T[0]];
-  add(fill('tern-core', poly(shade), '#171d34', { opacity: 0.6 }));
+  // the cab roof is the highest plane and gets the open sky: a cool gradient, darker on the far side, so it reads as a lit plane
+  add(K.vGradient({ layer: 'tern-core', y0: AF.top[3][1], y1: AF.top[0][1], points: AF.top, stops: [{ offset: 0, color: rgba('#1c2440', 150) }, { offset: 1, color: rgba('#3a4a72', 10) }], opacity: 0.7 }));
+  // side faces also darken toward the deck (occlusion under the body), the front faces most of all
+  for (const F of [AF.front, AF.side, CF.side]) add(K.vGradient({ layer: 'tern-core', y0: F[3][1], y1: F[0][1], points: F, stops: [{ offset: 0, color: rgba('#0e1226', 0) }, { offset: 0.65, color: rgba('#0e1226', 40) }, { offset: 1, color: rgba('#0a0c18', 190) }], opacity: 0.75 }));
+  // cargo roof faces the open sky but is salt-dulled: pull it down so the deck is not a pale slab
+  add(fill('tern-core', poly(CF.top), '#1c2a44', { opacity: 0.58 }));
   // cargo cast onto its own bed rail and a dark seam where cab meets cargo
   add(line('tern-core', [CF.front[0], CF.front[1]], '#0a0c16', 3, { opacity: 0.8 }));
 }
 add(blur('tern-core', 1.2));
+// bounce: the pale wet deck throws a cool grey-lilac light up under the lower edge of every face
+add(L('tern-bounce', { blendMode: 'screen' }));
+for (const [F, o] of [[AF.front, 0.5], [AF.side, 0.55], [CF.side, 0.5]]) { const bb = K.bbox(F); add(K.vGradient({ layer: 'tern-bounce', y0: bb.y1 - 16, y1: bb.y1, points: F, stops: [{ offset: 0, color: rgba('#9aa4c0', 0) }, { offset: 1, color: rgba('#a8b0c8', 150) }], opacity: o })); }
+add(blur('tern-bounce', 1));
 add(L('tern-rim', { blendMode: 'screen' }));
 {
   const rim = (a, c, w, o) => add(line('tern-rim', [a, c], '#ffc27a', w, { opacity: o }));
@@ -634,36 +671,57 @@ add(L('tern-rim', { blendMode: 'screen' }));
 add(blur('tern-rim', 0.8));
 add(b.flatten());
 
-// antenna mast and work lamp
-const mastBase = [vx + 134 + D[0] * 0.22, bodyY - cab.h - D[1] * 0.22 + 4];
-const mastTop = [mastBase[0] - 2, 700];
+// antenna mast (cab roof, rear-left, as on the cast sheet) and the work lamp, a cylinder on the cab roof facing forward
+const rf = (T, u, v) => lerp(lerp(T[0], T[1], u), lerp(T[3], T[2], u), v);   // point on the cab roof: u across, v back
+const mastBase = rf(AF.top, 0.2, 0.62);
+const mastTop = [mastBase[0] - 1, mastBase[1] - 0.95 * ppm(mastBase[1] + 100)];
 add(L('mast'));
 {
   const pts = K.capsulePts(mastBase, mastTop, 3, 2, 8);
-  add(K.metal({ layer: 'mast', points: pts, axis: 'h', bands: ['#2c3138', '#7e8794', '#e3d9c9', '#a0a8b2', '#555e69', '#262b32'], streaks: 30, seed: 3, spec: false, create: false }));
+  add(K.metal({ layer: 'mast', points: pts, axis: 'h', bands: ['#2c3138', '#6a737f', '#b5ad9f', '#8a929c', '#4a535e', '#262b32'], streaks: 30, seed: 3, spec: false, create: false }));
   add(line('mast', [[mastBase[0] + 2.4, mastBase[1]], [mastTop[0] + 1.6, mastTop[1]]], '#ffb577', 1, { opacity: 0.8 }));
-  for (const [t, hw2] of [[0.35, 14], [0.62, 9], [0.82, 6]]) { const y = mastBase[1] + (mastTop[1] - mastBase[1]) * t, x = mastBase[0] + (mastTop[0] - mastBase[0]) * t; add(line('mast', [[x - hw2, y], [x + hw2, y]], '#10131a', 1.6)); add(line('mast', [[x + 1, y - 0.6], [x + hw2, y - 0.6]], '#ffb577', 0.8, { opacity: 0.6 })); }
-  add(line('mast', [[mastTop[0], mastTop[1]], [mastTop[0] - 3, mastTop[1] - 34]], '#10131a', 1.2));
-  add(line('mast', [[mastBase[0], mastBase[1] - 10], [mastBase[0] - 40, mastBase[1] + 24]], '#10131a', 0.9, { opacity: 0.7 })); // stay
-  // work lamp housing near the top, glass facing the camera
-  const lp = [mastTop[0] - 1, mastTop[1] + 14];
-  add(fill('mast', poly(K.roundedBoxPts(lp[0] - 11, lp[1] - 8, 22, 16, 3)), '#1b1d23'));
-  add(fill('mast', poly(K.roundedBoxPts(lp[0] - 8, lp[1] - 5, 16, 10, 2)), '#ffe0a0'));
-  add(fill('mast', poly(K.roundedBoxPts(lp[0] - 4, lp[1] - 3, 8, 5, 1)), '#fffbe8'));
-  add(line('mast', [[lp[0] + 11, lp[1] - 8], [lp[0] + 11, lp[1] + 8]], '#ffb577', 1.2, { opacity: 0.8 }));
+  for (const [t, hw2] of [[0.45, 20], [0.66, 14]]) { const y = mastBase[1] + (mastTop[1] - mastBase[1]) * t, x = mastBase[0] + (mastTop[0] - mastBase[0]) * t; add(line('mast', [[x - hw2, y], [x + hw2, y]], '#10131a', 1.6)); add(line('mast', [[x + 1, y - 0.6], [x + hw2, y - 0.6]], '#ffb577', 0.8, { opacity: 0.6 })); }
+  add(line('mast', [[mastTop[0], mastTop[1]], [mastTop[0] - 2, mastTop[1] - 22]], '#10161e', 1.2));
+  // guy wires from the cross-bar down to the cargo roof corners (cast sheet)
+  const gy = mastBase[1] + (mastTop[1] - mastBase[1]) * 0.66, gx = mastBase[0] + (mastTop[0] - mastBase[0]) * 0.66;
+  add(line('mast', [[gx - 9, gy], [CF.top[3][0] + 10, CF.top[3][1] + 2]], '#10131a', 0.9, { opacity: 0.75 }));
+  add(line('mast', [[gx + 9, gy], [CF.top[2][0] - 10, CF.top[2][1] + 2]], '#10131a', 0.9, { opacity: 0.75 }));
+  // work lamp: a short metal cylinder with its axis along the vehicle, lens toward the camera, on a post at the front of the cab roof
+  const lc = rf(AF.top, 0.56, 0.24), lens = [lc[0] - 2, lc[1] - 11], back = [lens[0] + 22, lens[1] - 11];
+  var lampAt = lens;
+  add(fill('mast', poly(rect(lc[0] - 4, lc[1] - 11, 8, 11)), '#15171c'));
+  const cyl = K.capsulePts(back, lens, 9, 9, 10);
+  add(K.metal({ layer: 'lampcyl', points: cyl, axis: 'v', bands: ['#1c1f26', '#7c8590', '#4e5660', '#23272e'], streaks: 20, seed: 9, spec: false }));
+  add(line('mast', [[back[0] + 6, back[1] - 8], [lens[0] + 6, lens[1] - 8]], '#ffb577', 1.2, { opacity: 0.8 }));
+  add(L('lamplens'));
+  add(fill('lamplens', ellipse(lens[0], lens[1], 8.5, 9.5), '#1a1c21'));
+  add(fill('lamplens', ellipse(lens[0] - 0.5, lens[1], 6.4, 7.4), '#e0a24e'));
+  add(fill('lamplens', ellipse(lens[0] - 1, lens[1] - 0.5, 3.2, 3.8), '#ffeec0'));
 }
 add(b.flatten());
 
 // =============================================================== STAGE D: the keeper, foreground metal, rubble
-const KX = 884, KF = 936, KH = 1.75 * ppm(KF);
-add(K.human({ cx: KX, floorY: KF, height_px: KH, pose: 'stand', hood: true, light: SUN, key: KEY, fill: FILL, palette: { coat: '#2e3524', trousers: '#1c1d20', skin: '#8a6a58', hair: '#2a2320' }, shadow: { dir: [-0.92, 0.39], len: 1.25, color: '#3f3a50' }, budget: b }));
+add(K.human({ cx: KX, floorY: KF, height_px: KH, pose: 'stand', hood: true, light: SUN, key: KEY, fill: FILL, palette: { coat: '#2e3524', trousers: '#1c1d20', skin: '#8a6a58', hair: '#2a2320' }, budget: b }));
+// form pass: the keeper is back-lit, so the whole left (camera-left, away from the sun) falls into a cool core shadow and only
+// the sun-side edge keeps warm light; a grey-blue bounce from the wet deck lifts the hem and boots
+{
+  const u = KH / 7.5, X = (d) => KX + d * u, Y = (hs) => KF - hs * u;
+  const torso = [[0.26, 6.12], [0.95, 5.92], [1.05, 5.5], [0.86, 4.95], [0.7, 4.3], [0.88, 2.4], [-0.88, 2.4], [-0.7, 4.3], [-0.86, 4.95], [-1.05, 5.5], [-0.95, 5.92], [-0.26, 6.12]].map(([dx, hs]) => [X(dx), Y(hs)]);
+  const legs = [[X(-0.62), Y(2.6)], [X(0.62), Y(2.6)], [X(0.5), KF + 1], [X(-0.55), KF + 1]];
+  const hood = K.ellipsePts(KX, Y(7.0), 0.6 * u, 0.68 * u, 40);
+  const core = [{ offset: 0, color: rgba('#0f1628', 235) }, { offset: 0.5, color: rgba('#26345a', 150) }, { offset: 0.82, color: rgba('#5a6488', 45) }, { offset: 1, color: rgba('#ffffff', 0) }];
+  add(L('keeper-form', { blendMode: 'multiply' }));
+  for (const pts of [torso, legs, hood]) add(K.hGradient({ layer: 'keeper-form', x0: X(-1.15), x1: X(1.15), y: Y(4), points: pts, stops: core }));
+  add(L('keeper-bounce', { blendMode: 'screen' }));
+  add(K.vGradient({ layer: 'keeper-bounce', y0: Y(3.0), y1: KF, points: [[X(-0.88), Y(3.0)], [X(0.88), Y(3.0)], [X(0.6), KF], [X(-0.6), KF]], stops: [{ offset: 0, color: rgba('#8a98a8', 0) }, { offset: 1, color: rgba('#8a98a8', 50) }] }));
+}
 add(b.flatten());
 add(L('keeper-detail'));
 {
   const u = KH / 7.5, y = (hs) => KF - hs * u;
   // satchel on the hip (rust canvas), strap, belt hooks, head lamp
   const sat = K.roundedBoxPts(KX + 0.5 * u, y(4.4), 0.95 * u, 0.9 * u, 3);
-  add(K.litForm({ layer: 'keeper-detail', points: sat, light: SUN, base: mix(C.rust, C.rustS, 0.4), key: KEY, fill: FILL, create: false }));
+  add(K.litForm({ layer: 'keeper-detail', points: sat, light: SUN, base: mix(C.rustS, C.ink, 0.25), key: KEY, fill: FILL, create: false }));
   add(line('keeper-detail', [[KX - 0.8 * u, y(5.9)], [KX + 0.9 * u, y(4.3)]], '#1a1914', 1.8, { opacity: 0.8 }));
   add(line('keeper-detail', [[KX - 0.8 * u, y(3.7)], [KX + 0.8 * u, y(3.7)]], '#16140f', 2, { opacity: 0.8 }));
   add(line('keeper-detail', [[KX + 0.82 * u, y(5.5)], [KX + 0.82 * u, y(2.6)]], '#ffc07a', 1.3, { opacity: 0.75 })); // sun rim on the coat edge
@@ -677,7 +735,7 @@ add(L('keeper-detail'));
   add(line('keeper-detail', [[KX - 0.95 * u, y(5.9)], [KX - 1.06 * u, y(5.3)], [KX - 1.1 * u, y(4.4)]], '#7f9fc0', 1.8, { smooth: true, opacity: 0.75 }));
   add(line('keeper-detail', [[KX + 0.58 * u, y(2.2)], [KX + 0.52 * u, y(0.4)]], '#ffb870', 1.6, { opacity: 0.65 })); // leg rim
   // ranging pole, 2.0 m, banded every 0.5 m (rust / paper), planted beside him: a diegetic scale rule
-  const ppmK = KH / 1.75, pxp = KX - 58, pTop = KF - 2.0 * ppmK;
+  const ppmK = KH / 1.75, pxp = KX - 46, pTop = KF - 2.0 * ppmK;
   for (let i = 0; i < 4; i++) {
     const y0 = KF - (i + 1) * 0.5 * ppmK, y1 = KF - i * 0.5 * ppmK;
     add(fill('keeper-detail', poly([[pxp - 3, y0], [pxp + 3, y0], [pxp + 3, y1], [pxp - 3, y1]]), i % 2 === 0 ? C.rust : C.paper));
@@ -788,14 +846,22 @@ add(b.flatten());
   // dent
   add(fill('drum-detail', ellipse(dx + 54, top + 66, 20, 10), '#0b0709', { opacity: 0.35 }));
   add(line('drum-detail', [[dx + 36, top + 66], [dx + 74, top + 70]], '#d6733a', 1, { opacity: 0.4 }));
+  // the drum is back-lit like everything else: dark and cool on the camera side, a hard warm rim only on the sun side (right)
+  add(L('drum-form', { blendMode: 'multiply' }));
+  add(K.hGradient({ layer: 'drum-form', x0: dx, x1: dx + dw, y: top, points: bodyOutline, stops: [{ offset: 0, color: rgba('#0a0d1a', 240) }, { offset: 0.38, color: rgba('#1a2340', 190) }, { offset: 0.72, color: rgba('#3e4768', 110) }, { offset: 0.92, color: rgba('#ffffff', 0) }, { offset: 1, color: rgba('#ffffff', 0) }] }));
+  add(K.vGradient({ layer: 'drum-form', y0: top, y1: bot + ry, points: bodyOutline, stops: [{ offset: 0, color: rgba('#ffffff', 0) }, { offset: 1, color: rgba('#10121e', 170) }] }));
+  add(L('drum-rim', { blendMode: 'screen' }));
+  add(line('drum-rim', [[dx + dw - 2, top + 2], [dx + dw - 2, bot]], '#ffb86c', 3.4, { opacity: 0.9 }));
+  add(line('drum-rim', [[dx + dw - 12, top + 4], [dx + dw - 11, bot - 4]], '#d9783a', 5, { opacity: 0.35 }));
+  add(blur('drum-rim', 0.8));
 }
 add(b.flatten());
 
 // =============================================================== STAGE E: light, atmosphere, grade
 // glow of the work lamp and the headlamps (gold accent), faint
 add(L('lamp-glow', { blendMode: 'screen' }));
-add({ tool: 'draw_light', layer: 'lamp-glow', kind: 'pool', cx: mastTop[0] - 1, cy: mastTop[1] + 14, radius: 46, innerRadius: 2, color: '#ffb14a', coreColor: '#fff0c0', intensity: 0.9, blend: 'add', falloff: 2.4 });
-for (const hx of [vx + 22, vx + 144]) add({ tool: 'draw_light', layer: 'lamp-glow', kind: 'pool', cx: hx, cy: bodyY - 34, radius: 34, innerRadius: 2, color: '#ffc87a', coreColor: '#fff0c0', intensity: 0.8, blend: 'add', falloff: 2.4 });
+add({ tool: 'draw_light', layer: 'lamp-glow', kind: 'pool', cx: lampAt[0], cy: lampAt[1], radius: 30, innerRadius: 2, color: '#ffb14a', coreColor: '#fff0c0', intensity: 0.7, blend: 'add', falloff: 2.4 });
+for (const hx of [vx + 24, vx + 142]) add({ tool: 'draw_light', layer: 'lamp-glow', kind: 'pool', cx: hx, cy: bodyY - 20, radius: 20, innerRadius: 2, color: '#ffc87a', coreColor: '#fff0c0', intensity: 0.4, blend: 'add', falloff: 2.4 });
 add({ tool: 'draw_light', layer: 'lamp-glow', kind: 'pool', cx: KX + 0.24 * KH / 7.5, cy: KF - 7.62 * KH / 7.5, radius: 16, innerRadius: 1, color: '#ffb14a', coreColor: '#fff0c0', intensity: 0.7, blend: 'add', falloff: 2.4 });
 add(L('dust', { blendMode: 'screen' }), { tool: 'draw_scatter', layer: 'dust', kind: 'dust', count: 90, seed: 4, size: [1.2, 3], color: '#ffe0b0', opacity: 0.6, area: { x: 300, y: 560, width: 1300, height: 480 } });
 // the sun itself: a hard, half-sunk disc to the right of the tower, so the key source is visible in the frame
@@ -803,7 +869,11 @@ add(L('sun'));
 add(fill('sun', poly(Array.from({ length: 41 }, (_, i) => { const a = Math.PI + (i / 40) * Math.PI; return [SUN[0] + Math.cos(a) * 38, HOR + 1 + Math.sin(a) * 38]; })), '#fff3da', { opacity: 0.96 }));
 add(blur('sun', 1.2));
 add(b.flatten());
-add(K.grain({ opacity: Number(process.env.GRAIN ?? 0.14), budget: b }), K.vignette({ opacity: 0.3, w: W, h: H, budget: b }));
+// lift the dark wet flats a touch (sand bounce) so the tower window carries the strongest value contrast in the frame
+add(L('flats-lift', { blendMode: 'screen' }));
+add(K.vGradient({ layer: 'flats-lift', y0: 600, y1: 1080, points: rect(0, 600, W, 480), stops: [{ offset: 0, color: rgba('#6f7d84', 0) }, { offset: 0.5, color: rgba('#6f7d84', 70) }, { offset: 1, color: rgba('#7c8a92', 110) }], opacity: 0.3 }));
+add(b.flatten());
+add(K.grain({ opacity: Number(process.env.GRAIN ?? 0.14), budget: b }), K.vignette({ opacity: 0.1, w: W, h: H, budget: b }));
 // =============================================================== STAGE F: production annotation (metres, materials, block-out)
 // Drawn on top of the graded image so a modeller can read dimensions and materials straight off the page.
 // Kept lean on purpose: every text stroke adds edge energy outside the focal window (focal_edges, focal_contrast gates),

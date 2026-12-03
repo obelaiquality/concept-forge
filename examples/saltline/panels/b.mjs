@@ -8,8 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { poly, fill, stroke } from '../../../scripts/lib/kit.mjs';
 import * as K from '../../../scripts/lib/kit-real.mjs';
-import { notes } from './notes.mjs';
 import { SHADOW_DIR, SUN_HI } from './light.mjs';
+import * as SP from './sprite.mjs';
+const { place, sunForm } = SP;
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PAL = JSON.parse(readFileSync(join(here, '..', 'concept.json'), 'utf8')).palette;
@@ -62,14 +63,14 @@ function wetFlat({ b, add, L }, { y0, y1 = H, top, mid, bot, seed = 3, streaks =
 function p05() {
   const k = kit('p05'), { b, add, L } = k;
   const HOR = 292, LAMPX = 668, LAMPY = 268;
-  add(K.sky({ y1: HOR, budget: b, stops: [{ offset: 0, color: mix(C.skS, C.sk, 0.3) }, { offset: 0.6, color: mix(C.skS, C.sk, 0.5) },
+  add(K.sky({ y1: HOR, budget: b, stops: [{ offset: 0, color: mix(C.skS, C.sk, 0.45) }, { offset: 0.6, color: mix(C.skS, C.sk, 0.5) },
     { offset: 0.86, color: mix(C.sk, C.hzS, 0.35) }, { offset: 1, color: mix(C.hzS, C.hz, 0.75) }], glow: { at: [880, 300], r: 330, intensity: 0.6, color: C.hz, core: mix(C.hz, C.paper, 0.4) } }));
   add(L('clouds'), { tool: 'draw_texture', layer: 'clouds', kind: 'clouds', scale: 130, octaves: 5, threshold: 0.5, contrast: 1.5, color: mix(C.skS, C.hzS, 0.25), opacity: 0.22, seed: 7, shape: 'rectangle', x: 0, y: 0, width: W, height: HOR });
   add(L('cloud-lit', { blendMode: 'screen' }), { tool: 'draw_texture', layer: 'cloud-lit', kind: 'clouds', scale: 90, octaves: 5, threshold: 0.64, contrast: 1.8, color: C.hz, opacity: 0.3, seed: 7, shape: 'rectangle', x: 0, y: 246, width: W, height: HOR - 246 });
   // far haze plane (dim refinery stubs) and sea strip
   add(K.plane({ name: 'far', points: K.ridge({ y: 288, amp: 5, seed: 4, width: W, bottom: HOR + 6, step: 12 }), top: mix(C.hzS, C.sk, 0.45), bottom: mix(C.hz, C.sk, 0.5), blur: 1.5, budget: b }));
   add(K.mist({ name: 'far-mist', y: 270, h: 46, color: mix(C.hz, C.haze, 0.5), opacity: 0.55, w: W, seed: 12, budget: b }));
-  wetFlat(k, { y0: HOR, top: mix(C.hz, C.sk, 0.35), mid: mix(C.sk, C.skS, 0.55), bot: mix(C.skS, C.rub, 0.6), seed: 3, streaks: 80, streakColor: mix(C.hz, C.haze, 0.5), streakOp: 0.28 });
+  wetFlat(k, { y0: HOR, top: mix(C.hz, C.sk, 0.35), mid: mix(C.sk, C.skS, 0.55), bot: mix(C.skS, C.rub, 0.75), seed: 3, streaks: 80, streakColor: mix(C.hz, C.haze, 0.5), streakOp: 0.28 });
   // the cold beam: a cyan cone from the Dredger lamp, falling across the flat toward the lower left of frame
   add(L('cold-pool', { blendMode: 'screen' }));
   add({ tool: 'draw_gradient', layer: 'cold-pool', type: 'radial', cx: 400, cy: 440, r: 280, ...poly([[LAMPX - 20, LAMPY + 12], [700, 300], [900, 420], [760, 540], [20, 540], [120, 400]]), stops: [{ offset: 0, color: rgba(C.lamp, 200) }, { offset: 0.5, color: rgba(mix(C.lamp, C.sk, 0.6), 100) }, { offset: 1, color: rgba(C.sk, 0) }], opacity: 1 });
@@ -92,25 +93,13 @@ function p05() {
   add(K.shafts({ name: 'cold-shafts', from: [LAMPX - 6, LAMPY + 12], to: [[240, 540], [470, 560], [60, 420]], color: C.lamp, intensity: 0.5, radius: [95, 70, 80], opacity: 0.85, blur: 8, budget: b }));
   add(K.dust({ name: 'cold-dust', area: { x: 120, y: 300, width: 560, height: 230 }, count: 70, color: C.lamp, size: [1, 3], opacity: 0.6, budget: b }));
   add(b.flatten());
-  // keeper, over the shoulder: hood, shoulder mass, satchel strap, cold rim light from the lamp side (right)
-  const hood = [[92, 392], [84, 330], [96, 276], [128, 238], [166, 226], [204, 244], [226, 290], [234, 346], [248, 396]];
-  const shoulders = [[-30, 546], [-30, 424], [24, 392], [96, 384], [150, 398], [214, 388], [292, 410], [372, 452], [410, 546]];
-  const KL = [LAMPX, LAMPY];
-  add(K.litForm({ layer: 'sh', points: shoulders, light: KL, base: mix(C.oilS, C.rub, 0.6), key: C.lamp, fill: C.skS, mode: 'radial', smooth: true, budget: b }));
-  add(K.paintTexture({ layer: 'sh-tex', region: shoulders, strokes: 40, seed: 5, sizes: [8, 18], angle: 0.4, len: [60, 140], budget: b }));
-  add(K.rimLight({ layer: 'sh-rim', points: shoulders, side: [1, -0.8], color: mix(C.gold, C.paper, 0.45), width: 4, opacity: 0.95, budget: b }));
-  add(b.layer('sh-detail'), stroke('sh-detail', [[110, 392], [200, 440], [300, 520]], mix(C.rust, C.rub, 0.5), 11, { opacity: 0.9 }), stroke('sh-detail', [[112, 388], [204, 436], [302, 514]], mix(C.rust, C.lamp, 0.35), 2, { opacity: 0.45 }));
-  add(K.litForm({ layer: 'hood', points: hood, light: KL, base: mix(C.oil, C.rub, 0.6), key: C.lamp, fill: C.skS, mode: 'radial', smooth: true, budget: b }));
-  add(K.paintTexture({ layer: 'hood-tex', region: hood, strokes: 20, seed: 9, sizes: [6, 12], angle: 1.2, len: [30, 80], budget: b }));
-  add(K.rimLight({ layer: 'hood-rim', points: hood, side: [1, -0.8], color: mix(C.gold, C.paper, 0.45), width: 5, opacity: 1, budget: b }));
-  add(b.layer('hood-detail'), stroke('hood-detail', [[162, 232], [158, 330], [166, 392]], C.rub, 2, { opacity: 0.5 }), stroke('hood-detail', [[132, 360], [236, 354]], C.rub, 2, { opacity: 0.45 }));
+  // keeper, over the shoulder: the cast-sheet back view (hooded olive oilskin coat, red headband, satchel strap), enlarged and
+  // graded to be the darkest value in the frame; cold lamp key and a hard sun rim from the right
+  const ks = 1.32, kb = place({ add, L }, 'keeper-back.png', 'keeper', 'keeper', { cx: 150, floorY: 232 + (661 - 85) * ks, s: ks });
+  add(L('keeper-grade', { blendMode: 'multiply', clipToBelow: true }), K.vGradient({ layer: 'keeper-grade', y0: kb.y0, y1: kb.y1, points: rectPts(kb.x0, kb.y0, kb.x1, kb.y1), stops: [{ offset: 0, color: mix(C.oil, C.paper, 0.45) }, { offset: 0.5, color: mix(C.oil, C.haze, 0.2) }, { offset: 1, color: mix(C.oilS, C.rub, 0.2) }] }));
+  sunForm({ add, L }, 'keeper', kb, { side: 'right', core: mix(C.skS, C.rub, 0.2), coreMid: mix(C.sk, C.haze, 0.35), keyOp: 0.55, litFrac: 0.6, key: C.lamp, key2: C.sk, rim: mix(C.gold, C.paper, 0.45), rimW: 3.4, rimOp: 1 });
   add(b.flatten());
   add(K.grain({ opacity: 0.12, budget: b }), K.vignette({ opacity: 0.4, w: W, h: H, budget: b }));
-  add(notes(b, [
-    { t: 'dim', x: 712, y0: 180, y1: 345, label: '9 m' },
-    { t: 'bar', x: 650, y: 514, ppm: 553, m: 0.5, label: '0.5 m at hood' },
-    { t: 'call', from: [150, 300], to: [250, 470], text: 'hood: waxed oilskin' },
-  ]));
   k.finish(C.skS);
 }
 
@@ -128,6 +117,7 @@ function p06() {
   add(b.flatten(), blur('Background', 10));
   // Tern's roof (teal steel with rust) along the bottom, and the mast at the left
   const roof = [[-20, 436], [260, 418], [620, 410], [980, 400], [980, 560], [-20, 560]];
+  const roofDark = true;
   add(K.castShadow({ points: [[300, 360], [700, 360], [760, 440], [240, 446]], contact: [480, 410], color: C.rub, name: 'bracket-cast', budget: b }));
   add(K.litForm({ layer: 'roof', points: roof, light: [900, 100], base: mix(C.sig, C.haze, 0.3), key: C.hz, fill: C.skS, mode: 'linear', budget: b }));
   add(K.paintTexture({ layer: 'roof-tex', region: roof, strokes: 90, seed: 11, sizes: [8, 18], angle: -0.04, len: [60, 200], budget: b }));
@@ -138,6 +128,8 @@ function p06() {
   for (let i = 0; i < 6; i++) { const x = 70 + i * 175, y0 = 438 - i * 6; add(stroke('roof-detail', [[x, y0 + 10], [x - 22, 548]], C.rub, 3.5, { opacity: 0.75 }), stroke('roof-detail', [[x + 4, y0 + 10], [x - 18, 548]], mix(C.haze, C.hz, 0.4), 2, { opacity: 0.55 })); }
   add(stroke('roof-detail', [[-20, 500], [980, 484]], C.rub, 3, { opacity: 0.55 }), stroke('roof-detail', [[-20, 504], [980, 488]], C.haze, 1.6, { opacity: 0.4 }));
   { const R = rnd(6); for (let i = 0; i < 10; i++) { const x = 40 + i * 98, y = 470 + R() * 40; add(fill('roof-detail', { shape: 'ellipse', cx: x, cy: y, rx: 5, ry: 3 }, C.rub, { opacity: 0.7 }), fill('roof-detail', { shape: 'ellipse', cx: x - 1, cy: y - 1.5, rx: 3, ry: 1.2 }, C.haze, { opacity: 0.3 })); } }
+  add(b.layer('roof-dark', { blendMode: 'multiply', clipToBelow: true }), K.vGradient({ layer: 'roof-dark', y0: 430, y1: 545, points: roof, stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.35, color: mix(C.haze, C.skS, 0.6) }, { offset: 1, color: mix(C.skS, C.ink, 0.7) }] }));
+  add(b.layer('roof-glint', { blendMode: 'screen' }), stroke('roof-glint', [[-20, 437], [260, 419], [620, 411], [980, 401]], mix(C.paper, C.hz, 0.4), 3, { opacity: 0.9 }));
   add(b.flatten());
   // mast (galvanised) behind the lamp, slightly soft: it sits a little behind the focus plane
   const mast = K.capsulePts([210, 416], [210, -10], 15, 11, 6);
@@ -145,39 +137,37 @@ function p06() {
   add(K.metal({ layer: 'mast-arm', points: K.capsulePts([112, 96], [320, 96], 7, 7, 6), axis: 'v', base: mix(C.sand, C.haze, 0.3), streaks: 30, seed: 3, budget: b }));
   add(blur('mast', 1.5), blur('mast-arm', 1.5));
   add(b.flatten());
-  // lamp: bracket, housing (horizontal cylinder), chrome ring, dark glass, cold light sliding across it
-  const HX0 = 330, HX1 = 668, HY = 268, HR = 96;
-  const bracket = K.roundedBoxPts(470, 330, 120, 100, 14);
-  add(K.metal({ layer: 'bracket', points: bracket, axis: 'h', base: mix(C.sand, C.sandS, 0.5), streaks: 60, seed: 4, spec: false, budget: b }));
-  add(K.occlusion({ points: K.ellipsePts(530, 334, 108, 14, 24), blur: 6, color: C.rub, name: 'hous-occl', budget: b }));
-  const housing = K.capsulePts([HX0, HY], [HX1 - 14, HY], HR, HR - 6, 14);
-  add(K.metal({ layer: 'housing', points: housing, axis: 'v', base: mix(C.sand, C.haze, 0.25), streaks: 340, seed: 8, budget: b,
-    bands: [[0, mix(C.hz, C.haze, 0.4)], [0.07, mix(C.sand, C.haze, 0.3)], [0.2, mix(C.sand, C.sandS, 0.4)], [0.5, C.sandS], [0.78, mix(C.sandS, C.skS, 0.6)], [0.92, mix(C.skS, C.rub, 0.5)], [1, mix(C.sandS, C.sk, 0.35)]] }));
-  add(b.layer('hous-wear', { clipToBelow: true }));
-  { const R = rnd(33); for (let i = 0; i < 26; i++) { const x = HX0 + R() * (HX1 - HX0 - 60), y = HY - HR + 20 + R() * (2 * HR - 40), r = 3 + R() * 12;
-    add(fill('hous-wear', poly(blob(x, y, r * 0.8, R), true), R() > 0.5 ? C.rust : C.rustS, { opacity: 0.3 + R() * 0.35 })); } }
-  add(b.layer('hous-seam'), stroke('hous-seam', [[470, HY - HR + 2], [470, HY + HR - 2]], C.rub, 3, { opacity: 0.55 }), stroke('hous-seam', [[474, HY - HR + 4], [474, HY + HR - 4]], C.haze, 1.5, { opacity: 0.3 }), stroke('hous-seam', [[400, HY - HR + 2], [400, HY + HR - 2]], C.rub, 2, { opacity: 0.4 }));
-  // lens end: chrome ring, glass (dark, lit form), cold highlight
-  const ring = K.ellipsePts(HX1, HY, 44, HR - 4, 48), glass = K.ellipsePts(HX1 + 4, HY, 32, HR - 18, 48);
-  add(K.metal({ layer: 'ring', points: ring, axis: 'h', base: mix(C.haze, C.sand, 0.4), streaks: 60, seed: 5, spec: false, budget: b }));
-  add(K.litForm({ layer: 'glass', points: glass, light: [980, 80], base: mix(C.rub, C.skS, 0.25), shade: C.rub, core: mix(C.rub, C.ink, 0.5), key: C.lamp, fill: C.skS, highlight: mix(C.skS, C.lamp, 0.2), mode: 'radial', budget: b }));
-  add(b.layer('glass-inner', { clipToBelow: true }), { tool: 'draw_gradient', layer: 'glass-inner', type: 'radial', cx: HX1 + 6, cy: HY + 10, r: 34, ...poly(glass), stops: [{ offset: 0, color: rgba(mix(C.rust, C.rub, 0.5), 200) }, { offset: 1, color: rgba(C.rub, 0) }], opacity: 0.8 });
+  // lamp, as on the cast sheet: a short chrome housing (about 2:1) on a low bracket on the roof, a warm gold lens that is dimming,
+  // and the Dredger's cold light sliding across the glass as a thin streak
+  const HX0 = 300, HX1 = 668, HY = 278, HR = 84;
+  const bracket = K.roundedBoxPts(440, HY + HR - 8, 150, 70, 8);
+  add(K.castShadow({ points: [[380, 418], [720, 410], [790, 456], [310, 462]], contact: [515, 420], color: C.rub, name: 'lamp-cast', budget: b }));
+  add(K.metal({ layer: 'bracket', points: bracket, axis: 'h', base: mix(C.sand, C.sandS, 0.5), streaks: 40, seed: 4, spec: false, budget: b,
+    bands: [[0, mix(C.sand, C.haze, 0.3)], [0.18, C.sandS], [0.5, mix(C.sandS, C.rub, 0.5)], [0.8, mix(C.sand, C.haze, 0.35)], [1, mix(C.sandS, C.rub, 0.6)]] }));
+  add(K.occlusion({ points: K.ellipsePts(515, HY + HR - 4, 112, 10, 24), blur: 4, color: C.rub, name: 'hous-occl', budget: b }));
+  const housing = K.roundedBoxPts(HX0, HY - HR, HX1 - HX0, 2 * HR, 20);
+  // chrome: sharp bands that mirror the dusk (pale sky on top, a dark horizon line, the warm glow below it), a hard core shadow low on the form
+  add(K.metal({ layer: 'housing', points: housing, axis: 'v', base: C.haze, streaks: 90, seed: 8, budget: b,
+    bands: [[0, mix(C.paper, C.haze, 0.3)], [0.1, mix(C.haze, C.sk, 0.35)], [0.26, mix(C.sk, C.skS, 0.55)], [0.42, mix(C.skS, C.ink, 0.5)], [0.47, mix(C.hz, C.haze, 0.35)],
+      [0.6, mix(C.hz, C.hzS, 0.55)], [0.74, mix(C.hzS, C.rub, 0.55)], [0.86, mix(C.rub, C.ink, 0.5)], [0.96, mix(C.sig, C.skS, 0.4)], [1, mix(C.sig, C.haze, 0.3)]] }));
+  add(b.layer('hous-seam'), stroke('hous-seam', [[480, HY - HR + 2], [480, HY + HR - 2]], C.ink, 3, { opacity: 0.6 }), stroke('hous-seam', [[484, HY - HR + 3], [484, HY + HR - 3]], C.paper, 1.5, { opacity: 0.45 }), stroke('hous-seam', [[HX0 + 34, HY - HR + 2], [HX0 + 34, HY + HR - 2]], C.ink, 2, { opacity: 0.45 }));
+  // lens end: chrome ring, warm gold glass (lit form, dim), cold streak across it
+  const ring = K.ellipsePts(HX1, HY, 38, HR, 48), glass = K.ellipsePts(HX1 + 4, HY, 28, HR - 13, 48);
+  add(K.metal({ layer: 'ring', points: ring, axis: 'h', base: C.haze, streaks: 0, spec: false, budget: b,
+    bands: [[0, mix(C.sandS, C.rub, 0.5)], [0.3, mix(C.haze, C.paper, 0.4)], [0.55, mix(C.sand, C.haze, 0.5)], [1, mix(C.paper, C.haze, 0.3)]] }));
+  add(K.litForm({ layer: 'glass', points: glass, light: [980, 60], base: mix(C.gold, C.rub, 0.45), shade: mix(C.gold, C.rub, 0.65), core: mix(C.rustS, C.rub, 0.5), key: mix(C.gold, C.paper, 0.3), fill: C.rustS, highlight: mix(C.gold, C.paper, 0.35), mode: 'radial', budget: b }));
+  add(b.layer('glass-inner', { blendMode: 'screen', clipToBelow: true }), { tool: 'draw_gradient', layer: 'glass-inner', type: 'radial', cx: HX1 - 2, cy: HY + 6, r: 30, ...poly(glass), stops: [{ offset: 0, color: rgba(C.gold, 230) }, { offset: 1, color: rgba(C.gold, 0) }], opacity: 0.6 });
   add(b.layer('glass-slide', { blendMode: 'screen', clipToBelow: true }));
-  add(fill('glass-slide', poly([[HX1 + 2, HY - 90], [HX1 + 14, HY - 90], [HX1 + 24, HY + 90], [HX1 + 12, HY + 90]]), C.lamp, { opacity: 0.6 }));
-  add(fill('glass-slide', poly([[HX1 + 18, HY - 90], [HX1 + 22, HY - 90], [HX1 + 32, HY + 90], [HX1 + 28, HY + 90]]), C.paper, { opacity: 0.85 }));
-  add(blur('glass-slide', 1.2));
-  add(K.rimLight({ layer: 'ring-rim', points: ring, side: [0.9, -0.5], color: C.lamp, width: 3, opacity: 0.85, clip: false, budget: b }));
-  add(K.rimLight({ layer: 'hous-rim', points: housing, side: 'top', color: mix(C.hz, C.lamp, 0.45), width: 3, opacity: 0.65, clip: false, budget: b }));
+  add(fill('glass-slide', poly([[HX1 - 2, HY - 84], [HX1 + 10, HY - 84], [HX1 + 22, HY + 84], [HX1 + 10, HY + 84]]), C.lamp, { opacity: 0.7 }));
+  add(fill('glass-slide', poly([[HX1 + 12, HY - 84], [HX1 + 16, HY - 84], [HX1 + 28, HY + 84], [HX1 + 24, HY + 84]]), C.paper, { opacity: 0.9 }));
+  add(blur('glass-slide', 0.8));
+  add(K.rimLight({ layer: 'hous-rim', points: housing, side: 'top', color: mix(C.paper, C.hz, 0.25), width: 2.4, opacity: 0.9, clip: false, budget: b }));
+  add(K.rimLight({ layer: 'ring-rim', points: ring, side: [0.9, -0.5], color: mix(C.hz, C.paper, 0.5), width: 2.4, opacity: 0.9, clip: false, budget: b }));
   add(b.flatten());
   // the cold beam: wide, soft, from the right edge across the lens and housing
   add(K.shafts({ name: 'cold', from: [1040, 140], to: [[560, 300], [330, 420]], color: C.lamp, intensity: 0.22, radius: [130, 100], opacity: 0.7, blur: 12, budget: b }));
   add(K.dust({ name: 'cold-dust', area: { x: 380, y: 100, width: 580, height: 330 }, count: 50, color: C.lamp, size: [1, 3], opacity: 0.6, budget: b }));
   add(b.flatten(), K.grain({ opacity: 0.12, budget: b }), K.vignette({ opacity: 0.55, w: W, h: H, budget: b }));
-  add(notes(b, [
-    { t: 'hdim', x0: 235, x1: 743, y: 150, label: 'housing 0.5 m' },
-    { t: 'call', from: [690, 265], to: [840, 410], text: 'lens: glass', align: 'center' },
-    { t: 'call', from: [330, 470], to: [30, 395], text: 'deck: salt-rusted steel' },
-  ]));
   k.finish(C.skS);
 }
 
@@ -219,20 +209,29 @@ function p07() {
   add(L('tern-rim', { blendMode: 'screen', clipToBelow: true }), { tool: 'draw_gradient', layer: 'tern-rim', type: 'radial', cx: 700, cy: 300, r: 150, ...poly(rectPts(470, 284, 650, 404)), stops: [{ offset: 0, color: rgba(C.hz, 255) }, { offset: 1, color: rgba(C.hz, 0) }], opacity: 0.8 });
   add(L('tern-cold', { blendMode: 'screen', clipToBelow: true }), { tool: 'draw_gradient', layer: 'tern-cold', type: 'radial', cx: 500, cy: 350, r: 120, ...poly(rectPts(470, 284, 650, 404)), stops: [{ offset: 0, color: rgba(C.lamp, 220) }, { offset: 1, color: rgba(C.lamp, 0) }], opacity: 0.35 });
   add(b.flatten());
-  // the Dredger: huge, near, left; front view graded dark, cold lamps blazing
-  const DX = 28, DY = 52, DW = 366, DH = 457;
+  // the Dredger: huge, near, left; the cast-sheet front view (lamp cluster, scoop boom, bucket with teeth), graded into the dusk with the
+  // key from the upper right so the hull has form; the six LEDs are redrawn crisp over a small glow, never one blob
+  const DX = 28, DY = 52, DW = 366, DH = 457, ds = DW / 512;
   add(img('../out/dredger-front.png', 'dredger', DX, DY, DW, DH));
-  add(L('dred-grade', { blendMode: 'multiply', clipToBelow: true }), K.vGradient({ layer: 'dred-grade', y0: DY, y1: DY + DH, points: rectPts(DX - 5, DY - 5, DX + DW + 5, DY + DH + 5), stops: [{ offset: 0, color: mix(C.hz, C.sand, 0.5) }, { offset: 0.5, color: mix(C.sk, C.skS, 0.6) }, { offset: 1, color: mix(C.skS, C.rub, 0.5) }] }));
-  add(L('dred-rim', { blendMode: 'screen', clipToBelow: true }), { tool: 'draw_gradient', layer: 'dred-rim', type: 'radial', cx: 900, cy: 250, r: 620, ...poly(rectPts(DX - 5, DY - 5, DX + DW + 5, DY + DH + 5)), stops: [{ offset: 0, color: rgba(C.hz, 230) }, { offset: 0.5, color: rgba(C.hzS, 90) }, { offset: 1, color: rgba(C.hzS, 0) }], opacity: 0.5 });
-  const LAMP = [DX + DW * 0.5, DY + DH * 0.5];
-  add(L('lamp-glow', { blendMode: 'screen' }), pool('lamp-glow', LAMP[0] + 2, LAMP[1] - 6, 130, C.lamp, 1.0, { core: C.paper, inner: 10, falloff: 1.8 }));
+  add(L('dred-grade', { blendMode: 'multiply', clipToBelow: true }), K.vGradient({ layer: 'dred-grade', y0: DY, y1: DY + DH, points: rectPts(DX - 5, DY - 5, DX + DW + 5, DY + DH + 5), stops: [{ offset: 0, color: mix(C.sk, C.haze, 0.55) }, { offset: 0.4, color: mix(C.haze, C.sk, 0.45) }, { offset: 0.7, color: mix(C.rust, C.haze, 0.3) }, { offset: 1, color: mix(C.rustS, C.haze, 0.3) }] }));
+  const dbb = { x0: DX, y0: DY, x1: DX + DW, y1: DY + DH, s: ds, kind: 'dredger', file: 'dredger-front.png' };
+  sunForm({ add, L }, 'dred', dbb, { side: 'right', core: mix(C.skS, C.rub, 0.3), coreMid: mix(C.sk, C.haze, 0.3), coreOp: 0.55, keyOp: 0.5, litFrac: 0.55, key: mix(C.gold, C.paper, 0.5), key2: mix(C.hz, C.haze, 0.5), rim: mix(C.gold, C.paper, 0.6), rimW: 3, rimOp: 0.9, yTo: 0.62 });
+  const LED = [224, 255, 286].flatMap((x) => [314, 343].map((y) => [DX + x * ds, DY + y * ds]));
+  const LAMP = [DX + 255 * ds, DY + 328 * ds];
+  add(L('led', {}));
+  for (const [x, y] of LED) add(fill('led', poly(K.circlePts(x, y, 9.6, 28)), C.ink), fill('led', poly(K.circlePts(x, y, 8.2, 28)), mix(C.lamp, C.paper, 0.55)));
+  add(L('led-glow', { blendMode: 'screen' }));
+  for (const [x, y] of LED) add(pool('led-glow', x, y, 20, C.lamp, 0.7, { core: C.paper, inner: 4, falloff: 2.4 }));
+  add(pool('led-glow', LAMP[0], LAMP[1], 52, C.lamp, 0.45, { core: C.lamp, inner: 20, falloff: 2.2 }));
+  const SC = [DX + 360 * ds, DY + 575 * ds];   // the bucket teeth, biting the road
+  // hard sun-struck edges on the bucket and the boom so they read against the dark hull and the spray
+  add(L('bucket-edge', { blendMode: 'screen' }), stroke('bucket-edge', [[DX + 282 * ds, DY + 494 * ds], [DX + 440 * ds, DY + 484 * ds], [DX + 450 * ds, DY + 588 * ds]], mix(C.gold, C.paper, 0.55), 2.6, { opacity: 0.95 }), stroke('bucket-edge', [[DX + 284 * ds, DY + 496 * ds], [DX + 283 * ds, DY + 548 * ds]], mix(C.hz, C.paper, 0.3), 1.6, { opacity: 0.6 }));
   // spray of wet sand: an arc of flung strokes and grit from the scoop (bucket teeth at the Dredger's base) toward and past Tern
-  const SC = [DX + DW * 0.52, DY + DH * 0.93];
   add(L('spray'));
   // plume body: dense and dark where the bucket bites, thinning and arcing toward Tern. Body is wet sand grey (shadow side),
   // the sun-struck right edges are painted separately so the cloud has one clear light direction (sun low at the right).
-  const PL = []; { const R = rnd(77); for (let i = 0; i < 90; i++) {
-      const t = Math.pow(R(), 0.9), x = SC[0] - 24 + t * 290 + (R() - 0.5) * 40 * (1 - t * 0.4), y = SC[1] - 4 - Math.sin(t * Math.PI * 0.85) * 135 * (0.5 + 0.5 * R()) + t * 26, r = (15 + R() * 26) * (1 - t * 0.5);
+  const PL = []; { const R = rnd(77); for (let i = 0; i < 48; i++) {
+      const t = Math.pow(R(), 0.9), x = SC[0] + 22 + t * 260 + (R() - 0.5) * 40 * (1 - t * 0.4), y = SC[1] - 4 - Math.sin(t * Math.PI * 0.85) * 135 * (0.5 + 0.5 * R()) + t * 26, r = (15 + R() * 26) * (1 - t * 0.5);
       PL.push([x, y, r]); add(fill('spray', { shape: 'ellipse', cx: x, cy: y, rx: r * 1.15, ry: r * 0.85 }, R() > 0.3 ? mix(C.sandS, C.skS, 0.45) : mix(C.sand, C.rustS, 0.35), { opacity: 0.34 + R() * 0.2 })); } }
   add(blur('spray', 4));
   // sun side: a crescent highlight on the right and upper right of each puff
@@ -250,15 +249,10 @@ function p07() {
       const pts = [[cx - w, cy + h * 0.3], [cx - w * 0.3, cy - h], [cx + w * 0.9, cy - h * 0.7], [cx + w, cy + h * 0.6], [cx - w * 0.2, cy + h]];
       add(fill('chunks', poly(pts), mix(C.sandS, C.ink, 0.6)));
       add(stroke('chunks-lit', [pts[1], pts[2]], mix(C.hz, C.paper, 0.45), Math.max(1.2, w * 0.18), { opacity: 0.9 })); } }
-  add(L('spray-cold', { blendMode: 'screen' }), { tool: 'draw_gradient', layer: 'spray-cold', type: 'radial', cx: SC[0] + 40, cy: SC[1] - 30, r: 190, ...poly([[220, 520], [260, 420], [400, 370], [560, 380], [520, 520]]), stops: [{ offset: 0, color: rgba(C.lamp, 210) }, { offset: 1, color: rgba(C.lamp, 0) }], opacity: 0.2 });
+  add(L('spray-cold', { blendMode: 'screen' }), { tool: 'draw_gradient', layer: 'spray-cold', type: 'radial', cx: SC[0] + 40, cy: SC[1] - 30, r: 190, ...poly(FULL), stops: [{ offset: 0, color: rgba(C.lamp, 210) }, { offset: 1, color: rgba(C.lamp, 0) }], opacity: 0.2 });
   add(K.shafts({ name: 'cold-shaft', from: [LAMP[0] + 6, LAMP[1] - 6], to: [[540, 330], [560, 410]], color: C.lamp, intensity: 0.5, radius: [70, 60], opacity: 0.85, blur: 8, budget: b }));
   add(b.flatten());
   add(K.grain({ opacity: 0.12, budget: b }), K.vignette({ opacity: 0.55, w: W, h: H, budget: b }));
-  add(notes(b, [
-    { t: 'dim', x: 412, y0: 82, y1: 478, label: '9 m', plate: true },
-    { t: 'dim', x: 668, y0: 288, y1: 392, label: 'Tern 2.4 m', plate: true },
-    { t: 'call', from: [205, 270], to: [90, 40], text: 'search lamp: cold LED', plate: true },
-  ]));
   k.finish(C.skS);
 }
 
@@ -309,7 +303,7 @@ function p08() {
     add({ tool: 'draw_light', layer: 'beams', kind: 'beam', x0: bx, y0: ly, x1: bx - 190 * s, y1: ly - 8 * s, radius: 16 * s + 6, coreWidth: 2 * s, color: C.gold, intensity: 0.65, blend: 'screen', taper: 0.7 });
     add({ tool: 'draw_light', layer: 'beams', kind: 'beam', x0: bx, y0: ly, x1: bx + 190 * s, y1: ly - 4 * s, radius: 16 * s + 6, coreWidth: 2 * s, color: C.gold, intensity: 0.65, blend: 'screen', taper: 0.7 }); }
   add(blur('beams', 3));
-  add(b.flatten());
+  add(b.flatten(), blur('Background', 1.4));
   // inside the lamp room: the window frame (dark iron with warm rim from the great lens behind us), sill, keeper
   const IRON = mix(C.skS, C.rub, 0.3), IRON_L = mix(C.skS, C.sk, 0.5);
   const pillarL = rectPts(-10, -10, 74, H + 10), pillarR = rectPts(884, -10, W + 10, H + 10), head = rectPts(-10, -10, W + 10, 50), sill = [[-10, 452], [W + 10, 452], [W + 10, H + 10], [-10, H + 10]];
@@ -324,23 +318,24 @@ function p08() {
   add(L('sill-detail'));
   for (let i = 0; i < 5; i++) { const y = 470 + i * 17; add(stroke('sill-detail', [[0, y], [W, y]], C.ink, 5, { opacity: 1 }), stroke('sill-detail', [[0, y + 4.5], [W, y + 4.5]], mix(C.gold, C.paper, 0.5), 2.5, { opacity: 0.9 })); }
   for (let i = 0; i < 16; i++) for (let r = 0; r < 2; r++) { const x = 30 + i * 60 + r * 30, y = 478 + r * 34; add(fill('sill-detail', { shape: 'ellipse', cx: x, cy: y, rx: 5.5, ry: 3.4 }, C.ink, { opacity: 1 }), fill('sill-detail', { shape: 'ellipse', cx: x - 1.5, cy: y - 1.6, rx: 2.8, ry: 1.3 }, mix(C.gold, C.paper, 0.5), { opacity: 0.95 })); }
+  add(L('sill-glow', { blendMode: 'screen', opacity: 0.8 }), K.hGradient({ layer: 'sill-glow', x0: W, x1: 0, y: 500, points: sill, stops: [{ offset: 0, color: rgba(C.gold, 200) }, { offset: 0.6, color: rgba(C.hz, 110) }, { offset: 1, color: rgba(C.hzS, 70) }] }));
   add(L('warm-rim', { blendMode: 'screen' }));
   add(stroke('warm-rim', [[74, 56], [74, 450]], C.gold, 2.5, { opacity: 0.35 }), stroke('warm-rim', [[884, 56], [884, 450]], C.hz, 2, { opacity: 0.25 }));
   for (const [mx, mw] of mullions) add(stroke('warm-rim', [[mx - mw / 2 + 1, 50], [mx - mw / 2 + 1, 448]], C.gold, 1.5, { opacity: 0.4 }));
   add(stroke('warm-rim', [[-5, 454], [W + 5, 454]], mix(C.gold, C.hz, 0.4), 2.5, { opacity: 0.55 }));
   // a warm wash from the great lens behind the viewer, on the sill and left pillar
-  add(L('lens-wash', { blendMode: 'screen' }), { tool: 'draw_gradient', layer: 'lens-wash', type: 'radial', cx: 40, cy: 470, r: 520, ...poly(FULL), stops: [{ offset: 0, color: rgba(C.gold, 230) }, { offset: 0.5, color: rgba(C.hz, 110) }, { offset: 1, color: rgba(C.hz, 0) }], opacity: 0.7 });
+  add(L('lens-wash', { blendMode: 'screen' }), { tool: 'draw_gradient', layer: 'lens-wash', type: 'radial', cx: 940, cy: 400, r: 520, ...poly(FULL), stops: [{ offset: 0, color: rgba(C.gold, 230) }, { offset: 0.5, color: rgba(C.hz, 110) }, { offset: 1, color: rgba(C.hz, 0) }], opacity: 0.5 });
   add(b.flatten());
-  // the keeper: a clean back silhouette at the sill, head lamp off, looking out
-  add(K.human({ cx: 205, floorY: 470, height_px: 196, pose: 'stand', hood: true, light: [480, 262], key: C.gold, fill: C.skS, palette: { coat: mix(C.oilS, C.rub, 0.55), trousers: mix(C.rub, C.skS, 0.2), skin: mix(C.oilS, C.rub, 0.6), boots: C.rub }, shadow: { dir: [-0.9, 0.3], len: 0.5, color: C.rub }, budget: b }));
+  // the keeper: the cast-sheet back view (hooded olive oilskin coat, red headband, satchel strap and belt hooks), 1.75 m against the 7 m window
+  // (115.7 px per metre). The great lens behind the viewer is the key: warm sodium from the upper right, a hard gold rim on the right edge.
+  const ks = 0.352, kb = place({ add, L }, 'keeper-back.png', 'keeper', 'keeper', { cx: 205, floorY: 470, s: ks });
+  add(K.castShadow({ points: [[190, 468], [225, 468], [150, 500], [90, 496]], color: C.rub, contact: [205, 469], name: 'keeper-cast', budget: b }));
+  add(L('keeper-grade', { blendMode: 'multiply', clipToBelow: true }), K.vGradient({ layer: 'keeper-grade', y0: kb.y0, y1: kb.y1, points: rectPts(kb.x0, kb.y0, kb.x1, kb.y1), stops: [{ offset: 0, color: mix(C.oilS, C.skS, 0.2) }, { offset: 0.6, color: mix(C.oilS, C.rub, 0.35) }, { offset: 1, color: mix(C.oilS, C.rub, 0.6) }] }));
+  sunForm({ add, L }, 'keeper', kb, { side: 'right', core: mix(C.skS, C.rub, 0.25), coreMid: mix(C.sk, C.haze, 0.3), coreOp: 0.9, keyOp: 0.45, litFrac: 0.8, key: mix(C.gold, C.paper, 0.35), key2: C.gold, rim: mix(C.gold, C.paper, 0.5), rimW: 2.4, rimOp: 1 });
+  add(L('lamp-spill', { blendMode: 'screen' }), pool('lamp-spill', 226, 281, 28, C.gold, 0.55, { core: mix(C.gold, C.paper, 0.5), inner: 3 }));
   add(b.flatten());
   add(K.dust({ name: 'dust', area: { x: 80, y: 80, width: 800, height: 380 }, count: 60, color: C.gold, size: [1, 2.5], opacity: 0.45, budget: b }));
   add(b.flatten(), K.grain({ opacity: 0.12, budget: b }), K.vignette({ opacity: 0.5, w: W, h: H, budget: b }));
-  add(notes(b, [
-    { t: 'dim', x: 150, y0: 270, y1: 468, label: '1.75 m', side: 'l' },
-    { t: 'hdim', x0: 75, x1: 883, y: 36, label: 'window 7 m' },
-    { t: 'call', from: [700, 500], to: [560, 520], text: 'sill: riveted iron', align: 'right' },
-  ]));
   k.finish(C.skS);
 }
 

@@ -74,11 +74,26 @@ for (let i = 0; i < 700; i++) {
   const col = R() > 0.5 ? mx(HAZE, SKY, 0.4) : mx(SKYS, INK, 0.6);
   add(stroke('waves', [[x, y], [x + l, y + (R() - 0.3) * 3]], col, thick, { brush: 'dry_brush', opacity: 0.1 + depth * 0.2 + R() * 0.1, seed: i }));
 }
+// rolling storm swells: a dark trough under every crest, a pale lit crest line, foam flecks on the near rows
+for (let r = 0; r < 11; r++) {
+  const t = r / 10, y0 = HY + 14 + Math.pow(t, 1.35) * 205, amp = 2 + t * 9, wl = 160 + t * 260, ph = R() * 6;
+  const crest = Array.from({ length: 16 }, (_, i) => { const x = 340 + i * 90; return [x, y0 + Math.sin(x / wl * 6.28 + ph) * amp]; });
+  add(stroke('waves', crest.map(([x, y]) => [x, y + 3 + t * 8]), mx(INK, SKYS, 0.55), 4 + t * 14, { smooth: true, opacity: 0.3 + t * 0.2, brush: 'dry_brush', seed: 900 + r }));
+  add(stroke('waves', crest, mx(HAZE, SKY, 0.45), 1.2 + t * 2.6, { smooth: true, opacity: 0.22 + t * 0.3, brush: 'dry_brush', seed: 950 + r }));
+  if (r > 4) for (let k = 0; k < 14; k++) { const x = 360 + R() * 1300, y = y0 + Math.sin(x / wl * 6.28 + ph) * amp - 1; add(stroke('waves', [[x, y], [x + 10 + R() * 26, y + 0.5]], PAPER, 1.4 + t * 2, { opacity: 0.3 + R() * 0.3, brush: 'dry_brush', seed: 980 + r * 20 + k })); }
+}
+// far shore: a drowned refinery stack row on the left, an offshore rig on the right with one lit deck lamp
+add(fill('waves', poly([[430, HY + 2], [430, HY - 40], [438, HY - 40], [438, HY - 16], [470, HY - 16], [470, HY - 30], [476, HY - 30], [476, HY + 2]]), mx(SKYS, INK, 0.5), { opacity: 0.8 }));
+add(fill('waves', poly([[500, HY + 2], [500, HY - 22], [540, HY - 22], [540, HY - 34], [548, HY - 34], [548, HY + 2]]), mx(SKYS, INK, 0.5), { opacity: 0.75 }));
+for (const x of [1460, 1500, 1540]) add(line('waves', [[x, HY + 3], [x, HY - 26]], mx(SKYS, INK, 0.5), 3, { opacity: 0.8 }));
+add(fill('waves', poly(rect(1448, HY - 34, 104, 10)), mx(SKYS, INK, 0.5), { opacity: 0.85 }), fill('waves', poly(rect(1500, HY - 52, 10, 18)), mx(SKYS, INK, 0.5), { opacity: 0.85 }));
 add({ tool: 'adjust_layer', layer: 'waves', blur: 2.4 });
-add(b.layer('sea-glow', { blendMode: 'screen' }), { tool: 'draw_light', layer: 'sea-glow', kind: 'pool', cx: 1000, cy: 408, radius: 520, innerRadius: 4, color: mx(HOR, HAZE, 0.2), coreColor: HAZE, intensity: 0.14, blend: 'add', falloff: 3 });
+add(b.layer('sea-glow', { blendMode: 'screen' }), { tool: 'draw_light', layer: 'sea-glow', kind: 'pool', cx: 1000, cy: 408, radius: 520, innerRadius: 4, color: mx(HOR, HAZE, 0.2), coreColor: HAZE, intensity: 0.14, blend: 'add', falloff: 3 })
+add({ tool: 'draw_light', layer: 'sea-glow', kind: 'pool', cx: 1505, cy: HY - 46, radius: 26, innerRadius: 2, color: GOLD, coreColor: HAZE, intensity: 0.55, blend: 'add', falloff: 2.2 }, { tool: 'draw_light', layer: 'sea-glow', kind: 'pool', cx: 1540, cy: 190, radius: 230, innerRadius: 4, color: mx(SKY, HAZE, 0.45), coreColor: mx(SKY, HAZE, 0.6), intensity: 0.22, blend: 'add', falloff: 2.4 });
 // rain streaking the glass and a cool haze on it: lifts the sky band toward the atmosphere colour
 add(b.layer('rain', { blendMode: 'screen', opacity: 0.4 }), { tool: 'draw_scatter', layer: 'rain', kind: 'rain', count: 90, seed: 9, color: mx(SKY, HAZE, 0.5), size: [10, 26], opacity: 0.55, angle: 80, area: { x: 330, y: 20, width: 1400, height: 640 } });
 add(b.layer('glass-haze', { blendMode: 'screen', opacity: 0.55 }), K.vGradient({ layer: 'glass-haze', y0: 0, y1: 640, stops: [{ offset: 0, color: [77, 106, 143, 40] }, { offset: 0.55, color: [120, 140, 170, 140] }, { offset: 1, color: [77, 106, 143, 40] }] }));
+for (const [i, a] of [[0, 20], [1, 70], [2, 0], [3, 95], [4, 40]]) add(fill('glass-haze', poly(rect([360, 620, 880, 1140, 1400][i] + 23, 62, 214, 538)), mx(SKY, HAZE, 0.3), { opacity: a / 255 }));
 add({ tool: 'adjust_layer', layer: 'clouds', blur: 2 }, { tool: 'adjust_layer', layer: 'sea', blur: 1.5 });
 
 // ---- walls: one solid sheet, then the glazing is erased out of it ----
@@ -205,6 +220,11 @@ const rgbOf = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 const glow = (layer, at, r, color, aC, pts, o = {}) => ({ tool: 'draw_gradient', layer, type: 'radial', cx: at[0], cy: at[1], r, r0: 0, ...poly(pts), stops: [{ offset: 0, color: [...rgbOf(color), aC] }, { offset: o.mid ?? 0.45, color: [...rgbOf(color), Math.round(aC * (o.midK ?? 0.38))] }, { offset: 1, color: [...rgbOf(color), 0] }] });
 const arc = (cx, cy, rx, ry, a0, a1, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
 const BRASS = mx(GOLD, RUSTS, 0.42), BRASS_L = mx(GOLD, HAZE, 0.35);
+// the lens is a drum: barrel silhouette, rims curve with the eye line (horizon y=400)
+  const RAD = 238, DCX = 1018, XL = 780, XR = 1256;
+  const yArc = (y0, x) => { const u = Math.max(-1, Math.min(1, (x - DCX) / RAD)); return y0 + (y0 - HY) * 0.09 * Math.sqrt(1 - u * u); };
+  const arcPts = (y0, x0, x1, n = 56) => Array.from({ length: n + 1 }, (_, i) => { const x = x0 + ((x1 - x0) * i) / n; return [x, yArc(y0, x)]; });
+  const drum = (yt, yb, xl, xr) => [...arcPts(yt, xl, xr), ...arcPts(yb, xr, xl)];
 
 // =====================================================================================================
 // STAGE B: the great lens on its turntable: the key light. Floor pool and wet reflection first.
@@ -218,7 +238,7 @@ if (want('B')) {
   add(b.layer('lens-halo', { blendMode: 'screen', opacity: 0.85 }), glow('lens-halo', [CX + 12, CY - 8], 820, mx(GOLD, RUSTS, 0.4), 190, rect(0, 0, W, H)));
   add(b.layer('lens-halo2', { blendMode: 'screen', opacity: 0.7 }), glow('lens-halo2', [CX + 8, CY - 4], 400, mx(GOLD, HAZE, 0.25), 200, rect(0, 0, W, H), { midK: 0.3 }));
   // warm pool on the iron deck and the long wet reflection of the lens
-  add(b.layer('floor-pool', { blendMode: 'screen', opacity: 0.85 }), glow('floor-pool', [CX, 830], 780, mx(GOLD, RUSTS, 0.35), 205, floorPolyAll, { mid: 0.35, midK: 0.3 }));
+  add(b.layer('floor-pool', { blendMode: 'screen', opacity: 0.85 }), glow('floor-pool', [CX, 850], 600, mx(GOLD, RUSTS, 0.3), 235, floorPolyAll, { mid: 0.3, midK: 0.26 }));
   add(b.layer('floor-refl2', { blendMode: 'screen', opacity: 1 }), K.vGradient({ layer: 'floor-refl2', y0: 798, y1: 1080, points: [[900, 798], [1136, 798], [1300, 1080], [740, 1080]], stops: [{ offset: 0, color: [255, 226, 170, 250] }, { offset: 0.3, color: [255, 177, 74, 190] }, { offset: 1, color: [179, 86, 47, 50] }] }));
   for (let i = 0; i < 70; i++) {
     const y = 806 + Math.pow(R(), 1.4) * 270, half = 120 + (y - 798) * 0.5, x = CX + (R() - 0.5) * 2 * half * (0.35 + R() * 0.6), l = 20 + R() * 120 * ((y - 790) / 280 + 0.2);
@@ -227,8 +247,8 @@ if (want('B')) {
   add({ tool: 'adjust_layer', layer: 'floor-refl2', blur: 4 });
   // the deck plates cut the reflection: dark seams and bolts drawn over the lit floor
   add(b.layer('seams-lit'));
-  for (const d of [9, 8, 7, 6, 5, 4.2]) { const t = Math.max(2, 22 / d); add(line('seams-lit', [[px(-4, d), py(0, d)], [px(4, d), py(0, d)]], INK, t, { opacity: 0.5 }), line('seams-lit', [[px(-4, d), py(0, d) + t], [px(4, d), py(0, d) + t]], mx(GOLD, HAZE, 0.3), Math.max(1, t * 0.3), { opacity: 0.3 })); }
-  for (let X = -4; X <= 4; X++) add(line('seams-lit', [[px(X, 9), py(0, 9)], [px(X, 4.2), py(0, 4.2)]], INK, 3.2, { opacity: 0.48 }), line('seams-lit', [[px(X, 9) + 2, py(0, 9)], [px(X, 4.2) + 3, py(0, 4.2)]], mx(GOLD, HAZE, 0.3), 1.2, { opacity: 0.28 }));
+  for (const d of [9, 8, 7, 6, 5, 4.2]) { const t = Math.max(2, 22 / d); add(line('seams-lit', [[px(-4, d), py(0, d)], [px(4, d), py(0, d)]], INK, t * 1.3, { opacity: 0.85 }), line('seams-lit', [[px(-4, d), py(0, d) + t], [px(4, d), py(0, d) + t]], mx(GOLD, HAZE, 0.3), Math.max(1, t * 0.3), { opacity: 0.3 })); }
+  for (let X = -4; X <= 4; X++) add(line('seams-lit', [[px(X, 9), py(0, 9)], [px(X, 4.2), py(0, 4.2)]], INK, 4, { opacity: 0.8 }), line('seams-lit', [[px(X, 9) + 2, py(0, 9)], [px(X, 4.2) + 3, py(0, 4.2)]], mx(GOLD, HAZE, 0.3), 1.2, { opacity: 0.28 }));
   // plinth: contact shadow, flange, cast iron column, turntable
   const PL = { cx: CX, topY: 716, rx: 250, ry: 26, th: 24 };
   add(K.castShadow({ points: K.ellipsePts(CX, 822, 330, 40, 64), color: INK, near: { color: INK, blur: 8 }, far: { color: INK, opacity: 0.85, blur: 24 }, contact: [CX, 808], name: 'plat-cast', budget: b }));
@@ -253,56 +273,41 @@ if (want('B')) {
   add(line('plat-ring', arc(PL.cx, PL.topY, PL.rx - 3, PL.ry - 1.5, Math.PI * 1.08, Math.PI * 1.9, 40), mx(GOLD, HAZE, 0.5), 2, { opacity: 0.8 }));
   add(b.flatten());
 
-  // ---- the lens: square Fresnel panel in a brass frame, concentric prism rings from the lamp ----
-  const FRAME = K.roundedBoxPts(780, 228, 476, 472, 20), GLASS = K.roundedBoxPts(800, 248, 436, 432, 12);
-  // two legs to the turntable, two hanging rods to the dome above
-  add(b.layer('lens-legs'));
-  for (const x of [832, 1204]) {
-    add(line('lens-legs', [[x, 690], [x, 722]], INK, 11, { opacity: 0.95 }), line('lens-legs', [[x - 2, 690], [x - 2, 720]], mx(BRASS, HAZE, 0.2), 7), line('lens-legs', [[x + 1, 690], [x + 1, 720]], BRASS_L, 2, { opacity: 0.8 }));
-    add(line('lens-legs', [[x, 232], [x, 64]], INK, 9, { opacity: 0.9 }), line('lens-legs', [[x - 1, 232], [x - 1, 64]], mx(IRON_L, BRASS, 0.3), 5), line('lens-legs', [[x + 2, 232], [x + 2, 64]], BRASS_L, 1.4, { opacity: 0.7 }));
+  // ---- the lens: a Fresnel drum on the turntable. Barrel silhouette (rims curve with the eye level), cylinder
+  // shading across the width, foreshortened prism bars, curved prism bands, brass rims. The lamp sits inside. ----
+  const FRAME = drum(228, 700, XL, XR), GLASS = drum(250, 680, XL + 9, XR - 9);
+  // two hanging rods to the dome above
+  add(b.layer('lens-rods'));
+  for (const x of [832, 1204]) add(line('lens-rods', [[x, 64], [x, yArc(228, x) + 6]], INK, 9, { opacity: 0.9 }), line('lens-rods', [[x - 1, 64], [x - 1, yArc(228, x) + 6]], mx(IRON_L, BRASS, 0.3), 5), line('lens-rods', [[x + 2, 64], [x + 2, yArc(228, x) + 6]], BRASS_L, 1.4, { opacity: 0.7 }));
+  add(K.metal({ layer: 'lens-frame', points: FRAME, axis: 'h', base: BRASS, streaks: 160, seed: 8, spec: false, budget: b }));
+  const CYL = [[0, mx(RUSTS, INK, 0.72)], [0.07, mx(RUSTS, INK, 0.45)], [0.18, mx(RUSTS, GOLD, 0.3)], [0.33, GOLD], [0.44, mx(GOLD, PAPER, 0.45)], [0.505, mx(PAPER, GOLD, 0.22)], [0.56, mx(GOLD, PAPER, 0.4)], [0.68, GOLD], [0.82, mx(RUSTS, GOLD, 0.3)], [0.93, mx(RUSTS, INK, 0.45)], [1, mx(RUSTS, INK, 0.72)]].map(([offset, color]) => ({ offset, color }));
+  add(b.layer('lens-glass'), K.hGradient({ layer: 'lens-glass', x0: XL + 9, x1: XR - 9, y: 464, points: GLASS, stops: CYL }));
+  // curved prism bands: every band is a rim-style arc, dark seam above a light edge
+  add(b.layer('lens-bands', { clipToBelow: true }));
+  for (let y = 254, k = 0; y < 678; y += 10.5, k++) {
+    const pts = arcPts(y, XL + 9, XR - 9, 40), pts2 = pts.map(([x, yy]) => [x, yy + 2.2]);
+    add(line('lens-bands', pts, INK, 1.7, { opacity: k % 4 === 0 ? 0.42 : 0.26 }), line('lens-bands', pts2, mx(PAPER, GOLD, 0.45), 1.1, { opacity: 0.2 }));
   }
-  add(K.metal({ layer: 'lens-frame', points: FRAME, axis: 'h', base: BRASS, streaks: 200, seed: 8, spec: false, budget: b }));
-  const RMAX = 330, DOME = 88;
-  const CTRL = [[0, mx('#ffffff', GOLD, 0.06)], [0.12, mx(PAPER, GOLD, 0.1)], [0.26, mx(PAPER, GOLD, 0.32)], [0.42, mx(GOLD, PAPER, 0.4)], [0.54, GOLD], [0.64, mx(GOLD, RUSTS, 0.55)], [0.72, mx(RUSTS, INK, 0.4)], [0.9, mx(RUSTS, INK, 0.62)], [1, mx(RUSTS, INK, 0.75)]];
-  const sampleCtrl = (t) => { for (let i = 1; i < CTRL.length; i++) if (t <= CTRL[i][0]) return mx(CTRL[i - 1][1], CTRL[i][1], (t - CTRL[i - 1][0]) / (CTRL[i][0] - CTRL[i - 1][0])); return CTRL[CTRL.length - 1][1]; };
-  const ringCol = (r, bright) => { const base = sampleCtrl(Math.min(1, r / RMAX)); return bright ? base : mx(base, INK, 0.85); };
-  const stops = [{ offset: 0, color: mx(PAPER, HAZE, 0.3) }, { offset: (DOME - 6) / RMAX, color: mx(PAPER, GOLD, 0.3) }, { offset: (DOME - 0.5) / RMAX, color: mx(GOLD, RUSTS, 0.4) }];
-  for (let r = DOME, k = 0; r < RMAX - 8; k++) {
-    const p = 11.5 - Math.min(4, (r - DOME) / 60);
-    stops.push({ offset: r / RMAX, color: ringCol(r, false) }, { offset: (r + 1.1) / RMAX, color: ringCol(r + 1, true) }, { offset: (r + p * 0.5) / RMAX, color: mx(ringCol(r + p * 0.5, true), ringCol(r + p * 0.5, false), 0.3) }, { offset: (r + p - 1.4) / RMAX, color: mx(ringCol(r + p, true), ringCol(r + p, false), 0.68) });
-    r += p;
-  }
-  stops.push({ offset: 1, color: ringCol(RMAX, false) });
-  add(b.layer('lens-glass'), { tool: 'draw_gradient', layer: 'lens-glass', type: 'radial', cx: CX + 8, cy: CY - 4, r: RMAX, r0: 0, ...poly(GLASS), stops });
   // the lamp dome at the centre: the brightest point of the picture
-  add(b.layer('lens-dome', { clipToBelow: true }), { tool: 'draw_gradient', layer: 'lens-dome', type: 'radial', cx: CX + 6, cy: CY - 3, r: DOME, r0: 0, ...poly(K.circlePts(CX + 8, CY - 4, DOME, 72)), stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.3, color: mx(PAPER, '#ffffff', 0.45) }, { offset: 0.6, color: mx(PAPER, GOLD, 0.3) }, { offset: 0.86, color: mx(GOLD, RUSTS, 0.15) }, { offset: 1, color: mx(RUSTS, INK, 0.35) }] });
-  add(stroke('lens-dome', [...K.circlePts(CX + 8, CY - 4, DOME + 1, 72), K.circlePts(CX + 8, CY - 4, DOME + 1, 72)[0]], mx(RUSTS, INK, 0.5), 5, { opacity: 0.9 }));
-  add(b.layer('lens-spokes', { clipToBelow: true }));
-  for (let k = 0; k < 36; k++) {
-    const a = (k / 36) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
-    add(line('lens-spokes', [[CX + 8 + c * (DOME + 3), CY - 4 + s * (DOME + 3)], [CX + 8 + c * 330, CY - 4 + s * 330]], INK, 1.5, { opacity: k % 3 === 0 ? 0.3 : 0.14 }));
-  }
-  // cool reflection of the storm windows across the upper glass, and a dark dome cap that keeps the upper lens quiet
-  add(b.layer('lens-reflect', { blendMode: 'screen', clipToBelow: true, opacity: 0.55 }));
-  add(fill('lens-reflect', poly([[830, 250], [915, 250], [1090, 680], [1010, 680]]), mx(SKY, HAZE, 0.35), { opacity: 0.55 }), fill('lens-reflect', poly([[935, 250], [952, 250], [1124, 680], [1108, 680]]), mx(SKY, HAZE, 0.5), { opacity: 0.7 }));
+  add(b.layer('lens-dome', { clipToBelow: true }), { tool: 'draw_gradient', layer: 'lens-dome', type: 'radial', cx: DCX + 6, cy: CY - 3, r: 88, r0: 0, ...poly(K.circlePts(DCX + 8, CY - 4, 88, 72)), stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.3, color: mx(PAPER, '#ffffff', 0.45) }, { offset: 0.6, color: mx(PAPER, GOLD, 0.3) }, { offset: 0.86, color: mx(GOLD, RUSTS, 0.15) }, { offset: 1, color: mx(RUSTS, INK, 0.35) }] });
+  add(stroke('lens-dome', [...K.circlePts(DCX + 8, CY - 4, 89, 72), K.circlePts(DCX + 8, CY - 4, 89, 72)[0]], mx(RUSTS, INK, 0.5), 5, { opacity: 0.9 }));
+  // cool reflection of the storm windows down the glass, and a dark cap that keeps the upper drum quiet
+  add(b.layer('lens-reflect', { blendMode: 'screen', clipToBelow: true, opacity: 0.5 }));
+  add(fill('lens-reflect', poly([[830, 250], [915, 250], [1090, 680], [1010, 680]]), mx(SKY, HAZE, 0.35), { opacity: 0.5 }), fill('lens-reflect', poly([[935, 250], [952, 250], [1124, 680], [1108, 680]]), mx(SKY, HAZE, 0.5), { opacity: 0.6 }));
   add({ tool: 'adjust_layer', layer: 'lens-reflect', blur: 3 });
-  add(b.layer('lens-cap', { blendMode: 'multiply', clipToBelow: true }), K.vGradient({ layer: 'lens-cap', y0: 248, y1: 440, stops: [{ offset: 0, color: [...rgbOf(mx(INK, SKYS, 0.5)), 250] }, { offset: 0.55, color: [...rgbOf(mx(INK, SKYS, 0.5)), 205] }, { offset: 1, color: [255, 255, 255, 0] }] }));
-  // frame hardware: two vertical brass bars, bolts, corner brackets, lit edges
+  add(b.layer('lens-cap', { blendMode: 'multiply', clipToBelow: true }), K.vGradient({ layer: 'lens-cap', y0: 220, y1: 440, stops: [{ offset: 0, color: [...rgbOf(mx(INK, SKYS, 0.5)), 235] }, { offset: 0.55, color: [...rgbOf(mx(INK, SKYS, 0.5)), 170] }, { offset: 1, color: [255, 255, 255, 0] }] }));
+  // foreshortened prism bars (sin spacing), rim hardware, bolts along the rims
   add(b.layer('lens-hw'));
-  for (const x of [890, 1146]) {
-    add(line('lens-hw', [[x, 248], [x, 680]], INK, 15, { opacity: 0.9 }), line('lens-hw', [[x - 1, 248], [x - 1, 680]], mx(BRASS, INK, 0.25), 11), line('lens-hw', [[x + 3.5, 248], [x + 3.5, 680]], BRASS_L, 2.2, { opacity: 0.85 }), line('lens-hw', [[x - 4.5, 248], [x - 4.5, 680]], INK, 2, { opacity: 0.4 }));
-    for (let y = 262; y < 680; y += 42) add(rivet('lens-hw', x - 1, y, 3, BRASS, PAPER));
+  for (const u of [-0.82, -0.42, 0.42, 0.82]) {
+    const x = DCX + u * RAD, c = Math.sqrt(1 - u * u), w = 14 * c, y0 = yArc(250, x), y1 = yArc(680, x);
+    add(line('lens-hw', [[x, y0], [x, y1]], INK, w + 4, { opacity: 0.9 }), line('lens-hw', [[x - 0.5, y0], [x - 0.5, y1]], mx(BRASS, INK, 0.25), w), line('lens-hw', [[x + w * 0.28, y0], [x + w * 0.28, y1]], BRASS_L, Math.max(1.2, 2.2 * c), { opacity: 0.85 }));
+    for (let y = 262; y < 676; y += 42) add(rivet('lens-hw', x - 0.5, yArc(y, x), 3 * c, BRASS, PAPER));
   }
-  for (let x = 806; x <= 1230; x += 34) { add(rivet('lens-hw', x, 238, 3.6, BRASS, PAPER), rivet('lens-hw', x, 690, 3.6, BRASS, PAPER)); }
-  for (let y = 264; y <= 670; y += 34) { add(rivet('lens-hw', 790, y, 3.6, BRASS, PAPER), rivet('lens-hw', 1246, y, 3.6, BRASS, PAPER)); }
-  add(line('lens-hw', [[800, 247], [1236, 247]], INK, 3, { opacity: 0.7 }), line('lens-hw', [[800, 681], [1236, 681]], INK, 3, { opacity: 0.7 }), line('lens-hw', [[799, 248], [799, 680]], INK, 3, { opacity: 0.7 }), line('lens-hw', [[1237, 248], [1237, 680]], INK, 3, { opacity: 0.7 }));
-  add(line('lens-hw', [[790, 229], [1246, 229]], PAPER, 2.5, { opacity: 0.85 }), line('lens-hw', [[1255, 244], [1255, 690]], mx(PAPER, GOLD, 0.35), 2.5, { opacity: 0.85 }), line('lens-hw', [[781, 244], [781, 690]], mx(GOLD, SKYS, 0.5), 2, { opacity: 0.5 }));
-  for (const [x, y, sx, sy] of [[780, 228, 1, 1], [1256, 228, -1, 1], [780, 700, 1, -1], [1256, 700, -1, -1]]) {
-    add(fill('lens-hw', poly([[x, y], [x + sx * 52, y], [x, y + sy * 52]]), mx(BRASS, INK, 0.2), { opacity: 0.95 }));
-    add(line('lens-hw', [[x + sx * 6, y + sy * 46], [x + sx * 46, y + sy * 6]], mx(BRASS_L, HAZE, 0.2), 2, { opacity: 0.75 }));
-    add(rivet('lens-hw', x + sx * 14, y + sy * 14, 4.4, BRASS, PAPER));
-  }
-  add(K.specular({ layer: 'lens-spec', at: [1176, 232], rx: 40, ry: 2.6, rot: 0, color: PAPER, blur: 1.4, budget: b }));
+  for (const y0 of [250, 680]) add(line('lens-hw', arcPts(y0, XL + 9, XR - 9), INK, 4, { opacity: 0.75 }));
+  for (const y0 of [239, 690]) for (let x = XL + 24; x <= XR - 24; x += 30) { const u = (x - DCX) / RAD, c = Math.sqrt(Math.max(0.05, 1 - u * u)); add(rivet('lens-hw', x, yArc(y0, x), 3.4 * (0.45 + 0.55 * c), BRASS, PAPER)); }
+  add(line('lens-hw', arcPts(228, XL, XR), PAPER, 2.6, { opacity: 0.85 }), line('lens-hw', arcPts(700, XL + 3, XR - 3), mx(GOLD, SKYS, 0.5), 2, { opacity: 0.5 }));
+  add(line('lens-hw', [[XL + 1, yArc(228, XL)], [XL + 1, yArc(700, XL)]], INK, 3, { opacity: 0.8 }), line('lens-hw', [[XR - 1, yArc(228, XR)], [XR - 1, yArc(700, XR)]], INK, 3, { opacity: 0.8 }), line('lens-hw', [[XR + 3, yArc(228, XR) + 8], [XR + 3, yArc(700, XR) - 8]], mx(PAPER, GOLD, 0.35), 2.5, { opacity: 0.85 }));
+  add(K.specular({ layer: 'lens-spec', at: [1176, yArc(228, 1176) + 1], rx: 40, ry: 2.6, rot: 0, color: PAPER, blur: 1.4, budget: b }));
   // bloom: the lens lights its own air
   add(b.layer('lens-bloom', { blendMode: 'screen', opacity: 0.8 }), { tool: 'draw_light', layer: 'lens-bloom', kind: 'pool', cx: CX + 8, cy: CY - 4, radius: 330, innerRadius: 6, color: mx(GOLD, HAZE, 0.2), coreColor: mx(PAPER, GOLD, 0.2), intensity: 0.5, blend: 'add', falloff: 2.4 });
   add(b.flatten());
@@ -314,67 +319,72 @@ if (want('B')) {
 if (want('C')) {
   const [CX, CY] = LENS;
   // the deck falls away to dark at both sides (before the props, so they are not cut by it)
-  add(b.layer('floor-dim', { blendMode: 'multiply' }), K.hGradient({ layer: 'floor-dim', x0: 0, x1: W, y: 900, points: floorPolyAll, stops: [{ offset: 0, color: mx(INK, SKYS, 0.3) }, { offset: 0.22, color: mx('#ffffff', SKYS, 0.35) }, { offset: 0.4, color: mx('#ffffff', SKYS, 0.08) }, { offset: 0.62, color: mx('#ffffff', SKYS, 0.08) }, { offset: 0.8, color: mx('#ffffff', SKYS, 0.35) }, { offset: 1, color: mx(INK, SKYS, 0.3) }] }));
+  add(b.layer('floor-dim', { blendMode: 'multiply' }), K.hGradient({ layer: 'floor-dim', x0: 0, x1: W, y: 900, points: floorPolyAll, stops: [{ offset: 0, color: mx(INK, SKYS, 0.12) }, { offset: 0.2, color: mx(INK, SKYS, 0.4) }, { offset: 0.38, color: mx('#ffffff', SKYS, 0.1) }, { offset: 0.64, color: mx('#ffffff', SKYS, 0.1) }, { offset: 0.8, color: mx(INK, SKYS, 0.4) }, { offset: 1, color: mx(INK, SKYS, 0.12) }] }));
   // separation: a cool window glow on the wall behind the panel, a warm one behind the lectern, so both read against the dark
-  add(b.layer('back-cool', { blendMode: 'screen', opacity: 0.8 }), glow('back-cool', [250, 700], 300, mx(SKY, HAZE, 0.35), 170, rect(0, 0, W, H), { mid: 0.5, midK: 0.45 }));
+  add(b.layer('back-cool', { blendMode: 'screen', opacity: 0.8 }), glow('back-cool', [250, 760], 300, mx(SKY, HAZE, 0.35), 170, rect(0, 0, W, H), { mid: 0.5, midK: 0.45 }));
   add(b.layer('back-warm', { blendMode: 'screen', opacity: 0.8 }), glow('back-warm', [1600, 860], 280, mx(GOLD, RUSTS, 0.45), 190, rect(0, 0, W, H), { mid: 0.5, midK: 0.45 }));
-  // ---- power panel: faded teal switchgear cabinet, its right face turned to the lens ----
-  add(b.layer('prop-floor', { blendMode: 'screen', opacity: 0.8 }), glow('prop-floor', [340, 1010], 340, mx(GOLD, RUSTS, 0.5), 215, floorPolyAll, { mid: 0.4, midK: 0.35 }), glow('prop-floor', [1600, 1010], 340, mx(GOLD, RUSTS, 0.5), 215, floorPolyAll, { mid: 0.4, midK: 0.35 }));
-  const PB = { x: 96, baseY: 965, w: 236, h: 372, d: [48, 28] };
+  // ---- control cabinet: faded teal switchgear, about 1.05 m wide and 1.15 m tall (188 px/m, the keeper's scale),
+  // its right face turned to the lens. Sits on a low plinth so it reads as floor equipment, not a wall. ----
+  add(b.layer('prop-floor', { blendMode: 'screen', opacity: 0.8 }), glow('prop-floor', [340, 1010], 300, mx(GOLD, RUSTS, 0.5), 150, floorPolyAll, { mid: 0.4, midK: 0.35 }), glow('prop-floor', [1600, 1010], 300, mx(GOLD, RUSTS, 0.5), 150, floorPolyAll, { mid: 0.4, midK: 0.35 }));
+  const PX = 116, PW = 196, PBY = 965, PHH = 214, PTY = PBY - PHH, DX = 38, DY = 22;
+  const PB = { x: PX, baseY: PBY, w: PW, h: PHH, d: [DX, DY] };
   const PF = K.extrudedBox(PB);
-  add(K.castShadow({ points: K.shadowHull([[96, 965], [332, 965], [380, 937], [144, 937]], [-130, 62]), color: INK, near: { color: INK, blur: 6 }, far: { color: INK, opacity: 0.8, blur: 22 }, contact: [200, 958], name: 'panel-cast', budget: b }));
-  add(K.occlusion({ points: K.shadowHull([[96, 965], [332, 965], [380, 937], [144, 937]], [6, 5]), blur: 8, color: INK, name: 'panel-occl', budget: b }));
-  add(K.litBox({ layer: 'panel', box: PB, light: [CX, CY], base: mx(SIGS, INK, 0.42), key: KEY, fill: FILL, streaks: 170, seed: 12, bounce: { at: [260, 962], r: 230, color: mx(RUST, GOLD, 0.2), opacity: 0.5 }, budget: b }));
+  const FOOT = [[PX, PBY], [PX + PW, PBY], [PX + PW + DX, PBY - DY], [PX + DX, PBY - DY]];
+  add(K.castShadow({ points: K.shadowHull(FOOT, [-80, 40]), color: INK, near: { color: INK, blur: 6 }, far: { color: INK, opacity: 0.8, blur: 22 }, contact: [PX + 100, PBY - 6], name: 'panel-cast', budget: b }));
+  add(K.occlusion({ points: K.shadowHull(FOOT, [6, 5]), blur: 8, color: INK, name: 'panel-occl', budget: b }));
+  add(K.litBox({ layer: 'panel', box: PB, light: [CX, CY], base: mx(SIGS, INK, 0.42), key: KEY, fill: FILL, streaks: 150, seed: 12, bounce: { at: [PX + 140, PBY - 4], r: 200, color: mx(RUST, GOLD, 0.2), opacity: 0.5 }, budget: b }));
   add(b.layer('panel-detail'));
   const L = 'panel-detail';
+  const fx = (t) => PX + t * PW; // fraction across the front face
   // label plate and header louvre
-  add(fill(L, poly(rect(110, 604, 150, 20)), mx(HAZE, PAPER, 0.3), { opacity: 0.9 }), line(L, [[116, 610], [210, 610]], INK, 2, { opacity: 0.75 }), line(L, [[116, 617], [180, 617]], INK, 2, { opacity: 0.6 }));
-  for (let i = 0; i < 4; i++) add(line(L, [[112, 636 + i * 8], [316, 636 + i * 8]], INK, 3, { opacity: 0.55 }), line(L, [[112, 639 + i * 8], [316, 639 + i * 8]], mx(SIGS, HAZE, 0.35), 1.2, { opacity: 0.3 }));
+  add(fill(L, poly(rect(PX + 12, PTY + 8, 104, 14)), mx(HAZE, PAPER, 0.3), { opacity: 0.9 }), line(L, [[PX + 18, PTY + 13], [PX + 78, PTY + 13]], INK, 2, { opacity: 0.75 }), line(L, [[PX + 18, PTY + 18], [PX + 54, PTY + 18]], INK, 2, { opacity: 0.6 }));
+  for (let i = 0; i < 3; i++) add(line(L, [[PX + 4, PTY + 30 + i * 7], [PX + PW - 4, PTY + 30 + i * 7]], INK, 2.6, { opacity: 0.55 }), line(L, [[PX + 4, PTY + 32.4 + i * 7], [PX + PW - 4, PTY + 32.4 + i * 7]], mx(SIGS, HAZE, 0.35), 1.1, { opacity: 0.3 }));
   // three gauges
-  [[152, 706, 2.2], [214, 706, 3.1], [276, 706, 4.4]].forEach(([x, y, ang], i) => {
-    const r = 25;
-    add(dot(L, x, y, r + 6, mx(INK, BRASS, 0.2)), dot(L, x, y, r + 3.5, BRASS), dot(L, x, y, r + 1.2, INK), dot(L, x, y, r, mx(HAZE, SIGS, 0.18)));
-    for (let k = 0; k <= 10; k++) { const a = Math.PI * 0.8 + (k / 10) * Math.PI * 1.4, c = Math.cos(a), s = Math.sin(a); add(line(L, [[x + c * r * 0.76, y + s * r * 0.76], [x + c * r * 0.92, y + s * r * 0.92]], INK, 1.6, { opacity: 0.85 })); }
+  [[fx(0.2), PTY + 78, 2.2], [fx(0.5), PTY + 78, 3.1], [fx(0.8), PTY + 78, 4.4]].forEach(([x, y, ang], i) => {
+    const r = 17;
+    add(dot(L, x, y, r + 5, mx(INK, BRASS, 0.2)), dot(L, x, y, r + 3, BRASS), dot(L, x, y, r + 1, INK), dot(L, x, y, r, mx(HAZE, SIGS, 0.18)));
+    for (let k = 0; k <= 10; k++) { const a = Math.PI * 0.8 + (k / 10) * Math.PI * 1.4, c = Math.cos(a), s = Math.sin(a); add(line(L, [[x + c * r * 0.76, y + s * r * 0.76], [x + c * r * 0.92, y + s * r * 0.92]], INK, 1.3, { opacity: 0.85 })); }
     const na = Math.PI * 0.8 + (ang / 4.6) * Math.PI * 1.4;
-    add(line(L, [[x, y], [x + Math.cos(na) * r * 0.82, y + Math.sin(na) * r * 0.82]], i === 2 ? RUST : INK, 2.4), dot(L, x, y, 3.6, BRASS));
-    add(line(L, arc(x, y, r * 0.72, r * 0.72, -1.25, -0.25, 12), PAPER, 2, { opacity: 0.55 }));
+    add(line(L, [[x, y], [x + Math.cos(na) * r * 0.82, y + Math.sin(na) * r * 0.82]], i === 2 ? RUST : INK, 2), dot(L, x, y, 2.8, BRASS));
+    add(line(L, arc(x, y, r * 0.72, r * 0.72, -1.25, -0.25, 12), PAPER, 1.6, { opacity: 0.55 }));
   });
   // indicator lamps (lit) and breaker bank
   add(b.layer('panel-lamps', { blendMode: 'screen' }));
-  [[118, SIG, 1], [152, GOLD, 1], [186, RUST, 0.5], [220, SIG, 1], [254, GOLD, 0.45], [288, SIG, 0.5], [314, GOLD, 1]].forEach(([x, c, k]) => {
-    add(dot('panel-lamps', x, 752, 6, mx(INK, c, k)), { tool: 'draw_light', layer: 'panel-lamps', kind: 'pool', cx: x, cy: 752, radius: 22 + 10 * k, innerRadius: 2, color: c, coreColor: HAZE, intensity: 0.7 * k, blend: 'add', falloff: 2.5 });
+  [[0.1, SIG, 1], [0.24, GOLD, 1], [0.38, RUST, 0.5], [0.52, SIG, 1], [0.66, GOLD, 0.45], [0.8, SIG, 0.5], [0.92, GOLD, 1]].forEach(([t, c, k]) => {
+    add(dot('panel-lamps', fx(t), PTY + 118, 5, mx(INK, c, k)), { tool: 'draw_light', layer: 'panel-lamps', kind: 'pool', cx: fx(t), cy: PTY + 118, radius: 18 + 8 * k, innerRadius: 2, color: c, coreColor: HAZE, intensity: 0.7 * k, blend: 'add', falloff: 2.5 });
   });
   add(b.layer('panel-detail2'));
   const L2 = 'panel-detail2';
-  for (let i = 0; i < 8; i++) {
-    const x = 114 + i * 26, up = i % 3 !== 1;
-    add(fill(L2, poly(rect(x, 786, 17, 36)), RUB), fill(L2, poly(rect(x + 1, 787, 15, 4)), mx(SIGS, HAZE, 0.3), { opacity: 0.4 }));
-    add(line(L2, [[x + 8.5, 804], [x + 8.5, up ? 790 : 818]], mx(HAZE, SIGS, 0.35), 5), line(L2, [[x + 10.5, 804], [x + 10.5, up ? 790 : 818]], PAPER, 1.4, { opacity: 0.6 }));
+  for (let i = 0; i < 7; i++) {
+    const x = PX + 10 + i * 26, up = i % 3 !== 1;
+    add(fill(L2, poly(rect(x, PTY + 132, 16, 30)), RUB), fill(L2, poly(rect(x + 1, PTY + 133, 14, 3.5)), mx(SIGS, HAZE, 0.3), { opacity: 0.4 }));
+    add(line(L2, [[x + 8, PTY + 148], [x + 8, up ? PTY + 136 : PTY + 158]], mx(HAZE, SIGS, 0.35), 4.5), line(L2, [[x + 9.8, PTY + 148], [x + 9.8, up ? PTY + 136 : PTY + 158]], PAPER, 1.2, { opacity: 0.6 }));
   }
-  add(line(L2, [[214, 850], [214, 940]], INK, 3, { opacity: 0.85 }), line(L2, [[217, 850], [217, 940]], mx(SIGS, HAZE, 0.35), 1.3, { opacity: 0.3 }), line(L2, [[104, 846], [324, 846]], INK, 3, { opacity: 0.7 }));
-  add(fill(L2, poly(rect(222, 886, 12, 44)), INK), fill(L2, poly(rect(224, 888, 8, 40)), BRASS), line(L2, [[231, 890], [231, 926]], BRASS_L, 1.6, { opacity: 0.8 }));
-  add(fill(L2, poly(rect(98, 940, 232, 18)), INK));
-  for (let x = 98; x < 326; x += 24) add(line(L2, [[x, 958], [x + 14, 940]], GOLD, 7, { opacity: 0.8 }));
-  for (let x = 106; x <= 326; x += 24) add(rivet(L2, x, 600, 3, mx(SIGS, HAZE, 0.3), PAPER), rivet(L2, x, 960, 3, mx(SIGS, HAZE, 0.3), PAPER));
-  for (let y = 622; y <= 946; y += 26) add(rivet(L2, 103, y, 3, mx(SIGS, HAZE, 0.3), PAPER), rivet(L2, 325, y, 3, mx(SIGS, HAZE, 0.3), PAPER));
+  add(line(L2, [[PX + 4, PTY + 168], [PX + PW - 4, PTY + 168]], INK, 3, { opacity: 0.7 }), line(L2, [[PX + 4, PTY + 170], [PX + PW - 4, PTY + 170]], mx(SIGS, HAZE, 0.35), 1.1, { opacity: 0.3 }));
+  add(fill(L2, poly(rect(fx(0.82), PTY + 176, 10, 28)), INK), fill(L2, poly(rect(fx(0.82) + 1.5, PTY + 178, 7, 24)), BRASS), line(L2, [[fx(0.82) + 7, PTY + 180], [fx(0.82) + 7, PTY + 200]], BRASS_L, 1.4, { opacity: 0.8 }));
+  add(fill(L2, poly(rect(PX + 2, PBY - 14, PW - 4, 12)), INK));
+  for (let x = PX + 2; x < PX + PW - 4; x += 20) add(line(L2, [[x, PBY - 2], [x + 11, PBY - 14]], GOLD, 6, { opacity: 0.8 }));
+  for (let x = PX + 8; x <= PX + PW - 4; x += 22) add(rivet(L2, x, PTY + 4, 2.6, mx(SIGS, HAZE, 0.3), PAPER), rivet(L2, x, PBY - 18, 2.6, mx(SIGS, HAZE, 0.3), PAPER));
+  for (let y = PTY + 22; y <= PBY - 22; y += 24) add(rivet(L2, PX + 5, y, 2.6, mx(SIGS, HAZE, 0.3), PAPER), rivet(L2, PX + PW - 5, y, 2.6, mx(SIGS, HAZE, 0.3), PAPER));
   // side louvres facing the lens
-  for (let i = 0; i < 12; i++) {
-    const f = 0.46 + i * 0.038, a = lerpP(PF.side[0], PF.side[3], f), c2 = lerpP(PF.side[1], PF.side[2], f);
-    add(line(L2, [a, c2], INK, 2.6, { opacity: 0.7 }), line(L2, [[a[0], a[1] + 2.4], [c2[0], c2[1] + 2.4]], mx(GOLD, HAZE, 0.4), 1.2, { opacity: 0.55 }));
+  for (let i = 0; i < 9; i++) {
+    const f = 0.3 + i * 0.062, a = lerpP(PF.side[0], PF.side[3], f), c2 = lerpP(PF.side[1], PF.side[2], f);
+    add(line(L2, [a, c2], INK, 2.4, { opacity: 0.7 }), line(L2, [[a[0], a[1] + 2.2], [c2[0], c2[1] + 2.2]], mx(GOLD, HAZE, 0.4), 1.1, { opacity: 0.55 }));
   }
-  add(b.layer('panel-rim', { blendMode: 'screen' }), line('panel-rim', [[332, 600], [332, 962]], mx(GOLD, HAZE, 0.3), 3, { opacity: 0.8 }), line('panel-rim', [[380, 568], [380, 934]], mx(GOLD, RUST, 0.3), 2.4, { opacity: 0.6 }), line('panel-rim', [[332, 600], [380, 568]], mx(GOLD, HAZE, 0.3), 2.4, { opacity: 0.7 }), line('panel-rim', [[96, 600], [332, 600]], mx(GOLD, HAZE, 0.2), 1.8, { opacity: 0.45 }));
+  add(b.layer('panel-rim', { blendMode: 'screen' }), line('panel-rim', [[PX + PW, PTY + 2], [PX + PW, PBY - 3]], mx(GOLD, HAZE, 0.3), 3, { opacity: 0.8 }), line('panel-rim', [[PX + PW + DX, PTY - DY + 2], [PX + PW + DX, PBY - DY - 3]], mx(GOLD, RUST, 0.3), 2.4, { opacity: 0.6 }), line('panel-rim', [[PX + PW, PTY], [PX + PW + DX, PTY - DY]], mx(GOLD, HAZE, 0.3), 2.4, { opacity: 0.7 }), line('panel-rim', [[PX, PTY], [PX + PW, PTY]], mx(GOLD, HAZE, 0.2), 1.8, { opacity: 0.45 }));
   // rust bleeding from the rivets and the foot
   add(b.layer('panel-rust', { blendMode: 'multiply', opacity: 0.9 }));
-  for (let i = 0; i < 34; i++) { const x = 104 + R() * 224, y0 = 640 + R() * 300; add(stroke('panel-rust', [[x, y0], [x + (R() - 0.5) * 5, y0 + 26 + R() * 90]], mx(RUSTS, RUST, 0.2), 3 + R() * 7, { brush: 'dry_brush', opacity: 0.16 + R() * 0.2, seed: 300 + i })); }
-  // conduit up the wall, with clamps
+  for (let i = 0; i < 30; i++) { const x = PX + 6 + R() * (PW - 12), y0 = PTY + 20 + R() * 150; add(stroke('panel-rust', [[x, y0], [x + (R() - 0.5) * 5, y0 + 20 + R() * 60]], mx(RUSTS, RUST, 0.2), 3 + R() * 6, { brush: 'dry_brush', opacity: 0.16 + R() * 0.2, seed: 300 + i })); }
+  // conduit rising from the cabinet roof up the wall, with clamps
   add(b.layer('conduit'));
-  for (const [x, w] of [[342, 10], [358, 8]]) {
-    add(line('conduit', [[x, 566], [x, 70]], INK, w + 4, { opacity: 0.95 }), line('conduit', [[x - 0.5, 566], [x - 0.5, 70]], mx(IRON_L, SIGS, 0.35), w), line('conduit', [[x + w * 0.28, 566], [x + w * 0.28, 70]], mx(HAZE, GOLD, 0.3), 1.6, { opacity: 0.6 }));
+  const CTOP = PTY - DY + 6;
+  for (const [x, w] of [[PX + PW + 12, 10], [PX + PW + 28, 8]]) {
+    add(line('conduit', [[x, CTOP], [x, 70]], INK, w + 4, { opacity: 0.95 }), line('conduit', [[x - 0.5, CTOP], [x - 0.5, 70]], mx(IRON_L, SIGS, 0.35), w), line('conduit', [[x + w * 0.28, CTOP], [x + w * 0.28, 70]], mx(HAZE, GOLD, 0.3), 1.6, { opacity: 0.6 }));
   }
-  for (let y = 120; y < 560; y += 96) add(fill('conduit', poly(rect(335, y, 31, 9)), mx(BRASS, INK, 0.3)), line('conduit', [[336, y + 1.5], [365, y + 1.5]], BRASS_L, 1.2, { opacity: 0.7 }), rivet('conduit', 339, y + 4.5, 1.8, BRASS, PAPER), rivet('conduit', 362, y + 4.5, 1.8, BRASS, PAPER));
+  for (let y = 120; y < CTOP - 20; y += 96) add(fill('conduit', poly(rect(PX + PW + 5, y, 31, 9)), mx(BRASS, INK, 0.3)), line('conduit', [[PX + PW + 6, y + 1.5], [PX + PW + 35, y + 1.5]], BRASS_L, 1.2, { opacity: 0.7 }), rivet('conduit', PX + PW + 9, y + 4.5, 1.8, BRASS, PAPER), rivet('conduit', PX + PW + 32, y + 4.5, 1.8, BRASS, PAPER));
   // power cable to the turntable, sagging across the deck
   add(b.layer('cable'));
-  const cab = [[352, 958, 0.95], [430, 1006, 1], [560, 1034, 1], [700, 1004, 0.78], [820, 930, 0.5], [935, 822, 0.32]];
+  const cab = [[PX + PW + DX - 4, 950, 0.95], [430, 1006, 1], [560, 1034, 1], [700, 1004, 0.78], [820, 930, 0.5], [935, 822, 0.32]];
   add(stroke('cable', cab, INK, 21, { brush: 'pen', smooth: true, opacity: 0.9 }), stroke('cable', cab, RUB, 17, { brush: 'pen', smooth: true }), stroke('cable', cab.map(([x, y, p]) => [x + 3, y - 4, p]), mx(HAZE, SKYS, 0.35), 3.5, { brush: 'pen', smooth: true, opacity: 0.4 }));
   add(stroke('cable', cab.map(([x, y, p]) => [x + 4, y - 5, p]), mx(GOLD, HAZE, 0.3), 1.8, { brush: 'pen', smooth: true, opacity: 0.45 }));
   add(b.flatten());
@@ -430,15 +440,26 @@ if (want('D')) {
   // the keeper: hooded oilskin coat, drawn as a clean lit silhouette (facing the lens, so lit from the left)
   const P = (pts) => pts.map(([dx, hs]) => [Math.round((KX + dx * u) * 10) / 10, Math.round(ky(hs) * 10) / 10]);
   const coat = P([[-0.98, 2.3], [-0.9, 3.4], [-0.92, 4.5], [-1.16, 5.55], [-0.95, 5.95], [-0.6, 6.1], [-0.62, 6.55], [-0.4, 7.2], [0.08, 7.5], [0.55, 7.25], [0.7, 6.6], [0.72, 6.05], [1.15, 5.7], [1.02, 4.5], [1.0, 3.4], [1.08, 2.3], [0.2, 2.18], [-0.5, 2.2]]);
-  const legL = P([[-0.62, 2.4], [-0.58, 1.2], [-0.52, 0.3], [-0.05, 0.3], [-0.06, 1.2], [-0.04, 2.4]]), legR = P([[0.04, 2.4], [0.06, 1.2], [0.1, 0.3], [0.6, 0.3], [0.56, 1.2], [0.64, 2.4]]);
-  const bootL = P([[-1.0, 0.05], [-0.98, 0.3], [-0.55, 0.42], [-0.05, 0.38], [-0.04, 0.05]]), bootR = P([[-0.3, 0.05], [-0.28, 0.3], [0.15, 0.42], [0.62, 0.38], [0.64, 0.05]]);
+  // legs in a walking-pause stance: front leg (toward the lens) bent at the knee, back leg trailing, boots apart
+  const legL = P([[-0.66, 2.4], [-0.86, 1.4], [-0.84, 0.3], [-0.34, 0.3], [-0.36, 1.35], [-0.12, 2.4]]), legR = P([[-0.04, 2.4], [0.1, 1.35], [0.3, 0.3], [0.8, 0.3], [0.62, 1.4], [0.62, 2.4]]);
+  const bootL = P([[-1.3, 0.04], [-1.18, 0.3], [-0.84, 0.46], [-0.3, 0.4], [-0.3, 0.04]]), bootR = P([[0.2, 0.04], [0.26, 0.3], [0.62, 0.46], [0.92, 0.38], [0.94, 0.04]]);
   add(b.layer('keeper-floor', { blendMode: 'screen', opacity: 0.8 }), glow('keeper-floor', [KX + 100, KF + 30], 380, mx(GOLD, RUSTS, 0.45), 215, floorPolyAll, { mid: 0.4, midK: 0.35 }));
   add(K.castShadow({ points: K.capsulePts([KX, KF], [KX + 8.2 * u, KF + 1.7 * u], 0.5 * u, 0.2 * u, 8), color: INK, near: { color: INK, blur: 5 }, far: { color: INK, opacity: 0.8 }, contact: [KX, KF], name: 'keeper-cast', budget: b }));
   add(K.occlusion({ points: K.ellipsePts(KX, KF, 0.9 * u, 0.12 * u, 24), blur: 4, color: INK, name: 'keeper-occl', budget: b }));
   add(b.layer('keeper-legs'));
-  for (const [pts, base] of [[legR, mx(RUB, SKYS, 0.1)], [legL, mx(RUB, SKYS, 0.2)]]) add(K.litForm({ layer: 'keeper-legs', points: pts, light: [CX, CY], base, key: KEY, fill: FILL, mode: 'linear', create: false }));
+  for (const [pts, base] of [[legR, mx(RUB, SKYS, 0.1)], [legL, mx(RUB, SKYS, 0.28)]]) add(K.litForm({ layer: 'keeper-legs', points: pts, light: [CX, CY], base, key: KEY, fill: FILL, mode: 'linear', create: false }));
   for (const pts of [bootR, bootL]) add(K.litForm({ layer: 'keeper-legs', points: pts, light: [CX, CY], base: mx(RUB, INK, 0.3), key: KEY, fill: FILL, mode: 'linear', create: false }));
+  // leg form: a dark core on the side away from the lens, a warm floor bounce at the boots, a knee crease
+  add(b.layer('keeper-legs-form', { blendMode: 'multiply', clipToBelow: true }), K.hGradient({ layer: 'keeper-legs-form', x0: KX - 1.3 * u, x1: KX + 0.95 * u, y: 700, points: [...legL, ...legR, ...bootL, ...bootR], stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.45, color: mx('#ffffff', SKYS, 0.3) }, { offset: 0.8, color: mx(SKYS, INK, 0.55) }, { offset: 1, color: mx(SKYS, INK, 0.3) }] }));
+  add(b.layer('keeper-legs-bounce', { blendMode: 'screen', clipToBelow: true, opacity: 0.6 }), K.vGradient({ layer: 'keeper-legs-bounce', y0: ky(0.0), y1: ky(1.4), points: [...legL, ...legR, ...bootL, ...bootR], stops: [{ offset: 0, color: [...rgbOf(mx(GOLD, RUSTS, 0.35)), 230] }, { offset: 1, color: [...rgbOf(mx(GOLD, RUSTS, 0.35)), 0] }] }));
+  // coat: lit from the left, core shadow down the right side, warm bounce off the deck at the hem, sheen on the wax
   add(K.litForm({ layer: 'keeper-coat', points: coat, light: [CX - 600, CY - 100], local: false, base: mx(OIL, INK, 0.4), shade: mx(OILS, INK, 0.3), core: mx(OILS, INK, 0.65), highlight: mx(OIL, GOLD, 0.3), key: KEY, fill: FILL, mode: 'linear', pad: 0.05, budget: b }));
+  add(b.layer('keeper-form', { blendMode: 'multiply', clipToBelow: true }), K.hGradient({ layer: 'keeper-form', x0: KX - 1.16 * u, x1: KX + 1.15 * u, y: 700, points: coat, stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.34, color: mx('#ffffff', OILS, 0.18) }, { offset: 0.66, color: mx(OILS, INK, 0.2) }, { offset: 0.86, color: mx(OILS, INK, 0.72) }, { offset: 1, color: mx(OILS, SKYS, 0.45) }] }));
+  add(b.layer('keeper-bounce', { blendMode: 'screen', clipToBelow: true, opacity: 0.65 }), K.vGradient({ layer: 'keeper-bounce', y0: ky(2.18), y1: ky(4.6), points: coat, stops: [{ offset: 0, color: [...rgbOf(mx(GOLD, RUST, 0.4)), 215] }, { offset: 1, color: [...rgbOf(mx(GOLD, RUST, 0.4)), 0] }] }));
+  add(b.layer('keeper-sheen', { blendMode: 'screen', clipToBelow: true, opacity: 0.8 }));
+  for (const [pts, w, o] of [[[[-0.84, 5.2], [-0.8, 4.3], [-0.78, 3.2]], 3.2, 0.5], [[[-0.5, 6.0], [-0.55, 5.0], [-0.5, 4.2]], 2.2, 0.35], [[[-0.3, 3.7], [-0.32, 3.0], [-0.3, 2.4]], 2, 0.3]]) add(line('keeper-sheen', P(pts), mx(HAZE, GOLD, 0.35), w, { smooth: true, opacity: o }));
+  add(b.layer('keeper-folds', { blendMode: 'multiply', clipToBelow: true, opacity: 0.8 }));
+  for (const pts of [[[0.1, 4.6], [0.08, 3.4], [0.16, 2.3]], [[0.5, 4.5], [0.58, 3.4], [0.62, 2.3]], [[-0.3, 3.9], [-0.25, 3.0], [-0.34, 2.3]], [[0.2, 5.6], [0.25, 4.9]]]) add(line('keeper-folds', P(pts), mx(OILS, INK, 0.75), 3.4, { smooth: true, opacity: 0.55 }));
   add(b.layer('keeper-detail'));
   // sleeve seams, belt, hood opening, satchel
   add(line('keeper-detail', P([[-1.0, 5.4], [-0.95, 4.0], [-0.9, 3.0]]), mx(OILS, INK, 0.5), 2.2, { smooth: true, opacity: 0.8 }), line('keeper-detail', P([[0.92, 5.5], [1.0, 4.0], [1.0, 3.0]]), mx(OILS, INK, 0.6), 2.2, { smooth: true, opacity: 0.8 }));
@@ -446,18 +467,32 @@ if (want('D')) {
   add(line('keeper-detail', P([[-0.25, 5.9], [-0.15, 4.2], [0.0, 2.4]]), mx(OILS, INK, 0.55), 1.8, { smooth: true, opacity: 0.7 }), line('keeper-detail', P([[0.4, 5.5], [0.5, 3.8], [0.45, 2.4]]), mx(OILS, INK, 0.55), 1.6, { smooth: true, opacity: 0.6 }));
   add(fill('keeper-detail', { shape: 'ellipse', cx: KX - 0.3 * u, cy: ky(6.78), rx: 0.3 * u, ry: 0.42 * u }, mx(INK, RUSTS, 0.25), { opacity: 0.95 }));
   add(fill('keeper-detail', poly(P([[-1.3, 3.55], [-0.92, 3.5], [-0.9, 4.2], [-1.28, 4.25]])), mx(RUST, INK, 0.35)), line('keeper-detail', P([[-1.28, 4.25], [-0.9, 4.2]]), mx(RUST, GOLD, 0.4), 1.6, { opacity: 0.8 }));
+  // head lamp: a rust strap round the hood and a brass housing with a hot glass on the brow, facing the lens
+  const HLX = KX - 0.5 * u, HLY = ky(7.1);
+  add(line('keeper-detail', P([[-0.52, 7.05], [-0.2, 7.28], [0.3, 7.32], [0.62, 6.95]]), mx(RUST, INK, 0.35), 4.2, { smooth: true, opacity: 0.95 }), line('keeper-detail', P([[-0.52, 7.09], [-0.2, 7.32], [0.3, 7.36]]), mx(RUST, GOLD, 0.4), 1.2, { smooth: true, opacity: 0.7 }));
+  add(fill('keeper-detail', poly(K.roundedBoxPts(HLX - 11, HLY - 7, 22, 14, 3)), mx(BRASS, INK, 0.45)), fill('keeper-detail', poly(K.roundedBoxPts(HLX - 10, HLY - 6, 20, 5, 2)), BRASS_L, { opacity: 0.85 }), fill('keeper-detail', { shape: 'ellipse', cx: HLX - 6, cy: HLY + 0.5, rx: 6, ry: 5 }, PAPER));
   add(K.rimLight({ layer: 'keeper-rim', points: coat, side: [-1, -0.2], color: mx(GOLD, HAZE, 0.3), width: 3.6, opacity: 0.95, clip: false, budget: b }));
   add(K.rimLight({ layer: 'keeper-rim2', points: [...legL], side: 'left', color: mx(GOLD, HAZE, 0.2), width: 1.8, opacity: 0.7, clip: false, budget: b }));
-  // head lamp: sodium pool and a short beam toward the lens
-  add(b.layer('keeper-lamp', { blendMode: 'screen' }), { tool: 'draw_light', layer: 'keeper-lamp', kind: 'pool', cx: KX - 0.55 * u, cy: ky(6.95), radius: 95, innerRadius: 3, color: GOLD, coreColor: PAPER, intensity: 1, blend: 'add', falloff: 2.2 });
+  // head lamp glow: sodium pool and a short beam toward the lens
+  add(b.layer('keeper-lamp', { blendMode: 'screen' }), { tool: 'draw_light', layer: 'keeper-lamp', kind: 'pool', cx: HLX - 6, cy: HLY, radius: 90, innerRadius: 3, color: GOLD, coreColor: PAPER, intensity: 1, blend: 'add', falloff: 2.2 }, { tool: 'draw_light', layer: 'keeper-lamp', kind: 'beam', x0: HLX - 6, y0: HLY, x1: HLX - 190, y1: HLY + 36, radius: 34, coreWidth: 10, color: GOLD, intensity: 0.42, blend: 'add', taper: 0.2 });
   add(b.flatten());
   // shafts from the lens through the haze, and drifting dust
   add(K.shafts({ from: [CX + 8, CY - 4], to: [[300, 1070], [1660, 1070], [1600, 650], [880, 1080]], color: mx(GOLD, HAZE, 0.3), intensity: 0.26, radius: [130, 120, 70, 90], blur: 18, opacity: 0.8, budget: b }));
   add(K.dust({ area: { x: 500, y: 150, width: 1000, height: 650 }, count: 45, color: mx(GOLD, HAZE, 0.4), budget: b }));
   add(b.flatten());
+  // drum shading: the glass falls away to dark at both edges (cylinder), the lamp column stays hot
+  const DW = mx('#ffffff', INK, 0.12);
+  add(b.layer('drum-shade', { blendMode: 'multiply' }), K.hGradient({ layer: 'drum-shade', x0: XL + 9, x1: XR - 9, y: 464, points: drum(250, 680, XL + 9, XR - 9), stops: [{ offset: 0, color: mx(INK, SKYS, 0.3) }, { offset: 0.2, color: mx('#ffffff', INK, 0.62) }, { offset: 0.4, color: DW }, { offset: 0.5, color: '#ffffff' }, { offset: 0.6, color: DW }, { offset: 0.8, color: mx('#ffffff', INK, 0.62) }, { offset: 1, color: mx(INK, SKYS, 0.3) }] }));
+  // the deck pool: tighter and hotter, so the near plane carries the hardest light-to-dark step
+  add(b.layer('pool-hot', { blendMode: 'screen', opacity: 0.9 }), glow('pool-hot', [1010, 940], 340, mx(GOLD, PAPER, 0.25), 210, floorPolyAll, { mid: 0.35, midK: 0.3 }));
   add(b.layer('near-dim', { blendMode: 'multiply' }), { tool: 'draw_gradient', layer: 'near-dim', type: 'radial', cx: 1020, cy: 980, r: 1250, r0: 540, ...poly(rect(0, 0, W, H)), stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.5, color: mx('#ffffff', SKYS, 0.35) }, { offset: 1, color: mx(INK, SKYS, 0.5) }] });
   add(b.layer('lift', { blendMode: 'screen', opacity: 0.5 }), { tool: 'draw_gradient', layer: 'lift', type: 'radial', cx: 960, cy: 540, r: 1250, r0: 420, ...poly(rect(0, 0, W, H)), stops: [{ offset: 0, color: [47, 64, 95, 0] }, { offset: 1, color: [47, 64, 95, 170] }] });
   add(K.grain({ opacity: 0.05, budget: b }), K.vignette({ opacity: 0.6, w: W, h: H, color: mx(INK, SKYS, 0.5), budget: b }));
+  // far plane: the back windows, side glazing and the storm sea are pulled toward one value, the sky-band colour
+  // (atmosphere), and eased off around the lens so the key keeps its edges
+  const VEIL = rgbOf(mx(mx(SKYS, INK, 0.3), HAZE, 0.1));
+  add(b.layer('far-veil', { opacity: 0.8 }), K.vGradient({ layer: 'far-veil', y0: 196, y1: 456, points: rect(0, 196, W, 260), stops: [{ offset: 0, color: [...VEIL, 0] }, { offset: 0.2, color: [...VEIL, 215] }, { offset: 0.8, color: [...VEIL, 215] }, { offset: 1, color: [...VEIL, 0] }] }));
+  add(erase('far-veil', poly(K.ellipsePts(CX, 330, 250, 190, 64))), { tool: 'adjust_layer', layer: 'far-veil', blur: 34 });
 }
 
 

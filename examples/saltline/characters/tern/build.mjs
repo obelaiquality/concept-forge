@@ -11,7 +11,7 @@ const W = 1000, H = 660, CX = 500, GY = 612, HEIGHT_PX = 560, HEIGHT_M = 2.4, k 
 const X = (m) => CX + m * k, Y = (m) => GY - m * k;
 const LIGHT = [X(9), Y(9)];                       // key from the top right
 const KEY = '#ffc48a', FILL = '#4d6a8f', BOUNCE = '#c9654a';
-const C = { signal: '#5a8a86', signalS: '#3a625f', rust: '#b3562f', rustS: '#7a3524', rubber: '#2b2d30', gold: '#ffb14a',
+const C = { signal: K.mix('#5a8a86', '#c7b8a8', 0.2), signalS: '#3a625f', rust: '#b3562f', rustS: '#7a3524', rubber: '#2b2d30', gold: '#ffb14a',
   lamp: '#bff3f2', sand: '#6f7d84', sandS: '#3f4d5a', strap: '#35412c', ink: '#2a2320', haze: '#c7b8a8', skyS: '#2f405f' };
 const gal = '#9aa6aa'; // galvanised: sand lifted toward haze
 
@@ -37,11 +37,18 @@ function build(view) {
     if (o.rust) {
       const R = o.rust, y0 = bb.y0 + bb.h * (R.from ?? 0.35), hh = bb.y1 - y0;
       add(b.layer(name + '-rust', { opacity: R.amt ?? 0.6, clipToBelow: true }));
-      add({ tool: 'draw_texture', layer: name + '-rust', kind: 'clouds', scale: R.scale ?? 34, octaves: 4, threshold: R.th ?? 0.6, contrast: 2.2, color: C.rust, opacity: 1, seed, shape: 'rectangle', x: bb.x0, y: y0, width: bb.w, height: hh });
+      add({ tool: 'draw_texture', layer: name + '-rust', kind: 'clouds', scale: R.scale ?? 34, octaves: 4, threshold: (R.th ?? 0.6) + 0.07, contrast: 2.6, color: C.rust, opacity: 1, seed, shape: 'rectangle', x: bb.x0, y: y0, width: bb.w, height: hh });
       add(b.layer(name + '-pit', { opacity: 0.6, clipToBelow: true }));
       add({ tool: 'draw_texture', layer: name + '-pit', kind: 'clouds', scale: 12, octaves: 3, threshold: 0.68, contrast: 2.4, color: C.rustS, opacity: 1, seed: seed + 5, shape: 'rectangle', x: bb.x0, y: y0, width: bb.w, height: hh });
       add(b.layer(name + '-salt', { opacity: R.salt ?? 0.3, clipToBelow: true }));
       add({ tool: 'draw_texture', layer: name + '-salt', kind: 'clouds', scale: 50, octaves: 3, threshold: 0.55, contrast: 1.6, color: C.haze, opacity: 1, seed: seed + 9, shape: 'rectangle', x: bb.x0, y: bb.y0 + bb.h * 0.55, width: bb.w, height: bb.h * 0.45 });
+    }
+    if (o.rust && o.wear !== false) { // rust gathers at the bottom edge and runs down from seams: a few hard strokes, not an even scatter
+      const R = K.rand(seed + 21), wl = name + '-wear';
+      add(b.layer(wl, { opacity: 0.85, clipToBelow: true }));
+      for (let i = 0; i < Math.max(5, Math.round(bb.w / 28)); i++) { const x = bb.x0 + R() * bb.w, w = 6 + R() * 26;
+        add(stroke(wl, [[x, bb.y1 - 1], [x + w, bb.y1 - 1]], C.rustS, 5 + R() * 4, { opacity: 0.7 }), stroke(wl, [[x, bb.y1 - 6], [x + w * 0.8, bb.y1 - 6]], C.rust, 3, { opacity: 0.8 }));
+        if (R() < 0.55) add(stroke(wl, [[x + w * 0.5, bb.y1 - 6], [x + w * 0.5 + 1, bb.y1 - 10 - R() * bb.h * 0.35]], C.rust, 1.6, { opacity: 0.6 })); }
     }
     if (o.rim !== false) add(K.rimLight({ layer: name + '-rim', points: pts, side: [1, -0.8], color: '#ffd9a8', width: o.rimW ?? 2.5, opacity: o.rimOp ?? 0.75, budget: b }));
     if (o.extra) add(o.extra(b));
@@ -85,7 +92,7 @@ function build(view) {
     ]);
     // cargo straps (woven nylon) with chrome buckles
     for (const [i, y] of [[0, 0.9], [1, 1.14]]) {
-      part('strap' + i, box(-1.4, y - 0.035, 0.35, y + 0.035, 0.01), C.strap, { streaks: 30, angle: 0, bounce: false, rust: { from: 0.0, amt: 0.2, th: 0.62, salt: 0.15 }, rim: false,
+      part('strap' + i, box(-1.4, y - 0.035, 0.35, y + 0.035, 0.01), C.strap, { streaks: 30, angle: 0, bounce: false, wear: false, rust: { from: 0.0, amt: 0.2, th: 0.62, salt: 0.15 }, rim: false,
         extra: () => [b.layer('weave' + i, { blendMode: 'overlay', clipToBelow: true, opacity: 0.6 }), ...Array.from({ length: 62 }, (_, j) => stroke('weave' + i, [[X(-1.4) + j * 7, Y(y - 0.035)], [X(-1.4) + j * 7 + 2, Y(y + 0.035)]], j % 2 ? '#ffffff' : '#000000', 1.4, { opacity: 0.35 }))] });
     }
     metalPart('buckle0', box(-0.62, 0.86, -0.5, 0.94, 0.012), '#aab4b8', { axis: 'v', streaks: 20 });
@@ -101,7 +108,7 @@ function build(view) {
     const glass = mpoly([[0.47, 1.17], [0.47, 1.47], [0.94, 1.47], [1.22, 1.16]]);
     part('glass', glass, C.skyS, { shade: '#1a2438', core: '#141b2b', highlight: C.lamp, bounce: false, rim: false, extra: () => [
       b.layer('glint', { blendMode: 'screen', clipToBelow: true, opacity: 0.55 }),
-      stroke('glint', [[X(0.6), Y(1.45)], [X(0.9), Y(1.2)]], C.lamp, 16, { opacity: 0.45 }), stroke('glint', [[X(0.98), Y(1.44)], [X(1.18), Y(1.25)]], C.lamp, 7, { opacity: 0.4 })] });
+      fill('glint', poly(mpoly([[0.47, 1.47], [0.94, 1.47], [1.06, 1.33], [0.47, 1.33]])), '#7ea0cc', { opacity: 0.4 }), stroke('glint', [[X(0.47), Y(1.33)], [X(1.06), Y(1.33)]], '#e9f4ff', 1.5, { opacity: 0.8 }), stroke('glint', [[X(0.6), Y(1.45)], [X(0.9), Y(1.2)]], C.lamp, 16, { opacity: 0.45 }), stroke('glint', [[X(0.98), Y(1.44)], [X(1.18), Y(1.25)]], C.lamp, 7, { opacity: 0.4 })] });
     detail('cab-d', () => [
       ln('cab-d', [[0.47, 1.17], [0.47, 1.47], [0.94, 1.47], [1.22, 1.16], [0.47, 1.17]], '#14161a', 3.5, 0.85),
       ln('cab-d', [[0.47, 1.2], [1.2, 1.2]], '#d6f0ea', 1.2, 0.3),
@@ -183,7 +190,7 @@ function build(view) {
     part('lid', box(-0.9, 1.31, 0.9, 1.4, 0.03), C.signal, { streaks: 10, rust: { from: 0.0, amt: 0.55, th: 0.6 } });
     if (!front) rearDoor();
     // straps run round the cargo (horizontal bands)
-    for (const [i, y] of [[0, 0.9], [1, 1.14]]) part('strap' + i, box(-0.86, y - 0.035, 0.86, y + 0.035, 0.01), C.strap, { streaks: 20, bounce: false, rim: false, rust: { from: 0, amt: 0.2, th: 0.62, salt: 0.15 } });
+    for (const [i, y] of [[0, 0.9], [1, 1.14]]) part('strap' + i, box(-0.86, y - 0.035, 0.86, y + 0.035, 0.01), C.strap, { wear: false, streaks: 20, bounce: false, rim: false, rust: { from: 0, amt: 0.2, th: 0.62, salt: 0.15 } });
     detail('cargo-d', () => [ln('cargo-d', [[-0.86, 0.74], [0.86, 0.74]], '#15181c', 2.2, 0.55), ln('cargo-d', [[-0.86, 1.29], [0.86, 1.29]], '#15181c', 2, 0.4), ...rivets('cargo-d', [-0.82, 0.82].flatMap((x) => [[x, 0.78], [x, 1.25]]))]);
     for (const [i, x] of [[0, -0.5], [1, 0.5]]) metalPart('buckle' + i, box(x - 0.06, 0.86, x + 0.06, 0.94, 0.012), '#aab4b8', { axis: 'v', streaks: 20 });
     // cab
@@ -223,7 +230,7 @@ function build(view) {
     part('visor', box(-0.63, 1.53, 0.63, 1.6, 0.025), C.signal, { bounce: false, rust: { from: 0.0, amt: 0.4, th: 0.62 } });
     part('glass', mpoly([[-0.46, 1.1], [0.46, 1.1], [0.42, 1.46], [-0.42, 1.46]]), C.skyS, { shade: '#1a2438', core: '#141b2b', highlight: C.lamp, bounce: false, rim: false, extra: () => [
       b.layer('glint', { blendMode: 'screen', clipToBelow: true, opacity: 0.55 }),
-      stroke('glint', [[X(0.1), Y(1.45)], [X(0.4), Y(1.14)]], C.lamp, 18, { opacity: 0.45 }), stroke('glint', [[X(-0.2), Y(1.45)], [X(0.0), Y(1.2)]], C.lamp, 7, { opacity: 0.35 })] });
+      fill('glint', poly(mpoly([[-0.42, 1.46], [0.42, 1.46], [0.44, 1.3], [-0.45, 1.3]])), '#7ea0cc', { opacity: 0.4 }), stroke('glint', [[X(-0.45), Y(1.3)], [X(0.44), Y(1.3)]], '#e9f4ff', 1.5, { opacity: 0.8 }), stroke('glint', [[X(0.1), Y(1.45)], [X(0.4), Y(1.14)]], C.lamp, 18, { opacity: 0.45 }), stroke('glint', [[X(-0.2), Y(1.45)], [X(0.0), Y(1.2)]], C.lamp, 7, { opacity: 0.35 })] });
     // bumper bar
     part('bumper', box(-0.66, 0.72, 0.66, 0.8, 0.03), C.rustS, { bounce: false, streaks: 20, rust: { from: 0, amt: 0.6, th: 0.5, salt: 0.4 } });
     // headlamps
@@ -262,12 +269,13 @@ function build(view) {
 
   // ---- finish (all clipped to the sprite, so the ground stays transparent) ----
   const LAMP = view === 'side' ? [1.24, 1.72] : [0, 1.72];
+  add({ tool: 'adjust_layer', blur: 0.9 }); // every edge a touch soft; the lamp is redrawn hard on top at the end
   // 0 cast shadows ON the body: the key is top right, so every overhang throws a hard wedge down and to the left
   {
     const wedge = (x0, x1, yTop, drop) => [[x0, yTop], [x1, yTop], [x1 - drop * 0.9, yTop - drop], [x0 - drop * 0.9, yTop - drop]];
     const sh = view === 'side'
-      ? [wedge(-1.4, 0.35, 1.31, 0.1), wedge(0.35, 1.06, 1.55, 0.09), wedge(-1.5, 1.4, 0.6, 0.15), wedge(0.04, 0.28, 1.3, 0.07)]
-      : [wedge(-0.9, 0.9, 1.31, 0.1), wedge(-0.63, 0.63, 1.53, 0.09), wedge(-1.14, -0.56, 0.6, 0.14), wedge(0.56, 1.14, 0.6, 0.14), wedge(-0.86, 0.86, 0.9 + 0.035, 0.03)];
+      ? [wedge(-1.4, 0.35, 1.31, 0.1), wedge(0.35, 1.06, 1.55, 0.09), wedge(-1.5, 1.4, 0.6, 0.15), wedge(0.04, 0.28, 1.3, 0.07), wedge(0.84, 1.2, 1.6, 0.05)]
+      : [wedge(-0.9, 0.9, 1.31, 0.1), wedge(-0.63, 0.63, 1.53, 0.09), wedge(-1.14, -0.56, 0.6, 0.14), wedge(0.56, 1.14, 0.6, 0.14), wedge(-0.86, 0.86, 0.9 + 0.035, 0.03), wedge(-0.115, 0.115, 1.58, 0.05)];
     add(b.layer('body-cast', { blendMode: 'multiply', opacity: 0.8, clipToBelow: true }));
     for (const p of sh) add(fill('body-cast', poly(mpoly(p)), '#2a3350', { opacity: 0.85 }));
     add({ tool: 'adjust_layer', layer: 'body-cast', blur: 3 });
@@ -275,21 +283,29 @@ function build(view) {
   // 0b depth: salt haze lifts and cools what is far or low (tail end in the side view, the tracks in the end views)
   add(b.layer('haze', { blendMode: 'normal', opacity: 0.8, clipToBelow: true }));
   if (view === 'side') add({ tool: 'draw_gradient', layer: 'haze', type: 'linear', x0: X(-1.55), y0: GY, x1: X(0.9), y1: GY,
-    stops: [{ offset: 0, color: [190, 182, 176, 235] }, { offset: 0.5, color: [190, 182, 176, 110] }, { offset: 1, color: [190, 182, 176, 0] }] });
+    stops: [{ offset: 0, color: [190, 182, 176, 120] }, { offset: 0.5, color: [190, 182, 176, 50] }, { offset: 1, color: [190, 182, 176, 0] }] });
   else add({ tool: 'draw_gradient', layer: 'haze', type: 'linear', x0: X(0), y0: GY, x1: X(0), y1: Y(1.1),
-    stops: [{ offset: 0, color: [199, 184, 168, 220] }, { offset: 0.5, color: [199, 184, 168, 60] }, { offset: 1, color: [199, 184, 168, 0] }] });
-  // 1 core shadow and ground occlusion: cool multiply, strongest at the lower left (away from the key), lighter top right
-  add(b.layer('core-shadow', { blendMode: 'multiply', opacity: 0.85, clipToBelow: true }));
-  add({ tool: 'draw_gradient', layer: 'core-shadow', type: 'linear', x0: LIGHT[0] * 0.55 + X(0) * 0.45, y0: Y(2.3), x1: X(-1.6), y1: Y(0.1),
-    stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.5, color: '#e4e6ee' }, { offset: 1, color: '#8d9ab8' }] });
-  // 2 key wash: warm screen from the top right, clipped
-  add(b.layer('key-wash', { blendMode: 'screen', opacity: 0.8, clipToBelow: true }));
-  add({ tool: 'draw_gradient', layer: 'key-wash', type: 'radial', cx: X(LAMP[0] + 0.5), cy: Y(1.9), r: 250, r0: 0,
-    stops: [{ offset: 0, color: [255, 196, 138, 255] }, { offset: 0.5, color: [201, 101, 74, 120] }, { offset: 1, color: [201, 101, 74, 0] }] });
-  // 3 focus falloff: value and chroma drop away from the lamp, so the eye lands there and the far end recedes
-  add(b.layer('falloff', { blendMode: 'multiply', opacity: 0.9, clipToBelow: true }));
-  add({ tool: 'draw_gradient', layer: 'falloff', type: 'radial', cx: X(LAMP[0]), cy: Y(LAMP[1]), r: 620, r0: 70,
-    stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.45, color: '#cdd1de' }, { offset: 1, color: '#7683a2' }] });
+    stops: [{ offset: 0, color: [199, 184, 168, 130] }, { offset: 0.5, color: [199, 184, 168, 40] }, { offset: 1, color: [199, 184, 168, 0] }] });
+  // 1 core shadow: key from the top right, so the body turns away to the lower left. A terminator band (not a soft blur), cool fill inside it.
+  const KX = view === 'side' ? 1.3 : 1.0;
+  add(b.layer('core-shadow', { blendMode: 'multiply', opacity: 0.9, clipToBelow: true }));
+  add({ tool: 'draw_gradient', layer: 'core-shadow', type: 'linear', x0: X(KX), y0: Y(2.0), x1: X(-KX), y1: Y(0.25),
+    stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.4, color: '#ffffff' }, { offset: 0.52, color: '#a4b0cc' }, { offset: 0.8, color: '#6c7ca4' }, { offset: 1, color: '#46567e' }] });
+  // 2 key light: warm screen from the top right, strongest on the roof and the right-facing faces
+  add(b.layer('key-wash', { blendMode: 'screen', opacity: 0.85, clipToBelow: true }));
+  add({ tool: 'draw_gradient', layer: 'key-wash', type: 'linear', x0: X(KX), y0: Y(1.9), x1: X(-0.2 * KX), y1: Y(0.9),
+    stops: [{ offset: 0, color: [255, 200, 140, 235] }, { offset: 0.45, color: [240, 150, 100, 100] }, { offset: 1, color: [201, 101, 74, 0] }] });
+  // 3 the work lamp lights the cab: a hot spill that dies fast with distance (roof, visor, glass top, cargo lid beside it)
+  add(b.layer('lamp-spill', { blendMode: 'screen', opacity: 0.9, clipToBelow: true }));
+  add({ tool: 'draw_gradient', layer: 'lamp-spill', type: 'radial', cx: X(LAMP[0]), cy: Y(LAMP[1]) + 6, r: 0.95 * k, r0: 0,
+    stops: [{ offset: 0, color: [255, 224, 170, 255] }, { offset: 0.22, color: [255, 190, 110, 190] }, { offset: 0.55, color: [255, 150, 80, 60] }, { offset: 1, color: [255, 140, 80, 0] }] });
+  // 4 value falloff: the far, low end sits back, but the body stays lighter than the tracks
+  add(b.layer('falloff', { blendMode: 'multiply', opacity: 0.8, clipToBelow: true }));
+  add({ tool: 'draw_gradient', layer: 'falloff', type: 'radial', cx: X(LAMP[0]), cy: Y(LAMP[1]), r: 700, r0: 90,
+    stops: [{ offset: 0, color: '#ffffff' }, { offset: 0.5, color: '#e6e9f0' }, { offset: 1, color: '#aab4cf' }] });
+  // 5 rubber and tracks drop to near-black under their own multiply so they never read as the same mass as the teal body
+  add(b.layer('rubber-down', { blendMode: 'multiply', opacity: 0.75, clipToBelow: true }));
+  add(fill('rubber-down', poly([[0, Y(0.62)], [W, Y(0.62)], [W, GY + 4], [0, GY + 4]]), '#6a6f80'));
   add(b.layer('grain', { blendMode: 'overlay', opacity: 0.1, clipToBelow: true }), { tool: 'draw_texture', layer: 'grain', kind: 'grain', scale: 2, contrast: 1, color: '#000000', opacity: 0.5, seed: 2 });
   // 3b ground dust: a low band of salt haze across the contact, so the machine sits in air, not on a cut-out
   add(b.layer('ground-dust', { blendMode: 'normal', opacity: 0.5 }));
@@ -299,8 +315,8 @@ function build(view) {
   add({ tool: 'adjust_layer', layer: 'ground-dust', blur: 18 });
   // 4 the lamp: the one hot spot, with a crisp bright lens and a warm bloom (drawn last, unclipped)
   add(b.layer('lamp-hot', { blendMode: 'screen' }));
-  add({ tool: 'draw_gradient', layer: 'lamp-hot', type: 'radial', cx: X(LAMP[0]), cy: Y(LAMP[1]), r: 130, r0: 0,
-    stops: [{ offset: 0, color: [255, 244, 216, 255] }, { offset: 0.12, color: [255, 200, 120, 200] }, { offset: 0.4, color: [255, 177, 74, 70] }, { offset: 1, color: [255, 177, 74, 0] }] });
+  add({ tool: 'draw_gradient', layer: 'lamp-hot', type: 'radial', cx: X(LAMP[0]), cy: Y(LAMP[1]), r: 70, r0: 0,
+    stops: [{ offset: 0, color: [255, 244, 216, 255] }, { offset: 0.15, color: [255, 200, 120, 190] }, { offset: 0.5, color: [255, 177, 74, 45] }, { offset: 1, color: [255, 177, 74, 0] }] });
   // the beam spills warm onto the ground ahead of the lamp (kept inside the sprite width so the sheet scale holds)
   if (view !== 'back') {
     add(b.layer('lamp-pool', { blendMode: 'screen', opacity: 0.55 }));
@@ -310,6 +326,22 @@ function build(view) {
     add({ tool: 'adjust_layer', layer: 'lamp-pool', blur: 6 });
   }
   if (view !== 'back') add(fill('lamp-hot', { shape: 'ellipse', cx: X(LAMP[0]) - (view === 'side' ? 0 : 0), cy: Y(LAMP[1]), rx: view === 'side' ? 4 : 0.05 * k, ry: view === 'side' ? 0.05 * k : 0.05 * k }, '#fffbe8'));
+  // 5 the focus is the one hard edge: dark bezel, hard chrome lip, hard lens and specular, drawn over the softened body
+  if (view !== 'back') {
+    const lx = X(view === 'side' ? 1.2 : LAMP[0]), ly = Y(LAMP[1]);
+    add(b.layer('lamp-crisp'));
+    if (view === 'side') {
+      add(fill('lamp-crisp', poly(K.roundedBoxPts(X(0.84), Y(1.8), 0.36 * k, 0.16 * k, 0.05 * k)), '#2a2d33', { opacity: 0.0 }),
+        stroke('lamp-crisp', [[X(0.86), Y(1.8)], [X(1.17), Y(1.8)]], '#f4f6f4', 2.2, { opacity: 0.95 }),
+        stroke('lamp-crisp', [[X(0.86), Y(1.655)], [X(1.17), Y(1.655)]], '#14161a', 2, { opacity: 0.8 }),
+        fill('lamp-crisp', { shape: 'ellipse', cx: lx, cy: ly, rx: 7, ry: 0.082 * k }, '#14161a'),
+        fill('lamp-crisp', { shape: 'ellipse', cx: lx + 0.5, cy: ly, rx: 5, ry: 0.066 * k }, '#fffbe8'));
+    } else {
+      add(stroke('lamp-crisp', K.circlePts(lx, ly, 0.118 * k, 40).concat([K.circlePts(lx, ly, 0.118 * k, 40)[0]]), '#14161a', 3, { opacity: 0.95 }),
+        fill('lamp-crisp', { shape: 'ellipse', cx: lx, cy: ly, rx: 0.07 * k, ry: 0.07 * k }, '#fffbe8'),
+        stroke('lamp-crisp', K.circlePts(lx, ly, 0.092 * k, 40).concat([K.circlePts(lx, ly, 0.092 * k, 40)[0]]), '#f4f6f4', 1.6, { opacity: 0.9 }));
+    }
+  }
   return S;
 }
 

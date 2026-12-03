@@ -16,8 +16,8 @@ const LIGHT = [900, -380]; // top right, far
 const RIMDIR = [0.75, -0.65];
 const C = {
   rust: PAL.rust, rustS: PAL.rust_shade, rub: PAL.rubber, ink: PAL.ink, lamp: PAL.dredger_lamp,
-  teeth: K.mix(PAL.sand, PAL.sand_shade, 0.4), steel: K.mix(PAL.sand_shade, PAL.rubber, 0.35),
-  hullc: K.mix(PAL.rust_shade, PAL.rust, 0.2), cab: K.mix(PAL.rust_shade, PAL.rust, 0.42),
+  teeth: K.mix(PAL.sand_shade, PAL.sand, 0.12), steel: K.mix(PAL.sand_shade, PAL.rubber, 0.35),
+  hullc: K.mix(PAL.rust_shade, PAL.ink, 0.22), cab: K.mix(PAL.rust_shade, PAL.rust, 0.5), boomc: K.mix(PAL.rust, PAL.dusk_horizon, 0.3),
   dark: K.mix(PAL.ink, PAL.rubber, 0.5), drip: K.mix(PAL.rust_shade, PAL.ink, 0.55),
 };
 const lerp = (a, c, t) => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t];
@@ -35,9 +35,11 @@ function view(id) {
   const add = (...s) => S.push(...s.flat());
   const room = (n) => { if (b.count + n > 29) add(b.flatten()); };
   let seed = 10;
+  let recOn = false;
+  const on = () => { recOn = true; };
   // one lit hard-surface part: lit form + optional bloom, paint, bounce, rim
   const part = (name, pts, base, o = {}) => {
-    room(6);
+    room(recOn && o.contour !== false ? 7 : 6);
     seed++;
     add(K.litForm({ layer: name, points: pts, light: LIGHT, base, key: KEY, fill: FILL, mode: o.mode, local: o.local, budget: b }));
     const bb = ptsBB(pts);
@@ -48,6 +50,7 @@ function view(id) {
     if (o.paint !== 0) add(K.paintTexture({ layer: name + '-paint', region: pts, strokes: o.paint ?? Math.round(Math.max(18, bb.w * bb.h / 900)), seed, sizes: [5, 12], angle: o.angle ?? -0.2, len: [30, 90], budget: b }));
     if (o.bounce !== false && bb.y1 > 440) add(K.bounce({ layer: name + '-bounce', points: pts, at: [bb.cx, GY], r: Math.max(80, Math.min(190, bb.w * 0.6)), color: BOUNCE, opacity: 0.4, budget: b }));
     if (o.rim !== false) add(K.rimLight({ layer: name + '-rim', points: pts, side: RIMDIR, color: o.rimColor || K.mix(KEY, '#ffffff', 0.25), width: o.rimW || 2.4, opacity: 0.8, budget: b }));
+    if (recOn && o.contour !== false) add(b.layer(name + '-ct'), contourSteps(name + '-ct', pts)); // drawn per part so nearer parts cover it
   };
   const metalPart = (name, pts, base, o = {}) => {
     room(4);
@@ -62,10 +65,11 @@ function view(id) {
 
   // ---- ground: shadow falls away to the left (key from the right) ----
   const cs = view_cfg[id];
-  add(K.castShadow({ points: K.ellipsePts(cs.shx, GY - 1, cs.shrx, 12, 48), contact: [cs.shx + 40, GY - 2], name: 'cast', color: '#3a3548', budget: b }));
-  add(K.occlusion({ points: K.ellipsePts(cs.shx + 40, GY - 1, cs.shrx - 30, 5, 48), blur: 5, name: 'occl', budget: b }));
+  // the shadow stays inside the sheet (feathered, never cut by the canvas edge) and falls left, away from the key
+  add(K.castShadow({ points: K.ellipsePts(cs.shx, GY - 1, cs.shrx, 11, 48), contact: [cs.shx + cs.shrx * 0.5, GY - 2], name: 'cast', color: '#3a3548', budget: b }));
+  add(K.occlusion({ points: K.ellipsePts(cs.occl[0], GY - 1, cs.occl[1], 5, 48), blur: 5, name: 'occl', budget: b }));
 
-  cs.build({ b, add, part, metalPart, detail, dark, lite, rivets, drips });
+  cs.build({ b, add, part, metalPart, detail, dark, lite, rivets, drips, on });
   add(b.flatten());
   finish(id, b, add);
   const sc = K.realScene(W, H, { save: `../../out/dredger-${id}.png` });
@@ -78,8 +82,8 @@ function view(id) {
 // lattice between two legs of the A frame (front/back views)
 function mastLegs({ part, detail, dark, lite }) {
   const left = [[150, 420], [186, 420], [265, 70], [247, 70]], right = mirror(left);
-  part('mast-l', left, C.rust, { mode: 'linear', bounce: false });
-  part('mast-r', right, C.rust, { mode: 'linear', bounce: false });
+  part('mast-l', left, C.boomc, { mode: 'linear', bounce: false });
+  part('mast-r', right, C.boomc, { mode: 'linear', bounce: false });
   const xl = (y) => 168 + (256 - 168) * (420 - y) / 350;
   detail('mast-lattice', (() => {
     const o = [];
@@ -134,20 +138,24 @@ function finish(id, b, add) {
   }[id];
   add(b.layer('cs-far', { blendMode: 'multiply', clipToBelow: true, opacity: 0.55 }), ...sh.map((p) => fill('cs-far', poly(p), DEEP)), { tool: 'adjust_layer', layer: 'cs-far', blur: 14 });
   add(b.layer('cs-near', { blendMode: 'multiply', clipToBelow: true, opacity: 0.6 }), ...sh.map((p) => fill('cs-near', poly(K.scalePts(p, 0.55, p[0])), K.mix(DEEP, PAL.ink, 0.5))), { tool: 'adjust_layer', layer: 'cs-near', blur: 5 });
-  // 2. value groups: a bright key wash from the top right, a deep core on the lower left
+  // 2. value structure with one key direction (top right): a lit half, a hard-ish terminator running up to the right, a cool
+  //    core-shadow half on the lower left, and warm sand bounce lifting the underside (the base is lit, not smoked out)
+  const SH = K.mix(PAL.dusk_sky_shade, PAL.paper, 0.45);
   add(b.layer('key-wash', { blendMode: 'screen', clipToBelow: true, opacity: 0.5 }),
     grad('key-wash', { type: 'radial', cx: 470, cy: 140, r: 430, r0: 0, stops: [{ offset: 0, color: rg(KEY, 255) }, { offset: 0.5, color: rg(K.mix(KEY, PAL.rust, 0.6), 110) }, { offset: 1, color: rg(PAL.rust, 0) }] }));
-  add(b.layer('deep-wash', { blendMode: 'multiply', clipToBelow: true, opacity: 0.7 }),
-    grad('deep-wash', { type: 'linear', x0: 470, y0: 160, x1: 20, y1: 600, stops: [{ offset: 0, color: rg(DEEP, 0) }, { offset: 0.45, color: rg(DEEP, 40) }, { offset: 1, color: rg(PAL.ink, 255) }] }));
-  // 3. depth: the tall far structure (mast, apex, stack) takes dusk haze and softens; the near tracks and bucket stay crisp and dark
-  add(b.layer('haze', { blendMode: 'normal', clipToBelow: true, opacity: 0.3 }),
+  add(b.layer('core-shadow', { blendMode: 'multiply', clipToBelow: true, opacity: 0.8 }),
+    grad('core-shadow', { type: 'linear', x0: 450, y0: 130, x1: 90, y1: 520, stops: [{ offset: 0, color: rg(SH, 0) }, { offset: 0.5, color: rg(SH, 0) }, { offset: 0.64, color: rg(SH, 255) }, { offset: 1, color: rg(K.mix(SH, PAL.dusk_sky_shade, 0.5), 255) }] }));
+  add(b.layer('under-bounce', { blendMode: 'screen', clipToBelow: true, opacity: 0.5 }),
+    grad('under-bounce', { type: 'linear', x0: 0, y0: 440, x1: 0, y1: 604, stops: [{ offset: 0, color: rg(BOUNCE, 0) }, { offset: 1, color: rg(BOUNCE, 230) }] }));
+  // 3. depth: only a light dusk haze on the tall far structure; near parts stay crisp
+  add(b.layer('haze', { blendMode: 'normal', clipToBelow: true, opacity: 0.12 }),
     grad('haze', { type: 'linear', x0: 0, y0: 36, x1: 0, y1: 400, stops: [{ offset: 0, color: rg(HAZE, 255) }, { offset: 0.55, color: rg(K.mix(HAZE, PAL.dusk_sky, 0.4), 120) }, { offset: 1, color: rg(PAL.dusk_sky, 0) }] }));
   // 4. round 2: focus and value structure. The lamp is the one bright, sharp, cool spot; everything else steps down around it.
   const F = { front: [256, 328], side: [349, 323], back: [256, 274] }[id];
   const COOL = K.mix(PAL.dredger_lamp, PAL.dusk_sky, 0.35);
   // a) dark pit around the lamp: the surrounding hull and cab fall to the darkest group so the pale lamp pops
-  add(b.layer('focal-pit', { blendMode: 'multiply', clipToBelow: true, opacity: 0.8 }),
-    grad('focal-pit', { type: 'radial', cx: F[0], cy: F[1], r: 520, r0: 0, stops: [{ offset: 0, color: rg(PAL.ink, 0) }, { offset: 0.16, color: rg(PAL.ink, 0) }, { offset: 0.34, color: rg(DEEP, 110) }, { offset: 1, color: rg(PAL.ink, 235) }] }));
+  add(b.layer('focal-pit', { blendMode: 'multiply', clipToBelow: true, opacity: 0.7 }),
+    grad('focal-pit', { type: 'radial', cx: F[0], cy: F[1], r: 520, r0: 0, stops: [{ offset: 0, color: rg(PAL.ink, 0) }, { offset: 0.16, color: rg(PAL.ink, 0) }, { offset: 0.34, color: rg(DEEP, 40) }, { offset: 1, color: rg(DEEP, 120) }] }));
   // b) the lamp throws cool light onto the nearest surfaces (hard fall-off, cool against the warm rust)
   add(b.layer('lamp-throw', { blendMode: 'screen', clipToBelow: true, opacity: 0.7 }),
     grad('lamp-throw', { type: 'radial', cx: F[0] + (id === 'side' ? 40 : 0), cy: F[1] + 10, r: id === 'back' ? 60 : 190, r0: 0, stops: [{ offset: 0, color: rg(COOL, 200) }, { offset: 0.35, color: rg(COOL, 90) }, { offset: 1, color: rg(COOL, 0) }] }));
@@ -157,18 +165,35 @@ function finish(id, b, add) {
   if (id === 'side') add(b.layer('lens-core', { blendMode: 'screen', clipToBelow: true, opacity: 1 }),
     fill('lens-core', poly([[336, 299], [350, 304], [350, 342], [336, 347]]), K.mix(PAL.dredger_lamp, '#ffffff', 0.5)),
     { tool: 'draw_light', layer: 'lens-core', kind: 'pool', cx: 345, cy: 323, radius: 30, innerRadius: 6, color: PAL.dredger_lamp, coreColor: '#ffffff', intensity: 0.8, blend: 'add', falloff: 2 });
-  add(b.layer('ground-fog', { blendMode: 'screen', opacity: 0.5 }),
-    grad('ground-fog', { type: 'linear', x0: 0, y0: 560, x1: 0, y1: 604, stops: [{ offset: 0, color: rg(HAZE, 0) }, { offset: 0.7, color: rg(HAZE, 120) }, { offset: 1, color: rg(HAZE, 0) }] }));
+  add(b.layer('ground-fog', { blendMode: 'screen', opacity: 0.35 }),
+    fill('ground-fog', { shape: 'ellipse', cx: 256, cy: 598, rx: 190, ry: 6 }, HAZE), { tool: 'adjust_layer', layer: 'ground-fog', blur: 12 });
 }
 
+
+// Contour (per part, see part()): the near parts get a crisp edge. Edges turned from the key (left, bottom) take a heavy dark line, edges facing the
+// key take a thin faint one, so the line weight itself shows where the light comes from.
+function contourSteps(layer, pts) {
+  const KD = [0.92, -0.39], out = [];
+  let area = 0;
+  for (let i = 0; i < pts.length; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length]; area += x0 * y1 - x1 * y0; }
+  const sg = area > 0 ? 1 : -1;
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i], q = pts[(i + 1) % pts.length], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy);
+    if (l < 6) continue;
+    const nx = sg * dy / l, ny = -sg * dx / l, lit = nx * KD[0] + ny * KD[1];
+    out.push(stroke(layer, [p, q], PAL.ink, lit > 0.35 ? 1 : lit < -0.2 ? 2.6 : 1.7, { opacity: lit > 0.35 ? 0.3 : lit < -0.2 ? 0.85 : 0.6 }));
+  }
+  return out;
+}
 
 // ---------------- round 3: far plane, material separation ----------------
 // Far plane: the mast, apex, stack and antenna are flattened, softened and lifted toward the dusk haze, so they sit
 // one value step behind the near hull, arm and tracks (which stay crisp, dark and saturated).
-function farPlane({ b, add }) {
+function farPlane({ b, add, on }) {
+  on();
   const HZ = K.mix(PAL.dusk_horizon, PAL.haze, 0.55);
   add(b.flatten());
-  add({ tool: 'adjust_layer', layer: 'Background', blur: 1.2 });
+  add({ tool: 'adjust_layer', layer: 'Background', blur: 0.9 });
   add(b.layer('far-haze', { blendMode: 'normal', clipToBelow: true, opacity: 0.26 }),
     { tool: 'draw_gradient', layer: 'far-haze', type: 'linear', x0: 0, y0: 36, x1: 0, y1: 430, stops: [{ offset: 0, color: rg(K.mix(HZ, '#ffffff', 0.15), 255) }, { offset: 0.6, color: rg(K.mix(HZ, PAL.dusk_sky, 0.45), 200) }, { offset: 1, color: rg(PAL.dusk_sky, 120) }] });
 }
@@ -192,7 +217,7 @@ const platewash = (b, add, name, x0, y0, x1, y1) => {
 const view_cfg = {
   // ======================= FRONT =======================
   front: {
-    shx: 232, shrx: 235,
+    shx: 236, shrx: 188, occl: [256, 200],
     build(h) {
       const { part, metalPart, detail, dark, lite, rivets, drips, add, b } = h;
       mastLegs(h);
@@ -224,8 +249,8 @@ const view_cfg = {
         ...drips('cab-detail', [[200, 368, 30], [250, 368, 20], [300, 368, 36]]),
       ]);
       // lamp housing and LED cluster: the threat cue
-      part('lamp-box', bev(196, 278, 316, 366, 12), C.rub, { bloom: false, paint: 12, bounce: false });
-      part('lamp-brow', [[190, 270], [322, 270], [322, 296], [256, 308], [190, 296]], K.mix(C.rub, C.hullc, 0.3), { bloom: false, paint: 8, bounce: false });
+      part('lamp-box', bev(196, 278, 316, 366, 12), C.rub, { contour: false, bloom: false, paint: 12, bounce: false });
+      part('lamp-brow', [[190, 270], [322, 270], [322, 296], [256, 308], [190, 296]], K.mix(C.rub, C.hullc, 0.3), { contour: false, bloom: false, paint: 8, bounce: false });
       detail('lamp-frame', [dark('lamp-frame', [[200, 270], [312, 270]], 3), dark('lamp-frame', [[196, 292], [316, 292]], 2, { opacity: 0.4 })]);
       room_lamp();
       function room_lamp() {
@@ -236,29 +261,40 @@ const view_cfg = {
           ...xs.flatMap((x) => ys.map((y) => ({ tool: 'draw_light', layer: 'lamp-glow', kind: 'pool', cx: x, cy: y, radius: 46, innerRadius: 8, color: C.lamp, coreColor: '#ffffff', intensity: 0.9, blend: 'add', falloff: 2.0 }))),
           { tool: 'draw_light', layer: 'lamp-glow', kind: 'pool', cx: 256, cy: 330, radius: 118, innerRadius: 20, color: C.lamp, intensity: 0.5, blend: 'add', falloff: 2.4 });
       }
-      // hydraulic arm and scoop bucket in front
-      part('arm', [[228, 388], [284, 388], [296, 500], [216, 500]], C.rust, { paint: 30, bounce: false });
-      detail('arm-detail', [
-        ...[240, 272].flatMap((x) => [dark('arm-detail', [[x, 392], [x + (x < 256 ? -4 : 4), 498]], 5, { opacity: 0.35 }), lite('arm-detail', [[x - 2, 394], [x - 2 + (x < 256 ? -4 : 4), 496]], 1.6, { opacity: 0.6 })]),
-        dark('arm-detail', [[224, 440], [288, 440]], 2.4),
-        ...rivets('arm-detail', [[236, 420], [276, 420], [232, 470], [280, 470]]),
+      // boom and stick, seen end-on and offset to the right of the cab so the lamp stays visible (the side view shows the same
+      // boom, elbow at the top, stick down to the bucket). Column centre x 366; the boom is the wider part behind the stick.
+      const BX = 366, fx = (x) => BX + (x - 256) * 0.9;
+      part('boom-f', [[BX - 21, 392], [BX + 21, 392], [BX + 19, 142], [BX - 19, 142]], C.boomc, { paint: 40, bounce: false, mode: 'linear', angle: 1.5 });
+      detail('boom-f-detail', [
+        ...[170, 210, 250, 290, 330].map((y) => dark('boom-f-detail', [[BX - 19, y], [BX + 19, y + 24]], 2, { opacity: 0.6 })),
+        ...[170, 210, 250, 290, 330].map((y) => dark('boom-f-detail', [[BX + 19, y], [BX - 19, y + 24]], 2, { opacity: 0.45 })),
       ]);
-      part('bucket', [[168, 484], [344, 484], [354, 540], [340, 580], [172, 580], [158, 540]], K.mix(C.rustS, C.rust, 0.35), { paint: 50, bloomScale: 28 });
-      add(b.layer('bucket-mouth'), fill('bucket-mouth', poly([[184, 494], [328, 494], [338, 536], [174, 536]]), K.mix(C.ink, C.rub, 0.4), { opacity: 0.93 }));
+      part('stick-f', [[BX - 15, 150], [BX + 15, 150], [BX + 14, 492], [BX - 14, 492]], K.mix(C.boomc, C.rust, 0.5), { paint: 36, bounce: false, mode: 'linear', angle: 1.5 });
+      metalPart('elbow-pin', K.circlePts(BX, 150, 16, 32), C.teeth, { axis: 'h', streaks: 30, spec: false });
+      detail('stick-f-detail', [
+        dark('stick-f-detail', [[BX, 168], [BX, 484]], 2.2, { opacity: 0.4 }),
+        fill('stick-f-detail', { shape: 'ellipse', cx: BX, cy: 150, rx: 5, ry: 5 }, C.ink, { opacity: 0.9 }),
+        dark('stick-f-detail', [[BX - 15, 330], [BX + 14, 330]], 2.4), dark('stick-f-detail', [[BX - 15, 420], [BX + 14, 420]], 2.4),
+        ...rivets('stick-f-detail', [[BX - 8, 250], [BX + 8, 250], [BX - 8, 370], [BX + 8, 370], [BX - 8, 460], [BX + 8, 460]]),
+        ...drips('stick-f-detail', [[BX - 6, 332, 26], [BX + 6, 422, 22]]),
+      ]);
+      const bk = (pts) => pts.map(([x, y]) => [fx(x), y]);
+      part('bucket', bk([[168, 484], [344, 484], [354, 540], [340, 580], [172, 580], [158, 540]]), K.mix(C.rustS, C.rust, 0.35), { paint: 50, bloomScale: 28 });
+      add(b.layer('bucket-mouth'), fill('bucket-mouth', poly(bk([[184, 494], [328, 494], [338, 536], [174, 536]])), K.mix(C.ink, C.rub, 0.4), { opacity: 0.93 }));
       detail('bucket-detail', [
-        dark('bucket-detail', [[168, 484], [344, 484]], 3.2), lite('bucket-detail', [[172, 482], [340, 482]], 2.2, { opacity: 0.8 }),
-        dark('bucket-detail', [[162, 548], [350, 548]], 2.4), lite('bucket-detail', [[162, 546], [350, 546]]),
-        ...rivets('bucket-detail', Array.from({ length: 9 }, (_, i) => [178 + i * 20, 566])),
-        ...drips('bucket-detail', [[190, 550, 22], [250, 550, 14], [306, 550, 26]]),
+        dark('bucket-detail', [[fx(168), 484], [fx(344), 484]], 3.2), lite('bucket-detail', [[fx(172), 482], [fx(340), 482]], 2.2, { opacity: 0.8 }),
+        dark('bucket-detail', [[fx(162), 548], [fx(350), 548]], 2.4), lite('bucket-detail', [[fx(162), 546], [fx(350), 546]]),
+        ...rivets('bucket-detail', Array.from({ length: 9 }, (_, i) => [fx(178 + i * 20), 566])),
+        ...drips('bucket-detail', [[fx(190), 550, 22], [fx(250), 550, 14], [fx(306), 550, 26]]),
       ]);
-      // bucket teeth (worn cast steel)
-      [186, 216, 246, 276, 306, 336].forEach((x, i) => metalPart('tooth-' + i, [[x - 11, 574], [x + 11, 574], [x + 4, i === 3 ? 592 : GY], [x - 4, i === 3 ? 592 : GY]], C.teeth, { axis: 'h', streaks: 0, spec: false, rim: false }));
-      detail('tooth-detail', [dark('tooth-detail', [[176, 578], [346, 578]], 3.4)]);
+      // bucket teeth (worn cast steel), five at 30 px, tallest under x 366, one under x 336
+      [306, 336, 366, 396, 426].forEach((x, i) => metalPart('tooth-' + i, [[x - 12, 574], [x + 12, 574], [x + 5, i === 2 ? 592 : GY], [x - 5, i === 2 ? 592 : GY]], C.teeth, { axis: 'h', streaks: 0, spec: false, rim: false }));
+      detail('tooth-detail', [dark('tooth-detail', [[fx(176), 578], [fx(346), 578]], 3.4)]);
     },
   },
   // ======================= SIDE (faces right) =======================
   side: {
-    shx: 220, shrx: 250,
+    shx: 226, shrx: 198, occl: [262, 236],
     build(h) {
       const { part, metalPart, detail, dark, lite, rivets, drips, add, b } = h;
       // counterweight at the rear
@@ -266,8 +302,8 @@ const view_cfg = {
       detail('counter-detail', [dark('counter-detail', [[24, 408], [94, 408]], 2.4), dark('counter-detail', [[24, 440], [94, 440]], 2.4), ...rivets('counter-detail', [[32, 384], [86, 384], [32, 462], [86, 462]]), ...drips('counter-detail', [[40, 410, 24], [70, 442, 28]])]);
       // A-frame mast (rear leg + front leg)
       const rear = [[62, 400], [100, 400], [136, 44], [124, 44]], front = [[204, 400], [168, 400], [150, 44], [162, 44]];
-      part('mast-rear', rear, C.rust, { mode: 'linear', bounce: false });
-      part('mast-front', front, C.rust, { mode: 'linear', bounce: false });
+      part('mast-rear', rear, C.boomc, { mode: 'linear', bounce: false });
+      part('mast-front', front, C.boomc, { mode: 'linear', bounce: false });
       const xr = (y) => 80 + (130 - 80) * (400 - y) / 356, xf = (y) => 186 + (156 - 186) * (400 - y) / 356;
       detail('mast-lattice', (() => {
         const o = [], ys = [380, 330, 280, 230, 180, 130, 90];
@@ -322,14 +358,14 @@ const view_cfg = {
         ...drips('cab-detail', [[230, 368, 22], [290, 368, 30]]),
       ]);
       // lamp housing at the cab front, lens facing right, beam across the lit front
-      part('lamp-box', bev(310, 290, 348, 356, 7), C.rub, { bloom: false, paint: 8, bounce: false });
+      part('lamp-box', bev(310, 290, 348, 356, 7), C.rub, { contour: false, bloom: false, paint: 8, bounce: false });
       add(b.layer('lamp-lens'), fill('lamp-lens', poly([[334, 296], [352, 302], [352, 344], [334, 350]]), K.mix(C.lamp, '#ffffff', 0.55)));
       add(b.layer('lamp-glow', { blendMode: 'screen' }),
         { tool: 'draw_light', layer: 'lamp-glow', kind: 'pool', cx: 349, cy: 323, radius: 70, innerRadius: 8, color: C.lamp, coreColor: '#ffffff', intensity: 0.9, blend: 'add', falloff: 2.1 },
         { tool: 'draw_light', layer: 'lamp-glow', kind: 'beam', x0: 349, y0: 323, x1: 410, y1: 318, radius: 34, coreWidth: 12, color: C.lamp, intensity: 0.4, blend: 'add' });
       // boom: pivot (236,384) up to elbow (350,140), stick down to the bucket
       const boomA = [236, 384], boomB = [350, 140], stickB = [452, 408];
-      part('boom', quadAlong(boomA, boomB, 44, 32), C.rust, { paint: 60, bloomScale: 30, angle: -1.1 });
+      part('boom', quadAlong(boomA, boomB, 44, 32), C.boomc, { paint: 60, bloomScale: 30, angle: -1.1 });
       detail('boom-lattice', (() => {
         const o = [], n = 9;
         for (let i = 0; i < n; i++) {
@@ -342,7 +378,7 @@ const view_cfg = {
         o.push(dark('boom-lattice', [lerp(boomA, boomB, 0.02), lerp(boomA, boomB, 0.98)], 2, { opacity: 0.35 }));
         return o;
       })());
-      part('stick', quadAlong(boomB, stickB, 30, 26), C.rust, { paint: 40, bloomScale: 26, angle: 1.2 });
+      part('stick', quadAlong(boomB, stickB, 30, 26), C.boomc, { paint: 40, bloomScale: 26, angle: 1.2 });
       detail('stick-detail', [dark('stick-detail', [lerp(boomB, stickB, 0.15), lerp(boomB, stickB, 0.95)], 2.2, { opacity: 0.4 }), ...rivets('stick-detail', [lerp(boomB, stickB, 0.3), lerp(boomB, stickB, 0.55), lerp(boomB, stickB, 0.8)]), ...drips('stick-detail', [[372, 170, 30], [392, 250, 36], [418, 330, 24]])]);
       // hydraulic ram (boom to stick) and cables from the apex
       metalPart('ram', quadAlong([284, 300], [372, 214], 11), C.teeth, { axis: 'v', streaks: 40, spec: false });
@@ -362,13 +398,18 @@ const view_cfg = {
   },
   // ======================= BACK =======================
   back: {
-    shx: 232, shrx: 235,
+    shx: 236, shrx: 188, occl: [256, 200],
     build(h) {
       const { part, metalPart, detail, dark, lite, rivets, drips, add, b } = h;
       mastLegs(h);
-      // boom knuckle seen between the mast legs
-      part('knuckle', bev(228, 128, 284, 220, 9), C.rust, { paint: 30, bounce: false });
-      detail('knuckle-detail', [dark('knuckle-detail', [[230, 160], [282, 160]], 2.4), dark('knuckle-detail', [[230, 190], [282, 190]], 2.4), ...rivets('knuckle-detail', [[238, 140], [274, 140], [238, 208], [274, 208]])]);
+      // boom seen from behind: the same column as the front view (x 366 there, 512-366 here), rising behind the hull
+      part('knuckle', [[146 - 21, 400], [146 + 21, 400], [146 + 19, 142], [146 - 19, 142]], C.boomc, { paint: 36, bounce: false, mode: 'linear', angle: 1.5 });
+      metalPart('elbow-pin', K.circlePts(146, 150, 16, 32), C.teeth, { axis: 'h', streaks: 30, spec: false });
+      detail('knuckle-detail', [
+        ...[170, 210, 250, 290, 330].map((y) => dark('knuckle-detail', [[127, y], [165, y + 24]], 2, { opacity: 0.6 })),
+        ...[170, 210, 250, 290, 330].map((y) => dark('knuckle-detail', [[165, y], [127, y + 24]], 2, { opacity: 0.45 })),
+        fill('knuckle-detail', { shape: 'ellipse', cx: 146, cy: 150, rx: 5, ry: 5 }, C.ink, { opacity: 0.9 }),
+      ]);
       apex(h);
       metalPart('stack', [[322, 266], [322, 164], [318, 152], [346, 152], [342, 164], [342, 266]], C.steel, { axis: 'h', streaks: 80 });
       detail('stack-detail', [dark('stack-detail', [[316, 150], [348, 150]], 3.4), ...rivets('stack-detail', [[326, 210], [338, 210], [326, 240], [338, 240]])]);
@@ -404,7 +445,7 @@ const view_cfg = {
         ...drips('cab-detail', [[220, 396, 0], [274, 366, 20]]),
       ]);
       // rear lamp, dead and dark
-      part('lamp-box', bev(214, 258, 298, 290, 8), C.rub, { bloom: false, paint: 6, bounce: false, rim: true });
+      part('lamp-box', bev(214, 258, 298, 290, 8), C.rub, { contour: false, bloom: false, paint: 6, bounce: false, rim: true });
       detail('lamp-dead', [fill('lamp-dead', { shape: 'ellipse', cx: 256, cy: 274, rx: 30, ry: 9 }, PAL.signal_shade, { opacity: 0.75 }), lite('lamp-dead', [[236, 270], [262, 268]], 2, { opacity: 0.65 }), dark('lamp-dead', [[214, 258], [298, 258]], 2.4)]);
     },
   },

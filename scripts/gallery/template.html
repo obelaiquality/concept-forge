@@ -46,6 +46,7 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .ch .log{font-size:18px;margin-top:14px;max-width:60ch}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .tags span{border:1.5px solid var(--cink);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
+.tags span.sty{background:var(--cink);color:var(--paper)}
 .loop{margin-top:14px;font-size:15px}
 .loop b{box-shadow:inset 0 -4px 0 var(--acc)}
 .pal{display:flex;height:64px;border-radius:10px;overflow:hidden;border:1.5px solid var(--cink)}
@@ -105,7 +106,7 @@ dialog img{max-width:none;width:min(2400px,94vw);height:auto}
 dialog form{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px;background:#fff;color:#221d2b;border-bottom:1px solid #e6e1ec;font-weight:700}
 dialog button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid #221d2b;background:#fff;font:700 15px "Nunito Sans",sans-serif;cursor:pointer;padding:0 14px}
 @media(max-width:900px){.top,.ch .head,.crit,.how{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.figs strong{font-size:28px}.row,.axis{grid-template-columns:7em minmax(0,1fr) 5.5em}.strip{--h:62vh}}
+@media(max-width:600px){.figs strong{font-size:28px}.row,.axis{grid-template-columns:7em minmax(0,1fr) 5.5em}.strip{--h:62vh}nav .wrap{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav b{margin-right:8px}nav b,nav a{flex:none}}
 @media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
 </style>
 </head>
@@ -115,7 +116,7 @@ dialog button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px sol
   <div class="top">
     <div>
       <h1>Game concepts drawn as code, checked like a build</h1>
-      <p class="lede">A Claude Code skill turns a one-line game idea into a pre-production pack: story bible, character and set sheets, storyboard, beat chart and a solvable level map. Every picture is a list of drawing-mcp calls, so it rebuilds the same way, and validators catch story and level faults that a picture hides.</p>
+      <p class="lede">A Claude Code skill turns a one-line game idea into a pre-production pack: story bible, character and set sheets, storyboard, beat chart and a solvable level map. It has a cartoon track and a realism track. Every picture is a list of drawing-mcp calls, so it rebuilds the same way, validators catch story and level faults that a picture hides, and image gates and a blind critic decide what passes.</p>
     </div>
     <div class="figs" id="figs"></div>
   </div>
@@ -131,14 +132,17 @@ dialog button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px sol
       <div class="st"><i>art</i><div><b>Drawing scripts</b><p>Characters, sets and panels are small <code>build.mjs</code> files that use a shared kit (parts, cel shadows in palette colours, sprite placement) to write scene JSON.</p></div></div>
       <div class="st"><i>gen</i><div><b>Page generators</b><p>Character sheets, set sheets, board, beat chart and level map come from the data, so one edit updates every page.</p></div></div>
       <div class="st"><i>build</i><div><b><code>forge.mjs build</code></b><p>Finds the links between scenes (load_image in, save out), runs them in dependency order and in parallel, and skips any scene whose content hash did not change.</p></div></div>
-      <div class="st"><i>look</i><div><b>Critique loop</b><p>Each page is read back as an image and scored on a 10-point rubric. The author fixes the two weakest criteria, and an independent critic scores the next round.</p></div></div>
+      <div class="st"><i>gate</i><div><b>Image gates</b><p><code>metrics.mjs</code> measures every picture: value groups, a squint test, palette fit, depth contrast and haze, focal contrast and edges, value span, the warm and cool split, and the silhouette at 64 px.</p></div></div>
+      <div class="st"><i>look</i><div><b>Blind critic</b><p>A separate agent that sees only the page and the rubric scores it (10 criteria for cartoon, 12 for realism). Fixers change the two weakest criteria, and the critic scores the next round. The author's own score is not evidence.</p></div></div>
     </div>
     <div>
       <h3>Run it</h3>
       <div class="cmd"><button type="button" id="copy">Copy</button><pre id="cmds">node scripts/check.mjs examples/mossy-rain-bell
 node scripts/gen.mjs examples/mossy-rain-bell
 node scripts/forge.mjs build examples/mossy-rain-bell
-node scripts/critique.mjs report examples/mossy-rain-bell
+node scripts/metrics.mjs concept examples/saltline --strict
+node scripts/critique.mjs report examples/saltline
+node scripts/repro.mjs examples/tidy-kaiju
 node --test test/*.test.mjs</pre></div>
       <h3 style="margin-top:28px">Faults found and fixed while building it</h3>
       <ul class="chk">
@@ -146,6 +150,15 @@ node --test test/*.test.mjs</pre></div>
         <li>A later grid whose critical path crossed seven hazard cells, above the limit of three.</li>
         <li>Layers that landed under the background and rendered as nothing; the runner now fails the scene.</li>
         <li>Mirrored digits in the vector font, patched in the vendored drawing-mcp and documented.</li>
+        <li>Authors who scored 8 of 8 of their pages as passing, where the blind critic passed 2. The skill now needs a critic round before it reports a pass.</li>
+      </ul>
+      <h3 style="margin-top:28px">What the realism test found</h3>
+      <p style="margin-top:10px">Saltline ran 4 rounds and then one more pass after tool fixes (98 agents). The mean page score went from 3.05 to 3.43 of 5, and no page reached the pass mark. The engine paints stylised semi-realism, and human figures were its weakest subject in the probe and on the pages. The run also found four faults in the tool:</p>
+      <ul class="chk">
+        <li>Review notes went to the artists for a layout fault in the sheet generator, so the same fault came back for four rounds.</li>
+        <li>The rubric asked for depth on orthographic views and for cast shadows on a top-down map. Rubric v2 leaves out what does not apply to a page type.</li>
+        <li>Fixers painted dimension lines into key art to lift a score, and the overlay hid a failed depth gate.</li>
+        <li>Agents tuned pictures to sit exactly on a gate threshold. With a margin rule, the values on the line went from 6 to 1.</li>
       </ul>
     </div>
   </div>
@@ -187,9 +200,14 @@ const chapter = (c) => {
     const one = r.rounds === 1;
     return `<div class="row"><span class="nm">${esc(r.page.replace(/^(sheet|setsheet|level)-/, ''))}</span><div class="track"><span class="pass" style="left:75%"></span>${one ? '' : `<span class="seg" style="left:${pct(a)}%;width:${(pct(b) - pct(a)).toFixed(1)}%"></span><span class="a" style="left:${pct(r.first.mean)}%"></span>`}<span class="b" style="left:${pct(r.last.mean)}%"></span></div><span class="v">${one ? '' : `${r.first.mean.toFixed(1)} → `}${r.last.mean.toFixed(1)}</span></div>`;
   }).join('');
-  const crit = cr.length ? `<div class="crit"><div><h3>Critique rounds</h3><p style="margin-top:10px">Each page was scored 1 to 5 on ten criteria. A page passes at a mean of 4.0 with no criterion under 3. ${passed} of ${cr.length} pages pass at their last round. The open dot is round 1, the filled dot is the last round, and the dashed line is the pass mark.</p></div><div><div class="rows">${rows}</div><div class="axis"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div></div></div>` : '';
+  const real = c.style === 'realism';
+  const gatesTxt = c.gates ? ` ${c.gates.pass} of ${c.gates.total} images pass the automatic image gates.` : '';
+  const ruleTxt = real
+    ? `A blind critic scored each page 1 to 5 on twelve realism criteria (light logic, value structure, form, materials, edges, depth, scale, hand-off and more). A page passes at a mean of 4.0 with no criterion under 3, at most two at 3, and light logic and value structure at 4. Rubric v2 leaves out the criteria that do not apply to a page type. ${passed} of ${cr.length} pages pass.${gatesTxt} The open dot is the first round of the first rubric, the filled dot is the latest round.`
+    : `Each page was scored 1 to 5 on ten criteria. A page passes at a mean of 4.0 with no criterion under 3. ${passed} of ${cr.length} pages pass at their last round.${gatesTxt} The open dot is round 1, the filled dot is the last round, and the dashed line is the pass mark.`;
+  const crit = cr.length ? `<div class="crit"><div><h3>Critique rounds</h3><p style="margin-top:10px">${ruleTxt}</p></div><div><div class="rows">${rows}</div><div class="axis"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div></div></div>` : '';
   return `<section class="band ch" id="${esc(c.id)}" style="--paper:${esc(c.paper)};--cink:${esc(c.ink)};--acc:${esc(c.accent)}"><div class="wrap">
-  <div class="head"><div><h2>${esc(c.title)}</h2><p class="log">${esc(c.logline)}</p><div class="tags">${c.tone.map((t) => `<span>${esc(t)}</span>`).join('')}</div>${c.loop ? `<p class="loop"><b>Core loop:</b> ${esc(c.loop)}</p>` : ''}</div>
+  <div class="head"><div><h2>${esc(c.title)}</h2><p class="log">${esc(c.logline)}</p><div class="tags"><span class="sty">${c.style === 'realism' ? 'realism track' : 'cartoon track'}</span>${c.tone.map((t) => `<span>${esc(t)}</span>`).join('')}</div>${c.loop ? `<p class="loop"><b>Core loop:</b> ${esc(c.loop)}</p>` : ''}</div>
   <div><div class="pal" aria-label="Palette: ${esc(c.palette.map((p) => p[0]).join(', '))}">${pal}</div><dl class="facts">${facts}</dl></div></div>
   <div class="strip" id="s-${esc(c.id)}">${pages}</div>
   <div class="ctl"><button type="button" data-dir="-1" data-s="s-${esc(c.id)}" aria-label="Previous page">←</button><button type="button" data-dir="1" data-s="s-${esc(c.id)}" aria-label="Next page">→</button><span>${shown.length} pages${shown.length < c.pages.length ? ' (storyboard at the top)' : ''}</span></div>

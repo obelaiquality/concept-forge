@@ -6,74 +6,74 @@
       "style": "realism",
       "kind": "sprite",
       "value": {
-        "eta": 0.858,
+        "eta": 0.853,
         "thresholds": [
-          27,
-          51
+          35,
+          57
         ],
         "groups": [
           {
-            "share": 0.429,
-            "mean": 14.5
+            "share": 0.426,
+            "mean": 24.5
           },
           {
-            "share": 0.254,
-            "mean": 38.7
+            "share": 0.283,
+            "mean": 44.7
           },
           {
-            "share": 0.317,
-            "mean": 62
+            "share": 0.29,
+            "mean": 68.2
           }
         ]
       },
       "squint": {
-        "eta": 0.862,
+        "eta": 0.858,
         "thresholds": [
-          28,
-          52
+          35,
+          56
         ],
         "groups": [
           {
-            "share": 0.423,
-            "mean": 15.4
+            "share": 0.414,
+            "mean": 25.1
           },
           {
-            "share": 0.273,
-            "mean": 39.4
+            "share": 0.267,
+            "mean": 43.6
           },
           {
-            "share": 0.303,
-            "mean": 63.4
+            "share": 0.319,
+            "mean": 67.7
           }
         ]
       },
-      "flat": 0.048,
+      "flat": 0.041,
       "palette": {
         "offShare": 0,
         "dE": 15,
         "mixes": true
       },
       "range": {
-        "span": 0.859,
+        "span": 0.76,
         "clipped": 0
       },
       "temperature": {
-        "lit": 11,
-        "shadow": 1.8,
-        "db": 9.2
+        "lit": 13.6,
+        "shadow": 1.2,
+        "db": 12.5
       },
-      "silhouetteIoU": 0.944,
+      "silhouetteIoU": 0.926,
       "gates": [
         {
           "name": "value_groups",
           "ok": true,
-          "got": 0.858,
+          "got": 0.853,
           "want": ">= 0.8"
         },
         {
           "name": "squint",
           "ok": true,
-          "got": 0.862,
+          "got": 0.858,
           "want": ">= 0.75"
         },
         {
@@ -85,19 +85,19 @@
         {
           "name": "warm_cool",
           "ok": true,
-          "got": 9.2,
+          "got": 12.5,
           "want": "|db| >= 3"
         },
         {
           "name": "silhouette_64px",
           "ok": true,
-          "got": 0.944,
+          "got": 0.926,
           "want": ">= 0.8"
         },
         {
           "name": "not_flat",
           "ok": true,
-          "got": 0.048,
+          "got": 0.041,
           "want": "<= 0.45"
         }
       ],
@@ -108,74 +108,74 @@
       "style": "realism",
       "kind": "sprite",
       "value": {
-        "eta": 0.903,
+        "eta": 0.843,
         "thresholds": [
           20,
-          46
+          43
         ],
         "groups": [
           {
-            "share": 0.369,
-            "mean": 8.1
+            "share": 0.461,
+            "mean": 9.8
           },
           {
-            "share": 0.318,
-            "mean": 30.8
+            "share": 0.374,
+            "mean": 29.4
           },
           {
-            "share": 0.313,
-            "mean": 60.3
+            "share": 0.164,
+            "mean": 55.3
           }
         ]
       },
       "squint": {
-        "eta": 0.882,
+        "eta": 0.858,
         "thresholds": [
-          23,
-          49
+          21,
+          44
         ],
         "groups": [
           {
-            "share": 0.334,
-            "mean": 10.1
+            "share": 0.395,
+            "mean": 10.7
           },
           {
-            "share": 0.345,
-            "mean": 34.5
+            "share": 0.404,
+            "mean": 30.1
           },
           {
-            "share": 0.321,
-            "mean": 61.7
+            "share": 0.202,
+            "mean": 57.5
           }
         ]
       },
-      "flat": 0.113,
+      "flat": 0.069,
       "palette": {
         "offShare": 0,
         "dE": 15,
         "mixes": true
       },
       "range": {
-        "span": 0.699,
-        "clipped": 0
+        "span": 0.663,
+        "clipped": 0.001
       },
       "temperature": {
         "lit": 11.6,
-        "shadow": -1.2,
-        "db": 12.8
+        "shadow": -0.6,
+        "db": 12.3
       },
-      "silhouetteIoU": 0.919,
+      "silhouetteIoU": 0.911,
       "gates": [
         {
           "name": "value_groups",
           "ok": true,
-          "got": 0.903,
+          "got": 0.843,
           "want": ">= 0.8"
         },
         {
           "name": "squint",
           "ok": true,
-          "got": 0.882,
+          "got": 0.858,
           "want": ">= 0.75"
         },
         {
@@ -187,19 +187,19 @@
         {
           "name": "warm_cool",
           "ok": true,
-          "got": 12.8,
+          "got": 12.3,
           "want": "|db| >= 3"
         },
         {
           "name": "silhouette_64px",
           "ok": true,
-          "got": 0.919,
+          "got": 0.911,
           "want": ">= 0.8"
         },
         {
           "name": "not_flat",
           "ok": true,
-          "got": 0.113,
+          "got": 0.069,
           "want": "<= 0.45"
         }
       ],
@@ -210,178 +210,23 @@
       "style": "realism",
       "kind": "panel",
       "value": {
-        "eta": 0.86,
+        "eta": 0.863,
         "thresholds": [
-          36,
+          35,
           65
         ],
         "groups": [
           {
-            "share": 0.306,
-            "mean": 20
+            "share": 0.284,
+            "mean": 17.2
           },
           {
-            "share": 0.519,
-            "mean": 51.2
+            "share": 0.526,
+            "mean": 52.3
           },
           {
-            "share": 0.176,
-            "mean": 78
-          }
-        ]
-      },
-      "squint": {
-        "eta": 0.837,
-        "thresholds": [
-          36,
-          63
-        ],
-        "groups": [
-          {
-            "share": 0.264,
-            "mean": 21.4
-          },
-          {
-            "share": 0.568,
-            "mean": 49.6
-          },
-          {
-            "share": 0.168,
-            "mean": 75.4
-          }
-        ]
-      },
-      "flat": 0.003,
-      "depth": {
-        "far": {
-          "contrast": 14.94,
-          "chroma": 22.82,
-          "lightness": 55.3
-        },
-        "near": {
-          "contrast": 16.87,
-          "chroma": 6.25,
-          "lightness": 27.8
-        },
-        "contrastRatio": 1.13,
-        "chromaRatio": 3.65,
-        "haze": 0.65
-      },
-      "focal": {
-        "box": {
-          "x": 0.125,
-          "y": 0.444,
-          "w": 0.25,
-          "h": 0.252
-        },
-        "ratio": 1.27,
-        "thirdsDist": 0.127,
-        "edges": 1.32
-      },
-      "range": {
-        "span": 0.841,
-        "clipped": 0.001
-      },
-      "temperature": {
-        "lit": 20,
-        "shadow": -1.3,
-        "db": 21.4
-      },
-      "gates": [
-        {
-          "name": "value_groups",
-          "ok": true,
-          "got": 0.86,
-          "want": ">= 0.8"
-        },
-        {
-          "name": "squint",
-          "ok": true,
-          "got": 0.837,
-          "want": ">= 0.75"
-        },
-        {
-          "name": "depth_contrast",
-          "ok": true,
-          "got": 1.13,
-          "want": ">= 1",
-          "warn": true
-        },
-        {
-          "name": "depth_haze",
-          "ok": true,
-          "got": 0.65,
-          "want": "<= 0.8",
-          "warn": true
-        },
-        {
-          "name": "focal_contrast",
-          "ok": true,
-          "got": 1.27,
-          "want": ">= 1.25"
-        },
-        {
-          "name": "focal_edges",
-          "ok": true,
-          "got": 1.32,
-          "want": ">= 1"
-        },
-        {
-          "name": "focal_thirds",
-          "ok": true,
-          "got": 0.127,
-          "want": "<= 0.2",
-          "warn": true
-        },
-        {
-          "name": "value_span",
-          "ok": true,
-          "got": 0.841,
-          "want": ">= 0.45"
-        },
-        {
-          "name": "clipping",
-          "ok": true,
-          "got": 0.001,
-          "want": "<= 0.05"
-        },
-        {
-          "name": "warm_cool",
-          "ok": true,
-          "got": 21.4,
-          "want": "|db| >= 3"
-        },
-        {
-          "name": "not_flat",
-          "ok": true,
-          "got": 0.003,
-          "want": "<= 0.45"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "file": "p02.png",
-      "style": "realism",
-      "kind": "panel",
-      "value": {
-        "eta": 0.866,
-        "thresholds": [
-          36,
-          64
-        ],
-        "groups": [
-          {
-            "share": 0.312,
-            "mean": 18.5
-          },
-          {
-            "share": 0.499,
-            "mean": 52.1
-          },
-          {
-            "share": 0.189,
-            "mean": 75.2
+            "share": 0.19,
+            "mean": 76.9
           }
         ]
       },
@@ -389,64 +234,64 @@
         "eta": 0.854,
         "thresholds": [
           35,
-          62
+          64
         ],
         "groups": [
           {
-            "share": 0.271,
-            "mean": 18.9
+            "share": 0.263,
+            "mean": 17.6
           },
           {
-            "share": 0.544,
-            "mean": 50.8
+            "share": 0.549,
+            "mean": 51.5
           },
           {
-            "share": 0.185,
-            "mean": 72.2
+            "share": 0.188,
+            "mean": 75.3
           }
         ]
       },
-      "flat": 0.004,
+      "flat": 0.012,
       "depth": {
         "far": {
-          "contrast": 16.95,
-          "chroma": 14.88,
-          "lightness": 54.2
+          "contrast": 11.1,
+          "chroma": 25.08,
+          "lightness": 59.1
         },
         "near": {
-          "contrast": 17.35,
-          "chroma": 7.08,
-          "lightness": 25.5
+          "contrast": 17.96,
+          "chroma": 8.4,
+          "lightness": 26.8
         },
-        "contrastRatio": 1.02,
-        "chromaRatio": 2.1,
-        "haze": 0.52
+        "contrastRatio": 1.62,
+        "chromaRatio": 2.99,
+        "haze": 0.65
       },
       "focal": {
         "box": {
-          "x": 0.313,
-          "y": 0.556,
+          "x": 0.188,
+          "y": 0.444,
           "w": 0.25,
           "h": 0.252
         },
-        "ratio": 1.32,
-        "thirdsDist": 0.105,
-        "edges": 1.6
+        "ratio": 1.3,
+        "thirdsDist": 0.099,
+        "edges": 1.97
       },
       "range": {
-        "span": 0.835,
-        "clipped": 0
+        "span": 0.882,
+        "clipped": 0.003
       },
       "temperature": {
-        "lit": 15.3,
-        "shadow": -3.2,
-        "db": 18.5
+        "lit": 20.7,
+        "shadow": -1.5,
+        "db": 22.2
       },
       "gates": [
         {
           "name": "value_groups",
           "ok": true,
-          "got": 0.866,
+          "got": 0.863,
           "want": ">= 0.8"
         },
         {
@@ -458,50 +303,203 @@
         {
           "name": "depth_contrast",
           "ok": true,
-          "got": 1.02,
+          "got": 1.62,
+          "want": ">= 1"
+        },
+        {
+          "name": "depth_haze",
+          "ok": true,
+          "got": 0.65,
+          "want": "<= 0.8",
+          "warn": true
+        },
+        {
+          "name": "focal_contrast",
+          "ok": true,
+          "got": 1.3,
+          "want": ">= 1.25"
+        },
+        {
+          "name": "focal_edges",
+          "ok": true,
+          "got": 1.97,
+          "want": ">= 1"
+        },
+        {
+          "name": "focal_thirds",
+          "ok": true,
+          "got": 0.099,
+          "want": "<= 0.2"
+        },
+        {
+          "name": "value_span",
+          "ok": true,
+          "got": 0.882,
+          "want": ">= 0.45"
+        },
+        {
+          "name": "clipping",
+          "ok": true,
+          "got": 0.003,
+          "want": "<= 0.05"
+        },
+        {
+          "name": "warm_cool",
+          "ok": true,
+          "got": 22.2,
+          "want": "|db| >= 3"
+        },
+        {
+          "name": "not_flat",
+          "ok": true,
+          "got": 0.012,
+          "want": "<= 0.45"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "p02.png",
+      "style": "realism",
+      "kind": "panel",
+      "value": {
+        "eta": 0.863,
+        "thresholds": [
+          39,
+          64
+        ],
+        "groups": [
+          {
+            "share": 0.273,
+            "mean": 22.6
+          },
+          {
+            "share": 0.425,
+            "mean": 54.3
+          },
+          {
+            "share": 0.302,
+            "mean": 73
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.861,
+        "thresholds": [
+          38,
+          62
+        ],
+        "groups": [
+          {
+            "share": 0.235,
+            "mean": 22.7
+          },
+          {
+            "share": 0.438,
+            "mean": 52.1
+          },
+          {
+            "share": 0.327,
+            "mean": 71
+          }
+        ]
+      },
+      "flat": 0.004,
+      "depth": {
+        "far": {
+          "contrast": 15.93,
+          "chroma": 15.21,
+          "lightness": 58.6
+        },
+        "near": {
+          "contrast": 17.34,
+          "chroma": 7.34,
+          "lightness": 30.6
+        },
+        "contrastRatio": 1.09,
+        "chromaRatio": 2.07,
+        "haze": 0.49
+      },
+      "focal": {
+        "box": {
+          "x": 0.25,
+          "y": 0.222,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.33,
+        "thirdsDist": 0.044,
+        "edges": 1.69
+      },
+      "range": {
+        "span": 0.809,
+        "clipped": 0.003
+      },
+      "temperature": {
+        "lit": 18.5,
+        "shadow": 0.3,
+        "db": 18.2
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.863,
+          "want": ">= 0.8"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.861,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "depth_contrast",
+          "ok": true,
+          "got": 1.09,
           "want": ">= 1",
           "warn": true
         },
         {
           "name": "depth_haze",
           "ok": true,
-          "got": 0.52,
+          "got": 0.49,
           "want": "<= 0.8"
         },
         {
           "name": "focal_contrast",
           "ok": true,
-          "got": 1.32,
+          "got": 1.33,
           "want": ">= 1.25"
         },
         {
           "name": "focal_edges",
           "ok": true,
-          "got": 1.6,
+          "got": 1.69,
           "want": ">= 1"
         },
         {
           "name": "focal_thirds",
           "ok": true,
-          "got": 0.105,
+          "got": 0.044,
           "want": "<= 0.2"
         },
         {
           "name": "value_span",
           "ok": true,
-          "got": 0.835,
+          "got": 0.809,
           "want": ">= 0.45"
         },
         {
           "name": "clipping",
           "ok": true,
-          "got": 0,
+          "got": 0.003,
           "want": "<= 0.05"
         },
         {
           "name": "warm_cool",
           "ok": true,
-          "got": 18.5,
+          "got": 18.2,
           "want": "|db| >= 3"
         },
         {
@@ -518,62 +516,62 @@
       "style": "realism",
       "kind": "panel",
       "value": {
-        "eta": 0.828,
+        "eta": 0.829,
         "thresholds": [
-          32,
-          56
+          25,
+          48
         ],
         "groups": [
           {
-            "share": 0.695,
-            "mean": 21.4
+            "share": 0.458,
+            "mean": 17.2
           },
           {
-            "share": 0.212,
-            "mean": 41.4
+            "share": 0.402,
+            "mean": 31.9
           },
           {
-            "share": 0.093,
-            "mean": 69.4
+            "share": 0.14,
+            "mean": 62.8
           }
         ]
       },
       "squint": {
-        "eta": 0.806,
+        "eta": 0.818,
         "thresholds": [
-          31,
-          52
+          25,
+          45
         ],
         "groups": [
           {
-            "share": 0.619,
-            "mean": 22.2
+            "share": 0.417,
+            "mean": 17.7
           },
           {
-            "share": 0.309,
-            "mean": 38.7
+            "share": 0.433,
+            "mean": 31.4
           },
           {
-            "share": 0.073,
-            "mean": 63.6
+            "share": 0.15,
+            "mean": 57.5
           }
         ]
       },
-      "flat": 0.013,
+      "flat": 0.016,
       "depth": {
         "far": {
-          "contrast": 17.82,
-          "chroma": 11.09,
-          "lightness": 35.3
+          "contrast": 16.92,
+          "chroma": 11.22,
+          "lightness": 33.8
         },
         "near": {
-          "contrast": 18.97,
-          "chroma": 10.38,
-          "lightness": 28.7
+          "contrast": 20.29,
+          "chroma": 12.41,
+          "lightness": 29.2
         },
-        "contrastRatio": 1.06,
-        "chromaRatio": 1.07,
-        "haze": 0.71
+        "contrastRatio": 1.2,
+        "chromaRatio": 0.9,
+        "haze": 0.58
       },
       "focal": {
         "box": {
@@ -582,56 +580,55 @@
           "w": 0.25,
           "h": 0.252
         },
-        "ratio": 1.33,
+        "ratio": 1.28,
         "thirdsDist": 0.151,
-        "edges": 2.49
+        "edges": 1.61
       },
       "range": {
-        "span": 0.704,
-        "clipped": 0
+        "span": 0.717,
+        "clipped": 0.002
       },
       "temperature": {
-        "lit": 6.5,
-        "shadow": -5.6,
-        "db": 12
+        "lit": 6.7,
+        "shadow": -5.7,
+        "db": 12.4
       },
       "gates": [
         {
           "name": "value_groups",
           "ok": true,
-          "got": 0.828,
+          "got": 0.829,
           "want": ">= 0.8"
         },
         {
           "name": "squint",
           "ok": true,
-          "got": 0.806,
+          "got": 0.818,
           "want": ">= 0.75"
         },
         {
           "name": "depth_contrast",
           "ok": true,
-          "got": 1.06,
+          "got": 1.2,
           "want": ">= 1",
           "warn": true
         },
         {
           "name": "depth_haze",
           "ok": true,
-          "got": 0.71,
-          "want": "<= 0.8",
-          "warn": true
+          "got": 0.58,
+          "want": "<= 0.8"
         },
         {
           "name": "focal_contrast",
           "ok": true,
-          "got": 1.33,
+          "got": 1.28,
           "want": ">= 1.25"
         },
         {
           "name": "focal_edges",
           "ok": true,
-          "got": 2.49,
+          "got": 1.61,
           "want": ">= 1"
         },
         {
@@ -644,25 +641,25 @@
         {
           "name": "value_span",
           "ok": true,
-          "got": 0.704,
+          "got": 0.717,
           "want": ">= 0.45"
         },
         {
           "name": "clipping",
           "ok": true,
-          "got": 0,
+          "got": 0.002,
           "want": "<= 0.05"
         },
         {
           "name": "warm_cool",
           "ok": true,
-          "got": 12,
+          "got": 12.4,
           "want": "|db| >= 3"
         },
         {
           "name": "not_flat",
           "ok": true,
-          "got": 0.013,
+          "got": 0.016,
           "want": "<= 0.45"
         }
       ],
@@ -673,150 +670,149 @@
       "style": "realism",
       "kind": "panel",
       "value": {
-        "eta": 0.871,
-        "thresholds": [
-          43,
-          70
-        ],
-        "groups": [
-          {
-            "share": 0.22,
-            "mean": 26.3
-          },
-          {
-            "share": 0.441,
-            "mean": 59
-          },
-          {
-            "share": 0.339,
-            "mean": 79.8
-          }
-        ]
-      },
-      "squint": {
-        "eta": 0.853,
+        "eta": 0.817,
         "thresholds": [
           44,
           68
         ],
         "groups": [
           {
-            "share": 0.197,
-            "mean": 28.6
+            "share": 0.167,
+            "mean": 30.3
           },
           {
-            "share": 0.448,
-            "mean": 58.1
+            "share": 0.458,
+            "mean": 57
           },
           {
-            "share": 0.356,
-            "mean": 76.9
+            "share": 0.375,
+            "mean": 77.9
           }
         ]
       },
-      "flat": 0.004,
+      "squint": {
+        "eta": 0.817,
+        "thresholds": [
+          44,
+          67
+        ],
+        "groups": [
+          {
+            "share": 0.15,
+            "mean": 29.9
+          },
+          {
+            "share": 0.461,
+            "mean": 56.7
+          },
+          {
+            "share": 0.389,
+            "mean": 76.6
+          }
+        ]
+      },
+      "flat": 0.005,
       "depth": {
         "far": {
-          "contrast": 10.92,
-          "chroma": 7.91,
-          "lightness": 73.8
+          "contrast": 10.8,
+          "chroma": 7.99,
+          "lightness": 73.6
         },
         "near": {
-          "contrast": 23.08,
-          "chroma": 4.25,
-          "lightness": 42.3
+          "contrast": 17.15,
+          "chroma": 5.5,
+          "lightness": 41.8
         },
-        "contrastRatio": 2.11,
-        "chromaRatio": 1.86,
-        "haze": 0.76
+        "contrastRatio": 1.59,
+        "chromaRatio": 1.45,
+        "haze": 0.37
       },
       "focal": {
         "box": {
-          "x": 0.563,
+          "x": 0.25,
           "y": 0.667,
           "w": 0.25,
           "h": 0.252
         },
-        "ratio": 1.26,
-        "thirdsDist": 0.128,
-        "edges": 3.08
+        "ratio": 1.42,
+        "thirdsDist": 0.133,
+        "edges": 1.79
       },
       "range": {
-        "span": 0.783,
-        "clipped": 0
+        "span": 0.784,
+        "clipped": 0.003
       },
       "temperature": {
-        "lit": 9.1,
-        "shadow": -2.6,
-        "db": 11.6
+        "lit": 8.6,
+        "shadow": -3.2,
+        "db": 11.8
       },
       "gates": [
         {
           "name": "value_groups",
           "ok": true,
-          "got": 0.871,
+          "got": 0.817,
           "want": ">= 0.8"
         },
         {
           "name": "squint",
           "ok": true,
-          "got": 0.853,
+          "got": 0.817,
           "want": ">= 0.75"
         },
         {
           "name": "depth_contrast",
           "ok": true,
-          "got": 2.11,
+          "got": 1.59,
           "want": ">= 1"
         },
         {
           "name": "depth_haze",
           "ok": true,
-          "got": 0.76,
-          "want": "<= 0.8",
-          "warn": true
+          "got": 0.37,
+          "want": "<= 0.8"
         },
         {
           "name": "focal_contrast",
           "ok": true,
-          "got": 1.26,
+          "got": 1.42,
           "want": ">= 1.25"
         },
         {
           "name": "focal_edges",
           "ok": true,
-          "got": 3.08,
+          "got": 1.79,
           "want": ">= 1"
         },
         {
           "name": "focal_thirds",
           "ok": true,
-          "got": 0.128,
+          "got": 0.133,
           "want": "<= 0.2",
           "warn": true
         },
         {
           "name": "value_span",
           "ok": true,
-          "got": 0.783,
+          "got": 0.784,
           "want": ">= 0.45"
         },
         {
           "name": "clipping",
           "ok": true,
-          "got": 0,
+          "got": 0.003,
           "want": "<= 0.05"
         },
         {
           "name": "warm_cool",
           "ok": true,
-          "got": 11.6,
+          "got": 11.8,
           "want": "|db| >= 3"
         },
         {
           "name": "not_flat",
           "ok": true,
-          "got": 0.004,
+          "got": 0.005,
           "want": "<= 0.45"
         }
       ],
@@ -827,100 +823,100 @@
       "style": "realism",
       "kind": "panel",
       "value": {
-        "eta": 0.835,
+        "eta": 0.851,
         "thresholds": [
-          29,
-          51
-        ],
-        "groups": [
-          {
-            "share": 0.22,
-            "mean": 20.9
-          },
-          {
-            "share": 0.542,
-            "mean": 36.1
-          },
-          {
-            "share": 0.238,
-            "mean": 64.7
-          }
-        ]
-      },
-      "squint": {
-        "eta": 0.833,
-        "thresholds": [
-          30,
+          25,
           50
         ],
         "groups": [
           {
-            "share": 0.227,
-            "mean": 22.6
+            "share": 0.149,
+            "mean": 13.6
           },
           {
-            "share": 0.532,
-            "mean": 36.5
+            "share": 0.589,
+            "mean": 35.1
           },
           {
-            "share": 0.241,
-            "mean": 62.6
+            "share": 0.262,
+            "mean": 63.7
           }
         ]
       },
-      "flat": 0.009,
+      "squint": {
+        "eta": 0.855,
+        "thresholds": [
+          25,
+          50
+        ],
+        "groups": [
+          {
+            "share": 0.147,
+            "mean": 14
+          },
+          {
+            "share": 0.596,
+            "mean": 35.2
+          },
+          {
+            "share": 0.258,
+            "mean": 63.6
+          }
+        ]
+      },
+      "flat": 0.025,
       "depth": {
         "far": {
-          "contrast": 6.42,
-          "chroma": 15.81,
-          "lightness": 38.8
+          "contrast": 5.98,
+          "chroma": 15.89,
+          "lightness": 38.9
         },
         "near": {
-          "contrast": 21.53,
-          "chroma": 9.63,
-          "lightness": 35.2
+          "contrast": 23.77,
+          "chroma": 9.33,
+          "lightness": 33.8
         },
-        "contrastRatio": 3.35,
-        "chromaRatio": 1.64,
+        "contrastRatio": 3.97,
+        "chromaRatio": 1.7,
         "haze": 0.68
       },
       "focal": {
         "box": {
-          "x": 0.188,
+          "x": 0.125,
           "y": 0.667,
           "w": 0.25,
           "h": 0.252
         },
-        "ratio": 1.32,
-        "thirdsDist": 0.128,
-        "edges": 3.83
+        "ratio": 1.51,
+        "thirdsDist": 0.151,
+        "edges": 2.1
       },
       "range": {
-        "span": 0.673,
-        "clipped": 0
+        "span": 0.737,
+        "clipped": 0.003
       },
       "temperature": {
-        "lit": 0.9,
-        "shadow": -12.1,
-        "db": 13
+        "lit": 0.5,
+        "shadow": -12.3,
+        "db": 12.8
       },
       "gates": [
         {
           "name": "value_groups",
           "ok": true,
-          "got": 0.835,
+          "got": 0.851,
           "want": ">= 0.8"
         },
         {
           "name": "squint",
           "ok": true,
-          "got": 0.833,
+          "got": 0.855,
           "want": ">= 0.75"
         },
         {
           "name": "depth_contrast",
           "ok": true,
-          "got": 3.35,
+          "got": 3.97,
           "want": ">= 1"
         },
         {
@@ -933,44 +929,44 @@
         {
           "name": "focal_contrast",
           "ok": true,
-          "got": 1.32,
+          "got": 1.51,
           "want": ">= 1.25"
         },
         {
           "name": "focal_edges",
           "ok": true,
-          "got": 3.83,
+          "got": 2.1,
           "want": ">= 1"
         },
         {
           "name": "focal_thirds",
           "ok": true,
-          "got": 0.128,
+          "got": 0.151,
           "want": "<= 0.2",
           "warn": true
         },
         {
           "name": "value_span",
           "ok": true,
-          "got": 0.673,
+          "got": 0.737,
           "want": ">= 0.45"
         },
         {
           "name": "clipping",
           "ok": true,
-          "got": 0,
+          "got": 0.003,
           "want": "<= 0.05"
         },
         {
           "name": "warm_cool",
           "ok": true,
-          "got": 13,
+          "got": 12.8,
           "want": "|db| >= 3"
         },
         {
           "name": "not_flat",
           "ok": true,
-          "got": 0.009,
+          "got": 0.025,
           "want": "<= 0.45"
         }
       ],
@@ -983,60 +979,60 @@
       "value": {
         "eta": 0.804,
         "thresholds": [
+          29,
+          48
+        ],
+        "groups": [
+          {
+            "share": 0.236,
+            "mean": 21.5
+          },
+          {
+            "share": 0.509,
+            "mean": 35.4
+          },
+          {
+            "share": 0.254,
+            "mean": 59.6
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.813,
+        "thresholds": [
           30,
           47
         ],
         "groups": [
           {
-            "share": 0.258,
-            "mean": 22.8
+            "share": 0.247,
+            "mean": 23.2
           },
           {
-            "share": 0.475,
-            "mean": 35.8
+            "share": 0.489,
+            "mean": 36.1
           },
           {
-            "share": 0.267,
-            "mean": 57.5
+            "share": 0.264,
+            "mean": 56.7
           }
         ]
       },
-      "squint": {
-        "eta": 0.817,
-        "thresholds": [
-          31,
-          45
-        ],
-        "groups": [
-          {
-            "share": 0.248,
-            "mean": 24.7
-          },
-          {
-            "share": 0.451,
-            "mean": 36.2
-          },
-          {
-            "share": 0.302,
-            "mean": 52.8
-          }
-        ]
-      },
-      "flat": 0.007,
+      "flat": 0.008,
       "depth": {
         "far": {
-          "contrast": 12.72,
-          "chroma": 12.59,
-          "lightness": 42.2
+          "contrast": 13.94,
+          "chroma": 15.42,
+          "lightness": 42.5
         },
         "near": {
-          "contrast": 15.97,
-          "chroma": 8.52,
-          "lightness": 38.9
+          "contrast": 15.28,
+          "chroma": 7.67,
+          "lightness": 33.8
         },
-        "contrastRatio": 1.26,
-        "chromaRatio": 1.48,
-        "haze": 0.7
+        "contrastRatio": 1.1,
+        "chromaRatio": 2.01,
+        "haze": 0.72
       },
       "focal": {
         "box": {
@@ -1047,16 +1043,16 @@
         },
         "ratio": 1.44,
         "thirdsDist": 0.085,
-        "edges": 1.83
+        "edges": 1.65
       },
       "range": {
-        "span": 0.57,
+        "span": 0.626,
         "clipped": 0
       },
       "temperature": {
-        "lit": 1.1,
-        "shadow": -12.8,
-        "db": 13.9
+        "lit": 4,
+        "shadow": -11.9,
+        "db": 15.8
       },
       "gates": [
         {
@@ -1068,19 +1064,20 @@
         {
           "name": "squint",
           "ok": true,
-          "got": 0.817,
+          "got": 0.813,
           "want": ">= 0.75"
         },
         {
           "name": "depth_contrast",
           "ok": true,
-          "got": 1.26,
-          "want": ">= 1"
+          "got": 1.1,
+          "want": ">= 1",
+          "warn": true
         },
         {
           "name": "depth_haze",
           "ok": true,
-          "got": 0.7,
+          "got": 0.72,
           "want": "<= 0.8",
           "warn": true
         },
@@ -1093,7 +1090,7 @@
         {
           "name": "focal_edges",
           "ok": true,
-          "got": 1.83,
+          "got": 1.65,
           "want": ">= 1"
         },
         {
@@ -1105,9 +1102,8 @@
         {
           "name": "value_span",
           "ok": true,
-          "got": 0.57,
-          "want": ">= 0.45",
-          "warn": true
+          "got": 0.626,
+          "want": ">= 0.45"
         },
         {
           "name": "clipping",
@@ -1118,13 +1114,13 @@
         {
           "name": "warm_cool",
           "ok": true,
-          "got": 13.9,
+          "got": 15.8,
           "want": "|db| >= 3"
         },
         {
           "name": "not_flat",
           "ok": true,
-          "got": 0.007,
+          "got": 0.008,
           "want": "<= 0.45"
         }
       ],
@@ -1135,62 +1131,62 @@
       "style": "realism",
       "kind": "panel",
       "value": {
-        "eta": 0.819,
+        "eta": 0.826,
         "thresholds": [
-          26,
+          27,
           49
         ],
         "groups": [
           {
-            "share": 0.259,
-            "mean": 16.3
+            "share": 0.273,
+            "mean": 17.7
           },
           {
-            "share": 0.554,
-            "mean": 34.6
+            "share": 0.551,
+            "mean": 35.1
           },
           {
-            "share": 0.187,
-            "mean": 62
+            "share": 0.176,
+            "mean": 62.2
           }
         ]
       },
       "squint": {
-        "eta": 0.817,
+        "eta": 0.83,
         "thresholds": [
-          26,
+          27,
           48
         ],
         "groups": [
           {
-            "share": 0.231,
-            "mean": 16.4
+            "share": 0.27,
+            "mean": 18.4
           },
           {
-            "share": 0.581,
-            "mean": 34.5
+            "share": 0.545,
+            "mean": 34.8
           },
           {
-            "share": 0.188,
-            "mean": 59.9
+            "share": 0.185,
+            "mean": 60.4
           }
         ]
       },
-      "flat": 0.022,
+      "flat": 0.013,
       "depth": {
         "far": {
-          "contrast": 6.9,
-          "chroma": 15.2,
-          "lightness": 38.4
+          "contrast": 7.05,
+          "chroma": 15.51,
+          "lightness": 38.1
         },
         "near": {
-          "contrast": 13.23,
-          "chroma": 7.53,
-          "lightness": 21.7
+          "contrast": 13.06,
+          "chroma": 7.56,
+          "lightness": 23.3
         },
-        "contrastRatio": 1.92,
-        "chromaRatio": 2.02,
-        "haze": 0.75
+        "contrastRatio": 1.85,
+        "chromaRatio": 2.05,
+        "haze": 0.77
       },
       "focal": {
         "box": {
@@ -1199,55 +1195,55 @@
           "w": 0.25,
           "h": 0.252
         },
-        "ratio": 1.4,
+        "ratio": 1.63,
         "thirdsDist": 0.127,
-        "edges": 1.55
+        "edges": 2.2
       },
       "range": {
-        "span": 0.724,
-        "clipped": 0.002
+        "span": 0.685,
+        "clipped": 0
       },
       "temperature": {
-        "lit": -1.7,
-        "shadow": -10.2,
-        "db": 8.5
+        "lit": -0.9,
+        "shadow": -10.3,
+        "db": 9.4
       },
       "gates": [
         {
           "name": "value_groups",
           "ok": true,
-          "got": 0.819,
+          "got": 0.826,
           "want": ">= 0.8"
         },
         {
           "name": "squint",
           "ok": true,
-          "got": 0.817,
+          "got": 0.83,
           "want": ">= 0.75"
         },
         {
           "name": "depth_contrast",
           "ok": true,
-          "got": 1.92,
+          "got": 1.85,
           "want": ">= 1"
         },
         {
           "name": "depth_haze",
           "ok": true,
-          "got": 0.75,
+          "got": 0.77,
           "want": "<= 0.8",
           "warn": true
         },
         {
           "name": "focal_contrast",
           "ok": true,
-          "got": 1.4,
+          "got": 1.63,
           "want": ">= 1.25"
         },
         {
           "name": "focal_edges",
           "ok": true,
-          "got": 1.55,
+          "got": 2.2,
           "want": ">= 1"
         },
         {
@@ -1260,162 +1256,7 @@
         {
           "name": "value_span",
           "ok": true,
-          "got": 0.724,
-          "want": ">= 0.45"
-        },
-        {
-          "name": "clipping",
-          "ok": true,
-          "got": 0.002,
-          "want": "<= 0.05"
-        },
-        {
-          "name": "warm_cool",
-          "ok": true,
-          "got": 8.5,
-          "want": "|db| >= 3"
-        },
-        {
-          "name": "not_flat",
-          "ok": true,
-          "got": 0.022,
-          "want": "<= 0.45"
-        }
-      ],
-      "pass": true
-    },
-    {
-      "file": "p08.png",
-      "style": "realism",
-      "kind": "panel",
-      "value": {
-        "eta": 0.845,
-        "thresholds": [
-          32,
-          53
-        ],
-        "groups": [
-          {
-            "share": 0.381,
-            "mean": 22.4
-          },
-          {
-            "share": 0.425,
-            "mean": 40.6
-          },
-          {
-            "share": 0.194,
-            "mean": 64.2
-          }
-        ]
-      },
-      "squint": {
-        "eta": 0.835,
-        "thresholds": [
-          34,
-          52
-        ],
-        "groups": [
-          {
-            "share": 0.417,
-            "mean": 25.6
-          },
-          {
-            "share": 0.41,
-            "mean": 41.6
-          },
-          {
-            "share": 0.173,
-            "mean": 61.5
-          }
-        ]
-      },
-      "flat": 0.009,
-      "depth": {
-        "far": {
-          "contrast": 15.33,
-          "chroma": 11.21,
-          "lightness": 45.5
-        },
-        "near": {
-          "contrast": 16.25,
-          "chroma": 21.38,
-          "lightness": 37.7
-        },
-        "contrastRatio": 1.06,
-        "chromaRatio": 0.52,
-        "haze": 0.74
-      },
-      "focal": {
-        "box": {
-          "x": 0.188,
-          "y": 0.444,
-          "w": 0.25,
-          "h": 0.252
-        },
-        "ratio": 1.25,
-        "thirdsDist": 0.099,
-        "edges": 1.16
-      },
-      "range": {
-        "span": 0.635,
-        "clipped": 0
-      },
-      "temperature": {
-        "lit": 11.7,
-        "shadow": -8.9,
-        "db": 20.6
-      },
-      "gates": [
-        {
-          "name": "value_groups",
-          "ok": true,
-          "got": 0.845,
-          "want": ">= 0.8"
-        },
-        {
-          "name": "squint",
-          "ok": true,
-          "got": 0.835,
-          "want": ">= 0.75"
-        },
-        {
-          "name": "depth_contrast",
-          "ok": true,
-          "got": 1.06,
-          "want": ">= 1",
-          "warn": true
-        },
-        {
-          "name": "depth_haze",
-          "ok": true,
-          "got": 0.74,
-          "want": "<= 0.8",
-          "warn": true
-        },
-        {
-          "name": "focal_contrast",
-          "ok": true,
-          "got": 1.25,
-          "want": ">= 1.25"
-        },
-        {
-          "name": "focal_edges",
-          "ok": true,
-          "got": 1.16,
-          "want": ">= 1",
-          "warn": true
-        },
-        {
-          "name": "focal_thirds",
-          "ok": true,
-          "got": 0.099,
-          "want": "<= 0.2"
-        },
-        {
-          "name": "value_span",
-          "ok": true,
-          "got": 0.635,
+          "got": 0.685,
           "want": ">= 0.45"
         },
         {
@@ -1427,13 +1268,168 @@
         {
           "name": "warm_cool",
           "ok": true,
-          "got": 20.6,
+          "got": 9.4,
           "want": "|db| >= 3"
         },
         {
           "name": "not_flat",
           "ok": true,
-          "got": 0.009,
+          "got": 0.013,
+          "want": "<= 0.45"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "p08.png",
+      "style": "realism",
+      "kind": "panel",
+      "value": {
+        "eta": 0.862,
+        "thresholds": [
+          31,
+          52
+        ],
+        "groups": [
+          {
+            "share": 0.31,
+            "mean": 22.2
+          },
+          {
+            "share": 0.45,
+            "mean": 39
+          },
+          {
+            "share": 0.24,
+            "mean": 63.4
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.877,
+        "thresholds": [
+          31,
+          50
+        ],
+        "groups": [
+          {
+            "share": 0.299,
+            "mean": 22.8
+          },
+          {
+            "share": 0.437,
+            "mean": 38.8
+          },
+          {
+            "share": 0.265,
+            "mean": 60.2
+          }
+        ]
+      },
+      "flat": 0.008,
+      "depth": {
+        "far": {
+          "contrast": 14.67,
+          "chroma": 11.07,
+          "lightness": 45.3
+        },
+        "near": {
+          "contrast": 17.61,
+          "chroma": 23.7,
+          "lightness": 44.2
+        },
+        "contrastRatio": 1.2,
+        "chromaRatio": 0.47,
+        "haze": 0.64
+      },
+      "focal": {
+        "box": {
+          "x": 0.125,
+          "y": 0.444,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.34,
+        "thirdsDist": 0.127,
+        "edges": 1.75
+      },
+      "range": {
+        "span": 0.607,
+        "clipped": 0
+      },
+      "temperature": {
+        "lit": 15.4,
+        "shadow": -9.1,
+        "db": 24.5
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.862,
+          "want": ">= 0.8"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.877,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "depth_contrast",
+          "ok": true,
+          "got": 1.2,
+          "want": ">= 1",
+          "warn": true
+        },
+        {
+          "name": "depth_haze",
+          "ok": true,
+          "got": 0.64,
+          "want": "<= 0.8",
+          "warn": true
+        },
+        {
+          "name": "focal_contrast",
+          "ok": true,
+          "got": 1.34,
+          "want": ">= 1.25"
+        },
+        {
+          "name": "focal_edges",
+          "ok": true,
+          "got": 1.75,
+          "want": ">= 1"
+        },
+        {
+          "name": "focal_thirds",
+          "ok": true,
+          "got": 0.127,
+          "want": "<= 0.2",
+          "warn": true
+        },
+        {
+          "name": "value_span",
+          "ok": true,
+          "got": 0.607,
+          "want": ">= 0.45"
+        },
+        {
+          "name": "clipping",
+          "ok": true,
+          "got": 0,
+          "want": "<= 0.05"
+        },
+        {
+          "name": "warm_cool",
+          "ok": true,
+          "got": 24.5,
+          "want": "|db| >= 3"
+        },
+        {
+          "name": "not_flat",
+          "ok": true,
+          "got": 0.008,
           "want": "<= 0.45"
         }
       ],
@@ -1444,66 +1440,66 @@
       "style": "realism",
       "kind": "set",
       "value": {
-        "eta": 0.853,
+        "eta": 0.848,
         "thresholds": [
-          44,
-          70
+          46,
+          72
         ],
         "groups": [
           {
-            "share": 0.236,
-            "mean": 29
+            "share": 0.232,
+            "mean": 31.9
           },
           {
-            "share": 0.435,
-            "mean": 57.6
+            "share": 0.442,
+            "mean": 59.6
           },
           {
-            "share": 0.329,
-            "mean": 81.5
+            "share": 0.326,
+            "mean": 83
           }
         ]
       },
       "squint": {
-        "eta": 0.846,
+        "eta": 0.84,
         "thresholds": [
-          45,
-          69
+          48,
+          71
         ],
         "groups": [
           {
-            "share": 0.234,
-            "mean": 32.1
+            "share": 0.241,
+            "mean": 35.6
           },
           {
-            "share": 0.428,
-            "mean": 56.7
+            "share": 0.439,
+            "mean": 59.5
           },
           {
-            "share": 0.338,
-            "mean": 79.9
+            "share": 0.32,
+            "mean": 81.9
           }
         ]
       },
       "flat": 0.005,
       "palette": {
-        "offShare": 0.012,
+        "offShare": 0.013,
         "dE": 15,
         "mixes": true
       },
       "depth": {
         "far": {
-          "contrast": 15.53,
-          "chroma": 26.17,
-          "lightness": 80.5
+          "contrast": 15.17,
+          "chroma": 26.61,
+          "lightness": 82.2
         },
         "near": {
-          "contrast": 17.12,
-          "chroma": 9.25,
-          "lightness": 36.8
+          "contrast": 16.47,
+          "chroma": 8.55,
+          "lightness": 39.8
         },
-        "contrastRatio": 1.1,
-        "chromaRatio": 2.83,
+        "contrastRatio": 1.09,
+        "chromaRatio": 3.11,
         "haze": 0.53
       },
       "focal": {
@@ -1513,42 +1509,42 @@
           "w": 0.179,
           "h": 0.341
         },
-        "ratio": 1.26,
+        "ratio": 1.31,
         "thirdsDist": 0.049,
-        "edges": 1.47
+        "edges": 1.43
       },
       "range": {
-        "span": 0.807,
-        "clipped": 0.007
+        "span": 0.813,
+        "clipped": 0.006
       },
       "temperature": {
-        "lit": 26.6,
-        "shadow": -1.7,
-        "db": 28.3
+        "lit": 27.9,
+        "shadow": -3.1,
+        "db": 30.9
       },
       "gates": [
         {
           "name": "value_groups",
           "ok": true,
-          "got": 0.853,
+          "got": 0.848,
           "want": ">= 0.8"
         },
         {
           "name": "squint",
           "ok": true,
-          "got": 0.846,
+          "got": 0.84,
           "want": ">= 0.75"
         },
         {
           "name": "palette",
           "ok": true,
-          "got": 0.012,
+          "got": 0.013,
           "want": "<= 0.12"
         },
         {
           "name": "depth_contrast",
           "ok": true,
-          "got": 1.1,
+          "got": 1.09,
           "want": ">= 1",
           "warn": true
         },
@@ -1561,13 +1557,13 @@
         {
           "name": "focal_contrast",
           "ok": true,
-          "got": 1.26,
+          "got": 1.31,
           "want": ">= 1.25"
         },
         {
           "name": "focal_edges",
           "ok": true,
-          "got": 1.47,
+          "got": 1.43,
           "want": ">= 1"
         },
         {
@@ -1579,19 +1575,19 @@
         {
           "name": "value_span",
           "ok": true,
-          "got": 0.807,
+          "got": 0.813,
           "want": ">= 0.45"
         },
         {
           "name": "clipping",
           "ok": true,
-          "got": 0.007,
+          "got": 0.006,
           "want": "<= 0.05"
         },
         {
           "name": "warm_cool",
           "ok": true,
-          "got": 28.3,
+          "got": 30.9,
           "want": "|db| >= 3"
         },
         {
@@ -1608,48 +1604,48 @@
       "style": "realism",
       "kind": "set",
       "value": {
-        "eta": 0.846,
+        "eta": 0.829,
         "thresholds": [
           22,
-          45
+          47
         ],
         "groups": [
           {
-            "share": 0.401,
-            "mean": 10.7
+            "share": 0.419,
+            "mean": 11.1
           },
           {
-            "share": 0.398,
-            "mean": 32.4
+            "share": 0.456,
+            "mean": 32
           },
           {
-            "share": 0.201,
-            "mean": 56.6
+            "share": 0.125,
+            "mean": 61.2
           }
         ]
       },
       "squint": {
-        "eta": 0.845,
+        "eta": 0.822,
         "thresholds": [
           22,
-          44
+          46
         ],
         "groups": [
           {
-            "share": 0.383,
-            "mean": 10.8
+            "share": 0.399,
+            "mean": 11.3
           },
           {
-            "share": 0.41,
-            "mean": 32.2
+            "share": 0.475,
+            "mean": 31.6
           },
           {
-            "share": 0.207,
-            "mean": 54.5
+            "share": 0.126,
+            "mean": 59
           }
         ]
       },
-      "flat": 0.053,
+      "flat": 0.091,
       "palette": {
         "offShare": 0,
         "dE": 15,
@@ -1657,18 +1653,18 @@
       },
       "depth": {
         "far": {
-          "contrast": 18.03,
-          "chroma": 10.33,
-          "lightness": 31.1
+          "contrast": 12.22,
+          "chroma": 10.71,
+          "lightness": 28.7
         },
         "near": {
-          "contrast": 17.74,
-          "chroma": 15.94,
-          "lightness": 30.9
+          "contrast": 20.52,
+          "chroma": 14.71,
+          "lightness": 30.2
         },
-        "contrastRatio": 0.98,
-        "chromaRatio": 0.65,
-        "haze": 0.38
+        "contrastRatio": 1.68,
+        "chromaRatio": 0.73,
+        "haze": 0.26
       },
       "focal": {
         "box": {
@@ -1677,30 +1673,30 @@
           "w": 0.3,
           "h": 0.341
         },
-        "ratio": 1.29,
+        "ratio": 1.38,
         "thirdsDist": 0.111,
-        "edges": 3.22
+        "edges": 1.93
       },
       "range": {
-        "span": 0.671,
+        "span": 0.726,
         "clipped": 0
       },
       "temperature": {
-        "lit": 8.8,
-        "shadow": -4.6,
-        "db": 13.4
+        "lit": 5.8,
+        "shadow": -2.9,
+        "db": 8.7
       },
       "gates": [
         {
           "name": "value_groups",
           "ok": true,
-          "got": 0.846,
+          "got": 0.829,
           "want": ">= 0.8"
         },
         {
           "name": "squint",
           "ok": true,
-          "got": 0.845,
+          "got": 0.822,
           "want": ">= 0.75"
         },
         {
@@ -1711,26 +1707,26 @@
         },
         {
           "name": "depth_contrast",
-          "ok": false,
-          "got": 0.98,
+          "ok": true,
+          "got": 1.68,
           "want": ">= 1"
         },
         {
           "name": "depth_haze",
           "ok": true,
-          "got": 0.38,
+          "got": 0.26,
           "want": "<= 0.8"
         },
         {
           "name": "focal_contrast",
           "ok": true,
-          "got": 1.29,
+          "got": 1.38,
           "want": ">= 1.25"
         },
         {
           "name": "focal_edges",
           "ok": true,
-          "got": 3.22,
+          "got": 1.93,
           "want": ">= 1"
         },
         {
@@ -1742,7 +1738,7 @@
         {
           "name": "value_span",
           "ok": true,
-          "got": 0.671,
+          "got": 0.726,
           "want": ">= 0.45"
         },
         {
@@ -1754,91 +1750,91 @@
         {
           "name": "warm_cool",
           "ok": true,
-          "got": 13.4,
+          "got": 8.7,
           "want": "|db| >= 3"
         },
         {
           "name": "not_flat",
           "ok": true,
-          "got": 0.053,
+          "got": 0.091,
           "want": "<= 0.45"
         }
       ],
-      "pass": false
+      "pass": true
     },
     {
       "file": "tern-front.png",
       "style": "realism",
       "kind": "sprite",
       "value": {
-        "eta": 0.835,
+        "eta": 0.888,
         "thresholds": [
           30,
-          54
+          57
         ],
         "groups": [
           {
-            "share": 0.436,
-            "mean": 20.4
+            "share": 0.521,
+            "mean": 15.7
           },
           {
-            "share": 0.402,
-            "mean": 38.7
+            "share": 0.248,
+            "mean": 42.9
           },
           {
-            "share": 0.162,
-            "mean": 68.5
+            "share": 0.231,
+            "mean": 70.2
           }
         ]
       },
       "squint": {
-        "eta": 0.841,
+        "eta": 0.885,
         "thresholds": [
-          37,
-          61
+          29,
+          57
         ],
         "groups": [
           {
-            "share": 0.583,
-            "mean": 25
+            "share": 0.45,
+            "mean": 15.4
           },
           {
-            "share": 0.283,
-            "mean": 48.1
+            "share": 0.298,
+            "mean": 42
           },
           {
-            "share": 0.134,
-            "mean": 72.5
+            "share": 0.252,
+            "mean": 70.7
           }
         ]
       },
-      "flat": 0.005,
+      "flat": 0.008,
       "palette": {
         "offShare": 0,
         "dE": 15,
         "mixes": true
       },
       "range": {
-        "span": 0.788,
-        "clipped": 0.002
+        "span": 0.814,
+        "clipped": 0
       },
       "temperature": {
-        "lit": 0.4,
-        "shadow": -4.5,
-        "db": 4.9
+        "lit": 5.9,
+        "shadow": -5.2,
+        "db": 11.2
       },
-      "silhouetteIoU": 0.949,
+      "silhouetteIoU": 0.95,
       "gates": [
         {
           "name": "value_groups",
           "ok": true,
-          "got": 0.835,
+          "got": 0.888,
           "want": ">= 0.8"
         },
         {
           "name": "squint",
           "ok": true,
-          "got": 0.841,
+          "got": 0.885,
           "want": ">= 0.75"
         },
         {
@@ -1850,20 +1846,19 @@
         {
           "name": "warm_cool",
           "ok": true,
-          "got": 4.9,
-          "want": "|db| >= 3",
-          "warn": true
+          "got": 11.2,
+          "want": "|db| >= 3"
         },
         {
           "name": "silhouette_64px",
           "ok": true,
-          "got": 0.949,
+          "got": 0.95,
           "want": ">= 0.8"
         },
         {
           "name": "not_flat",
           "ok": true,
-          "got": 0.005,
+          "got": 0.008,
           "want": "<= 0.45"
         }
       ],

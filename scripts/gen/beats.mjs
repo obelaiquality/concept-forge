@@ -2,7 +2,7 @@
 // Interface: generate(concept, dir) -> [{ file, scene }].
 import { wrapLines, roleColor, stepColors } from './board.mjs';
 import * as K from '../lib/kit-real.mjs';
-const W = 1920, H = 1080, FONT = 'round';
+const W = 1920, FONT = 'round';
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const toHex = (a) => '#' + a.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
@@ -20,6 +20,7 @@ export function generate(concept) {
 }
 
 function chart(concept) {
+  const H = concept.style === 'realism' ? 1200 : 1080; // realism: a taller page so the colour-script frames and text can breathe
   const pal = concept.palette, INK = pal.ink, PAPER = pal.paper;
   const PANEL = mix(PAPER, '#ffffff', 0.55);
   const beats = concept.beats || [];
@@ -87,13 +88,14 @@ function chart(concept) {
   text('uitext', concept.logline, 74, 100, 20, mix(PAPER, INK, 0.1), { maxWidth: 1000, lineHeight: 1.3, prose: true });
   const loopParts = String(concept.core_loop || '').split('->').map((s) => s.trim()).filter(Boolean);
   if (!R) text('uitext', 'CORE LOOP', W - 90, 34, 18, mix(PAPER, INK, 0.2), { align: 'right', font: 'bold' });
-  let lx = W - 80 - 20 - (R ? 36 : 0);
+  let lx = W - 80 - 20 - (R ? 92 : 0);
   const loopY = 68;
   // realism: box widths follow the text length, so the longest step is not clipped
-  const loopAvail = (W - 100 - (R ? 36 : 0)) - 1080 - 28 * Math.max(0, loopParts.length - 1);
+  const loopAvail = (W - 100 - (R ? 92 : 0)) - 1080 - 28 * Math.max(0, loopParts.length - 1);
   if (R) { // named key light: a low dusk sun with rays, and the direction every shadow on the page follows
     text('uitext', 'CORE LOOP', 1090, 34, 18, mix(PAPER, INK, 0.2), { font: 'bold' });
-    text('uitext', 'KEY LIGHT  low dusk sun', SRC[0] - 34, 40, 15, mix(PAPER, INK, 0.2), { align: 'right', font: 'bold' });
+    text('uitext', 'KEY LIGHT', W - 58, 108, 13, mix(PAPER, INK, 0.2), { align: 'right', font: 'bold' });
+    text('uitext', 'low dusk sun', W - 58, 126, 13, mix(PAPER, INK, 0.2), { align: 'right' });
     steps.push({ tool: 'draw_gradient', layer: 'ui', type: 'radial', cx: SRC[0], cy: SRC[1], r: 40, r0: 0, stops: [{ offset: 0, color: rgba('#fff1d4', 255) }, { offset: 0.4, color: rgba(KEY, 200) }, { offset: 1, color: rgba(KEY, 0) }] });
     steps.push(...K.litForm({ layer: 'ui', points: K.circlePts(SRC[0], SRC[1], 13, 40), light: [SRC[0], SRC[1] - 40], base: mix(KEY, '#ffffff', 0.35), key: '#fffaf0', fill: KEY, create: false }));
     for (let a = 0; a < 8; a++) { const t = a * Math.PI / 4 + 0.2; steps.push({ tool: 'stroke', layer: 'ui', brush: 'pen', size: 2, color: mix(KEY, '#ffffff', 0.5), opacity: 0.85, points: [[SRC[0] + Math.cos(t) * 19, SRC[1] + Math.sin(t) * 19], [SRC[0] + Math.cos(t) * 28, SRC[1] + Math.sin(t) * 28]] }); }
@@ -117,18 +119,22 @@ function chart(concept) {
 
   // ---- chart geometry ----
   // colour-script strip is sized from its text; the plot takes the remaining height
-  const cx0 = 200, cx1 = W - 50;
+  const cx0 = R ? 170 : 200, cx1 = W - 50;
   const cw = (cx1 - cx0) / N;
-  const titleSize = cw >= 190 ? 24 : cw >= 150 ? 22 : 18;
-  const bodySize = R ? 18 : cw >= 190 ? 20 : cw >= 150 ? 19 : 18;
+  const titleSize = R ? 24 : cw >= 190 ? 24 : cw >= 150 ? 22 : 18;
+  const bodySize = R ? 19 : cw >= 190 ? 20 : cw >= 150 ? 19 : 18;
   const PAD = R ? 11 : 2; // realism: text sits inside the card, clear of the column edges
   const tw2 = cw - 16;
   const lines = (t, sz, f) => Math.max(1, ...beats.map((b) => wrapLines(b[t] || '', sz, (tw2 - 6 - (PAD - 2) * 2) * 0.86, f)));
   const tL = lines('title', titleSize, 'bold'), pL = lines('player_does', bodySize, 'round'), fL = lines('learns_feels', bodySize, 'round');
   const tH = Math.ceil(tL * titleSize * 1.3), pH = Math.ceil(pL * bodySize * 1.32), fH = Math.ceil(fL * bodySize * 1.32);
-  const TH = 84; // realism: each card carries a small rendered colour-script frame
-  const stripInner = 44 + 8 + tH + 10 + pH + 12 + fH + 14 + (R ? TH + 8 : 0);
-  const stripH = stripInner + (R ? 20 : 40); // + footer
+  const TH = R ? 156 : 84; // realism: each card carries a rendered colour-script frame
+  // realism: each column flows its own text (title, action, feel), so a short beat leaves no floating gap; the strip is as tall as the longest column
+  const colTxt = (b) => { const wr = (t, sz, f) => wrapLines(t || '', sz, (tw2 - 6 - (PAD - 2) * 2) * 0.86, f); const a = Math.ceil(wr(b.title, titleSize, 'bold') * titleSize * 1.3), p2 = Math.ceil(wr(b.player_does, bodySize, 'round') * bodySize * 1.32), f2 = Math.ceil(wr(b.learns_feels, bodySize, 'round') * bodySize * 1.32); return { a, p2, f2, tot: a + 8 + p2 + 14 + 18 + f2 }; };
+  const colH = beats.map(colTxt), colMax = Math.max(...colH.map((q) => q.tot));
+  const BARH = 40; // duration bar under every column: the time scale cue
+  const stripInner = R ? 44 + 8 + TH + 10 + colMax + 12 + BARH : 44 + 8 + tH + 10 + pH + 12 + fH + 14;
+  const stripH = stripInner + (R ? 18 : 40); // + footer
   const stripTop = H - 30 - stripH;
   const chipY = stripTop + 14;
   const cy1 = stripTop - 70, cy0 = 258; // plot area (y0 top = intensity 5)
@@ -157,16 +163,16 @@ function chart(concept) {
     const x = cx0 + g.from * cw, w = (g.to - g.from + 1) * cw;
     if (R) {
       // value falls off act by act (near act strong, far act hazed), and each band darkens from top to bottom
-      const gi = groups.indexOf(g), sat = R ? [0.8, 0.6, 0.3][Math.min(gi, 2)] : [0.5, 0.36, 0.26, 0.2][Math.min(gi, 3)];
-      const base = mix(mix(PANEL, color, sat), FILLS, [0.62, 0.42, 0.14][Math.min(gi, 2)]), bx0 = x + 2, by0 = cy0 - 36, bw = w - 4, bh = cy1 - cy0 + 56;
+      const gi = groups.indexOf(g), sat = R ? [0.54, 0.46, 0.4][Math.min(gi, 2)] : [0.5, 0.36, 0.26, 0.2][Math.min(gi, 3)];
+      const base = mix(mix(PANEL, color, sat), FILLS, [0.12, 0.08, 0.04][Math.min(gi, 2)]), bx0 = x + 2, by0 = cy0 - 36, bw = w - 4, bh = cy1 - cy0 + 56;
       lin('bands', bx0, by0, bx0, by0 + bh, [[bx0, by0], [bx0 + bw, by0], [bx0 + bw, by0 + bh], [bx0, by0 + bh]],
-        [{ offset: 0, color: mix(mix(base, '#fff1d4', 0.4), HAZE, 0.12 * gi) }, { offset: 0.55, color: base }, { offset: 1, color: mix(base, FILLS, 0.3 - 0.04 * gi) }]);
+        [{ offset: 0, color: mix(mix(base, '#fff1d4', 0.4), HAZE, 0.12 * gi) }, { offset: 0.55, color: base }, { offset: 1, color: mix(base, FILLS, 0.16 - 0.03 * gi) }]);
       if (gi > 0) steps.push({ tool: 'stroke', layer: 'bevel', brush: 'pen', size: 3, color: mix(INK, FILLS, 0.4), opacity: 0.25, points: [[bx0 - 1, by0 + 6], [bx0 - 1, by0 + bh - 6]] });
       texLayers.push(['tex-band', [[bx0, by0], [bx0 + bw, by0], [bx0 + bw, by0 + bh], [bx0, by0 + bh]]]);
       // each act is a recessed tray: the walls nearest the key (top, right) shade the floor, the far lip (left, bottom) catches light
       const dk = mix(INK, FILLS, 0.5), box = (a, b, c2, d) => [[a, b], [c2, b], [c2, d], [a, d]];
-      lin('bsh', bx0, by0, bx0, by0 + 46, box(bx0, by0, bx0 + bw, by0 + 46), [{ offset: 0, color: rgba(dk, 235) }, { offset: 1, color: rgba(dk, 0) }]);
-      lin('bsh', bx0 + bw, by0, bx0 + bw - 26, by0, box(bx0 + bw - 26, by0, bx0 + bw, by0 + bh), [{ offset: 0, color: rgba(dk, 200) }, { offset: 1, color: rgba(dk, 0) }]);
+      lin('bsh', bx0, by0, bx0, by0 + 46, box(bx0, by0, bx0 + bw, by0 + 46), [{ offset: 0, color: rgba(dk, 110) }, { offset: 1, color: rgba(dk, 0) }]);
+      lin('bsh', bx0 + bw, by0, bx0 + bw - 26, by0, box(bx0 + bw - 26, by0, bx0 + bw, by0 + bh), [{ offset: 0, color: rgba(dk, 90) }, { offset: 1, color: rgba(dk, 0) }]);
       lin('blit', bx0, by0 + bh, bx0, by0 + bh - 16, box(bx0, by0 + bh - 16, bx0 + bw, by0 + bh), [{ offset: 0, color: rgba('#fff1d4', 190) }, { offset: 1, color: rgba('#fff1d4', 0) }]);
       lin('blit', bx0, by0, bx0 + 14, by0, box(bx0, by0, bx0 + 14, by0 + bh), [{ offset: 0, color: rgba('#fff1d4', 150) }, { offset: 1, color: rgba('#fff1d4', 0) }]);
     } else rect('bands', x + 2, cy0 - 36, w - 4, cy1 - cy0 + 56, mix(PANEL, color, 0.32));
@@ -189,12 +195,17 @@ function chart(concept) {
   }
   const gx = R ? cx0 - 82 : cx0 - 90, gs = R ? 16 : 18;
   text('uitext', 'PACE', gx, cy0 - 44, gs, INK, { font: 'bold' });
-  text('uitext', 'calm', gx, iy(1) + 12, gs, mix(INK, PAPER, 0.35));
+  text('uitext', 'calm', gx, R ? iy(1) - 8 : iy(1) + 12, gs, mix(INK, PAPER, 0.35));
   text('uitext', 'peak', gx, iy(5) - 42, gs, mix(INK, PAPER, 0.35));
   // vertical guides + beat numbers on x axis
   beats.forEach((b, i) => {
     steps.push({ tool: 'stroke', layer: 'grid', brush: 'dotted', size: 3, color: INK, opacity: 0.35, points: [[bx(i), iy(b.intensity) + 14], [bx(i), cy1 + 6]] });
   });
+  if (R) { // time scale: the minute each beat starts, under the axis
+    let t0 = 0;
+    beats.forEach((b, i) => { text('uitext', `${t0} min`, bx(i), cy1 + 9, 14, mix(INK, PAPER, 0.15), { align: 'center' }); t0 += b.minutes || 0; });
+    text('uitext', 'starts at', gx, cy1 + 9, 14, mix(INK, PAPER, 0.35));
+  }
 
   // intensity line (smooth) + dots
   const pts = beats.map((b, i) => [bx(i), iy(b.intensity)]);
@@ -257,12 +268,12 @@ function chart(concept) {
     text('uitext', `#${b.n}`, x + 12, chipY + 9, 20, INK, { font: 'bold' });
     text('uitext', `${b.minutes} min`, x + tw2 - 10, chipY + 9, 20, INK, { align: 'right' });
     if (R) { // a rendered frame per beat: dusk sky, sea, the causeway running to the beacon; the beacon is lit once the story relights it
-      const c0 = col(b.color), fy0 = chipY + 46, fh = TH, fw = tw2, hz = fy0 + fh * 0.56, vx = x + fw * (0.6 + 0.04 * Math.sin(b.n * 2.1));
+      const c0 = col(b.color), fy0 = chipY + 46, fh = TH, fw = tw2, hzf = ({ 1: 0.6, 2: 0.5, 3: 0.56, 4: 0.7, 5: 0.52, 6: 0.5, 7: 0.62, 8: 0.58 })[b.n] ?? 0.56, hz = fy0 + fh * hzf, vx = x + fw * (0.6 + 0.04 * Math.sin(b.n * 2.1));
       const lit = /relight|lit /i.test(b.player_does || ''), pk = b.n === beats[peakI].n;
       polyFill('nsh', rpts(x + off(7)[0], fy0 + off(7)[1], fw, fh, 8), '#3c3648', { opacity: 0.6 });
       lin('chips', x, fy0, x, fy0 + fh, rpts(x, fy0, fw, fh, 8), [
-        { offset: 0, color: mix(FILLS, c0, 0.22) }, { offset: 0.56, color: mix(mix(c0, '#fff1d4', 0.3), HAZE, 0.15) },
-        { offset: 0.565, color: mix(FILLC, c0, 0.25) }, { offset: 1, color: mix(FILLS, INK, 0.4) }]);
+        { offset: 0, color: mix(FILLS, c0, 0.22) }, { offset: hzf, color: mix(mix(c0, '#fff1d4', 0.3), HAZE, 0.15) },
+        { offset: hzf + 0.005, color: mix(FILLC, c0, 0.25) }, { offset: 1, color: mix(FILLS, INK, 0.4) }]);
       // sun glare on the water, lit from the top-right
       steps.push({ tool: 'draw_gradient', layer: 'chips', type: 'radial', cx: x + fw * 0.9, cy: hz + 2, r: fw * 0.55, r0: 0, stops: [{ offset: 0, color: rgba('#fff1d4', 150) }, { offset: 1, color: rgba('#fff1d4', 0) }] });
       // one drawn landmark per beat, so the eight frames read apart by silhouette; every tall form casts its shadow down-left along the key vector
@@ -272,6 +283,12 @@ function chart(concept) {
       const bx4 = (u0, v0, u1, v1) => [[X(u0), Y(v0)], [X(u1), Y(v0)], [X(u1), Y(v1)], [X(u0), Y(v1)]];
       const litEdge = (u0, v0, u1, v1) => steps.push({ tool: 'stroke', layer: 'chips', brush: 'pen', size: 1.5, color: mix('#fff1d4', KEY, 0.3), opacity: 0.9, points: [[X(u0), Y(v0)], [X(u1), Y(v1)]] });
       const glow = (cx0, cy0, r, col, a = 220) => steps.push({ tool: 'draw_gradient', layer: 'chips', type: 'radial', cx: cx0, cy: cy0, r, r0: 0, stops: [{ offset: 0, color: rgba('#fffaf0', 255) }, { offset: 0.22, color: rgba(col, a) }, { offset: 1, color: rgba(col, 0) }] });
+      // depth in three value steps: a hazed far shoreline (pale, low contrast), the mid-plane landmark (dark), a near rock (darkest)
+      const FARC = mix(mix(SIL, HAZE, 0.74), c0, 0.1), NEARC = mix(INK, '#000000', 0.3);
+      { let ux = 0.02 + ((b.n * 37) % 11) / 100; const far = [[x + 3, hz + 1]];
+        for (let q = 0; q < 8 && ux < 0.9; q++) { const w0 = 0.06 + ((b.n + q) % 3) * 0.03, h0 = (0.05 + ((b.n * 5 + q * 3) % 5) * 0.022) * (b.n === 4 ? 0.55 : 1), hh = hz - fh * h0 * (q % 2 ? 1 : 0.72); far.push([X(ux), hz + 1], [X(ux), hz - fh * h0], [X(ux + w0), hh], [X(ux + w0), hz + 1]); ux += w0 + 0.05 + ((b.n + q) % 3) * 0.04; }
+        far.push([x + fw - 3, hz + 1]); polyFill('chips', far.map(clampP), FARC);
+        lin('chips', x, hz - fh * 0.14, x, hz + fh * 0.05, [[x + 3, hz - fh * 0.14], [x + fw - 3, hz - fh * 0.14], [x + fw - 3, hz + fh * 0.05], [x + 3, hz + fh * 0.05]], [{ offset: 0, color: rgba(HAZE, 0) }, { offset: 0.7, color: rgba(HAZE, 175) }, { offset: 1, color: rgba(HAZE, 0) }]); }
       // causeway in perspective to the vanishing beacon, with its lit right-hand kerb (a cut road for the gap and scoop beats)
       const road = [[x + fw * 0.2, fy0 + fh - 3], [x + fw * 0.46, fy0 + fh - 3], [vx + 2, hz + 1], [vx - 2, hz + 1]];
       lin('chips', x, fy0 + fh, x, hz, road, [{ offset: 0, color: mix(INK, FILLS, 0.35) }, { offset: 1, color: mix(FILLS, c0, 0.3) }]);
@@ -333,17 +350,38 @@ function chart(concept) {
         polyFill('chips', bx4(0.485, 0.12, 0.515, 0.76), fr);
         litEdge(0.1, 0.76, 0.9, 0.76); litEdge(0.515, 0.12, 0.515, 0.76);
       }
+      // near plane: dark rock in the lower corners (not on the open flats of beat 4, nor in the framed beats 7 and 8)
+      if (![4, 7, 8].includes(b.n)) {
+        const left = [1, 3, 5].includes(b.n), o = (b.n % 3) * 0.02;
+        const rock = left
+          ? [[x + 3, fy0 + fh - 3], [x + 3, Y(0.84 - o)], [X(0.05), Y(0.8 - o)], [X(0.1), Y(0.84 - o)], [X(0.14), Y(0.91)], [X(0.21), Y(0.93)], [X(0.27), fy0 + fh - 3]]
+          : [[x + fw - 3, fy0 + fh - 3], [x + fw - 3, Y(0.82 - o)], [X(0.96), Y(0.79 - o)], [X(0.91), Y(0.84 - o)], [X(0.87), Y(0.91)], [X(0.8), Y(0.94)], [X(0.74), fy0 + fh - 3]];
+        polyFill('chips', rock, NEARC); litEdge(left ? 0.05 : 0.96, left ? 0.8 - o : 0.79 - o, left ? 0.1 : 0.91, left ? 0.84 - o : 0.84 - o);
+      }
+      // scale cue: the 1.75 m keeper, standing where the beat puts the player
+      const person = (u, v, hf) => { const hh = fh * hf, px0 = X(u), py0 = Y(v); cast([[px0 - hh * 0.16, py0], [px0 - hh * 0.2, py0 - hh * 0.62], [px0 + hh * 0.2, py0 - hh * 0.62], [px0 + hh * 0.16, py0]], 7); polyFill('chips', [[px0 - hh * 0.17, py0], [px0 - hh * 0.22, py0 - hh * 0.62], [px0 - hh * 0.11, py0 - hh * 0.84], [px0 + hh * 0.11, py0 - hh * 0.84], [px0 + hh * 0.22, py0 - hh * 0.62], [px0 + hh * 0.17, py0]], NEARC); polyFill('chips', K.circlePts(px0, py0 - hh * 0.93, hh * 0.1, 12), NEARC); };
+      ({ 1: [0.66, 0.74, 0.1], 3: [0.47, 0.74, 0.1], 4: [0.36, 0.92, 0.1], 7: [0.4, 0.97, 0.1] })[b.n] && person(...({ 1: [0.66, 0.74, 0.1], 3: [0.47, 0.74, 0.1], 4: [0.36, 0.92, 0.1], 7: [0.4, 0.97, 0.1] })[b.n]);
       if (b.n === 8) steps.push({ tool: 'stroke', layer: 'chips', brush: 'pen', size: 1.5, color: '#ffffff', opacity: 0.25, points: [[x + 9, fy0 + 1.5], [x + fw - 9, fy0 + 1.5]] });
       steps.push({ tool: 'stroke', layer: 'chips', brush: 'pen', size: 1.5, color: '#ffffff', opacity: 0.55, points: [[x + 9, fy0 + 1.5], [x + fw - 9, fy0 + 1.5]] });
       frame('chips', 'rounded_rectangle', { x, y: fy0, width: fw, height: fh, radius: 8 }, INK, 1.5, { opacity: 0.6 });
     }
-    const ty = chipY + 52 + (R ? TH + 6 : 0), by = ty + tH + 10, fy = by + pH + 12;
+    const ty = chipY + 52 + (R ? TH + 6 : 0), ch = colH[i] || { a: tH, p2: pH };
+    const by = R ? ty + ch.a + 8 : ty + tH + 10, fy = R ? by + ch.p2 + 14 : by + pH + 12;
     text('uitext', b.title, x + PAD, ty, titleSize, INK, { font: 'bold', maxWidth: tw2 - (R ? PAD * 2 : 2), lineHeight: 1.25, prose: true });
     text('uitext', b.player_does, x + PAD, by, bodySize, mix(INK, PAPER, 0.15), { maxWidth: tw2 - (R ? PAD * 2 : 2), lineHeight: 1.3, prose: true });
-    text('uitext', b.learns_feels || '', x + PAD, fy, bodySize, mix(pal.thistle_shade || INK, INK, 0.2), { maxWidth: tw2 - (R ? PAD * 2 : 2), lineHeight: 1.3, prose: true });
+    if (R) { // the feel line gets a rule and a small label, so it reads as its own block
+      steps.push({ tool: 'stroke', layer: 'ui', brush: 'pen', size: 1.5, color: INK, opacity: 0.25, points: [[x + PAD, fy - 8], [x + tw2 - PAD, fy - 8]] });
+      text('uitext', 'FEELS', x + PAD, fy, 13, mix(INK, PAPER, 0.3), { font: 'bold' });
+      text('uitext', b.learns_feels || '', x + PAD, fy + 18, bodySize, mix(pal.thistle_shade || INK, INK, 0.2), { maxWidth: tw2 - PAD * 2, lineHeight: 1.3, prose: true });
+      // duration bar: length is the beat's share of the longest beat, so the pacing reads as time
+      const barY = stripTop + stripH - 18 - 30, bwid = tw2 - PAD * 2, maxMin = Math.max(...beats.map((q) => q.minutes || 1));
+      text('uitext', `${b.minutes} of ${beats.reduce((a, q) => a + (q.minutes || 0), 0)} min`, x + PAD, barY, 13, mix(INK, PAPER, 0.15));
+      rrect('ui', x + PAD, barY + 20, bwid, 8, 4, INK, { opacity: 0.14 });
+      rrect('ui', x + PAD, barY + 20, Math.max(8, bwid * (b.minutes || 1) / maxMin), 8, 4, mix(col(b.color), INK, 0.25));
+    } else text('uitext', b.learns_feels || '', x + PAD, fy, bodySize, mix(pal.thistle_shade || INK, INK, 0.2), { maxWidth: tw2 - (R ? PAD * 2 : 2), lineHeight: 1.3, prose: true });
   });
   const total = beats.reduce((a, b) => a + (b.minutes || 0), 0);
-  if (R) { text('uitext', `${N} beats`, gx, chipY + 62, 16, INK); text('uitext', `${total} min`, gx, chipY + 84, 16, INK); }
+  if (R) { text('uitext', `${N} beats`, gx, chipY + 62, 16, INK); text('uitext', `${total} min`, gx, chipY + 84, 16, INK); ['figure is', 'a 1.75 m', 'keeper'].forEach((t, q) => text('uitext', t, gx, chipY + 118 + q * 16, 13, mix(INK, PAPER, 0.25))); }
   else text('uitext', `${N} beats  |  about ${total} min`, W - 66, H - 30 - 34, 18, INK, { align: 'right' });
 
   if (R) {
