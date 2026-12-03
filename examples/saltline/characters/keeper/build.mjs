@@ -89,7 +89,7 @@ function build(view) {
   // paint texture, folds, sheen, rim, bounce (clipped to the coat layer)
   add(K.paintTexture({ layer: 'coat-paint', region: coat, strokes: 110, seed: 11, sizes: [6, 13], angle: Math.PI / 2 + 0.1, wobble: 0.3, len: [30, 80], opacity: 0.45, strokeOpacity: 0.3, budget: b }));
   add(K.bounce({ layer: 'coat-sheen', points: coat, at: [side ? X(0.7) : X(0.85), Y(5.7)], r: 150, color: K.mix(KEY, PAL.oilskin, 0.3), opacity: 0.12, budget: b }));
-  add(K.bounce({ layer: 'coat-ground', points: coat, at: [CX, FLOOR - 120], r: 190, color: K.mix(PAL.sand, PAL.haze, 0.3), opacity: 0.22, budget: b }));
+  add(K.bounce({ layer: 'coat-ground', points: coat, at: [CX, FLOOR - 120], r: 190, color: K.mix(PAL.sand, PAL.haze, 0.3), opacity: 0.1, budget: b })); // low: a strong ground bounce reads as a pale, glassy hem
   add(K.rimLight({ layer: 'coat-rim', points: coat, side: [1, -0.25], color: K.mix(KEY, '#ffffff', 0.1), width: 3, opacity: 0.55, budget: b }));
   // cast shadows on the coat (clipped to the coat layer): hood on shoulders, arm on torso, satchel and belt on coat. Key is upper right, so shadows fall down-left.
   add(b.layer('cast', { blendMode: 'multiply', clipToBelow: true }));
@@ -302,9 +302,10 @@ function build(view) {
   add(b.layer('wax-spec', { blendMode: 'screen', clipToBelow: true }));
   const SPEC = K.mix(KEY, '#ffffff', 0.5);
   const specLines = side
-    ? [[[0.6, 5.2], [0.66, 4.6], [0.72, 4.1]], [[0.2, 4.7], [0.24, 4.3]], [[0.25, 6.0], [0.5, 5.85], [0.7, 5.5]], [[0.3, 3.4], [0.34, 2.9]]]
-    : [[[0.66, 5.3], [0.72, 4.8], [0.78, 4.3]], [[0.2, 3.7], [0.23, 3.2]], [[0.5, 6.0], [0.8, 5.85], [0.94, 5.5]], [[1.1, 5.5], [1.2, 4.9]], [[1.0, 3.4], [1.07, 2.8]], [[-0.55, 5.95], [-0.35, 6.03], [-0.15, 6.06]]];
-  specLines.forEach((l, i) => { add(sline('wax-spec', l, SPEC, 3.4, { opacity: 0.35 })); add(sline('wax-spec', l.map(([a, c]) => [a - 0.02, c]), SPEC, 1.1, { opacity: 0.8 })); });
+    ? [[[0.6, 5.2], [0.66, 4.6], [0.72, 4.1]], [[0.2, 4.7], [0.24, 4.3]], [[0.3, 3.4], [0.34, 2.9]]]
+    : [[[0.66, 5.3], [0.72, 4.8], [0.78, 4.3]], [[0.2, 3.7], [0.23, 3.2]], [[1.1, 5.5], [1.2, 4.9]], [[1.0, 3.4], [1.07, 2.8]]];
+  // no spec arcs across the shoulders or on the shadow side: they read as the rim of a glass shell
+  specLines.forEach((l, i) => { add(sline('wax-spec', l, SPEC, 3.4, { opacity: 0.2 })); add(sline('wax-spec', l.map(([a, c]) => [a - 0.02, c]), SPEC, 1.1, { opacity: 0.5 })); });
   add({ tool: 'adjust_layer', layer: 'wax-spec', blur: 1 });
   // broad oilskin sheen: a hard-edged band of sky-and-key reflection down the lit shoulder, arm and chest, with a sharp core
   add(b.layer('sheen', { blendMode: 'screen', clipToBelow: true }));
@@ -317,7 +318,7 @@ function build(view) {
     ? [[[0.55, 5.9], [0.7, 5.7]], [[-0.1, 4.45], [0.0, 4.3]], [[-0.6, 3.3], [-0.5, 3.1]], [[0.75, 3.0], [0.85, 2.7]]]
     : [[[0.55, 5.95], [0.8, 5.8]], [[1.2, 4.55], [1.3, 4.2]], [[-1.2, 4.55], [-1.3, 4.2]], [[-0.9, 3.0], [-0.8, 2.7]], [[0.9, 3.0], [1.0, 2.7]]];
   scuffs.forEach((l) => add(stroke('wear', P(l), SCUFF, 9, { brush: 'dry_brush', opacity: 0.3, smooth: true })));
-  add(stroke('wear', P(side ? [[-0.9, 2.5], [0.0, 2.46], [0.95, 2.5]] : [[-1.1, 2.5], [0, 2.46], [1.1, 2.5]]), SALT, 5, { brush: 'dry_brush', opacity: 0.35, smooth: true }));
+  add(stroke('wear', P(side ? [[-0.9, 2.5], [0.0, 2.46], [0.95, 2.5]] : [[-1.1, 2.5], [0, 2.46], [1.1, 2.5]]), SALT, 5, { brush: 'dry_brush', opacity: 0.2, smooth: true }));
   add(b.layer('boot-dull', { blendMode: 'multiply', clipToBelow: true }));
   add(fill('boot-dull', poly(P([[-1.2, 2.04], [1.2, 2.04], [1.2, 0.1], [-1.2, 0.1]])), K.mix(PAL.rubber, '#ffffff', 0.55), { opacity: 0.55 }));
   // crisp value groups: a hard-edged terminator (light family / shadow family) over the whole figure, lit side held bright
@@ -337,11 +338,10 @@ function build(view) {
   add(b.layer('contour', { blendMode: 'normal', clipToBelow: false }));
   { const loop = (pts) => { const q = pts.concat([pts[0]]); return q; };
     const INK = K.mix(PAL.ink, PAL.oilskin_shade, 0.3);
-    add(stroke('contour', loop(coat), INK, 1.8, { opacity: 0.7, smooth: true }));
+    // only forms that nothing covers get a full outline. The coat and sleeve loops run behind the hood,
+    // the arms and the satchel, so a stroke of the whole loop draws hidden edges and the coat reads as see-through.
     add(stroke('contour', loop(hood), INK, 1.8, { opacity: 0.7, smooth: true }));
-    add(stroke('contour', loop(sat), '#1a0f0a', 1.8, { opacity: 0.85, smooth: true }));
-    if (!side) for (const s of [-1, 1]) sleeve(s).forEach((p) => add(stroke('contour', loop(p), INK, 1.5, { opacity: 0.55, smooth: true })));
-    else sleeve(1).forEach((p) => add(stroke('contour', loop(p), INK, 1.5, { opacity: 0.55, smooth: true }))); }
+    add(stroke('contour', loop(sat), '#1a0f0a', 1.8, { opacity: 0.85, smooth: true })); }
   // head lamp: a hard bright core and a wide warm halo, the one brightest thing on the sheet
   if (!back) { const gc2 = front ? [X(0), Y(7.28)] : [X(-0.76), Y(7.27)];
     add(b.layer('lamp-halo', { blendMode: 'screen' }));

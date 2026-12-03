@@ -49,13 +49,18 @@ The low scores were partly the art and partly the process. Four process faults:
 
 ## After the last critic round
 
-Two pages changed after the v2 round 2 critics, so their v2 r2 scores are for the older image:
+Three pages changed after the v2 round 2 critics, so their v2 r2 scores are for the older images. They were not scored again.
 
-- `beats`: the colour grade and three light beams were drawn over the beat text, which made the text soft. The text now goes on top, and the beams are gone. This is a bug fix in `scripts/gen/beats.mjs`, not an art change. The page was not scored again.
-- `sheet-keeper` did not change, but a review after the run found a fault that the critics did not name: the keeper reads as see-through. The hood looks like a green veil over the face, the elbow joints show as circles through the sleeves, and the back view shows front hardware (the chest buckle). The layers are opaque, so this is an art fault, not a transparency bug. It agrees with the probe: human figures are the weak subject.
+- `beats`: the colour grade and three light beams were drawn over the beat text, which made the text soft. The text now goes on top, and the beams are gone. This is a bug fix in `scripts/gen/beats.mjs`.
+- `sheet-keeper`: the round 2 critic wrote that "the coat looks translucent and flat, boots and legs show through it". A check found the cause in `characters/keeper/build.mjs`, not in the engine. The figure before the flatten (step 290) is opaque and reads well. Two later passes made it look like glass:
+  1. A contour pass stroked the full outline of the coat and of each sleeve part over the finished figure. Those outlines run behind the hood, the arms and the satchel, so hidden edges showed (elbow circles, the coat edge across the hood).
+  2. Bright spec arcs across the shoulders, one on the shadow side, read as the rim of a glass shell.
+
+  Now the contour pass strokes only the hood and the satchel, which nothing covers. The shoulder arcs are gone, and the spec and ground bounce are weaker. The gates still pass.
+- `board` (and panels p02, p03, p05, p08): these reuse the keeper sprite, so they changed with it.
 
 ## Honest reading
 
-- **The engine has a ceiling.** drawing-mcp paints a stylised, painterly semi-realism. The probe in `research/06-realism-engine-probe.md` rated human figures 2 of 5 before any page was drawn. The keeper sheet is the lowest page, or tied for lowest, in five of the six rounds (2.67 to 3.25), and the machine sheets end higher (Tern 3.64, Dredger 3.45). This agrees with the probe.
+- **The engine has a ceiling.** drawing-mcp paints a stylised, painterly semi-realism. The probe in `research/06-realism-engine-probe.md` rated human figures 2 of 5 before any page was drawn. The keeper sheet is the lowest page, or tied for lowest, in five of the six rounds (2.67 to 3.25), and the machine sheets end higher (Tern 3.64, Dredger 3.45). This agrees with the probe. But part of the low keeper score came from a fault in its build script (see above), so the engine is not the whole cause.
 - **The critic has noise.** Pages with no change between rounds moved by up to about 0.25. Read a change smaller than that as noise.
 - **What the test is good for.** The gates and the blind critic stopped the agents from reporting a pass that was not there. In the cartoon packs, authors scored 8 of 8 pages as passing where the blind critic passed 2. The realism run gave the same lesson, and it showed four faults in the tool itself, which are now fixed.
