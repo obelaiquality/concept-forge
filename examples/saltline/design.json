@@ -23,11 +23,225 @@
             "kind": "level",
             "level": "L1"
           }
+        },
+        {
+          "id": "vertical-study",
+          "title": "Vertical causeway composition (exploration)",
+          "description": "Independent illustrative multi-level blockout, not a replacement for the existing map. Toggle geometry, references, routes, sightlines and annotations.",
+          "study": {
+            "kind": "spatial",
+            "scene": {
+              "objects": [
+                {
+                  "id": "lower",
+                  "type": "platform",
+                  "position": [
+                    0,
+                    -0.3,
+                    0
+                  ],
+                  "size": [
+                    12,
+                    0.3,
+                    8
+                  ],
+                  "label": "Lower causeway"
+                },
+                {
+                  "id": "upper",
+                  "type": "platform",
+                  "position": [
+                    3,
+                    2.7,
+                    3
+                  ],
+                  "size": [
+                    6,
+                    0.3,
+                    4
+                  ],
+                  "label": "Upper deck"
+                },
+                {
+                  "id": "stairs",
+                  "type": "stairs",
+                  "position": [
+                    3,
+                    0,
+                    -0.5
+                  ],
+                  "size": [
+                    2,
+                    3,
+                    3
+                  ],
+                  "steps": 12,
+                  "label": "Stairs"
+                },
+                {
+                  "id": "wall",
+                  "type": "wall",
+                  "position": [
+                    -2,
+                    0,
+                    3.7
+                  ],
+                  "size": [
+                    7,
+                    2.5,
+                    0.3
+                  ],
+                  "label": "Windbreak"
+                },
+                {
+                  "id": "beacon",
+                  "type": "prop",
+                  "position": [
+                    5,
+                    3,
+                    3
+                  ],
+                  "size": [
+                    0.8,
+                    3,
+                    0.8
+                  ],
+                  "color": "#d6b17c",
+                  "label": "Beacon"
+                },
+                {
+                  "id": "keeper",
+                  "type": "person",
+                  "position": [
+                    -3,
+                    0,
+                    0
+                  ],
+                  "size": [
+                    0.6,
+                    1.8,
+                    0.6
+                  ],
+                  "label": "Keeper"
+                },
+                {
+                  "id": "lookout",
+                  "type": "person",
+                  "position": [
+                    2,
+                    3,
+                    3
+                  ],
+                  "size": [
+                    0.6,
+                    1.8,
+                    0.6
+                  ],
+                  "color": "#d6a17c"
+                },
+                {
+                  "id": "ramp",
+                  "type": "ramp",
+                  "position": [
+                    -4,
+                    0,
+                    -2
+                  ],
+                  "size": [
+                    2,
+                    1.2,
+                    3
+                  ],
+                  "label": "Service ramp"
+                }
+              ],
+              "routes": [
+                {
+                  "label": "Approach",
+                  "points": [
+                    [
+                      -3,
+                      0.1,
+                      0
+                    ],
+                    [
+                      3,
+                      0.1,
+                      -2
+                    ],
+                    [
+                      3,
+                      3.1,
+                      1
+                    ],
+                    [
+                      3,
+                      3.1,
+                      3
+                    ],
+                    [
+                      5,
+                      3.1,
+                      3
+                    ]
+                  ]
+                }
+              ],
+              "sightlines": [
+                {
+                  "label": "Beacon sightline",
+                  "points": [
+                    [
+                      -3,
+                      1.7,
+                      0
+                    ],
+                    [
+                      5,
+                      5.6,
+                      3
+                    ]
+                  ]
+                }
+              ],
+              "cameras": [
+                {
+                  "label": "Keeper viewpoint",
+                  "position": [
+                    -3,
+                    1.7,
+                    0
+                  ],
+                  "target": [
+                    5,
+                    4,
+                    3
+                  ]
+                },
+                {
+                  "label": "Upper deck viewpoint",
+                  "position": [
+                    2,
+                    4.7,
+                    3
+                  ],
+                  "target": [
+                    0,
+                    1,
+                    0
+                  ]
+                }
+              ]
+            }
+          }
         }
       ],
       "questions": [
         "Where should the player first see the beacon?",
         "Does enclosure obscure important landmarks?"
+      ],
+      "related": [
+        "beacon-pulse"
       ]
     },
     {
@@ -56,6 +270,10 @@
       ],
       "questions": [
         "Should the effect read as a signal, protection or interaction?"
+      ],
+      "related": [
+        "causeway-spatial",
+        "trajectory-experiment"
       ]
     },
     {
@@ -69,11 +287,42 @@
         {
           "id": "ballistic",
           "title": "Ideal projectile path",
-          "description": "Adjust speed, angle and gravity; inspect and play the trajectory.",
+          "description": "Contextual point-projectile study: mannequin, cover, target, apex, first impact and unobstructed ghost trajectory.",
           "study": {
-            "kind": "projectile"
+            "kind": "projectile",
+            "parameters": {
+              "speed": 10,
+              "angle": 40,
+              "gravity": 9.81,
+              "launchHeight": 1.4,
+              "coverHeight": 1.5,
+              "coverDistance": 4,
+              "targetDistance": 10,
+              "playback": "1"
+            }
+          }
+        },
+        {
+          "id": "low-arc",
+          "title": "Low arc alternative",
+          "description": "Compare a shallow shot against the same cover and target.",
+          "study": {
+            "kind": "projectile",
+            "parameters": {
+              "speed": 10,
+              "angle": 10,
+              "gravity": 9.81,
+              "launchHeight": 1.4,
+              "coverHeight": 1.5,
+              "coverDistance": 4,
+              "targetDistance": 10,
+              "playback": "1"
+            }
           }
         }
+      ],
+      "related": [
+        "beacon-pulse"
       ]
     }
   ]
