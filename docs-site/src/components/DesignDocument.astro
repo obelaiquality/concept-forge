@@ -20,11 +20,12 @@ const labels={'vision':'Vision and ideation','art-direction':'Art direction','wo
     {design.artefacts.filter(a=>a.section===s).map(a=><article class="cf-artefact" id={a.id}>
       <h4>{a.title}</h4><p>{a.intent}</p><p class="cf-status">{a.status}{a.preferred ? ' · '+a.preferred : ''}</p>
       {a.decision && <p>{a.decision}</p>}
+      {a.related?.length>0 && <p>Related: {a.related.map((r,i)=><>{i>0&&' · '}<a href={'#'+r}>{design.artefacts.find(x=>x.id===r)?.title}</a></>)}</p>}
       <div class="cf-variants">{a.variants.map(v=><details open={a.preferred==null||a.variants.length===1||a.preferred===v.id}>
         <summary>{v.title}</summary><p>{v.description}</p>
         {v.preview && <img loading="lazy" src={asset(v.preview)} alt={v.title} />}
         {v.scene && <p><a href={'https://github.com/obelaiquality/concept-forge/blob/main/examples/'+id+'/'+v.scene}>Drawing source</a></p>}
-        {v.study && <StudyViewer study={v.study} level={concept.levels?.find(l=>l.id===v.study.level)} />}
+        {v.study && <StudyViewer study={v.study} identity={{project:id,artefact:a.id,variant:v.id}} level={concept.levels?.find(l=>l.id===v.study.level)} />}
       </details>)}</div>
       {a.questions?.length>0 && <><strong>Open questions</strong><ul>{a.questions.map(q=><li>{q}</li>)}</ul></>}
     </article>)}

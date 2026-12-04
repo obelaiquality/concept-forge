@@ -3,13 +3,13 @@ title: Introduction
 description: What concept-forge is, the problem it addresses, its two style tracks, what a pack contains and what the tool is not for.
 ---
 
-concept-forge turns a one-line game idea into a pre-production pack: story, cast, sets, storyboard and levels, all drawn and checked before anyone opens an engine. It is a Claude Code skill plus a small toolchain with no dependencies. The drawing runs on [drawing-mcp](https://github.com/gogoymh/drawing-mcp), an MCP server that gives an agent a real paint app with layers, brushes, blend modes and SVG export.
+Concept Forge is a scoped game pre-production workspace: native artwork, story, character design, levels, motion, mechanics and interactive studies. A complete pack is optional. It is a Claude Code skill plus a small toolchain with no dependencies. The drawing runs on [drawing-mcp](https://github.com/gogoymh/drawing-mcp), an MCP server that gives an agent a real paint app with layers, brushes, blend modes and SVG export.
 
 ## The problem
 
 An agent that draws a concept pack also tends to grade it. In the first packs, the authors scored 8 of 8 pages as passing where a separate blind critic passed 2. A finished picture also hides faults that matter later: a level whose goal cannot be reached, a key behind its own lock, a story whose twist does not reuse what the player learned.
 
-concept-forge answers both faults with structure:
+The historical V1 full-pack workflow used the following tools; they remain optional aids:
 
 - **Data first.** Story, beats, storyboard and level grids live in one file, `concept.json`. Generators draw the pages from it, and a validator checks it before any pixel is drawn.
 - **Scenes are code.** Every image is a JSON list of drawing-mcp tool calls. It diffs, it reviews and it rebuilds byte for byte.
@@ -44,16 +44,16 @@ The [examples](/concept-forge/examples/) show four finished packs.
 
 ## Who it is for
 
-Use it when you want to concept, pitch, storyboard or visually design a small game before building it: a game idea, characters, environments, levels or story beats. A pack is small by design: one hero, one threat and at most two more cast members; 6 to 12 beats; 1 to 3 sets; 6 to 12 panels; one level.
+Use it when you want to concept, pitch, storyboard or visually design a small game before building it: a game idea, characters, environments, levels or story beats. The legacy sample packs are small by design: one hero, one threat and at most two more cast members; 6 to 12 beats; 1 to 3 sets; 6 to 12 panels; one level.
 
 ## What it is not
 
 The skill states its limits in its own description. It is not for:
 
 - final production art;
-- 3D assets;
+- final production 3D assets (conceptual blockouts are supported);
 - engine code;
-- a written-only game design document.
+- production game runtime implementation. Written design is supported as part of creative exploration.
 
 It also does not draw close-up human anatomy well. The [limits page](/concept-forge/about/limits/) lists what the engine cannot do.
 

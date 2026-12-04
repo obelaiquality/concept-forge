@@ -1,10 +1,10 @@
 ---
-title: Game concepts drawn as code, checked like a build
-description: concept-forge is a Claude Code skill and a small build toolchain that turn a one-line game idea into a checked concept pack, with story, cast and set sheets, storyboard, beat chart and a solvable level map.
+title: Game concepts drawn, explored and iterated
+description: Agentic game pre-production with native Drawing MCP art, living design documents, animation and interactive spatial studies.
 template: splash
 hero:
-  title: Game concepts drawn as code, checked like a build
-  tagline: A Claude Code skill turns a one-line game idea into a pre-production pack. Every picture is a list of drawing calls that rebuilds the same way. Validators, image gates and a blind critic decide what passes, not the author.
+  title: Game concepts drawn, explored and iterated
+  tagline: Explore game ideas through native artwork, narrative, storyboards, animation and interactive 3D studies. Retain alternatives and let human creative direction guide the next iteration.
   image:
     file: ../../assets/examples/saltline/p01.png
     alt: Saltline storyboard panel 1.1, a tracked crawler rolls down a shed ramp at dusk
@@ -29,9 +29,9 @@ import ResultsTable from '../../components/ResultsTable.astro';
 
 <Figures />
 
-## What you get from one line
+## What you can create
 
-Give the skill an idea such as "a beacon keeper races the tide along a drowned coast". It writes a `concept.json` with the story, cast, sets, beats, storyboard and level, checks it, and then draws every page with [drawing-mcp](https://github.com/gogoymh/drawing-mcp), an MCP server that gives an agent a paint app.
+For an optional full pack, give the skill an idea such as "a beacon keeper races the tide along a drowned coast". It writes a `concept.json` with the story, cast, sets, beats, storyboard and level, checks it, and then draws every page with [drawing-mcp](https://github.com/gogoymh/drawing-mcp), an MCP server that gives an agent a paint app.
 
 <CardGrid>
   <Card title="Story bible and beat chart" icon="open-book">
@@ -54,7 +54,7 @@ Saltline is the realism example: a beacon keeper, a tracked crawler and a dredge
 
 <PanelViewer id="saltline" />
 
-## Built like a build system
+## Reproducible creative tools (optional validation)
 
 <CardGrid>
   <Card title="Scenes are code" icon="seti:json">
@@ -79,11 +79,11 @@ Saltline is the realism example: a beacon keeper, a tracked crawler and a dredge
 
 ## Four example packs
 
-Three cartoon packs and one realism test. Every number on the cards comes from the pack's own logs.
+Three cartoon packs and one realism test. Scores are historical V1 evidence, not creative acceptance gates.
 
 <ConceptCards />
 
-## Results, as measured
+## Historical V1 evaluation results
 
 A page passes the blind critic at a mean of 4.0 out of 5 with no criterion under 3. The realism rubric adds more conditions. The realism pack did not reach the bar, and the [results page](/concept-forge/about/results/) says why.
 

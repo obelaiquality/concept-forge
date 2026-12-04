@@ -1,31 +1,29 @@
 ---
-const {study,level}=Astro.props;
+import { STUDY_CONTROLS, studyParameters, validateStudy } from '../../../scripts/lib/design-studies.mjs';
+const {study,level,identity}=Astro.props;
+validateStudy(study);
+const params=studyParameters(study.kind,study.parameters??{});
+const spec=STUDY_CONTROLS[study.kind];
 ---
-<div class="cf-study" data-study={JSON.stringify(study)} data-level={JSON.stringify(level??null)}>
+<div class="cf-study" data-study={JSON.stringify(study)} data-level={JSON.stringify(level??null)} data-identity={JSON.stringify(identity)}>
   <p>Interactive 3D study · orbit, pan and zoom. Exploratory geometry, not production art.</p>
   <button type="button" data-start>Load 3D study</button>
   <p data-status role="status">The illustration and written design remain available without WebGL.</p>
   <div data-ui hidden>
     <div data-viewport class="viewport" aria-label="3D design study"></div>
     <div class="controls">
-      <button type="button" data-view="iso">Isometric</button><button type="button" data-view="top">Top</button><button type="button" data-view="eye">Eye level</button>
-      {study.kind==='level'&&<label>Wall height (m) <input data-param="wallHeight" type="range" min=".5" max="6" step=".5" value="2.5"/></label>}
-      {study.kind==='ability'&&<>
-        <label>Shape <select data-param="shape"><option value="ring">Area</option><option value="cone">Cone</option><option value="beam">Beam</option></select></label>
-        <label>Range (m) <input data-param="range" type="range" min="1" max="12" step=".5" value="4"/></label>
-        <label>Height (m) <input data-param="height" type="range" min=".25" max="4" step=".25" value="1"/></label>
-        <label>Spread (deg) <input data-param="angle" type="range" min="15" max="120" step="5" value="35"/></label>
-        <label>Anticipation (ms) <input data-param="anticipation" type="range" min="100" max="1500" step="50" value="300"/></label>
-        <button type="button" data-play>Play timing</button>
-      </>}
-      {study.kind==='projectile'&&<>
-        <label>Launch speed (m/s) <input data-param="speed" type="range" min="1" max="20" step=".5" value="8"/></label>
-        <label>Angle (deg) <input data-param="angle" type="range" min="10" max="80" step="5" value="45"/></label>
-        <label>Gravity (m/s²) <input data-param="gravity" type="range" min="1" max="30" step=".5" value="9.81"/></label>
-        <button type="button" data-play>Play trajectory</button>
-      </>}
-      <button type="button" data-export>Export parameters</button><button type="button" data-close>Close 3D</button>
+      <button type="button" data-view="iso">Isometric</button><button type="button" data-view="top">Top</button><button type="button" data-view="eye">Eye level</button><button type="button" data-view="side">Side</button>
+      {study.kind==='spatial'&&study.scene.cameras?.map((c,i)=><button type="button" data-camera={i}>{c.label}</button>)}
+      {Object.entries(spec).map(([key,s])=><label>{s.label}
+        {s.options?<select data-param={key}>{s.options.map(v=><option value={v} selected={v===params[key]}>{v}</option>)}</select>:<><input data-param={key} type="range" min={s.min} max={s.max} step={s.step} value={params[key]}/><output data-value={key}>{params[key]}</output></>}
+      </label>)}
+      {study.kind==='spatial'&&['geometry','references','routes','sightlines','annotations'].map(v=><label><input type="checkbox" data-layer={v} checked />{v}</label>)}
+      {['projectile','ability'].includes(study.kind)&&<button type="button" data-play>Play study</button>}
+      <button type="button" data-reset>Reset to saved variant</button><button type="button" data-export>Export proposal</button>
+      <label>Import proposal <input type="file" accept=".json,application/json" data-import /></label>
+      <button type="button" data-close>Close 3D</button>
     </div>
+    <label class="notes">Iteration notes <textarea data-notes maxlength="4000" rows="2" placeholder="What changed and why?"></textarea></label>
     <p data-readout aria-live="polite"></p>
   </div>
 </div>
@@ -45,9 +43,10 @@ const {study,level}=Astro.props;
   }
 </script>
 <style>
-.cf-study{margin-top:.8rem}.viewport{height:clamp(260px,45vw,440px);background:#16232d;border-radius:6px;overflow:hidden}
-.viewport :global(canvas){display:block;width:100%;height:100%;touch-action:none}.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
-.controls label{display:flex;gap:.4rem;align-items:center;font-size:.85rem}.controls input{max-width:110px}
+.cf-study{margin-top:.8rem}.viewport{height:clamp(280px,48vw,480px);background:#16232d;border-radius:6px;overflow:hidden}
+.viewport :global(canvas){display:block;width:100%;height:100%;touch-action:none}.controls{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
+.controls label{display:flex;gap:.4rem;align-items:center;font-size:.85rem}.controls input[type=range]{max-width:100px}.controls output{min-width:2.5em;font-variant-numeric:tabular-nums}
+.controls input[type=file]{max-width:180px}.notes{display:block;margin-top:.6rem}.notes textarea{display:block;width:100%;font:inherit}
 .cf-study button,.cf-study select{font:inherit;border:1px solid var(--sl-color-gray-4);border-radius:4px;padding:.3rem .55rem;color:var(--sl-color-text);background:var(--sl-color-bg);cursor:pointer}
 .cf-study [hidden]{display:none!important}
 </style>
