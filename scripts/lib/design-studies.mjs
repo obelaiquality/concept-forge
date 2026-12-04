@@ -144,16 +144,17 @@ export function validateBlocks(blocks){
  for(const b of blocks){
   need(b&&['text','image','gallery','motion','study'].includes(b.kind),'Unknown media block');
   if(b.title!==undefined)need(str(b.title),'Invalid block title');
+  const source=x=>{if(x.scene!==undefined)need(safePath(x.scene)&&x.scene.endsWith('.scene.json'),'Invalid media scene');};source(b);
   if(b.kind==='text')need(str(b.text),'Invalid text block');
   if(b.kind==='image')need(isImage(b.path)&&str(b.alt),'Invalid image block');
   if(b.kind==='gallery'){
    need(Array.isArray(b.images)&&b.images.length>0&&b.images.length<=16,'Invalid gallery');
-   for(const i of b.images)need(isImage(i.path)&&str(i.alt),'Invalid gallery image');
+   for(const i of b.images){need(isImage(i.path)&&str(i.alt),'Invalid gallery image');source(i);}
   }
   if(b.kind==='motion'){
    need(Array.isArray(b.frames)&&b.frames.length>=2&&b.frames.length<=120,'Invalid motion frames');
    let total=0;
-   for(const frame of b.frames){need(isImage(frame.path)&&/\.png$/i.test(frame.path)&&Number.isInteger(frame.durationMs)&&frame.durationMs>=20&&frame.durationMs<=60000&&str(frame.label),'Invalid motion frame');total+=frame.durationMs;}
+   for(const frame of b.frames){need(isImage(frame.path)&&/\.png$/i.test(frame.path)&&Number.isInteger(frame.durationMs)&&frame.durationMs>=20&&frame.durationMs<=60000&&str(frame.label),'Invalid motion frame');total+=frame.durationMs;source(frame);}
    need(total<=600000,'Motion exceeds ten minutes');
    if(b.gif!==undefined)need(isImage(b.gif)&&/\.gif$/i.test(b.gif),'Invalid GIF');
   }
@@ -176,3 +177,5 @@ export function motionFrameAt(frames,ms){
  let elapsed=0;for(let i=0;i<frames.length;i++){elapsed+=frames[i].durationMs;if(t<elapsed)return i;}
  return frames.length-1;
 }
+
+export function mediaScenePaths(v){const paths=new Set(v.scene?[v.scene]:[]);for(const b of v.blocks??[]){if(b.scene)paths.add(b.scene);for(const i of b.images??[])if(i.scene)paths.add(i.scene);for(const f of b.frames??[])if(f.scene)paths.add(f.scene);}return [...paths];}

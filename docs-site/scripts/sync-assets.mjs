@@ -11,7 +11,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collect } from '../../scripts/gallery.mjs';
-import { validateDocument, mediaPaths } from '../../scripts/lib/design-studies.mjs';
+import { validateDocument, mediaPaths, mediaScenePaths } from '../../scripts/lib/design-studies.mjs';
 import { runScene, plan } from '../../scripts/forge.mjs';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,7 +29,7 @@ for (const id of readdirSync(EX)) {
   if (existsSync(join(dir, 'design.json'))) {
     const design=validateDocument(JSON.parse(readFileSync(join(dir,'design.json'),'utf8')));
     // Build only declared creative scenes and their dependencies, not the full pack.
-    const requested=new Set(design.artefacts.flatMap(a=>a.variants.flatMap(v=>v.scene?[resolve(dir,v.scene)]:[])));
+    const requested=new Set(design.artefacts.flatMap(a=>a.variants.flatMap(v=>mediaScenePaths(v).map(path=>resolve(dir,path)))));
     if(requested.size){
       const graph=plan(dir),known=new Map(graph.order.map(s=>[s.path,s]));
       const needed=new Set();
