@@ -1,0 +1,24 @@
+---
+// The composed pages of one concept (board, cast sheets, set sheets, beat chart, level map) as
+// a grid of resized images; each links to the full-size PNG. Optional `kinds` filters the list.
+import { Image } from 'astro:assets';
+import { concept, img } from '../lib/concepts.mjs';
+
+interface Props { id: string; kinds?: string[]; columns?: 1 | 2 }
+const { id, kinds, columns = 2 } = Astro.props;
+const c = concept(id);
+const pages = c.pages.filter((p) => !kinds || kinds.includes(p.kind));
+---
+<div class={`cf-pages not-content cols-${columns}`}>
+  {pages.map((p, i) => {
+    const meta = img(id, p.file);
+    return (
+      <figure>
+        <a href={meta.src} target="_blank" rel="noopener" title={`Open ${p.title} at full size`}>
+          <Image src={meta} alt={`${p.kind} page: ${p.title}`} widths={[640, 1024, 1600]} sizes={columns === 1 ? '(max-width: 72rem) 100vw, 60rem' : '(max-width: 50rem) 100vw, 30rem'} loading={i < 2 ? 'eager' : 'lazy'} />
+        </a>
+        <figcaption><b>{p.kind === p.title ? p.kind : `${p.kind}: ${p.title}`}</b> {p.caption}</figcaption>
+      </figure>
+    );
+  })}
+</div>

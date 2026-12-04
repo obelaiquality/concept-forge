@@ -1,0 +1,28 @@
+---
+// Logline, track and tone tags, palette strip (base over shade) and key facts for one concept.
+import { concept } from '../lib/concepts.mjs';
+
+interface Props { id: string }
+const c = concept(Astro.props.id);
+const n = (x: number) => Number(x).toLocaleString('en');
+const facts = [
+  c.cast.length && ['Cast', c.cast.map((m) => `${m.name} (${m.role})`).join(', ')],
+  c.sets.length && ['Sets', c.sets.join(', ')],
+  c.beats && ['Story', `${c.beats} beats, ${c.structure.replace(/_/g, ' ')}`],
+  c.panels && ['Board', `${c.panels} panels`],
+  c.levels.length && ['Levels', c.levels.map((l) => `${l.name}: ${l.ok ? 'solvable' : 'fails the solver'}`).join(', ')],
+  ['Source', `${n(c.scenes)} scene files, ${n(c.steps)} drawing steps`],
+].filter(Boolean) as [string, string][];
+---
+<div class="cf-ch not-content">
+  <p class="cf-ch-log">{c.logline}</p>
+  <div class="cf-ch-tags">
+    <span class="sty">{c.style === 'realism' ? 'realism track' : 'cartoon track'}</span>
+    {c.tone.map((t) => <span>{t}</span>)}
+  </div>
+  {c.loop && <p class="cf-ch-loop"><b>Core loop:</b> {c.loop.replace(/\s*->\s*/g, ' → ')}</p>}
+  <div class="cf-ch-pal" aria-label={`Palette: ${c.palette.map((p) => p[0]).join(', ')}`}>
+    {c.palette.map(([k, v, s]) => <i title={k} style={`--c:${v};${s ? `--s:${s}` : ''}`}><u></u><s></s></i>)}
+  </div>
+  <dl class="cf-ch-facts">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+</div>

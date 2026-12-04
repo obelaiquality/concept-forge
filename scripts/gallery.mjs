@@ -4,10 +4,10 @@
 //   node scripts/gallery.mjs [examplesDir] [--out site]
 //
 // For each concept it copies the composed pages (board, sheets, set sheets, beat chart,
-// level maps) to <out>/img/<concept>/, reads concept.json and critique.jsonl, and writes
+// level maps) and the storyboard panels (pNN.png) to <out>/img/<concept>/, reads concept.json and critique.jsonl, and writes
 // <out>/index.html from scripts/gallery/template.html with the data embedded as JSON.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, copyFileSync, rmSync, statSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
+import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readLog, summarise } from './critique.mjs';
 import { solve } from './lib/level.mjs';
@@ -68,6 +68,10 @@ export function collect(dir) {
     if (has(`level-${L.id}.png`)) pages.push({ file: `level-${L.id}.png`, kind: 'Level', title: L.name, caption: `${r.stats.w}x${r.stats.h} cells, solver ${r.ok ? 'passes' : 'fails'}: ${r.stats.critical}-cell critical path, ${Math.round(r.stats.optionalShare * 100)}% optional` });
   }
   for (const p of pages) Object.assign(p, pngSize(join(out, p.file)));
+  // storyboard panels, one by one, for the panel viewer (the board page shows them only as thumbnails)
+  const shots = (c.storyboard?.panels || []).map((q) => ({ q, file: basename(q.image || '') })).filter(({ file }) => file && has(file)).map(({ q, file }) => ({
+    file, id: q.id, beat: q.beat, shot: q.shot || '', angle: q.angle || '', move: (q.camera_move || '').replace(/_/g, ' '), action: q.action || '', caption: q.caption || '', ...pngSize(join(out, file)),
+  }));
   const crit = summarise(readLog(dir));
   const pageIds = new Set(pages.map((p) => p.file.replace(/\.png$/, '')));
   // one row per page: the current rubric series, with the first round of the oldest series as the start point
@@ -87,7 +91,7 @@ export function collect(dir) {
     paper: pal.paper || '#fbf7ee', ink: readableInk(pal.paper || '#fbf7ee', pal.ink || '#231f2a', pal), accent: pal[accentName] || pal.ink || '#231f2a',
     hero: hero && has(`${hero.id}-front.png`) ? `${hero.id}-front.png` : null,
     cast: (c.cast || []).map((m) => ({ name: m.name, role: m.role })), sets: (c.sets || []).map((s) => s.name),
-    beats: c.beats?.length || 0, panels: c.storyboard?.panels?.length || 0, levels, pages, critique, ...sceneStats(dir),
+    beats: c.beats?.length || 0, panels: c.storyboard?.panels?.length || 0, levels, pages, shots, critique, ...sceneStats(dir),
   };
 }
 
@@ -103,7 +107,7 @@ function main() {
   if (existsSync(join(outDir, 'img'))) rmSync(join(outDir, 'img'), { recursive: true });
   for (const c of concepts) {
     mkdirSync(join(outDir, 'img', c.id), { recursive: true });
-    const files = [...c.pages.map((p) => p.file), ...(c.hero ? [c.hero] : [])];
+    const files = [...c.pages.map((p) => p.file), ...c.shots.map((p) => p.file), ...(c.hero ? [c.hero] : [])];
     for (const f of files) copyFileSync(join(exDir, c.id, 'out', f), join(outDir, 'img', c.id, f));
   }
   const totals = {

@@ -1,0 +1,96 @@
+---
+// One storyboard panel at a time: previous and next buttons, thumbnails, arrow keys and swipe.
+// Data comes from concept.json (storyboard.panels) through collect(); images are resized at build.
+import { getImage } from 'astro:assets';
+import { concept, img } from '../lib/concepts.mjs';
+
+interface Props { id: string; title?: string }
+const { id, title = 'Storyboard panels' } = Astro.props;
+const c = concept(id);
+const slides = await Promise.all(c.shots.map(async (p) => {
+  const meta = img(id, p.file);
+  const big = await getImage({ src: meta, width: 1280, format: 'webp' });
+  const thumb = await getImage({ src: meta, width: 240, format: 'webp' });
+  return {
+    src: big.src, thumb: thumb.src, full: meta.src, w: p.w, h: p.h,
+    id: p.id, beat: p.beat, tags: [p.shot, p.angle && `${p.angle} angle`, p.move].filter(Boolean),
+    action: p.action, caption: p.caption,
+  };
+}));
+const first = slides[0];
+---
+{first && (
+<section class="cf-pv not-content" data-slides={JSON.stringify(slides)} data-i="0" tabindex="0" aria-roledescription="carousel" aria-label={`${c.title}: ${title}`}>
+  <header class="cf-pv-head">
+    <h3>{title}</h3>
+    <span>{slides.length} panels · buttons, thumbnails or arrow keys</span>
+  </header>
+  <div class="cf-pv-body">
+    <a class="cf-pv-stage" href={first.full} target="_blank" rel="noopener" title="Open this panel at full size">
+      <img src={first.src} alt={`Panel ${first.id}: ${first.action}`} width={first.w} height={first.h} decoding="async" />
+    </a>
+    <div class="cf-pv-text" aria-live="polite">
+      <strong class="cf-pv-id">Panel {first.id} · beat {first.beat}</strong>
+      <div class="cf-pv-tags">{first.tags.map((t) => <span>{t}</span>)}</div>
+      <p class="cf-pv-action">{first.action}</p>
+      <blockquote class="cf-pv-caption" hidden={!first.caption}>{first.caption}</blockquote>
+      <div class="cf-pv-ctl">
+        <button type="button" data-step="-1" aria-label="Previous panel">←</button>
+        <button type="button" data-step="1" aria-label="Next panel">→</button>
+        <span class="cf-pv-n">1 / {slides.length}</span>
+      </div>
+    </div>
+  </div>
+  <div class="cf-pv-thumbs">
+    {slides.map((s, i) => (
+      <button type="button" data-go={i} aria-label={`Panel ${s.id}`} aria-current={i === 0 ? 'true' : 'false'}>
+        <img src={s.thumb} alt="" width="120" height="68" loading="lazy" decoding="async" />
+      </button>
+    ))}
+  </div>
+</section>
+)}
+
+<script>
+  function show(v: HTMLElement, i: number) {
+    const S = JSON.parse(v.dataset.slides || '[]');
+    if (!S.length) return;
+    const k = ((i % S.length) + S.length) % S.length, s = S[k];
+    v.dataset.i = String(k);
+    const a = v.querySelector<HTMLAnchorElement>('.cf-pv-stage')!, im = a.querySelector('img')!;
+    a.href = s.full; im.src = s.src; im.alt = `Panel ${s.id}: ${s.action}`;
+    v.querySelector('.cf-pv-id')!.textContent = `Panel ${s.id} · beat ${s.beat}`;
+    const tags = v.querySelector('.cf-pv-tags')!;
+    tags.replaceChildren(...s.tags.map((t: string) => Object.assign(document.createElement('span'), { textContent: t })));
+    v.querySelector('.cf-pv-action')!.textContent = s.action;
+    const q = v.querySelector<HTMLElement>('.cf-pv-caption')!; q.textContent = s.caption; q.hidden = !s.caption;
+    v.querySelector('.cf-pv-n')!.textContent = `${k + 1} / ${S.length}`;
+    const strip = v.querySelector<HTMLElement>('.cf-pv-thumbs')!;
+    strip.querySelectorAll('button').forEach((b, j) => {
+      b.setAttribute('aria-current', String(j === k));
+      // scroll only the thumbnail strip, never the page
+      if (j === k && (b.offsetLeft < strip.scrollLeft || b.offsetLeft + b.offsetWidth > strip.scrollLeft + strip.clientWidth)) strip.scrollLeft = b.offsetLeft - 8;
+    });
+    const nx = S[(k + 1) % S.length]; if (nx) new Image().src = nx.src;
+  }
+  document.querySelectorAll<HTMLElement>('.cf-pv').forEach((v) => {
+    const cur = () => Number(v.dataset.i || 0);
+    v.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const st = t.closest<HTMLElement>('[data-step]'); if (st) { show(v, cur() + Number(st.dataset.step)); return; }
+      const go = t.closest<HTMLElement>('[data-go]'); if (go) show(v, Number(go.dataset.go));
+    });
+    v.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); show(v, cur() + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    let x0: number | null = null;
+    const stage = v.querySelector<HTMLElement>('.cf-pv-stage')!;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { e.preventDefault(); show(v, cur() + (dx < 0 ? 1 : -1)); }
+    });
+  });
+</script>

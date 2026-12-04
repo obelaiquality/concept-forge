@@ -2,6 +2,8 @@
 
 **Agent-drawn pre-production for small games: story, cast, sets, storyboard and levels from one data file, through a cached build.**
 
+**Documentation:** https://obelaiquality.github.io/concept-forge/ (guides, reference, every example page and the storyboard panels).
+
 concept-forge is a Claude Code skill plus a small zero-dependency toolchain around [drawing-mcp](https://github.com/gogoymh/drawing-mcp), an MCP server that gives an agent a real paint app (layers, brushes, blend modes, SVG export). The skill turns a one-line game idea into a concept pack before anyone opens an engine. It has two style tracks: **cartoon** (flat cel shading, bold outlines) and **realism** (lit form, materials, atmosphere, orthographic hand-off sheets), each with its own rubric and automatic image gates.
 
 | Output | Made by |
@@ -76,8 +78,13 @@ scripts/lib/level.mjs           grid model, solver and metric checks (metres)
 examples/<concept>/             concept packs
 vendor/drawing-mcp/             drawing-mcp source (MIT), pinned
 research/                       the research notes the skill is built on
+docs-site/                      the documentation site (Astro Starlight, GitHub Pages)
 ```
 
 ## drawing-mcp
 
-`vendor/drawing-mcp` is the `src/` of [gogoymh/drawing-mcp](https://github.com/gogoymh/drawing-mcp) at commit `5979a2d` (MIT, © 2026 gogoymh; see `vendor/drawing-mcp/LICENSE`). Its examples, tests and contributor files are left out. Set `FORGE_DRAWING_MCP=/path/to/server.js` to use another copy.
+`vendor/drawing-mcp` is the `src/` of [gogoymh/drawing-mcp](https://github.com/gogoymh/drawing-mcp) at commit `5979a2d` (MIT, © 2026 gogoymh; see `vendor/drawing-mcp/LICENSE`). Its examples and tests are left out. Set `FORGE_DRAWING_MCP=/path/to/server.js` to use another copy.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The vendored drawing-mcp keeps its own MIT licence.

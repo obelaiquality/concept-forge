@@ -1,0 +1,25 @@
+---
+// One card per example concept: storyboard thumbnail, title, track, logline and measured results.
+import { Image } from 'astro:assets';
+import { allConcepts, img } from '../lib/concepts.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cs = allConcepts();
+---
+<div class="cf-cards not-content">
+  {cs.map((c) => {
+    const board = c.pages.find((p) => p.file === 'board.png') || c.pages[0];
+    const passed = c.critique.filter((r) => r.pass).length;
+    return (
+      <a class="cf-card" href={`${base}/examples/${c.id}/`} style={`--paper:${c.paper};--cink:${c.ink};--acc:${c.accent}`}>
+        <Image src={img(c.id, board.file)} alt={`${c.title}: storyboard`} widths={[480, 800]} sizes="(max-width: 50rem) 100vw, 26rem" />
+        <div>
+          <span class="sty">{c.style === 'realism' ? 'realism track' : 'cartoon track'}</span>
+          <h3>{c.title}</h3>
+          <p>{c.logline}</p>
+          <p class="res">{c.gates ? `${c.gates.pass}/${c.gates.total} image gates · ` : ''}{passed} of {c.critique.length} pages pass the blind critic</p>
+        </div>
+      </a>
+    );
+  })}
+</div>

@@ -72,8 +72,8 @@ Required palette names: `paper` (sheet background), `ink` (line colour, never pu
   "depth_bands": { "far": [0.25, 0.45], "near": [0.75, 1] } }
 ```
 
-- `focal` (optional): the window, as fractions of the image, where the eye must land. `metrics.mjs` measures its contrast against the whole picture. Without it, metrics search for the most contrasty window. A realism set without `focal` gets a warning.
-- `depth_bands` (optional): the y ranges, as fractions, of the far plane and the near plane, for the atmospheric-perspective gate. Default: far `[0.25, 0.45]`, near `[0.75, 1]`.
+- `focal` (optional for cartoon, required for realism): the window, as fractions of the image, where the eye must land. `metrics.mjs` measures its contrast against the whole picture. Without it, metrics search for the most contrasty window. `check.mjs` reports an error for a realism set without `focal`.
+- `depth_bands` (optional for cartoon, required for realism): the y ranges, as fractions, of the far plane and the near plane, for the atmospheric-perspective gate. Default: far `[0.25, 0.45]`, near `[0.75, 1]`. `check.mjs` reports an error for a realism set without `depth_bands`.
 
 ## StoryProp
 
@@ -148,7 +148,7 @@ Validator rules for a level:
 1. Exactly one `S` and one `G`.
 2. `G` is reachable from `S` when keys open their locks (state search over position and keys held).
 3. Every key is reachable without passing its own lock. No lock without its key.
-4. The critical path (shortest S to G route, keys included) does not cross `^` or `E` more than 3 times.
+4. The critical path (cheapest S to G route, keys included; a hazard or enemy cell costs 6, so the route avoids them where a detour exists) does not cross `^` or `E` more than 3 times.
 5. Every `*` and `?` is reachable.
 6. Every zone rectangle is inside the grid; zones use the concept's step names.
 7. At least one sightline ends on or next to `L` or `G`.
