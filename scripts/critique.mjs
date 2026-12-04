@@ -4,6 +4,8 @@
 //
 //   node scripts/critique.mjs add <conceptDir> --asset <id> --round <n> --scores '{"silhouette":4,...}' --notes "..." --by author|critic [--rubric cartoon|realism]
 //   (the rubric defaults to the concept's "style"; realism entries carry "rubric": "realism")
+//   node scripts/critique.mjs add <conceptDir> --asset play-<persona> --round <n> --rubric play --by critic --scores '{"hook":3,...}' --notes "quit: ...; more: ..."
+//   (play entries score the whole pack as a player would; see references/critique-rubric-play.md)
 //   node scripts/critique.mjs report <conceptDir>
 import { readFileSync, appendFileSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
@@ -40,6 +42,16 @@ RUBRICS['realism-v2'] = {
   rule: 'over the criteria that apply to the page type: mean >= 4.0, none < 3, at most two at 3, light_logic and value_structure >= 4 where they apply',
   pass: (s, k) => { const a = k.filter((c) => s[c] !== null && s[c] !== undefined); return meanOf(s, a) >= PASS_MEAN && Math.min(...a.map((c) => s[c])) >= PASS_MIN && a.filter((c) => s[c] === 3).length <= 2 && (!a.includes('light_logic') || s.light_logic >= 4) && (!a.includes('value_structure') || s.value_structure >= 4); },
 };
+// Play rubric: the whole pack from a player's point of view (would this be fun?), not one page.
+// It is logged per persona under its own asset name (play-<persona>), never under a page name, so it
+// cannot supersede a page's art series. Written out in .claude/skills/concept-forge/references/critique-rubric-play.md.
+export const PLAY_CRITERIA = ['hook', 'loop_feel', 'choices', 'challenge', 'surprise', 'stakes', 'progress', 'replay'];
+export const isPlayAsset = (asset) => /^play-[a-z0-9-]+$/.test(asset || '');
+RUBRICS.play = {
+  criteria: PLAY_CRITERIA,
+  rule: 'mean >= 4.0, no criterion < 3, hook and loop_feel >= 4',
+  pass: (s, k) => meanOf(s, k) >= PASS_MEAN && Math.min(...k.map((c) => s[c])) >= PASS_MIN && s.hook >= 4 && s.loop_feel >= 4,
+};
 const meanOf = (s, k) => k.reduce((a, c) => a + s[c], 0) / k.length;
 const rubricOf = (e) => RUBRICS[e.rubric || 'cartoon'];
 
@@ -49,6 +61,8 @@ export function validateEntry(e) {
   if (!Number.isInteger(e.round) || e.round < 1) errs.push('round must be an integer >= 1');
   if (!['author', 'critic'].includes(e.by)) errs.push('by must be author or critic');
   if (e.rubric !== undefined && !RUBRICS[e.rubric]) errs.push(`rubric must be one of ${Object.keys(RUBRICS).join(', ')}`);
+  if (e.rubric === 'play' && !isPlayAsset(e.asset)) errs.push('a play entry must use the asset name play-<persona>, never a page name');
+  if (e.rubric !== 'play' && isPlayAsset(e.asset)) errs.push('a play-<persona> asset must use --rubric play');
   const K = (RUBRICS[e.rubric || 'cartoon'] || RUBRICS.cartoon).criteria;
   const s = e.scores;
   if (!s || typeof s !== 'object' || Array.isArray(s)) errs.push('scores must be an object');
@@ -112,7 +126,7 @@ function main() {
   const { pos, opt } = parseArgs(process.argv.slice(2));
   const [cmd, dirArg] = pos;
   if (!['add', 'report'].includes(cmd) || !dirArg) {
-    console.error('usage: critique.mjs add <conceptDir> --asset <id> --round <n> --scores <json> --notes <text> --by author|critic [--rubric cartoon|realism] [--page-type cast-sheet|set-sheet|board|beats|level]\n       critique.mjs report <conceptDir>');
+    console.error('usage: critique.mjs add <conceptDir> --asset <id> --round <n> --scores <json> --notes <text> --by author|critic [--rubric cartoon|realism|play] [--page-type cast-sheet|set-sheet|board|beats|level]\n       critique.mjs report <conceptDir>');
     process.exit(2);
   }
   const dir = resolve(dirArg);
@@ -140,10 +154,12 @@ function main() {
     if (a.notes) console.log(`  notes: ${a.notes}`);
     if (a.gap !== null) console.log(`  author vs critic (latest of each): ${a.gap >= 0 ? '+' : ''}${a.gap.toFixed(2)}${Math.abs(a.gap) >= 0.3 ? '  <- the author score is not evidence; trust the critic' : ''}`);
   }
-  const cur = sum.filter((a) => !a.superseded);
+  const cur = sum.filter((a) => !a.superseded && a.rubric !== 'play');
   const p = cur.filter((a) => a.pass).length;
   const rules = [...new Set(cur.map((a) => a.rubric))].map((r) => `${r}: ${RUBRICS[r].rule}`).join('; ');
-  console.log(`\nSUMMARY: ${p}/${cur.length} assets pass (${rules})`);
+  if (cur.length) console.log(`\nSUMMARY: ${p}/${cur.length} assets pass (${rules})`);
+  const play = sum.filter((a) => a.rubric === 'play');
+  if (play.length) console.log(`PLAY: ${play.filter((a) => a.pass).length}/${play.length} player personas pass (play: ${RUBRICS.play.rule})`);
   const old = sum.filter((a) => a.superseded);
   if (old.length) console.log(`older rubric series kept for the record: ${old.length} (${old.filter((a) => a.pass).length} passed then)`);
 }

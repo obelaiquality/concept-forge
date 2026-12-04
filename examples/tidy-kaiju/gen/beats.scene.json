@@ -109,7 +109,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "unlock the next street to tidy",
+   "text": "open a street between gusts",
    "x": 1700,
    "y": 76,
    "size": 18,
@@ -144,7 +144,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "set it back in its place",
+   "text": "set it back, or catch it in a gust",
    "x": 1432,
    "y": 76,
    "size": 18,
@@ -196,7 +196,7 @@
    "x": 104,
    "y": 196,
    "width": 1776,
-   "height": 354,
+   "height": 411,
    "radius": 18,
    "color": "#fdfaf3"
   },
@@ -210,7 +210,7 @@
    "x": 104,
    "y": 196,
    "width": 1776,
-   "height": 354,
+   "height": 411,
    "radius": 18
   },
   {
@@ -220,7 +220,7 @@
    "x": 202,
    "y": 222,
    "width": 413.5,
-   "height": 318,
+   "height": 375,
    "color": "#fad8cd"
   },
   {
@@ -265,7 +265,7 @@
    "x": 619.5,
    "y": 222,
    "width": 413.5,
-   "height": 318,
+   "height": 375,
    "color": "#daeeea"
   },
   {
@@ -309,8 +309,8 @@
    "shape": "rectangle",
    "x": 1037,
    "y": 222,
-   "width": 413.5,
-   "height": 318,
+   "width": 204.75,
+   "height": 375,
    "color": "#d4d3e0"
   },
   {
@@ -319,7 +319,7 @@
    "shape": "rounded_rectangle",
    "x": 1043,
    "y": 202,
-   "width": 401.5,
+   "width": 192.75,
    "height": 34,
    "radius": 17,
    "color": "#7d7fb8"
@@ -333,7 +333,7 @@
    "shape": "rounded_rectangle",
    "x": 1043,
    "y": 202,
-   "width": 401.5,
+   "width": 192.75,
    "height": 34,
    "radius": 17
   },
@@ -341,7 +341,7 @@
    "tool": "draw_text",
    "layer": "uitext",
    "text": "TEN  twist",
-   "x": 1243.75,
+   "x": 1139.375,
    "y": 207,
    "size": 20,
    "align": "center",
@@ -352,19 +352,19 @@
    "tool": "draw_gradient",
    "layer": "bands",
    "shape": "rectangle",
-   "x": 1454.5,
+   "x": 1245.75,
    "y": 222,
-   "width": 413.5,
-   "height": 318,
+   "width": 622.25,
+   "height": 375,
    "color": "#e2f2e0"
   },
   {
    "tool": "draw_gradient",
    "layer": "ui",
    "shape": "rounded_rectangle",
-   "x": 1460.5,
+   "x": 1251.75,
    "y": 202,
-   "width": 401.5,
+   "width": 610.25,
    "height": 34,
    "radius": 17,
    "color": "#a9e0b8"
@@ -376,9 +376,9 @@
    "size": 2,
    "color": "#44302f",
    "shape": "rounded_rectangle",
-   "x": 1460.5,
+   "x": 1251.75,
    "y": 202,
-   "width": 401.5,
+   "width": 610.25,
    "height": 34,
    "radius": 17
   },
@@ -386,7 +386,7 @@
    "tool": "draw_text",
    "layer": "uitext",
    "text": "KETSU  conclude",
-   "x": 1661.25,
+   "x": 1556.875,
    "y": 207,
    "size": 20,
    "align": "center",
@@ -403,11 +403,11 @@
    "points": [
     [
      200,
-     510
+     567
     ],
     [
      1870,
-     510
+     567
     ]
    ]
   },
@@ -416,7 +416,7 @@
    "layer": "uitext",
    "text": "1",
    "x": 178,
-   "y": 497,
+   "y": 554,
    "size": 24,
    "align": "center",
    "font": "bold",
@@ -432,11 +432,11 @@
    "points": [
     [
      200,
-     454.5
+     497.25
     ],
     [
      1870,
-     454.5
+     497.25
     ]
    ]
   },
@@ -445,7 +445,7 @@
    "layer": "uitext",
    "text": "2",
    "x": 178,
-   "y": 441.5,
+   "y": 484.25,
    "size": 24,
    "align": "center",
    "font": "bold",
@@ -461,11 +461,11 @@
    "points": [
     [
      200,
-     399
+     427.5
     ],
     [
      1870,
-     399
+     427.5
     ]
    ]
   },
@@ -474,7 +474,7 @@
    "layer": "uitext",
    "text": "3",
    "x": 178,
-   "y": 386,
+   "y": 414.5,
    "size": 24,
    "align": "center",
    "font": "bold",
@@ -490,11 +490,11 @@
    "points": [
     [
      200,
-     343.5
+     357.75
     ],
     [
      1870,
-     343.5
+     357.75
     ]
    ]
   },
@@ -503,7 +503,7 @@
    "layer": "uitext",
    "text": "4",
    "x": 178,
-   "y": 330.5,
+   "y": 344.75,
    "size": 24,
    "align": "center",
    "font": "bold",
@@ -553,7 +553,7 @@
    "layer": "uitext",
    "text": "calm",
    "x": 110,
-   "y": 522,
+   "y": 579,
    "size": 18,
    "font": "round",
    "color": "#84746e"
@@ -578,11 +578,11 @@
    "points": [
     [
      304.375,
-     524
+     581
     ],
     [
      304.375,
-     526
+     583
     ]
    ]
   },
@@ -596,11 +596,11 @@
    "points": [
     [
      513.125,
-     468.5
+     511.25
     ],
     [
      513.125,
-     526
+     583
     ]
    ]
   },
@@ -614,11 +614,11 @@
    "points": [
     [
      721.875,
-     413
+     441.5
     ],
     [
      721.875,
-     526
+     583
     ]
    ]
   },
@@ -632,11 +632,11 @@
    "points": [
     [
      930.625,
-     413
+     371.75
     ],
     [
      930.625,
-     526
+     583
     ]
    ]
   },
@@ -650,11 +650,11 @@
    "points": [
     [
      1139.375,
-     357.5
+     371.75
     ],
     [
      1139.375,
-     526
+     583
     ]
    ]
   },
@@ -672,7 +672,7 @@
     ],
     [
      1348.125,
-     526
+     583
     ]
    ]
   },
@@ -686,11 +686,11 @@
    "points": [
     [
      1556.875,
-     413
+     441.5
     ],
     [
      1556.875,
-     526
+     583
     ]
    ]
   },
@@ -704,11 +704,11 @@
    "points": [
     [
      1765.625,
-     524
+     581
     ],
     [
      1765.625,
-     526
+     583
     ]
    ]
   },
@@ -723,23 +723,23 @@
    "points": [
     [
      304.375,
-     510
+     567
     ],
     [
      513.125,
-     454.5
+     497.25
     ],
     [
      721.875,
-     399
+     427.5
     ],
     [
      930.625,
-     399
+     357.75
     ],
     [
      1139.375,
-     343.5
+     357.75
     ],
     [
      1348.125,
@@ -747,11 +747,11 @@
     ],
     [
      1556.875,
-     399
+     427.5
     ],
     [
      1765.625,
-     510
+     567
     ]
    ]
   },
@@ -765,23 +765,23 @@
    "points": [
     [
      304.375,
-     510
+     567
     ],
     [
      513.125,
-     454.5
+     497.25
     ],
     [
      721.875,
-     399
+     427.5
     ],
     [
      930.625,
-     399
+     357.75
     ],
     [
      1139.375,
-     343.5
+     357.75
     ],
     [
      1348.125,
@@ -789,11 +789,11 @@
     ],
     [
      1556.875,
-     399
+     427.5
     ],
     [
      1765.625,
-     510
+     567
     ]
    ]
   },
@@ -802,7 +802,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 304.375,
-   "cy": 510,
+   "cy": 567,
    "rx": 19,
    "ry": 19,
    "color": "#44302f"
@@ -812,7 +812,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 304.375,
-   "cy": 510,
+   "cy": 567,
    "rx": 15,
    "ry": 15,
    "color": "#8fd3d6"
@@ -822,7 +822,7 @@
    "layer": "dots",
    "text": "1",
    "x": 304.375,
-   "y": 501,
+   "y": 558,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -833,7 +833,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 513.125,
-   "cy": 454.5,
+   "cy": 497.25,
    "rx": 19,
    "ry": 19,
    "color": "#44302f"
@@ -843,7 +843,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 513.125,
-   "cy": 454.5,
+   "cy": 497.25,
    "rx": 15,
    "ry": 15,
    "color": "#ffe08a"
@@ -853,7 +853,7 @@
    "layer": "dots",
    "text": "2",
    "x": 513.125,
-   "y": 445.5,
+   "y": 488.25,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -864,7 +864,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 721.875,
-   "cy": 399,
+   "cy": 427.5,
    "rx": 19,
    "ry": 19,
    "color": "#44302f"
@@ -874,7 +874,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 721.875,
-   "cy": 399,
+   "cy": 427.5,
    "rx": 15,
    "ry": 15,
    "color": "#a9e0b8"
@@ -884,7 +884,7 @@
    "layer": "dots",
    "text": "3",
    "x": 721.875,
-   "y": 390,
+   "y": 418.5,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -895,7 +895,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 930.625,
-   "cy": 399,
+   "cy": 357.75,
    "rx": 19,
    "ry": 19,
    "color": "#44302f"
@@ -905,7 +905,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 930.625,
-   "cy": 399,
+   "cy": 357.75,
    "rx": 15,
    "ry": 15,
    "color": "#bfe6f5"
@@ -915,7 +915,7 @@
    "layer": "dots",
    "text": "4",
    "x": 930.625,
-   "y": 390,
+   "y": 348.75,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -926,7 +926,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1139.375,
-   "cy": 343.5,
+   "cy": 357.75,
    "rx": 19,
    "ry": 19,
    "color": "#44302f"
@@ -936,7 +936,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1139.375,
-   "cy": 343.5,
+   "cy": 357.75,
    "rx": 15,
    "ry": 15,
    "color": "#7d7fb8"
@@ -946,7 +946,7 @@
    "layer": "dots",
    "text": "5",
    "x": 1139.375,
-   "y": 334.5,
+   "y": 348.75,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -988,7 +988,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1556.875,
-   "cy": 399,
+   "cy": 427.5,
    "rx": 19,
    "ry": 19,
    "color": "#44302f"
@@ -998,7 +998,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1556.875,
-   "cy": 399,
+   "cy": 427.5,
    "rx": 15,
    "ry": 15,
    "color": "#ffe08a"
@@ -1008,7 +1008,7 @@
    "layer": "dots",
    "text": "7",
    "x": 1556.875,
-   "y": 390,
+   "y": 418.5,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -1019,7 +1019,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1765.625,
-   "cy": 510,
+   "cy": 567,
    "rx": 19,
    "ry": 19,
    "color": "#44302f"
@@ -1029,7 +1029,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1765.625,
-   "cy": 510,
+   "cy": 567,
    "rx": 15,
    "ry": 15,
    "color": "#f7b8c8"
@@ -1039,7 +1039,7 @@
    "layer": "dots",
    "text": "8",
    "x": 1765.625,
-   "y": 501,
+   "y": 558,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -1084,9 +1084,9 @@
    "layer": "panels",
    "shape": "rounded_rectangle",
    "x": 104,
-   "y": 590,
+   "y": 647,
    "width": 1776,
-   "height": 460,
+   "height": 403,
    "radius": 18,
    "color": "#fdfaf3"
   },
@@ -1098,9 +1098,9 @@
    "color": "#44302f",
    "shape": "rounded_rectangle",
    "x": 104,
-   "y": 590,
+   "y": 647,
    "width": 1776,
-   "height": 460,
+   "height": 403,
    "radius": 18
   },
   {
@@ -1108,7 +1108,7 @@
    "layer": "uitext",
    "text": "COLOUR",
    "x": 110,
-   "y": 606,
+   "y": 663,
    "size": 18,
    "font": "bold",
    "color": "#44302f"
@@ -1118,7 +1118,7 @@
    "layer": "uitext",
    "text": "SCRIPT",
    "x": 110,
-   "y": 626,
+   "y": 683,
    "size": 18,
    "font": "bold",
    "color": "#44302f"
@@ -1128,7 +1128,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 208,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1142,7 +1142,7 @@
    "color": "#44302f",
    "shape": "rounded_rectangle",
    "x": 208,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1152,7 +1152,7 @@
    "layer": "uitext",
    "text": "#1",
    "x": 220,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#44302f"
@@ -1162,7 +1162,7 @@
    "layer": "uitext",
    "text": "1 min",
    "x": 390.75,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1173,7 +1173,7 @@
    "layer": "uitext",
    "text": "Peek over the pier",
    "x": 210,
-   "y": 656,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1185,7 +1185,7 @@
    "layer": "uitext",
    "text": "Lift one stranded boat back into the harbour",
    "x": 210,
-   "y": 760,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1209,7 +1209,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 416.75,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1223,7 +1223,7 @@
    "color": "#44302f",
    "shape": "rounded_rectangle",
    "x": 416.75,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1233,7 +1233,7 @@
    "layer": "uitext",
    "text": "#2",
    "x": 428.75,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#44302f"
@@ -1243,7 +1243,7 @@
    "layer": "uitext",
    "text": "1 min",
    "x": 599.5,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1254,7 +1254,7 @@
    "layer": "uitext",
    "text": "Look out below",
    "x": 418.75,
-   "y": 656,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1266,7 +1266,7 @@
    "layer": "uitext",
    "text": "Tiptoe around a tiny townsperson",
    "x": 418.75,
-   "y": 760,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1290,7 +1290,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 625.5,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1304,7 +1304,7 @@
    "color": "#44302f",
    "shape": "rounded_rectangle",
    "x": 625.5,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1314,7 +1314,7 @@
    "layer": "uitext",
    "text": "#3",
    "x": 637.5,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#44302f"
@@ -1324,7 +1324,7 @@
    "layer": "uitext",
    "text": "2 min",
    "x": 808.25,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1335,7 +1335,7 @@
    "layer": "uitext",
    "text": "Boat chain",
    "x": 627.5,
-   "y": 656,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1345,9 +1345,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Move three boats in order to clear a street",
+   "text": "Move three boats in order, between gusts",
    "x": 627.5,
-   "y": 760,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1357,7 +1357,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Plan the order of lifts",
+   "text": "Plan the lift order and wait for the lull",
    "x": 627.5,
    "y": 904,
    "size": 20,
@@ -1371,7 +1371,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 834.25,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1385,7 +1385,7 @@
    "color": "#44302f",
    "shape": "rounded_rectangle",
    "x": 834.25,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1395,7 +1395,7 @@
    "layer": "uitext",
    "text": "#4",
    "x": 846.25,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#44302f"
@@ -1405,7 +1405,7 @@
    "layer": "uitext",
    "text": "2 min",
    "x": 1017,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1414,9 +1414,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Washing line maze",
+   "text": "First gust",
    "x": 836.25,
-   "y": 656,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1426,9 +1426,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Weave between lines of washing and sleeping cats",
+   "text": "Cross the east street between gusts, catch a boat",
    "x": 836.25,
-   "y": 760,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1438,7 +1438,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Space is tight, patience pays",
+   "text": "Lifting can also catch; waiting is a choice",
    "x": 836.25,
    "y": 904,
    "size": 20,
@@ -1452,7 +1452,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 1043,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1466,7 +1466,7 @@
    "color": "#44302f",
    "shape": "rounded_rectangle",
    "x": 1043,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1476,7 +1476,7 @@
    "layer": "uitext",
    "text": "#5",
    "x": 1055,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#44302f"
@@ -1486,7 +1486,7 @@
    "layer": "uitext",
    "text": "2 min",
    "x": 1225.75,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1495,9 +1495,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Squall returns",
+   "text": "Short way or safe way",
    "x": 1045,
-   "y": 656,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1507,9 +1507,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Gusts knock a boat loose; catch it before it lands",
+   "text": "Tiptoe past sleeping Zig, or loop the washing lines",
    "x": 1045,
-   "y": 760,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1519,7 +1519,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Lifting can also catch",
+   "text": "Short and risky, or long and calm",
    "x": 1045,
    "y": 904,
    "size": 20,
@@ -1533,7 +1533,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 1251.75,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1547,7 +1547,7 @@
    "color": "#44302f",
    "shape": "rounded_rectangle",
    "x": 1251.75,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1557,7 +1557,7 @@
    "layer": "uitext",
    "text": "#6",
    "x": 1263.75,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#44302f"
@@ -1567,7 +1567,7 @@
    "layer": "uitext",
    "text": "2 min",
    "x": 1434.5,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1576,9 +1576,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Lighthouse with a keeper",
+   "text": "Lighthouse keeper",
    "x": 1253.75,
-   "y": 656,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1588,9 +1588,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Raise the tilted lighthouse with Pip still inside",
+   "text": "Raise the tilted lighthouse, Pip inside",
    "x": 1253.75,
-   "y": 760,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1614,7 +1614,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 1460.5,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1628,7 +1628,7 @@
    "color": "#44302f",
    "shape": "rounded_rectangle",
    "x": 1460.5,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1638,7 +1638,7 @@
    "layer": "uitext",
    "text": "#7",
    "x": 1472.5,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#44302f"
@@ -1648,7 +1648,7 @@
    "layer": "uitext",
    "text": "1 min",
    "x": 1643.25,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1659,7 +1659,7 @@
    "layer": "uitext",
    "text": "Lamp relit",
    "x": 1462.5,
-   "y": 656,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1671,7 +1671,7 @@
    "layer": "uitext",
    "text": "Set the lighthouse upright on its base",
    "x": 1462.5,
-   "y": 760,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1695,7 +1695,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 1669.25,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1709,7 +1709,7 @@
    "color": "#44302f",
    "shape": "rounded_rectangle",
    "x": 1669.25,
-   "y": 604,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1719,7 +1719,7 @@
    "layer": "uitext",
    "text": "#8",
    "x": 1681.25,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#44302f"
@@ -1729,7 +1729,7 @@
    "layer": "uitext",
    "text": "1 min",
    "x": 1852,
-   "y": 613,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1740,7 +1740,7 @@
    "layer": "uitext",
    "text": "Tea on the pier",
    "x": 1671.25,
-   "y": 656,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1752,7 +1752,7 @@
    "layer": "uitext",
    "text": "Wave back at the townsfolk",
    "x": 1671.25,
-   "y": 760,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,

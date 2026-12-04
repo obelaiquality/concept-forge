@@ -10,7 +10,8 @@ These limits are known and measured where a measurement exists.
 - drawing-mcp paints a stylised, painterly semi-realism. It is not photorealism.
 - Human figures are weak at close range. The engine probe rated a standing figure 2 of 5: a well-lit mannequin without anatomy planes. Machines, vehicles, environments and light rate 4 of 5.
 - **No realism page passes.** Saltline scores 0 of 8 pages, with the page mean going from 3.05 to 3.43 against a bar of 4.0. See [Results and evidence](/concept-forge/about/results/).
-- The cartoon track does better (6 of 8, 2 of 8 and 1 of 8 pages pass), but most pages still fail the blind critic.
+- The cartoon track does better (3 of 8, 1 of 8 and 2 of 8 pages pass), but most pages still fail the blind critic.
+- No pack passes the play review. The level grid has no cell type for the object of the loop's verb (a seed, a jar, a boat, a lantern), so a level sheet cannot show the thing the player acts on.
 
 ## The critic is noisy
 

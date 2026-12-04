@@ -12,7 +12,7 @@
   "Every stretch has a tide clock",
   "Machines show their age"
  ],
- "core_loop": "relight a beacon -> the lit beacon reveals the next safe causeway stretch -> the tide clock tightens",
+ "core_loop": "relight a beacon -> it shows a short risky road and a long safe one -> choose against the tide",
  "structure": "three_act",
  "style": "realism",
  "light": "top-right",
@@ -428,9 +428,9 @@
    "n": 3,
    "step": "act1",
    "title": "First light",
-   "player_does": "Restore power in the pump house and relight the near beacon",
-   "learns_feels": "Light shows the safe road",
-   "loop_change": "Relight reveals the next stretch",
+   "player_does": "Restore power in the pump house and relight Beacon One",
+   "learns_feels": "Light shows the safe road and opens the dark gate",
+   "loop_change": "First relight opens the flats and sets the retry point",
    "intensity": 3,
    "minutes": 2,
    "color": "gold",
@@ -440,10 +440,10 @@
   {
    "n": 4,
    "step": "act2",
-   "title": "Longer stretch",
-   "player_does": "Drive the revealed road past the tidal flats",
+   "title": "Beacon Two",
+   "player_does": "Relight Beacon Two and read the two roads it shows",
    "learns_feels": "A longer road costs more tide time",
-   "loop_change": "Tide timer gains weight",
+   "loop_change": "Second relight shows short risky or long safe; the tide gains weight",
    "intensity": 3,
    "minutes": 3,
    "color": "haze",
@@ -454,9 +454,9 @@
    "n": 5,
    "step": "act2",
    "title": "Search lamp",
-   "player_does": "Hide behind cover from the Dredger search lamp",
-   "learns_feels": "Something old still hunts here",
-   "loop_change": "Add stealth and the threat cue",
+   "player_does": "Dash the lamp cones on the short road, or take a flank",
+   "learns_feels": "Something old still hunts here, and the safe road costs time",
+   "loop_change": "Add stealth and the threat cue: short and risky against long and safe",
    "intensity": 4,
    "minutes": 3,
    "color": "dredger_lamp",
@@ -467,9 +467,9 @@
    "n": 6,
    "step": "act2",
    "title": "The scoop",
-   "player_does": "Run the flank while the Dredger scoops the road",
+   "player_does": "Relight Beacon Three as the Dredger scoops the short road",
    "learns_feels": "The route is gone if you wait",
-   "loop_change": "Tide, threat and relight collide",
+   "loop_change": "Third relight: tide, threat and relight collide",
    "intensity": 5,
    "minutes": 2,
    "color": "rust",
@@ -482,7 +482,7 @@
    "title": "Seventh lens",
    "player_does": "Climb to Beacon Seven and relight the great lens",
    "learns_feels": "The light carries across the water",
-   "loop_change": "Final relight with all parts",
+   "loop_change": "Final relight with all parts: the lit coast pays off the choices",
    "intensity": 4,
    "minutes": 3,
    "color": "gold",
@@ -618,48 +618,48 @@
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~########################################~~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~#KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKcKKKK~~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~#KKKKKKKKKKccKKKKKKKKKKKKKHHHKKKKKKcKK*K~~~~~~~~~~~~",
-    "~..*.....~~~~~~~~~~~#KKKHHHKKKKccKKKKKKKKKKKKKHHHKKKKKKKKKKK~~~~~~~~~~~~",
-    "~........~~~~~~~~~~~#KKKHHHKKKKKcKKKKKKcKKKKKKKKKKHHKKKKKKKK~~~~~~~~~~~~",
-    "~...................KKKKKKKKKKKKKKKKKKKcKKKKKKKKKKKHKKccKKKK~~~~~~~~~~~~",
-    "~.................*.KKKKKKKcKKKKKKKKKKKcKKKKcKKKKKKKKKKKKKKK~~~~~~~~~~~~",
-    "~...................KKKKKKKcKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~~~~~~~~",
-    "~...................KKKKKKKKKKKKKKHKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~~~~~~~~",
-    "~........~~~~~~~~~~~#KKKKKccKKKccKHKKKKKHHKKKKKKKKKcKKKKKKKK~~~~~~~~~~~~",
-    "~........~~~~~~~~~~~#KHHKKKKKKKKKKHKKKKKHHKcccKKKKKcKKKKKKKK~~~~~~~~~~~~",
-    "~........~~~~~~~~~~~#KHHKKKKKKKKKKKKKKKKHHKKKKKKKKKKKKKKKHHK~~~~~~~~~~~~",
-    "~........~~~~~~~~~~~#KKKKKKKKKKKKKKHHKKKHHKKKKKKKKKKKKKKKHHK~~~~~~~~~~~~",
-    "~........~~~~~~~~~~~#KKcKKKKKKKKKKKKKHHKHHKKKKKKKKKKKKKKKKKK~~~~~~~~~~~~",
-    "~........~~~~~~~~~~~#KKcKKKKKcccKKKKKHHHHHKKKKKKcKKKccKKKKKKLLLLLLL~~~~~",
-    "~........~~~~~~~~~~~#KKcKKKKKKKKKKKKKKHHHHKKKKKKcKKKccKccKKKLLLLLLL~~~~~",
-    "~........~~~~~~~~~~~#KKKKKKKKKKHKKKKKKKKKKKKKKKKcKKKKKKKKKKKLLLLLLL~~~~~",
-    "~............___....KKKKKKKKKKKHKKKKKKKKKKKKcKKKKKKKKKKKKKKKLLLLLLL~~~~~",
-    "~....T.......___....KKKKKKccKKKKKKKKKKKKKKKKKKKHHKKKKccKKKKKLLLLLLL~~~~~",
-    "~..S.........___..!.KKKKKKccKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKGKLLLLLLL~~~~~",
-    "~............___....KKKKKKccKKKKKKKKccKKKKKKKKKKKKKKKKKKKKKKLLLLLLL~~~~~",
-    "~............___....KKKKKKccKKKKKKcKccKKKccKKKKKKKKKcKKKKKKKLLLLLLL~~~~~",
-    "~............___....KKKKKKccKKKKKKcKKKKKKccKKKKKKKcKKKKKKKKKLLLLLLL~~~~~",
-    "~........~######DDD##KKKKKcccccKKKKKKKKKKKKKKKKKKKcKKKKKKccKLLLLLLL~~~~~",
-    "~........~#........##KKKKKccKKKKcKKKKKKKKKKKKHKKKKKKKKKKKKKK~~~~~~~~~~~~",
-    "~........~#.*......##ccKKHHKKKKKKKKKKKKKKKKKKHKKKKKKKKKKKKKK~~~~~~~~~~~~",
-    "~........~#........##KKKKHHKKKKKKKKKKKKKcccKKHKKKKKKccKKKKKK~~~~~~~~~~~~",
-    "~........~#......*.##KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~~~~~~~~",
-    "~........~#........##KKKKKKKKKKKKKKKHHKKKKKKKKKKKKKKKKKKHKKK~~~~~~~~~~~~",
-    "~........~#...*....##KcccKKKKKKKKKKKHHKKKKKKKKKKKKKKKKKKHKKK~~~~~~~~~~~~",
-    "~........~#........##KKKKKKKKKcKKKKKKKKKKKKKKKKKKcccKKKKHKKK~~~~~~~~~~~~",
-    "~........~###########KKKHHKKKKcKKKKKKKKKKKKKccKKKKKKKKKKKKKK~~~~~~~~~~~~",
-    "~........~~~~~~~~~~~#KKKKKKKcKcKKKKKKKKKKKKKccKKKKKKKKKKKKKK~~~~~~~~~~~~",
-    "~...................KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKcKKKKKKKHH~~~~~~~~~~~~",
-    "~...................KKKKKKKKKKKKKKKKcKKKKKKKKKKKKKcKKKKKKKKK~~~~~~~~~~~~",
-    "~.................*.KKKKKKKKKKKKKKKKKKKKHHKKKKKKKKKKKKKKKKKK~~~~~~~~~~~~",
-    "~...................KKKKKKKKKKKKKKKKccKKKHKKKKKKKKKKKKKcccKK~~~~~~~~~~~~",
-    "~.....?..~~~~~~~~~~~#KKKccKKKKccKKKKKcKKKKKKKKKHHKKKKKKKKKKK~~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~#KKKccKKKKKKKHHHKKcKKKKKKKKHHKKKKKKKKKKK~~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~#KKKKKKKKKKKKKKKKKcKKKKKKKKKKKKKKKKKKK*K~~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~#KKKKKKKKKKKKKKKKKKKKKKccKccKKKKKKKKKKKK~~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~########################################~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~.......................~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~..........*.......*....~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~.......................~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~.......................~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~",
+    "~........~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~LLLLLLL~~~~~",
+    "~........~~~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~LLLLLLL~~~~~",
+    "~........~~~~~~~~~~~~~~~~~....~~~~HH~~~~~~HH~....~~~~~~~~~~~LLLLLLL~~~~~",
+    "~............___....A...............E.......E...............LLLLLLL~~~~~",
+    "~....T.......___....A...............E.......E...............LLLLLLL~~~~~",
+    "~..S.........___..!.A...!...........E.......E.....!.......G.LLLLLLL~~~~~",
+    "~............___....A...............E.......E...............LLLLLLL~~~~~",
+    "~............___....~~~~~~....~~~~HH~~~~~~HH~....~~~~~~~~~~~LLLLLLL~~~~~",
+    "~............___....~~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~LLLLLLL~~~~~",
+    "~........~######DDD##~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~LLLLLLL~~~~~",
+    "~........~#........##~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~",
+    "~........~#.*......##~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~#........##~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~#.....1*.##~~~~~....~~~~~~~~~~~~~~~....~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~#........##~~~~~.......................~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~#...*....##~~~~~..............?........~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~#........##~~~~~............*..........~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~###########~~~~~.......................~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
@@ -669,25 +669,25 @@
      "step": "act1",
      "label": "Shed, gap and pump house",
      "x": 1,
-     "y": 6,
+     "y": 17,
      "w": 19,
-     "h": 35
+     "h": 18
     },
     {
      "step": "act2",
-     "label": "Dredger flats",
+     "label": "Dredger flats: short road or flank",
      "x": 20,
-     "y": 4,
-     "w": 22,
-     "h": 40
+     "y": 9,
+     "w": 31,
+     "h": 26
     },
     {
      "step": "act3",
      "label": "Beacon Seven approach",
-     "x": 42,
-     "y": 4,
-     "w": 26,
-     "h": 40
+     "x": 51,
+     "y": 17,
+     "w": 17,
+     "h": 10
     }
    ],
    "beats": [
@@ -703,7 +703,7 @@
     },
     {
      "n": 3,
-     "x": 14,
+     "x": 16,
      "y": 30
     },
     {
@@ -713,23 +713,23 @@
     },
     {
      "n": 5,
-     "x": 34,
-     "y": 20
+     "x": 40,
+     "y": 22
     },
     {
      "n": 6,
-     "x": 42,
-     "y": 30
+     "x": 50,
+     "y": 22
     },
     {
      "n": 7,
-     "x": 55,
+     "x": 57,
      "y": 22
     },
     {
      "n": 8,
      "x": 58,
-     "y": 23
+     "y": 24
     }
    ],
    "sightlines": [
@@ -745,16 +745,26 @@
     },
     {
      "from": [
-      20,
+      24,
       22
      ],
      "to": [
       60,
       22
      ]
+    },
+    {
+     "from": [
+      27,
+      10
+     ],
+     "to": [
+      60,
+      20
+     ]
     }
    ],
-   "notes": "Main road is 3 m wide with a 1.5 m washed-out gap. The pump house door (1.5 m) leads to the power panel and a reward. Two 2 m flank routes enter the 20 x 20 m Dredger arena from north and south. Low and high cover is uneven. The goal sits at the beacon base and the beacon landmark shows from the start."
+   "notes": "The pump house panel (key) relights Beacon One and opens the dark gate. Beacon Two shows two roads: a short middle road through two Dredger lamp cones (risky, with cover beside), or a north or south 2 m flank about twenty cells longer but safe. Roads rejoin at Beacon Three. A failed run restarts at the last lit beacon."
   }
  ]
 }

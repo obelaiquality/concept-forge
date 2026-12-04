@@ -41,6 +41,9 @@ Mark the four zones in `levels[].zones` with the concept's step names. Place `le
 ## Paths, risk and landmarks
 
 - The critical path is the cheapest route from S to G; the solver avoids hazards where a safe detour exists, like a careful player. It crosses at most 3 risky cells.
+- Give the player a decision. In the develop or twist zone, make one fork where a short route crosses 1 to 3 risky cells and a safe route is visibly longer. A risky cell costs the solver 6 and a floor cell costs 1, so the short route is on the critical path only when the safe detour is more than about 5 extra cells per risky cell. A critical path with no risk and no fork is one forced line: players call it a chore.
+- Put the verb's object on the grid. If the core loop says "relight a lantern", the notes say which cells are the lanterns (keys, locks or checkpoints). A loop that the grid cannot show reads as a caption, not as play.
+- Draw each level from its own world. Do not start from another pack's grid: packs that share one layout play the same.
 - Optional branches end in a reward or a secret, or loop back. Rewards are never required.
 - Each reward behind a hazard is visible from the safe side.
 - One landmark `L` near the goal, visible from the start: add a sightline from a decision point to it. Reveal it, hide it on the route, reveal it again closer.
@@ -55,6 +58,7 @@ node FORGE/scripts/check.mjs examples/<id>
 - ERROR lines are faults. Fix the grid.
 - `only N% of walkable cells are on the critical path` means the level sprawls. Cut dead floor or add walls that guide.
 - `lock X is not on the critical path` means a skippable gate.
+- `critical path crosses no hazard or enemy cell` means the player has nothing to weigh. Add a fork: a short way with 1 to 3 risky cells beside a longer safe way.
 - `walkable cells cannot be reached` means dead floor: turn it into walls or connect it.
 
 ## Level sheet checklist (look at the generated map)

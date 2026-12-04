@@ -77,6 +77,23 @@ Rubric v2 keeps the 12 criteria and the same bar. A criterion that does not appl
 | `beats` | `beats*` | `form_rendering`, `material_fidelity`, `edge_control`, `anatomy_proportion` | `light_logic`: each thumbnail is lit in one way. A change of light between beats is the colour script, not a fault. |
 | `level` | `level-*` | `light_logic`, `form_rendering`, `depth_atmosphere`, `anatomy_proportion` | `silhouette_read`: landmarks are readable. `scale_metrics`: the metric validator result. `value_structure` still applies. |
 
+## Play rubric
+
+The play rubric scores the whole pack from a player's point of view, not one page. It is logged per persona under `play-newcomer` and `play-genre-fan`, with `--rubric play`. The [review loop](/concept-forge/guides/review-loop/#the-play-review-would-a-player-have-fun) describes the two personas and what each critic sees.
+
+| Key | Criterion | 1 | 3 | 5 |
+|---|---|---|---|---|
+| `hook` | First minutes | I do not know what to do, or I do not care | I get it, it is fine | I know what to do in a minute and I want to do it again at once |
+| `loop_feel` | The core verb on repeat | a chore by the third time | pleasant, same every time | it feels good every time: clear feedback, a rhythm, small variations |
+| `choices` | Real decisions | one obvious path | some choices, most do not matter | trade-offs I think about: route, risk, order, timing |
+| `challenge` | Difficulty and failure | flat, or unfair and slow to retry | climbs a little, failure is clear | climbs steadily; failure is fair, readable and quick to retry |
+| `surprise` | Something new | I have played this many times | one fresh idea | a twist that uses the verb I learned in a way I did not expect |
+| `stakes` | Why I care | no reason to act | a goal I understand | I want this outcome, and the story and the loop push the same way |
+| `progress` | Reward and change | nothing changes when I succeed | rewards, but they feel small | each success changes the world or my options |
+| `replay` | Mastery and return | nothing to improve | could do it faster | room for skill, a better route or a secret |
+
+Pass rule: mean 4.0 or more, no criterion under 3, and `hook` and `loop_feel` at 4 or more. Every score cites a beat, panel, cell or zone, after a first-person first session traced on the level grid. Notes use genre terms only, never the name of a real game.
+
 ## How critique.mjs logs
 
 `critique.mjs add` appends one JSON line to `critique.jsonl`. It validates first: the asset, an integer round of 1 or more, `by` as `author` or `critic`, every criterion present as an integer from 1 to 5, and no unknown criterion. The rubric defaults to the concept's `style`. A `realism` entry becomes `realism-v2` unless you pass `--rubric-version 1`. The page type comes from the asset name, or from `--page-type`. The [command line page](/concept-forge/reference/cli/#critiquemjs) lists every flag.
@@ -94,7 +111,7 @@ A rubric version starts its own series. The v1 series stays in `critique.jsonl` 
 | `improvement` | Latest mean minus first mean, when the series has more than one round. |
 | `author vs critic` | Mean of the latest author round minus mean of the latest critic round. A gap of 0.3 or more, in either direction, adds a note: the author score is not evidence, trust the critic. |
 
-The `null` scores of v2 are left out of every mean and minimum. The report ends with `SUMMARY: P/N assets pass`, then the pass rule of each rubric in use, then a line about the superseded series.
+The `null` scores of v2 are left out of every mean and minimum. The report ends with `SUMMARY: P/N assets pass` for the pages, then the pass rule of each rubric in use, then a line about the superseded series. Play entries are counted apart, on a `PLAY: P/N player personas pass` line.
 
 The gap flag exists because the first cartoon packs showed it: an author who scored all 8 pages as passing got 2 of 8 from a blind critic. The skill therefore asks for an independent critic before any pass is reported.
 

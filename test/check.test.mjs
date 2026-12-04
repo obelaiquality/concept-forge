@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync, readFileSync, cpSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -8,7 +9,7 @@ import { checkPath } from '../scripts/check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PILOT = join(ROOT, 'examples', 'mossy-rain-bell');
-const TMP = '/private/tmp/claude-501/s/638936883555/scratchpad/check-tests';
+const TMP = join(tmpdir(), 'concept-forge-check-tests');
 const pilot = () => JSON.parse(readFileSync(join(PILOT, 'concept.json'), 'utf8'));
 
 // Write a mutated copy of the pilot as <TMP>/<name>/concept.json (folder name = id) and check it.
@@ -79,9 +80,9 @@ const cases = [
   ['bad shot enum', (c) => { c.storyboard.panels[0].shot = 'XWS'; }, /shot "XWS" invalid/],
   ['bad camera_move enum', (c) => { c.storyboard.panels[0].camera_move = 'spin'; }, /camera_move "spin" invalid/],
   ['level missing S', (c) => { c.levels[0].grid = c.levels[0].grid.map((r) => r.replace('S', '.')); }, /exactly one S, found 0/],
-  ['level two G', (c) => { c.levels[0].grid[1] = c.levels[0].grid[1].replace('..*', 'G.*'); }, /exactly one G, found 2/],
+  ['level two G', (c) => { const g = c.levels[0].grid; const y = g.findIndex((r) => r.includes('.')); g[y] = g[y].replace('.', 'G'); }, /exactly one G, found 2/],
   ['level ragged row', (c) => { c.levels[0].grid[3] += '.'; }, /row 3 has 25 cells/],
-  ['level unknown char', (c) => { c.levels[0].grid[1] = c.levels[0].grid[1].replace('T', 'x'); }, /unknown cell "x"/],
+  ['level unknown char', (c) => { c.levels[0].grid = c.levels[0].grid.map((r) => r.replace('T', 'x')); }, /unknown cell "x"/],
   ['level lock with no key', (c) => { c.levels[0].grid = c.levels[0].grid.map((r) => r.replace('2', '.')); }, /lock B has no key 2/],
   ['zone step wrong for structure', (c) => { c.levels[0].zones[0].step = 'act1'; }, /not a kishotenketsu step/],
 ];

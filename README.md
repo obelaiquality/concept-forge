@@ -35,12 +35,14 @@ Every page below was scored by a blind critic: a separate agent that sees only t
 
 | Concept | Track | Image gates | Critic passes | Rounds |
 |---|---|---|---|---|
-| Mossy and the Rain Bell (pilot) | cartoon | 12/12 | 6 of 8 pages | 3 |
-| Bolt & Burrow | cartoon | 13/13 | 2 of 8 pages | 3 |
-| Tidy Kaiju | cartoon | 13/13 | 1 of 8 pages | 3 |
+| Mossy and the Rain Bell (pilot) | cartoon | 12/12 | 3 of 8 pages | 5 |
+| Bolt & Burrow | cartoon | 13/13 | 1 of 8 pages | 5 |
+| Tidy Kaiju | cartoon | 13/13 | 2 of 8 pages | 5 |
 | Saltline | realism | 13/13 | 0 of 8 pages (mean 3.05 -> 3.43) | 4 + one pass after tool fixes |
 
 The low pass counts are the point of the blind critic. The authors of the two later cartoon packs scored their own pages much higher (one team reported 8 of 8). The realism test is written up in [`examples/saltline/EVIDENCE.md`](examples/saltline/EVIDENCE.md): what the engine cannot do (human figures), and four faults it found in the tool itself (review notes sent to the wrong owner, rubric criteria that did not fit the page type, fixers that painted annotations into key art to lift a score, and pictures tuned to sit exactly on a gate threshold). All four are fixed.
+
+**Play review.** Two blind player critics (a target player and a genre fan) also score each pack as a game. 0 of 8 personas pass in both rounds; the means moved from about 2.6 to 2.8 after data-only fixes. The main finding is a tool limit: the grid has no cell type for the object of the loop's verb. See [the results page](https://obelaiquality.github.io/concept-forge/about/results/).
 
 Two clean builds of the same concept give byte-identical PNGs (`repro.mjs`, checked on the pilot and on Tidy Kaiju).
 

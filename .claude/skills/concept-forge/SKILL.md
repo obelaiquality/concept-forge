@@ -33,7 +33,8 @@ Copy this checklist into your reply and tick it as you go.
 - [ ] 6 Panels: storyboard panels composed from character + set PNGs
 - [ ] 7 Generate + build: gen.mjs, then forge.mjs build
 - [ ] 8 Review: metrics.mjs gates, read every page, score with critique.mjs, fix the two weakest criteria, rebuild (max 3 rounds; realism 4)
-- [ ] 9 Present: list the sheets with one line each and the critique report
+- [ ] 9 Play review: two blind player critics score the whole pack for fun; fix the two lowest (max 2 rounds)
+- [ ] 10 Present: list the sheets with one line each and the critique report
 ```
 
 ### 1 Brief
@@ -115,9 +116,15 @@ node FORGE/scripts/critique.mjs add examples/<id> --asset sheet-mossy --round 1 
 
 Fix the two lowest criteria, rebuild, read the image again, and score the next round. Your own scores guide the fixes, but they are not evidence of a pass: in the first packs, an author who scored 8 of 8 pages as passing got 2 of 8 from a blind critic. Before you report a pass, run an independent critic (a subagent that sees only the page PNGs and the rubric, never your scores) and log its round with `--by critic`. The report shows the author-critic gap per page. Stop at a pass (mean 4.0 or more, no criterion under 3) or after 3 rounds. Fix only what the scores name: a review round that adds new features never converges. Run `check.mjs` again at the end. When subagents do the fixes, the orchestrator looks at each changed PNG before the critics run: a fixer report is not evidence either.
 
-### 9 Present
+### 9 Play review
 
-Show the user the sheets (character sheets, set sheets, board, beat chart, level map), one line each on what decision it records, and `node FORGE/scripts/critique.mjs report <dir>`. Say plainly which criteria still score under 4.
+The art rubric asks whether each page is well made. The play review asks whether the game would be fun: a pack can pass every page and still be a dull game. Read `references/critique-rubric-play.md` and run two blind critics, one per persona (`play-newcomer`, the target player, and `play-genre-fan`, who has played the genre to death). Each sees only the player-facing fields of `concept.json` and the `board`, `beats` and `level-*` pages, never a score or note. Each writes a first-person first session traced on the level grid, names the moment they would quit and the moment they would want more, then scores 8 criteria (`hook`, `loop_feel`, `choices`, `challenge`, `surprise`, `stakes`, `progress`, `replay`). Log each with `--asset play-<persona> --rubric play --by critic`.
+
+Fix the two lowest criteria that both critics name, in the data that already exists (loop, beats, grid and zones, storyboard), inside the pack's scope. "No change, because ..." is a valid result. A grid or beat change regenerates pages, so run `check.mjs`, the gates and a blind art critic on every changed page again. Stop after 2 rounds.
+
+### 10 Present
+
+Show the user the sheets (character sheets, set sheets, board, beat chart, level map), one line each on what decision it records, and `node FORGE/scripts/critique.mjs report <dir>` (the `PLAY:` line gives the player personas). Say plainly which criteria still score under 4, and what each player persona said would make them quit.
 
 ## Limits
 

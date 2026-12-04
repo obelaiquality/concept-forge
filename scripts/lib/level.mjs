@@ -133,6 +133,8 @@ export function solve(level) {
   if (crit.path) {
     const risky = crit.path.filter(([x, y]) => CELL[g.at(x, y)].risky).length;
     if (risky > 3) errors.push(`critical path crosses ${risky} hazard/enemy cells (max 3)`);
+    // A path with no risk is one forced line: the player has nothing to weigh (play rubric: choices, challenge).
+    else if (risky === 0) warnings.push('critical path crosses no hazard or enemy cell: add a short risky way beside a longer safe one');
   }
 
   // Optional content: rewards and secrets reachable; the route to each from the nearest critical cell.

@@ -1,7 +1,7 @@
 {
   "id": "bolt-and-burrow",
   "title": "Bolt & Burrow",
-  "logline": "A square repair robot and a near-sighted mole relight the lanterns of sunken Lowlamp before the spiky Gloom devours the last shadows.",
+  "logline": "A square repair robot and a near-sighted mole relight sunken Lowlamp before the spiky Gloom devours the last shadows.",
   "tone_words": [
     "hushed",
     "warm-against-dark",
@@ -12,7 +12,7 @@
     "Two senses, one path",
     "Gentle dread, no fail screens"
   ],
-  "core_loop": "relight a lantern -> push the Gloom back -> the lit area opens a deeper shaft",
+  "core_loop": "relight a lantern -> its light clears Gloom, opens door -> pick the short dark or long lit way",
   "structure": "kishotenketsu",
   "light": "top-left",
   "palette": {
@@ -205,9 +205,9 @@
       "n": 1,
       "step": "ki",
       "title": "Lights out",
-      "player_does": "Light the first lantern",
+      "player_does": "See the first lantern and its door",
       "learns_feels": "Light pushes dark back",
-      "loop_change": "Introduce the relight verb",
+      "loop_change": "Introduce the relight verb, alone and safe",
       "intensity": 1,
       "minutes": 1,
       "color": "night",
@@ -218,9 +218,9 @@
       "n": 2,
       "step": "ki",
       "title": "First flame",
-      "player_does": "Relight a lantern, reveal a door",
-      "learns_feels": "Lit lanterns show the way",
-      "loop_change": "Lit lanterns open paths",
+      "player_does": "Relight Key 1; its door (Gate A) opens",
+      "learns_feels": "A lit lantern opens its door",
+      "loop_change": "Each relight lights the door it faces",
       "intensity": 2,
       "minutes": 1,
       "color": "lantern",
@@ -231,9 +231,9 @@
       "n": 3,
       "step": "sho",
       "title": "Creep",
-      "player_does": "Relight lanterns as Gloom creeps",
-      "learns_feels": "The Gloom races the light",
-      "loop_change": "Add a Gloom timer to each lantern",
+      "player_does": "Relight Key 2; cross Gloom or loop",
+      "learns_feels": "Gloom creeps toward unlit lanterns",
+      "loop_change": "Short way risks one Gloom cell; safe loop is longer",
       "intensity": 3,
       "minutes": 2,
       "color": "gloom",
@@ -244,7 +244,7 @@
       "n": 4,
       "step": "sho",
       "title": "Mull sniffs",
-      "player_does": "Follow Mull to safe lanterns",
+      "player_does": "Follow Mull's nose into the safe loop",
       "learns_feels": "Mull sees what Bolt cannot",
       "loop_change": "Mull marks where the Gloom will rise",
       "intensity": 3,
@@ -256,8 +256,8 @@
     {
       "n": 5,
       "step": "ten",
-      "title": "The spark goes out",
-      "player_does": "Hand the spark to Mull, stand still",
+      "title": "Spark goes out",
+      "player_does": "Stand on the mark, hand the spark to Mull",
       "learns_feels": "Letting go lights more",
       "loop_change": "Relight now works by passing the spark",
       "intensity": 5,
@@ -270,7 +270,7 @@
       "n": 6,
       "step": "ten",
       "title": "Cornered",
-      "player_does": "Hold the beam steady",
+      "player_does": "Hold the beam while Mull lights Key 3",
       "learns_feels": "Stillness is a weapon",
       "loop_change": "Held light shrinks Gloom shards",
       "intensity": 4,
@@ -282,8 +282,8 @@
     {
       "n": 7,
       "step": "ketsu",
-      "title": "The great lantern",
-      "player_does": "Pass the spark, crank the lantern",
+      "title": "Great lantern",
+      "player_does": "Pass the spark, crank the great lantern",
       "learns_feels": "Two lights burn longer",
       "loop_change": "Retire the spark timer",
       "intensity": 4,
@@ -298,7 +298,7 @@
       "title": "Lowlamp wakes",
       "player_does": "Walk the glowing town",
       "learns_feels": "Calm and relief",
-      "loop_change": "Free roam, no timer",
+      "loop_change": "Free roam, no pressure",
       "intensity": 1,
       "minutes": 1,
       "color": "lantern_shade",
@@ -329,7 +329,7 @@
         "camera_move": "none",
         "subject_move": "Bolt raises the spark",
         "action": "Bolt reaches up and the first lantern catches",
-        "caption": "One flame. The dark steps back.",
+        "caption": "One flame. The dark steps back and a door lights.",
         "color": "lantern",
         "image": "out/p02.png"
       },
@@ -341,7 +341,7 @@
         "camera_move": "none",
         "subject_move": "a Gloom shard crawls in",
         "action": "A Gloom shard creeps toward the new flame",
-        "caption": "Gloom feeds on whatever is not lit.",
+        "caption": "Gloom grows toward whatever is not lit.",
         "color": "gloom",
         "image": "out/p03.png"
       },
@@ -365,7 +365,7 @@
         "camera_move": "tilt_down",
         "subject_move": "Bolt passes the spark down",
         "action": "Bolt kneels and holds its lamp out to Mull",
-        "caption": "Bolt lets go of the spark.",
+        "caption": "Bolt holds still and lets go of the spark.",
         "color": "violet",
         "image": "out/p05.png"
       },
@@ -416,119 +416,125 @@
       "cell_m": 2,
       "grid": [
         "########################",
-        "#S..T...#...#####....*.#",
-        "#.......#.1.#####..^^..#",
-        "#..##.........E........#",
-        "#.........^^...........#",
-        "#.......###########..###",
-        "####################A###",
-        "#.......#..............#",
-        "#...L...#..^^..#######.#",
-        "#.......#.......######.#",
-        "#...*...B..#######..E..#",
-        "#..G....#..............#",
-        "#.......#..2.......*...#",
+        "#~~~~...1..........S...#",
+        "#~~~~..........T.......#",
+        "#~~~~.....###.....##...#",
+        "#~~~~##A################",
+        "#~~~~#...###############",
+        "#~~~~#...###############",
+        "#~~~~#...###############",
+        "#~~~~#.......^....2E...#",
+        "#~~~~#.......^.........#",
+        "#~~~~#######.#.#####...#",
+        "#~~~~#######.#.#####...#",
+        "###L########.*.#####...#",
+        "#........############B##",
+        "#..G.....#######.......#",
+        "#........#######.......#",
+        "#........C.3...ET......#",
+        "#........#.#######.#####",
+        "##########.........#####",
         "########################"
       ],
       "zones": [
         {
           "step": "ki",
-          "label": "Light the first lantern",
-          "x": 1,
-          "y": 1,
-          "w": 7,
+          "label": "Relight the first lantern",
+          "x": 5,
+          "y": 0,
+          "w": 18,
           "h": 5
         },
         {
           "step": "sho",
-          "label": "Race the creep",
-          "x": 9,
-          "y": 1,
-          "w": 14,
-          "h": 5
+          "label": "The gallery: short dark way or long lit loop",
+          "x": 5,
+          "y": 6,
+          "w": 18,
+          "h": 7
         },
         {
           "step": "ten",
           "label": "Pass the spark",
-          "x": 9,
-          "y": 7,
-          "w": 14,
-          "h": 6
+          "x": 10,
+          "y": 14,
+          "w": 13,
+          "h": 5
         },
         {
           "step": "ketsu",
           "label": "The great lantern",
           "x": 1,
-          "y": 7,
-          "w": 7,
-          "h": 6
+          "y": 14,
+          "w": 9,
+          "h": 4
         }
       ],
       "beats": [
         {
           "n": 1,
-          "x": 2,
+          "x": 17,
           "y": 2
         },
         {
           "n": 2,
-          "x": 6,
-          "y": 4
-        },
-        {
-          "n": 3,
-          "x": 12,
-          "y": 3
-        },
-        {
-          "n": 4,
-          "x": 18,
+          "x": 8,
           "y": 2
         },
         {
-          "n": 5,
-          "x": 20,
-          "y": 7
+          "n": 3,
+          "x": 15,
+          "y": 9
         },
         {
-          "n": 6,
+          "n": 4,
           "x": 14,
           "y": 11
         },
         {
+          "n": 5,
+          "x": 17,
+          "y": 15
+        },
+        {
+          "n": 6,
+          "x": 13,
+          "y": 16
+        },
+        {
           "n": 7,
-          "x": 5,
-          "y": 10
+          "x": 6,
+          "y": 15
         },
         {
           "n": 8,
           "x": 3,
-          "y": 11
+          "y": 16
         }
       ],
       "sightlines": [
         {
           "from": [
-            3,
+            4,
             2
           ],
           "to": [
-            4,
-            8
+            3,
+            11
           ]
         },
         {
           "from": [
-            20,
-            7
+            5,
+            3
           ],
           "to": [
-            4,
-            8
+            3,
+            11
           ]
         }
       ],
-      "notes": "Key 1 (a fuse) powers gate A. Key 2 (the crank-pin) lies past the Gloom. Gate B is the great lantern door."
+      "notes": "Each key cell is an unlit lantern; relighting it lights the lock door it faces. Two forks: one Gloom cell or the long lit loop; the Gloom choke or the long dark lane."
     }
   ]
 }

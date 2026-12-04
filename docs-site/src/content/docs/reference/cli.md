@@ -219,7 +219,7 @@ A score log. Each entry is one JSON line in `<conceptDir>/critique.jsonl`. The [
 ```text title="usage"
 node scripts/critique.mjs add <conceptDir> --asset <id> --round <n> --by author|critic
                           --scores '<json>' --notes "<text>"
-                          [--rubric cartoon|realism] [--rubric-version 1]
+                          [--rubric cartoon|realism|play] [--rubric-version 1]
                           [--page-type cast-sheet|set-sheet|board|beats|level]
 node scripts/critique.mjs report <conceptDir>
 ```
@@ -228,7 +228,7 @@ node scripts/critique.mjs report <conceptDir>
 
 | Flag | Rule |
 |---|---|
-| `--asset` | Required. The page name without `.png`, for example `sheet-mossy`. |
+| `--asset` | Required. The page name without `.png`, for example `sheet-mossy`. For `--rubric play`, `play-<persona>`, for example `play-newcomer`: a play entry under a page name is refused. |
 | `--round` | Required. An integer of 1 or more. |
 | `--by` | Required. `author` or `critic`. |
 | `--scores` | Required. A JSON object of criterion to integer 1 to 5. Every criterion of the rubric must be present, and no unknown key is allowed. |

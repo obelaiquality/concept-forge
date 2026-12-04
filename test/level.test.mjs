@@ -104,3 +104,12 @@ test('corners collapses straight runs', () => {
   assert.deepEqual(corners([[0, 0], [1, 0], [2, 0], [2, 1], [2, 2]]), [[0, 0], [2, 0], [2, 2]]);
   assert.deepEqual(corners([[0, 0], [1, 0]]), [[0, 0], [1, 0]]);
 });
+
+test('a critical path with no risk gives the no-decision warning', () => {
+  const safe = solve(lv(['#######', '#S...G#', '#######']));
+  assert.ok(has(safe.warnings, /critical path crosses no hazard or enemy cell/), safe.warnings.join('; '));
+  // short risky route (1 hazard) beside a safe detour more than 5 cells longer: the path takes the risk
+  const fork = solve(lv(['###########', '#S...^...G#', '#.#######.#', '#.#######.#', '#.........#', '###########']));
+  assert.equal(fork.ok, true, fork.errors.join('; '));
+  assert.ok(!has(fork.warnings, /crosses no hazard/), fork.warnings.join('; '));
+});

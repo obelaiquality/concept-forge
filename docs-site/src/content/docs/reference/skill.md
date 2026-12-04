@@ -40,7 +40,8 @@ The skill asks the agent to copy this checklist into its reply and tick it as it
 | 6 | Panels | Storyboard panels composed from the character and set PNGs. |
 | 7 | Generate and build | `gen.mjs`, then `forge.mjs build`. |
 | 8 | Review | `metrics.mjs` gates, read every page, score with `critique.mjs`, fix the two weakest criteria, rebuild. At most 3 rounds, 4 for realism. |
-| 9 | Present | List the sheets with one line each and the critique report. State which criteria still score under 4. |
+| 9 | Play review | Two blind player critics (a target player and a genre fan) play a first session on the level grid and score the whole pack for fun. Fix the two lowest criteria in the existing data. At most 2 rounds. |
+| 10 | Present | List the sheets with one line each and the critique report. State which criteria still score under 4, and what each player persona said would make them quit. |
 
 Step 8 includes one rule that the project learned from its first packs: the author's own scores are not evidence of a pass. Before reporting a pass, the agent runs an independent critic that sees only the page PNGs and the rubric, and logs that round with `--by critic`. When subagents do the fixes, the orchestrator looks at each changed PNG before the critics run. See the [rubrics page](/concept-forge/reference/rubrics/).
 

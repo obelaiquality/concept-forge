@@ -1,13 +1,14 @@
 import test from 'node:test';
+import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
 import { mkdirSync, rmSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { CRITERIA, validateEntry, summarise } from '../scripts/critique.mjs';
+import { CRITERIA, PLAY_CRITERIA, RUBRICS, validateEntry, summarise } from '../scripts/critique.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const TMP = '/private/tmp/claude-501/s/638936883555/scratchpad/critique-tests';
+const TMP = join(tmpdir(), 'concept-forge-critique-tests');
 const all = (n) => Object.fromEntries(CRITERIA.map((k) => [k, n]));
 const cli = (...a) => spawnSync('node', [join(ROOT, 'scripts/critique.mjs'), ...a], { encoding: 'utf8' });
 
@@ -83,4 +84,41 @@ test('realism rubric v2: N/A criteria per page type, same bar, new series supers
   const both = summarise([v1, v2('sheet-a', 'cast-sheet', { ...rall(4), depth_atmosphere: null })]);
   assert.equal(both.length, 2);
   assert.deepEqual(both.map((x) => [x.rubric, x.superseded]).sort(), [['realism', true], ['realism-v2', false]]);
+});
+
+const play = (n) => Object.fromEntries(PLAY_CRITERIA.map((k) => [k, n]));
+
+test('play rubric: asset names, pass rule', () => {
+  const ok = { asset: 'play-newcomer', round: 1, by: 'critic', rubric: 'play', scores: play(4) };
+  assert.deepEqual(validateEntry(ok), []);
+  assert.ok(validateEntry({ ...ok, asset: 'board' }).some((e) => /play-<persona>/.test(e)), 'play scores under a page name are refused');
+  assert.ok(validateEntry({ ...ok, rubric: undefined, scores: all(4) }).some((e) => /--rubric play/.test(e)), 'a play asset needs the play rubric');
+  assert.ok(validateEntry({ ...ok, scores: { ...play(4), silhouette: 4 } }).length, 'art criteria are unknown in play');
+  assert.equal(RUBRICS.play.pass(play(4), PLAY_CRITERIA), true);
+  assert.equal(RUBRICS.play.pass({ ...play(5), hook: 3 }, PLAY_CRITERIA), false, 'hook must be 4 or more');
+  assert.equal(RUBRICS.play.pass({ ...play(5), loop_feel: 3 }, PLAY_CRITERIA), false, 'loop_feel must be 4 or more');
+  assert.equal(RUBRICS.play.pass({ ...play(5), replay: 2 }, PLAY_CRITERIA), false, 'none under 3');
+});
+
+test('play entries never supersede a page art series', () => {
+  const s = summarise([
+    { asset: 'board', round: 1, by: 'critic', scores: all(4), at: '2026-12-01T00:00:00Z' },
+    { asset: 'play-newcomer', round: 1, by: 'critic', rubric: 'play', scores: play(3), at: '2026-12-05T00:00:00Z' },
+  ]);
+  const board = s.find((x) => x.asset === 'board');
+  assert.equal(board.superseded, false);
+  assert.equal(board.pass, true);
+  assert.equal(s.find((x) => x.asset === 'play-newcomer').pass, false);
+});
+
+test('CLI report keeps the page summary apart from play', () => {
+  const dir = join(TMP, 'p');
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  assert.equal(cli('add', dir, '--asset', 'board', '--round', '1', '--by', 'critic', '--scores', JSON.stringify(all(4))).status, 0);
+  assert.equal(cli('add', dir, '--asset', 'play-newcomer', '--round', '1', '--by', 'critic', '--rubric', 'play', '--scores', JSON.stringify(play(4))).status, 0);
+  assert.notEqual(cli('add', dir, '--asset', 'board', '--round', '2', '--by', 'critic', '--rubric', 'play', '--scores', JSON.stringify(play(4))).status, 0);
+  const out = cli('report', dir).stdout;
+  assert.match(out, /SUMMARY: 1\/1 assets pass/);
+  assert.match(out, /PLAY: 1\/1 player personas pass/);
 });

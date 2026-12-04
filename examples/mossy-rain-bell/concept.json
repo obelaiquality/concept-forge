@@ -12,7 +12,7 @@
   "Grow your own path",
   "Gentle tension, no death screens"
  ],
- "core_loop": "catch a raindrop -> water a seed so it grows a bridge -> reach higher clouds for more drops",
+ "core_loop": "catch a drop -> spend it: bridge or jar -> freed clouds rain bridges, refill you",
  "structure": "kishotenketsu",
  "light": "top-left",
  "palette": {
@@ -205,7 +205,7 @@
    "n": 1,
    "step": "ki",
    "title": "First drop",
-   "player_does": "Catch a falling drop and water a seed",
+   "player_does": "Catch a falling drop and water the first seed",
    "learns_feels": "Water grows bridges",
    "loop_change": "Introduce the carry-and-water verb",
    "intensity": 1,
@@ -218,9 +218,9 @@
    "n": 2,
    "step": "ki",
    "title": "A little cloud",
-   "player_does": "Meet Drizzle, who refills drops",
-   "learns_feels": "Drops can be refilled",
-   "loop_change": "Drop source becomes mobile",
+   "player_does": "Drizzle refills your drop at a checkpoint",
+   "learns_feels": "A lost drop is only a short walk back",
+   "loop_change": "Drop source becomes mobile; a slip resets Mossy softly to the checkpoint",
    "intensity": 2,
    "minutes": 1,
    "color": "rain",
@@ -231,9 +231,9 @@
    "n": 3,
    "step": "sho",
    "title": "Hot tiles",
-   "player_does": "Cross sun tiles before the drop evaporates",
-   "learns_feels": "Carrying has a timer",
-   "loop_change": "Add a carry timer",
+   "player_does": "Run five sun tiles; a reward glints",
+   "learns_feels": "Carrying has a timer, and risk can pay",
+   "loop_change": "Add a carry timer on a wide sun stretch",
    "intensity": 3,
    "minutes": 2,
    "color": "sand",
@@ -243,10 +243,10 @@
   {
    "n": 4,
    "step": "sho",
-   "title": "Bridge chain",
-   "player_does": "Grow three seed bridges in a row",
-   "learns_feels": "Planning drop routes",
-   "loop_change": "Chains of seeds",
+   "title": "Choose the bridge",
+   "player_does": "Spend it on a bridge, or run the sun lane",
+   "learns_feels": "Safe and slow against fast and risky",
+   "loop_change": "Bridge or sun run becomes a choice",
    "intensity": 3,
    "minutes": 2,
    "color": "moss",
@@ -257,9 +257,9 @@
    "n": 5,
    "step": "ten",
    "title": "Pour it out",
-   "player_does": "Pour your only drop onto a cloud jar",
-   "learns_feels": "Letting go frees more rain",
-   "loop_change": "Water now breaks jars, not just grows seeds",
+   "player_does": "Wall jar for the key, high jar for a shortcut",
+   "learns_feels": "Letting go frees rain; the pour picks the route",
+   "loop_change": "Water now breaks jars, not just grows seeds; one drop, two payoffs",
    "intensity": 4,
    "minutes": 2,
    "color": "thistle",
@@ -270,9 +270,9 @@
    "n": 6,
    "step": "ten",
    "title": "Thorn chase",
-   "player_does": "Outrun the Baron's thorn vines",
+   "player_does": "Run the thorns; the ledge skips a gate",
    "learns_feels": "Freed clouds fight back",
-   "loop_change": "Freed clouds rain bridges behind you",
+   "loop_change": "Freed clouds rain bridges behind you; a thorn touch sends Mossy back to the checkpoint with a refilled drop",
    "intensity": 5,
    "minutes": 2,
    "color": "terracotta",
@@ -283,7 +283,7 @@
    "n": 7,
    "step": "ketsu",
    "title": "Ring the bell",
-   "player_does": "Climb the vine tower and ring the Rain Bell",
+   "player_does": "Unlock the tower and ring the Rain Bell",
    "learns_feels": "Shared drops are stronger",
    "loop_change": "Retire the drop timer",
    "intensity": 4,
@@ -296,7 +296,7 @@
    "n": 8,
    "step": "ketsu",
    "title": "Rain returns",
-   "player_does": "Walk the green garden in the rain",
+   "player_does": "Walk the green terraces in the rain",
    "learns_feels": "Calm and relief",
    "loop_change": "Free roam, no timer",
    "intensity": 1,
@@ -365,7 +365,7 @@
     "camera_move": "dolly_in",
     "subject_move": "the Baron looms",
     "action": "The Thistle Baron taps a jar with a trapped cloud",
-    "caption": "Rain, one coin a jar.",
+    "caption": "Two jars. One drop.",
     "color": "thistle",
     "image": "out/p05.png"
    },
@@ -416,18 +416,22 @@
    "cell_m": 2,
    "grid": [
     "########################",
-    "#S..T...#.....~~~~....*#",
-    "#.......#..1..~~~~...2.#",
-    "#..##...#.....AAAA.....#",
-    "#.......^^....~~~~..E..#",
-    "#.......^^....~~~~.....#",
-    "#####################B##",
-    "#?..#......#....#......#",
-    "#...#..3...#.E.......L.#",
-    "#...#......#.E..#......#",
-    "#...###.####..*.########",
-    "#..........^^...#......#",
-    "#..!............C....G.#",
+    "#..L...#.....^....^....#",
+    "#.G....B.....^....^..!.#",
+    "###############.######.#",
+    "#..............E.......#",
+    "#..........#...........#",
+    "#..........#...!.......#",
+    "#..........#.....2.....#",
+    "#..........E...........#",
+    "#.######################",
+    "#.......^^*^^..........#",
+    "#.......#####.!........#",
+    "#........AAA...........#",
+    "######################.#",
+    "#......#.........1.....#",
+    "#..T...................#",
+    "#S....#.....!..........#",
     "########################"
    ],
    "zones": [
@@ -435,100 +439,100 @@
      "step": "ki",
      "label": "Learn to water",
      "x": 1,
-     "y": 1,
-     "w": 7,
-     "h": 5
+     "y": 14,
+     "w": 22,
+     "h": 3
     },
     {
      "step": "sho",
-     "label": "Bridge chain",
-     "x": 8,
-     "y": 1,
-     "w": 15,
-     "h": 5
+     "label": "Sun terrace",
+     "x": 1,
+     "y": 10,
+     "w": 22,
+     "h": 3
     },
     {
      "step": "ten",
-     "label": "Jar fields",
+     "label": "Jar fields and Thorn run",
      "x": 1,
-     "y": 7,
-     "w": 15,
-     "h": 6
+     "y": 0,
+     "w": 22,
+     "h": 9
     },
     {
      "step": "ketsu",
      "label": "Bell tower",
-     "x": 17,
-     "y": 7,
+     "x": 1,
+     "y": 1,
      "w": 6,
-     "h": 6
+     "h": 2
     }
    ],
    "beats": [
     {
      "n": 1,
      "x": 4,
-     "y": 2
+     "y": 15
     },
     {
      "n": 2,
-     "x": 6,
-     "y": 4
+     "x": 13,
+     "y": 16
     },
     {
      "n": 3,
-     "x": 9,
-     "y": 5
+     "x": 14,
+     "y": 10
     },
     {
      "n": 4,
-     "x": 15,
-     "y": 3
+     "x": 8,
+     "y": 12
     },
     {
      "n": 5,
-     "x": 13,
-     "y": 8
+     "x": 10,
+     "y": 7
     },
     {
      "n": 6,
-     "x": 8,
-     "y": 11
+     "x": 17,
+     "y": 1
     },
     {
      "n": 7,
-     "x": 19,
-     "y": 8
+     "x": 4,
+     "y": 2
     },
     {
      "n": 8,
-     "x": 20,
-     "y": 12
+     "x": 5,
+     "y": 2
     }
    ],
    "sightlines": [
     {
      "from": [
-      3,
-      2
+      4,
+      8
      ],
      "to": [
-      21,
-      7
+      3,
+      2
      ]
     },
     {
      "from": [
-      14,
-      9
+      6,
+      5
      ],
      "to": [
-      20,
-      8
+      2,
+      2
      ]
     }
    ],
-   "notes": "Bridge A needs the drop from cloud well 1. The tower hatch B needs well 2, past the bridge. The thorn gate C needs well 3, hidden in the jar fields."
+   "notes": "Key 1 opens the bridge cells (A): spend the drop there, or keep it and run the sun strip. One drop, two jars: the wall jar leads to key 2, the high jar to a shortcut ledge. A thorn touch means a soft reset at a checkpoint."
   }
  ]
 }
