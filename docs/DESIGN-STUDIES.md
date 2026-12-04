@@ -6,9 +6,9 @@ Existing concept.json and generated drawing sheets remain compatible. A project 
 - Vision/art direction: explore themes, palette, lighting, silhouettes and materially distinct directions. Draw using native Drawing MCP; retain all variants.
 - Narrative/storyboards: compare beat/shot alternatives, preserve the existing viewer, use native animation for animatics.
 - Character: description, motivation, relationships, silhouette, expressions, costume, pose and movement; reuse drawing kits.
-- Environments/levels: existing illustrated maps plus optional level study referencing a concept.json level ID. Current viewer interprets a 2D grid as a blockout, in metres, with wall-height control; no independent multi-storey geometry editor yet.
+- Environments/levels: existing illustrated maps plus optional level study referencing a concept.json level ID. The grid viewer interprets a 2D grid as a blockout in metres. Independent declarative multi-storey spatial studies are also supported; neither is a full geometry editor.
 - Mechanics: define rules, feedback, trade-offs, questions; use the projectile example for a bounded study. It is not a general-purpose game engine.
-- Abilities/effects: native layered motion study plus optional spatial ability shape, height, range, spread, anticipation and horizontal footprint; no 3D collision physics.
+- Abilities/effects: native layered motion study plus optional spatial ability shape, height, range, spread, anticipation and horizontal footprint; no general 3D collision physics.
 - UI: draw screens, flows and interaction states with the existing drawing tools; record alternatives and intent. A dedicated UI prototype widget is not part of this first increment.
 - Audio: direction, sound-event descriptions and timing; no audio renderer in this increment.
 - Decisions: record the human decision, alternatives and rationale; no automatic mutation from browser exports.
@@ -59,3 +59,5 @@ The renderer uses bounded schemas shared with Node tests. Agent-authored executa
 ```
 
 The initial Saltline experiments use a 10° arc and 40° arc with equal speed. The low arc hits cover at 3.825 m; the high arc clears it by at least 1.886 m and first intersects the target at 9.7 m. This is a design experiment, not a proposed Saltline combat mechanic.
+
+CI runs the native Node suite, the Astro build and a headless Chromium smoke test (isolated Playwright installation). The browser test checks saved variants, first-impact readouts, proposal export/import, reset, camera presets and layer controls; screenshots are uploaded as a workflow artefact.

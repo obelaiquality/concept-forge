@@ -24,3 +24,16 @@ jobs:
         working-directory: docs-site
       - run: npm run build
         working-directory: docs-site
+      - name: Install browser test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cf-browser" --no-package-lock --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/cf-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser studies smoke test
+        run: CF_PLAYWRIGHT_ROOT="$RUNNER_TEMP/cf-browser" node test/browser-studies.mjs
+      - name: Upload study screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: study-screenshots
+          path: browser-study-screenshots/
+          if-no-files-found: ignore

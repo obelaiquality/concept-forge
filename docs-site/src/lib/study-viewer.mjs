@@ -96,7 +96,7 @@ export async function mountStudy(root){
  const resize=()=>{const w=Math.max(1,viewport.clientWidth),h=Math.max(1,viewport.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();draw();};
  function cleanup(){if(disposed)return;disposed=true;abort.abort();observer?.disconnect();controls.dispose();clear();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();ui.hidden=true;status.textContent='3D study closed.';}
  try{
-  ui.hidden=false;viewport.append(renderer.domElement);setParams(saved);rebuild();resize();preset('iso');observer=new ResizeObserver(resize);observer.observe(viewport);controls.addEventListener('change',draw);
+  ui.hidden=false;viewport.append(renderer.domElement);setParams(saved);q('[data-notes]').value='';for(const e of root.querySelectorAll('[data-layer]'))e.checked=true;rebuild();resize();preset('iso');observer=new ResizeObserver(resize);observer.observe(viewport);controls.addEventListener('change',draw);
   for(const b of root.querySelectorAll('[data-view]'))on(b,'click',()=>preset(b.dataset.view));
   for(const b of root.querySelectorAll('[data-camera]'))on(b,'click',()=>{const c=study.scene.cameras[Number(b.dataset.camera)];camera.position.set(...c.position);controls.target.set(...c.target);controls.update();draw();});
   for(const e of root.querySelectorAll('[data-param]'))on(e,'input',()=>rebuild(study.kind==='projectile'));
