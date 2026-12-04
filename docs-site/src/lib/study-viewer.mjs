@@ -47,7 +47,7 @@ export async function mountStudy(root){
   function play(){
     if(!animated)return;cancelAnimationFrame(raf);const obj=animated,p=abilityParams(params()),start=performance.now();
     const tick=now=>{if(disposed||obj!==animated)return;const elapsed=Math.min(now-start,animationTime);
-      if(study.kind==='ability'){obj.material.opacity=elapsed<p.anticipation?.08:elapsed<p.anticipation+p.active?.65:.25;}
+      if(study.kind==='ability'){obj.material.opacity=elapsed < p.anticipation ? .08 : elapsed < p.anticipation + p.active ? .65 : .25;}
       else {const pts=obj.userData.points,idx=Math.min(40,Math.round(elapsed/animationTime*40));obj.position.set(pts[idx].x,pts[idx].y,0);}
       draw();if(elapsed<animationTime)raf=requestAnimationFrame(tick);else raf=0;
     };raf=requestAnimationFrame(tick);

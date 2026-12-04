@@ -29,7 +29,7 @@ for (const id of readdirSync(EX)) {
   if (existsSync(join(dir, 'design.json'))) {
     const design=validateDocument(JSON.parse(readFileSync(join(dir,'design.json'),'utf8')));
     for (const a of design.artefacts) for (const v of a.variants) {
-      if (v.scene && v.preview && !existsSync(join(dir,v.preview))) await runScene(loadScene(join(dir,v.scene)));
+      if (v.scene && v.preview) await runScene(loadScene(join(dir,v.scene)));
       if (!v.preview) continue;
       const source=join(dir,v.preview), target=join(STUDIES,id,v.preview);
       if (!existsSync(source)) throw new Error('Missing design preview: '+source);

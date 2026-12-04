@@ -20,7 +20,7 @@ const labels={'vision':'Vision and ideation','art-direction':'Art direction','wo
     {design.artefacts.filter(a=>a.section===s).map(a=><article class="cf-artefact" id={a.id}>
       <h4>{a.title}</h4><p>{a.intent}</p><p class="cf-status">{a.status}{a.preferred ? ' · '+a.preferred : ''}</p>
       {a.decision && <p>{a.decision}</p>}
-      <div class="cf-variants">{a.variants.map(v=><details open={a.variants.length===1||a.preferred===v.id}>
+      <div class="cf-variants">{a.variants.map(v=><details open={a.preferred==null||a.variants.length===1||a.preferred===v.id}>
         <summary>{v.title}</summary><p>{v.description}</p>
         {v.preview && <img loading="lazy" src={asset(v.preview)} alt={v.title} />}
         {v.scene && <p><a href={'https://github.com/obelaiquality/concept-forge/blob/main/examples/'+id+'/'+v.scene}>Drawing source</a></p>}

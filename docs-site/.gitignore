@@ -23,3 +23,5 @@ pnpm-debug.log*
 # copied from ../examples and ../site by scripts/sync-assets.mjs
 src/assets/examples/
 public/gallery/
+
+/public/studies/
