@@ -40,4 +40,5 @@ jobs:
             docs-site/public/studies/creative-studio/
             docs-site/public/studies/art-direction/
             docs-site/public/studies/workshop-studies/
+            docs-site/public/studies/canal-courier/
           if-no-files-found: ignore
