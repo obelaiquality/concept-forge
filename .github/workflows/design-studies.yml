@@ -39,4 +39,5 @@ jobs:
             browser-study-screenshots/
             docs-site/public/studies/creative-studio/
             docs-site/public/studies/art-direction/
+            docs-site/public/studies/workshop-studies/
           if-no-files-found: ignore

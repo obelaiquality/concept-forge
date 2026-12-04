@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { validateDocument, SECTIONS } from '../../../scripts/lib/design-studies.mjs';
 import StudyViewer from './StudyViewer.astro';
 import MotionViewer from './MotionViewer.astro';
+import UIStudy from './UIStudy.astro';
 const { id } = Astro.props;
 if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid concept ID');
 const dir = resolve(process.cwd(), '..', 'examples', id);
@@ -33,6 +34,7 @@ const labels={'vision':'Vision and ideation','art-direction':'Art direction','wo
           {b.kind==='gallery' && <div class="cf-gallery">{b.images.map(img=><figure><a href={asset(img.path)}><img loading="lazy" src={asset(img.path)} alt={img.alt}/></a><figcaption>{img.alt}</figcaption></figure>)}</div>}
           {b.kind==='motion' && <MotionViewer frames={b.frames.map(frame=>({...frame,path:asset(frame.path)}))} gif={b.gif?asset(b.gif):undefined} />}
           {b.scene && <p><a href={'https://github.com/obelaiquality/concept-forge/blob/HEAD/examples/'+id+'/'+b.scene}>Drawing source</a></p>}
+          {b.kind==='ui' && <UIStudy block={{...b,states:b.states.map(s=>({...s,path:asset(s.path)}))}} />}
           {b.kind==='study' && <StudyViewer study={b.study} identity={{project:id,artefact:a.id,variant:v.id}} level={concept.levels?.find(l=>l.id===b.study.level)} />}
         </div>)}
         {v.study && <StudyViewer study={v.study} identity={{project:id,artefact:a.id,variant:v.id}} level={concept.levels?.find(l=>l.id===v.study.level)} />}
