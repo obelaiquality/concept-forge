@@ -1,0 +1,39 @@
+---
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { validateDocument, SECTIONS } from '../../../scripts/lib/design-studies.mjs';
+import StudyViewer from './StudyViewer.astro';
+const { id } = Astro.props;
+if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid concept ID');
+const dir = resolve(process.cwd(), '..', 'examples', id);
+const file=resolve(dir,'design.json');
+const design=existsSync(file)?validateDocument(JSON.parse(readFileSync(file,'utf8'))):null;
+const concept=JSON.parse(readFileSync(resolve(dir,'concept.json'),'utf8'));
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const asset=(p)=>base+'/studies/'+id+'/'+p.split('/').map(encodeURIComponent).join('/');
+const labels={'vision':'Vision and ideation','art-direction':'Art direction','world':'World and environments','narrative':'Narrative','storyboards':'Storyboards','characters':'Characters','levels':'Level design','mechanics':'Gameplay and mechanics','abilities':'Abilities and effects','ui':'UI and interaction','audio':'Audio direction','decisions':'Creative decisions'};
+---
+{design && <div class="cf-document">
+  <p>Exploratory design notes and studies. These do not replace the existing artwork or accepted game design.</p>
+  {SECTIONS.filter(s=>design.artefacts.some(a=>a.section===s)).map(s=><section>
+    <h3>{labels[s]}</h3>
+    {design.artefacts.filter(a=>a.section===s).map(a=><article class="cf-artefact" id={a.id}>
+      <h4>{a.title}</h4><p>{a.intent}</p><p class="cf-status">{a.status}{a.preferred ? ' · '+a.preferred : ''}</p>
+      {a.decision && <p>{a.decision}</p>}
+      <div class="cf-variants">{a.variants.map(v=><details open={a.preferred==null||a.variants.length===1||a.preferred===v.id}>
+        <summary>{v.title}</summary><p>{v.description}</p>
+        {v.preview && <img loading="lazy" src={asset(v.preview)} alt={v.title} />}
+        {v.scene && <p><a href={'https://github.com/obelaiquality/concept-forge/blob/main/examples/'+id+'/'+v.scene}>Drawing source</a></p>}
+        {v.study && <StudyViewer study={v.study} level={concept.levels?.find(l=>l.id===v.study.level)} />}
+      </details>)}</div>
+      {a.questions?.length>0 && <><strong>Open questions</strong><ul>{a.questions.map(q=><li>{q}</li>)}</ul></>}
+    </article>)}
+  </section>)}
+</div>}
+<style>
+.cf-artefact{border:1px solid var(--sl-color-gray-5);border-radius:8px;padding:1rem;margin-block:1rem}
+.cf-artefact h4{margin-top:0}.cf-status{font-size:.85rem;color:var(--sl-color-gray-2)}
+.cf-variants{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.cf-variants details{min-width:0;border:1px solid var(--sl-color-gray-5);border-radius:6px;padding:.65rem}
+.cf-variants summary{cursor:pointer;font-weight:600}.cf-variants img{width:100%;height:auto}
+</style>

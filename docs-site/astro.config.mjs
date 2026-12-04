@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'concept-forge',
-      description: 'A Claude Code skill and a small build toolchain that turn a one-line game idea into a checked concept pack: story, cast and set sheets, storyboard, beat chart and a solvable level map.',
+      description: 'Agentic game pre-production: native drawings, narrative, storyboards, character and level design, creative alternatives and interactive studies.',
       logo: { src: './src/assets/logo.svg', replacesTitle: false },
       favicon: '/favicon.svg',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/obelaiquality/concept-forge' }],
@@ -34,7 +34,8 @@ export default defineConfig({
         { label: 'Guides', items: [
           { label: 'Write a concept', slug: 'guides/write-a-concept' },
           { label: 'Drawing scripts', slug: 'guides/drawing-scripts' },
-          { label: 'Review loop', slug: 'guides/review-loop' },
+          { label: 'Review loop (optional)', slug: 'guides/review-loop' },
+          { label: 'Living design studies', slug: 'guides/design-studies' },
           { label: 'Realism track', slug: 'guides/realism-track' },
         ] },
         { label: 'Reference', items: [

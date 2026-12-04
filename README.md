@@ -19,6 +19,10 @@ concept-forge is a Claude Code skill plus a small zero-dependency toolchain arou
 | Realism cast sheets (front, side, back on shared guides, metres ruler, 1.8 m figure, material callouts) | generated, `style: realism` |
 | Realism set sheets (key art, value study, focal and depth-band overlay, gates table, light setup) | generated, `style: realism` |
 
+## Living design documents
+
+Concept Forge now supports scoped creative exploration, alternatives and native animation, plus optional embedded spatial and ability/mechanics studies. The artwork and source scene files remain authoritative. Review scores and level checks are optional aids rather than creative approval gates. See [the design studies specification](docs/DESIGN-STUDIES.md). Existing concept packs and CLI commands remain available.
+
 ## Why it is built like a build system
 
 - **Scenes are code.** Every image is a JSON list of drawing-mcp tool calls. It diffs, it reviews, it rebuilds byte-for-byte.

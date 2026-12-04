@@ -33,7 +33,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const SERVER = process.env.FORGE_DRAWING_MCP || join(ROOT, 'vendor', 'drawing-mcp', 'src', 'server.js');
 // The cache key covers the drawing engine and this runner: a change to either rebuilds everything.
-const SERVER_VERSION = hashFiles(['tools.js', 'canvas.js', 'text.js', 'svg.js', 'png.js'].map((f) => join(dirname(SERVER), f)).concat(fileURLToPath(import.meta.url))).slice(0, 12);
+const SERVER_VERSION = hashFiles(['tools.js', 'canvas.js', 'text.js', 'svg.js', 'png.js', 'gif.js', 'curves.js', 'color.js', 'procedural.js', 'pose.js', 'recorder.js', 'video.js', 'webp.js', 'preview.js', 'server.js', 'tile-captions.js'].map((f) => join(dirname(SERVER), f)).concat(fileURLToPath(import.meta.url))).slice(0, 12);
 
 // ---------- MCP client ----------
 export async function connect({ cwd }) {
@@ -144,7 +144,7 @@ export function loadScene(file) {
   const hardInputs = steps.filter((s) => s.tool === 'load_image' && !s.placeholder).map((s) => resolve(dir, s.path));
   const outputs = [];
   for (const s of steps) if (/^save_/.test(s.tool) && s.path) outputs.push(resolve(dir, s.path));
-  for (const k of ['png', 'svg', 'timelapse']) if (scene.save?.[k]) outputs.push(resolve(dir, scene.save[k]));
+  for (const k of ['png', 'svg', 'timelapse', 'animation']) if (scene.save?.[k]) outputs.push(resolve(dir, scene.save[k]));
   return { path, dir, scene, steps, deps: [...deps], inputs, hardInputs, outputs };
 }
 
@@ -170,8 +170,13 @@ export async function runScene(s, { views = false, force = false, log = console.
   const warnings = [];
   try {
     const canvas = s.scene.canvas || { width: 1024, height: 768 };
-    const all = [{ tool: 'new_canvas', ...canvas }, ...s.steps];
+    const animation = s.scene.animation;
+    if (animation && (!Number.isInteger(animation.frames) || animation.frames < 1 || !Number.isInteger(animation.fps) || animation.fps < 1))
+      throw new Error('animation requires positive integer frames and fps');
+    if (s.scene.save?.animation && !animation) throw new Error('save.animation requires an animation scene');
+    const all = [animation ? { ...canvas, ...animation, tool: 'new_animation' } : { tool: 'new_canvas', ...canvas }, ...s.steps];
     for (const o of s.outputs) mkdirSync(dirname(o), { recursive: true });
+    if (s.scene.save?.animation) all.push({ ...s.scene.save.animationOptions, tool: 'save_animation', path: s.scene.save.animation });
     if (s.scene.save?.png) all.push({ tool: 'save_canvas', path: s.scene.save.png });
     if (s.scene.save?.svg) all.push({ tool: 'save_svg', path: s.scene.save.svg, ...(s.scene.save.svgOptions || {}) });
     if (s.scene.save?.timelapse) all.push({ tool: 'save_timelapse', path: s.scene.save.timelapse, ...(s.scene.save.timelapseOptions || {}) });
@@ -223,6 +228,7 @@ export async function runScene(s, { views = false, force = false, log = console.
     const under = bg ? rows.filter((r) => r.i < bg.i).map((r) => r.name) : [];
     if (under.length) throw new Error(`${rel(s.path)}: layers under the Background will not show: ${under.join(', ')}`);
     if (rows.length > 28) warnings.push(`${rows.length} layers (cap is 32): merge parts`);
+    for (const o of s.outputs) if (!existsSync(o)) throw new Error(`Expected output missing: ${rel(o)}`);
   } finally { c.close(); }
   const ms = Date.now() - t0;
   mkdirSync(dirname(stamp), { recursive: true });
