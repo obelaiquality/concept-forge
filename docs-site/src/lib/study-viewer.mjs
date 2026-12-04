@@ -1,4 +1,5 @@
 import {levelBlocks,abilityParams,hitTarget,studyParameters,studyProposal,readProposal,projectileStudy} from '../../../scripts/lib/design-studies.mjs';
+import {referencePackage} from '../../../scripts/lib/composition.mjs';
 export async function mountStudy(root){
  const THREE=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js');
  const q=s=>root.querySelector(s),study=JSON.parse(root.dataset.study),level=JSON.parse(root.dataset.level),identity=JSON.parse(root.dataset.identity);
@@ -105,6 +106,14 @@ export async function mountStudy(root){
   on(q('[data-reset]'),'click',()=>{setParams(saved);q('[data-notes]').value='';rebuild(true);status.textContent='Saved variant restored.';});
   on(q('[data-import]'),'change',async()=>{try{const input=q('[data-import]'),file=input.files?.[0];if(!file)return;if(file.size>256000)throw Error('Proposal exceeds 256 KB');const proposal=readProposal(JSON.parse(await file.text()),identity,study);if(disposed)return;setParams(proposal.study.parameters);q('[data-notes]').value=proposal.notes;rebuild(true);status.textContent='Proposal loaded; source unchanged.';}catch(e){status.textContent='Import rejected: '+e.message;}finally{q('[data-import]').value='';}});
   on(q('[data-export]'),'click',()=>{const proposal=studyProposal(identity,study,params(),q('[data-notes]').value);const blob=new Blob([JSON.stringify(proposal,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=identity.artefact+'-'+identity.variant+'-proposal.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Identified proposal exported; source unchanged.';});
+  function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click();}
+  on(q('[data-capture]'),'click',()=>{try{draw();download(renderer.domElement.toDataURL('image/png'),identity.artefact+'-'+identity.variant+'-reference.png');status.textContent='Camera reference PNG captured.';}catch(e){status.textContent='Capture failed: '+e.message;}});
+  on(q('[data-camera-export]'),'click',()=>{try{
+   // Match the exported viewport aspect and vertical FOV to the actual perspective camera.
+   const w=renderer.domElement.width,h=renderer.domElement.height,scale=Math.min(1,4096/Math.max(w,h));
+   const data=referencePackage(identity,{...study,parameters:params()},{position:camera.position.toArray(),target:controls.target.toArray(),up:camera.up.toArray(),fov:camera.fov,width:Math.max(64,Math.round(w*scale)),height:Math.max(64,Math.round(h*scale))},Object.fromEntries([...root.querySelectorAll('[data-layer]')].map(e=>[e.dataset.layer,e.checked])));
+   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));download(url,identity.artefact+'-'+identity.variant+'-composition.json');setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Composition reference exported; source unchanged.';
+  }catch(e){status.textContent='Reference export failed: '+e.message;}});
   status.textContent='Drag to orbit; right-drag to pan; scroll to zoom.';return cleanup;
  }catch(e){cleanup();throw e;}
 }
