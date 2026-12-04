@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "artefacts": [
+    {
+      "id": "causeway-spatial",
+      "section": "levels",
+      "title": "Causeway to Beacon Seven",
+      "intent": "Inspect existing layout in three dimensions without replacing the illustrated plan.",
+      "status": "exploring",
+      "preferred": null,
+      "variants": [
+        {
+          "id": "existing-plan",
+          "title": "Existing Drawing MCP level plan",
+          "description": "Source artwork, unchanged.",
+          "preview": "out/level-L1.png"
+        },
+        {
+          "id": "spatial-blockout",
+          "title": "Spatial interpretation",
+          "description": "Orbit the existing grid; adjust wall height to discuss enclosure. Grid geometry is approximate, not a production model.",
+          "study": {
+            "kind": "level",
+            "level": "L1"
+          }
+        }
+      ],
+      "questions": [
+        "Where should the player first see the beacon?",
+        "Does enclosure obscure important landmarks?"
+      ]
+    },
+    {
+      "id": "beacon-pulse",
+      "section": "abilities",
+      "title": "Beacon pulse",
+      "intent": "Explore readability and anticipation of a possible beacon effect; not a confirmed Saltline mechanic.",
+      "status": "exploring",
+      "preferred": null,
+      "variants": [
+        {
+          "id": "native-motion",
+          "title": "Native Drawing MCP pulse",
+          "description": "Five-frame motion study; 300 ms anticipation, then expanding rings and a final hold.",
+          "scene": "studies/pulse.scene.json",
+          "preview": "studies/out/pulse.gif"
+        },
+        {
+          "id": "spatial-effect",
+          "title": "Spatial and timing study",
+          "description": "Adjust the shape, radius, height and anticipation; gold targets indicate horizontal footprint hits.",
+          "study": {
+            "kind": "ability"
+          }
+        }
+      ],
+      "questions": [
+        "Should the effect read as a signal, protection or interaction?"
+      ]
+    },
+    {
+      "id": "trajectory-experiment",
+      "section": "mechanics",
+      "title": "Ballistic interaction sketch",
+      "intent": "Demonstrate a bounded interactive study; not a proposed change to Saltline's core loop.",
+      "status": "exploring",
+      "preferred": null,
+      "variants": [
+        {
+          "id": "ballistic",
+          "title": "Ideal projectile path",
+          "description": "Adjust speed, angle and gravity; inspect and play the trajectory.",
+          "study": {
+            "kind": "projectile"
+          }
+        }
+      ]
+    }
+  ]
+}

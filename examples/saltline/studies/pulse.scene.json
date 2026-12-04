@@ -1,0 +1,195 @@
+{
+  "canvas": {
+    "width": 240,
+    "height": 144,
+    "background": "#172b36"
+  },
+  "animation": {
+    "frames": 5,
+    "fps": 10
+  },
+  "steps": [
+    {
+      "tool": "add_layer",
+      "name": "ground"
+    },
+    {
+      "tool": "draw_gradient",
+      "layer": "ground",
+      "shape": "polygon",
+      "points": [
+        [
+          0,
+          100
+        ],
+        [
+          120,
+          38
+        ],
+        [
+          240,
+          100
+        ],
+        [
+          240,
+          144
+        ],
+        [
+          0,
+          144
+        ]
+      ],
+      "from": "#42616d",
+      "to": "#1b303d"
+    },
+    {
+      "tool": "add_layer",
+      "name": "beacon"
+    },
+    {
+      "tool": "draw_gradient",
+      "layer": "beacon",
+      "shape": "polygon",
+      "points": [
+        [
+          105,
+          92
+        ],
+        [
+          105,
+          55
+        ],
+        [
+          120,
+          45
+        ],
+        [
+          135,
+          55
+        ],
+        [
+          135,
+          92
+        ],
+        [
+          120,
+          99
+        ]
+      ],
+      "from": "#e1ad6a",
+      "to": "#6e4e37",
+      "x0": 105,
+      "y0": 55,
+      "x1": 135,
+      "y1": 95
+    },
+    {
+      "tool": "draw_gradient",
+      "layer": "beacon",
+      "shape": "ellipse",
+      "cx": 120,
+      "cy": 43,
+      "rx": 10,
+      "ry": 10,
+      "from": "#d5fff5",
+      "to": "#4baba7"
+    },
+    {
+      "tool": "add_layer",
+      "name": "pulse"
+    },
+    {
+      "tool": "select_frame",
+      "frame": 1,
+      "durationMs": 300
+    },
+    {
+      "tool": "next_frame",
+      "frame": 2,
+      "clearLayers": [
+        "pulse"
+      ],
+      "durationMs": 100
+    },
+    {
+      "tool": "stroke",
+      "layer": "pulse",
+      "brush": "neon",
+      "size": 3,
+      "shape": "ellipse",
+      "cx": 120,
+      "cy": 96,
+      "rx": 25,
+      "ry": 9,
+      "color": "#72e4d5",
+      "opacity": 0.88
+    },
+    {
+      "tool": "next_frame",
+      "frame": 3,
+      "clearLayers": [
+        "pulse"
+      ],
+      "durationMs": 100
+    },
+    {
+      "tool": "stroke",
+      "layer": "pulse",
+      "brush": "neon",
+      "size": 3,
+      "shape": "ellipse",
+      "cx": 120,
+      "cy": 96,
+      "rx": 38,
+      "ry": 13,
+      "color": "#72e4d5",
+      "opacity": 0.76
+    },
+    {
+      "tool": "next_frame",
+      "frame": 4,
+      "clearLayers": [
+        "pulse"
+      ],
+      "durationMs": 100
+    },
+    {
+      "tool": "stroke",
+      "layer": "pulse",
+      "brush": "neon",
+      "size": 3,
+      "shape": "ellipse",
+      "cx": 120,
+      "cy": 96,
+      "rx": 51,
+      "ry": 17,
+      "color": "#72e4d5",
+      "opacity": 0.64
+    },
+    {
+      "tool": "next_frame",
+      "frame": 5,
+      "clearLayers": [
+        "pulse"
+      ],
+      "durationMs": 400
+    },
+    {
+      "tool": "stroke",
+      "layer": "pulse",
+      "brush": "neon",
+      "size": 3,
+      "shape": "ellipse",
+      "cx": 120,
+      "cy": 96,
+      "rx": 64,
+      "ry": 21,
+      "color": "#72e4d5",
+      "opacity": 0.52
+    }
+  ],
+  "save": {
+    "animation": "out/pulse.gif",
+    "png": "out/pulse-last.png"
+  }
+}

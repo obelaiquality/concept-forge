@@ -1,0 +1,26 @@
+name: Design studies checks
+on:
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'test/**'
+      - 'examples/**'
+      - 'docs-site/**'
+      - 'vendor/drawing-mcp/**'
+      - '.github/workflows/design-studies.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node --test test/*.test.mjs
+      - run: npm ci
+        working-directory: docs-site
+      - run: npm run build
+        working-directory: docs-site
