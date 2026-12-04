@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { tmpdir } from 'node:os';
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync, readFileSync, cpSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -8,7 +9,7 @@ import { checkPath } from '../scripts/check.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PILOT = join(ROOT, 'examples', 'mossy-rain-bell');
-const TMP = '/private/tmp/claude-501/s/638936883555/scratchpad/check-tests';
+const TMP = join(tmpdir(), 'concept-forge-check-tests');
 const pilot = () => JSON.parse(readFileSync(join(PILOT, 'concept.json'), 'utf8'));
 
 // Write a mutated copy of the pilot as <TMP>/<name>/concept.json (folder name = id) and check it.
