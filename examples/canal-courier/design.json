@@ -1,0 +1,610 @@
+{
+  "version": 1,
+  "artefacts": [
+    {
+      "id": "premise",
+      "section": "vision",
+      "title": "Canal Courier — creative brief",
+      "intent": "A gentle exploration game about delivering messages and repairing relationships in a flooded town.",
+      "status": "exploring",
+      "related": [
+        "keeper-dialogue",
+        "delivery-systems"
+      ],
+      "variants": [
+        {
+          "id": "quiet-town",
+          "title": "Quiet town, meaningful deliveries",
+          "description": "An independent design brief, not an accepted game concept.",
+          "blocks": [
+            {
+              "kind": "image",
+              "path": "out/canal-crossing.png",
+              "scene": "canal-crossing.scene.json",
+              "alt": "Native canal crossing sketch"
+            },
+            {
+              "kind": "text",
+              "text": "Player fantasy: become a trusted courier. Pillars: gentle traversal, meaningful relationships, tangible preparation. Core loop: plan, travel, deliver, earn, prepare."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keeper-dialogue",
+      "section": "narrative",
+      "title": "The keeper's letters — branching quest",
+      "intent": "Explore narrative consequences without making kindness an obligatory optimal strategy.",
+      "status": "exploring",
+      "related": [
+        "premise",
+        "delivery-systems"
+      ],
+      "variants": [
+        {
+          "id": "gentle",
+          "title": "Gentle consequence",
+          "description": "Both routes allow delivery; trust unlocks a shared ending.",
+          "blocks": [
+            {
+              "kind": "choice",
+              "initial": "arrival",
+              "resources": [
+                {
+                  "id": "trust",
+                  "label": "Trust",
+                  "initial": 0,
+                  "max": 3
+                }
+              ],
+              "nodes": [
+                {
+                  "id": "arrival",
+                  "title": "At the closed lock",
+                  "text": "The keeper is sorting waterlogged letters. A sealed delivery is due before dusk.",
+                  "choices": [
+                    {
+                      "id": "ask",
+                      "label": "Ask what is wrong",
+                      "target": "explain",
+                      "delta": {
+                        "trust": 1
+                      },
+                      "feedback": "The keeper sets the letters aside."
+                    },
+                    {
+                      "id": "demand",
+                      "label": "Demand immediate passage",
+                      "target": "explain",
+                      "feedback": "The keeper folds their arms."
+                    }
+                  ],
+                  "speaker": "Lock keeper",
+                  "objective": "Find a way through the lock",
+                  "image": "out/lock-keeper.png",
+                  "scene": "lock-keeper.scene.json"
+                },
+                {
+                  "id": "explain",
+                  "title": "A promise to the garden",
+                  "text": "The garden needs the parcel. The keeper's sister is waiting there. The lock cannot open until its gate is checked.",
+                  "choices": [
+                    {
+                      "id": "offer",
+                      "label": "Offer to carry the keeper's letters too",
+                      "target": "agreement",
+                      "delta": {
+                        "trust": 1
+                      }
+                    },
+                    {
+                      "id": "press",
+                      "label": "Insist that the delivery matters more",
+                      "target": "agreement"
+                    }
+                  ],
+                  "speaker": "Lock keeper",
+                  "objective": "Decide whether to help",
+                  "image": "out/lock-keeper.png",
+                  "scene": "lock-keeper.scene.json"
+                },
+                {
+                  "id": "agreement",
+                  "title": "Choose the passage",
+                  "text": "Take the quiet route or accept a little help.",
+                  "choices": [
+                    {
+                      "id": "short",
+                      "label": "Accept the keeper's help",
+                      "target": "shared",
+                      "requires": {
+                        "trust": 2
+                      }
+                    },
+                    {
+                      "id": "long",
+                      "label": "Take the long canal",
+                      "target": "alone"
+                    }
+                  ],
+                  "objective": "Reach the garden",
+                  "image": "out/canal-crossing.png",
+                  "scene": "canal-crossing.scene.json"
+                },
+                {
+                  "id": "shared",
+                  "title": "A shared delivery",
+                  "text": "The caretaker receives both parcel and letters. A new relationship begins.",
+                  "choices": [],
+                  "objective": "Delivery complete — shared outcome",
+                  "image": "out/garden-delivery.png",
+                  "scene": "garden-delivery.scene.json"
+                },
+                {
+                  "id": "alone",
+                  "title": "The solitary delivery",
+                  "text": "The parcel arrives. The caretaker thanks you and asks about the keeper.",
+                  "choices": [],
+                  "objective": "Delivery complete — solitary outcome",
+                  "image": "out/garden-delivery.png",
+                  "scene": "garden-delivery.scene.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "time-pressure",
+          "title": "Time-pressure consequence",
+          "description": "Same decisions, but the solitary route misses a meeting. Time is authored, not simulated.",
+          "blocks": [
+            {
+              "kind": "choice",
+              "initial": "arrival",
+              "resources": [
+                {
+                  "id": "trust",
+                  "label": "Trust",
+                  "initial": 0,
+                  "max": 3
+                }
+              ],
+              "nodes": [
+                {
+                  "id": "arrival",
+                  "title": "At the closed lock",
+                  "text": "The keeper is sorting waterlogged letters. A sealed delivery is due before dusk.",
+                  "choices": [
+                    {
+                      "id": "ask",
+                      "label": "Ask what is wrong",
+                      "target": "explain",
+                      "delta": {
+                        "trust": 1
+                      },
+                      "feedback": "The keeper sets the letters aside."
+                    },
+                    {
+                      "id": "demand",
+                      "label": "Demand immediate passage",
+                      "target": "explain",
+                      "feedback": "The keeper folds their arms."
+                    }
+                  ],
+                  "speaker": "Lock keeper",
+                  "objective": "Find a way through the lock",
+                  "image": "out/lock-keeper.png",
+                  "scene": "lock-keeper.scene.json"
+                },
+                {
+                  "id": "explain",
+                  "title": "A promise to the garden",
+                  "text": "The garden needs the parcel. The keeper's sister is waiting there. The lock cannot open until its gate is checked.",
+                  "choices": [
+                    {
+                      "id": "offer",
+                      "label": "Offer to carry the keeper's letters too",
+                      "target": "agreement",
+                      "delta": {
+                        "trust": 1
+                      }
+                    },
+                    {
+                      "id": "press",
+                      "label": "Insist that the delivery matters more",
+                      "target": "agreement"
+                    }
+                  ],
+                  "speaker": "Lock keeper",
+                  "objective": "Decide whether to help",
+                  "image": "out/lock-keeper.png",
+                  "scene": "lock-keeper.scene.json"
+                },
+                {
+                  "id": "agreement",
+                  "title": "Choose the passage",
+                  "text": "Dusk is approaching. The long route risks arriving after the garden closes.",
+                  "choices": [
+                    {
+                      "id": "short",
+                      "label": "Accept the keeper's help",
+                      "target": "shared",
+                      "requires": {
+                        "trust": 2
+                      }
+                    },
+                    {
+                      "id": "long",
+                      "label": "Take the long canal",
+                      "target": "alone"
+                    }
+                  ],
+                  "objective": "Reach the garden",
+                  "image": "out/canal-crossing.png",
+                  "scene": "canal-crossing.scene.json"
+                },
+                {
+                  "id": "shared",
+                  "title": "A shared delivery",
+                  "text": "The caretaker receives both parcel and letters. A new relationship begins.",
+                  "choices": [],
+                  "objective": "Delivery complete — shared outcome",
+                  "image": "out/garden-delivery.png",
+                  "scene": "garden-delivery.scene.json"
+                },
+                {
+                  "id": "alone",
+                  "title": "The solitary delivery",
+                  "text": "You arrive as the garden closes. The parcel is accepted, but the missed meeting remains unresolved.",
+                  "choices": [],
+                  "objective": "Delivery complete — solitary outcome",
+                  "image": "out/garden-delivery.png",
+                  "scene": "garden-delivery.scene.json"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Is the trust gate too transactional?",
+        "Could a missed meeting create a later recovery quest?"
+      ]
+    },
+    {
+      "id": "delivery-systems",
+      "section": "mechanics",
+      "title": "Core loop, crafting and progression",
+      "intent": "Explain how route choice, salvage and rewards support the courier fantasy.",
+      "status": "exploring",
+      "related": [
+        "premise",
+        "keeper-dialogue",
+        "reward-study"
+      ],
+      "variants": [
+        {
+          "id": "loop",
+          "title": "Delivery and upgrade loop",
+          "description": "Native systems diagram and explicit mechanical hypotheses.",
+          "blocks": [
+            {
+              "kind": "image",
+              "path": "out/systems-board.png",
+              "scene": "systems-board.scene.json",
+              "alt": "Native core loop and progression board"
+            },
+            {
+              "kind": "text",
+              "text": "Inputs: tokens, supplies and salvage. Actions: prepare, choose route, travel, deliver. Outputs: tokens and relationships. Progression: trade 2 scrap and 1 token for an upgrade reducing supply cost. Intended feedback is convenience, not numerical power."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Is preparation satisfying or an unnecessary tax?",
+        "Would access to new locations be more meaningful?"
+      ]
+    },
+    {
+      "id": "reward-study",
+      "section": "mechanics",
+      "title": "Resource economy — playable planning slice",
+      "intent": "Compare lean and generous rewards without changing route or upgrade costs.",
+      "status": "exploring",
+      "related": [
+        "delivery-systems"
+      ],
+      "variants": [
+        {
+          "id": "lean",
+          "title": "Lean economy — 3 tokens per delivery",
+          "description": "Test ordinary delivery versus upgrading first.",
+          "blocks": [
+            {
+              "kind": "choice",
+              "initial": "dock",
+              "resources": [
+                {
+                  "id": "tokens",
+                  "label": "Tokens",
+                  "initial": 2,
+                  "max": 30
+                },
+                {
+                  "id": "scrap",
+                  "label": "Scrap",
+                  "initial": 0,
+                  "max": 8
+                },
+                {
+                  "id": "supplies",
+                  "label": "Supplies",
+                  "initial": 4,
+                  "max": 10
+                },
+                {
+                  "id": "upgrade",
+                  "label": "Boat upgrade",
+                  "initial": 0,
+                  "max": 1
+                },
+                {
+                  "id": "deliveries",
+                  "label": "Deliveries",
+                  "initial": 0,
+                  "max": 5
+                }
+              ],
+              "nodes": [
+                {
+                  "id": "dock",
+                  "title": "Canal dock",
+                  "text": "Plan a delivery or prepare the boat. All numbers are design assumptions.",
+                  "choices": [
+                    {
+                      "id": "salvage",
+                      "label": "Salvage: spend 1 supply, gain 2 scrap",
+                      "target": "dock",
+                      "delta": {
+                        "supplies": -1,
+                        "scrap": 2
+                      }
+                    },
+                    {
+                      "id": "restock",
+                      "label": "Restock: 1 token → 2 supplies",
+                      "target": "dock",
+                      "delta": {
+                        "tokens": -1,
+                        "supplies": 2
+                      }
+                    },
+                    {
+                      "id": "craft",
+                      "label": "Craft upgrade: 2 scrap + 1 token",
+                      "target": "dock",
+                      "delta": {
+                        "scrap": -2,
+                        "tokens": -1,
+                        "upgrade": 1
+                      },
+                      "feedback": "Short passage unlocked."
+                    },
+                    {
+                      "id": "ordinary",
+                      "label": "Ordinary canal: spend 2 supplies",
+                      "target": "crossing",
+                      "delta": {
+                        "supplies": -2
+                      }
+                    },
+                    {
+                      "id": "shortcut",
+                      "label": "Short passage: spend 1 supply (upgrade required)",
+                      "target": "crossing",
+                      "requires": {
+                        "upgrade": 1
+                      },
+                      "delta": {
+                        "supplies": -1
+                      }
+                    },
+                    {
+                      "id": "finish",
+                      "label": "Finish the planning session",
+                      "target": "end"
+                    }
+                  ],
+                  "objective": "Prepare and select a route",
+                  "image": "out/lock-keeper.png",
+                  "scene": "lock-keeper.scene.json"
+                },
+                {
+                  "id": "crossing",
+                  "title": "At the garden",
+                  "text": "Deliver the parcel and receive 3 tokens.",
+                  "choices": [
+                    {
+                      "id": "deliver",
+                      "label": "Deliver: gain 3 tokens",
+                      "target": "dock",
+                      "delta": {
+                        "tokens": 3,
+                        "deliveries": 1
+                      }
+                    },
+                    {
+                      "id": "stop",
+                      "label": "End without claiming reward",
+                      "target": "end"
+                    }
+                  ],
+                  "objective": "Resolve the delivery",
+                  "image": "out/garden-delivery.png",
+                  "scene": "garden-delivery.scene.json"
+                },
+                {
+                  "id": "end",
+                  "title": "Review the delivery session",
+                  "text": "Compare your resources and completed deliveries. This deterministic sketch does not establish fun or production balance.",
+                  "choices": [],
+                  "objective": "Review your choices",
+                  "image": "out/canal-crossing.png",
+                  "scene": "canal-crossing.scene.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "generous",
+          "title": "Generous economy — 5 tokens per delivery",
+          "description": "Same costs and initial resources; only the reward changes.",
+          "blocks": [
+            {
+              "kind": "choice",
+              "initial": "dock",
+              "resources": [
+                {
+                  "id": "tokens",
+                  "label": "Tokens",
+                  "initial": 2,
+                  "max": 30
+                },
+                {
+                  "id": "scrap",
+                  "label": "Scrap",
+                  "initial": 0,
+                  "max": 8
+                },
+                {
+                  "id": "supplies",
+                  "label": "Supplies",
+                  "initial": 4,
+                  "max": 10
+                },
+                {
+                  "id": "upgrade",
+                  "label": "Boat upgrade",
+                  "initial": 0,
+                  "max": 1
+                },
+                {
+                  "id": "deliveries",
+                  "label": "Deliveries",
+                  "initial": 0,
+                  "max": 5
+                }
+              ],
+              "nodes": [
+                {
+                  "id": "dock",
+                  "title": "Canal dock",
+                  "text": "Plan a delivery or prepare the boat. All numbers are design assumptions.",
+                  "choices": [
+                    {
+                      "id": "salvage",
+                      "label": "Salvage: spend 1 supply, gain 2 scrap",
+                      "target": "dock",
+                      "delta": {
+                        "supplies": -1,
+                        "scrap": 2
+                      }
+                    },
+                    {
+                      "id": "restock",
+                      "label": "Restock: 1 token → 2 supplies",
+                      "target": "dock",
+                      "delta": {
+                        "tokens": -1,
+                        "supplies": 2
+                      }
+                    },
+                    {
+                      "id": "craft",
+                      "label": "Craft upgrade: 2 scrap + 1 token",
+                      "target": "dock",
+                      "delta": {
+                        "scrap": -2,
+                        "tokens": -1,
+                        "upgrade": 1
+                      },
+                      "feedback": "Short passage unlocked."
+                    },
+                    {
+                      "id": "ordinary",
+                      "label": "Ordinary canal: spend 2 supplies",
+                      "target": "crossing",
+                      "delta": {
+                        "supplies": -2
+                      }
+                    },
+                    {
+                      "id": "shortcut",
+                      "label": "Short passage: spend 1 supply (upgrade required)",
+                      "target": "crossing",
+                      "requires": {
+                        "upgrade": 1
+                      },
+                      "delta": {
+                        "supplies": -1
+                      }
+                    },
+                    {
+                      "id": "finish",
+                      "label": "Finish the planning session",
+                      "target": "end"
+                    }
+                  ],
+                  "objective": "Prepare and select a route",
+                  "image": "out/lock-keeper.png",
+                  "scene": "lock-keeper.scene.json"
+                },
+                {
+                  "id": "crossing",
+                  "title": "At the garden",
+                  "text": "Deliver the parcel and receive 5 tokens.",
+                  "choices": [
+                    {
+                      "id": "deliver",
+                      "label": "Deliver: gain 5 tokens",
+                      "target": "dock",
+                      "delta": {
+                        "tokens": 5,
+                        "deliveries": 1
+                      }
+                    },
+                    {
+                      "id": "stop",
+                      "label": "End without claiming reward",
+                      "target": "end"
+                    }
+                  ],
+                  "objective": "Resolve the delivery",
+                  "image": "out/garden-delivery.png",
+                  "scene": "garden-delivery.scene.json"
+                },
+                {
+                  "id": "end",
+                  "title": "Review the delivery session",
+                  "text": "Compare your resources and completed deliveries. This deterministic sketch does not establish fun or production balance.",
+                  "choices": [],
+                  "objective": "Review your choices",
+                  "image": "out/canal-crossing.png",
+                  "scene": "canal-crossing.scene.json"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Do deliveries pay for preparation?",
+        "How quickly is the upgrade affordable?",
+        "Which costs can be removed?"
+      ]
+    }
+  ]
+}

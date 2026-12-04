@@ -38,7 +38,7 @@ export function startChoice(b){validateChoice(b);return {node:b.initial,resource
 export function choiceAvailability(b,state,c){
  if(state.history.length>=100)return 'Study limit reached; reset or undo.';
  for(const r of b.resources){
-  const v=state.resources[r.id],required=c.requires?.[r.id]??0,d=c.delta?.[r.id]??0;
+  const v=state.resources[r.id],required=Object.hasOwn(c.requires??{},r.id)?c.requires[r.id]:0,d=Object.hasOwn(c.delta??{},r.id)?c.delta[r.id]:0;
   if(v<required||v+d<0)return 'Requires '+Math.max(required,-d)+' '+r.label;
   if(v+d>r.max)return r.label+' capacity exceeded';
  }
@@ -47,7 +47,7 @@ export function choiceAvailability(b,state,c){
 export function applyChoice(b,state,choiceId){
  const node=b.nodes.find(n=>n.id===state.node),c=node?.choices.find(c=>c.id===choiceId);need(c,'Unknown choice');
  const reason=choiceAvailability(b,state,c);need(!reason,reason??'Unavailable');
- return {node:c.target,resources:Object.fromEntries(b.resources.map(r=>[r.id,state.resources[r.id]+(c.delta?.[r.id]??0)])),history:[...state.history,{node:state.node,choice:c.id}],feedback:c.feedback??''};
+ return {node:c.target,resources:Object.fromEntries(b.resources.map(r=>[r.id,state.resources[r.id]+(Object.hasOwn(c.delta??{},r.id)?c.delta[r.id]:0)])),history:[...state.history,{node:state.node,choice:c.id}],feedback:c.feedback??''};
 }
 export function replayChoice(b,history){
  need(Array.isArray(history)&&history.length<=100,'Invalid history');let s=startChoice(b);
