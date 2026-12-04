@@ -1,0 +1,48 @@
+---
+const {frames,gif}=Astro.props;
+const total=frames.reduce((n,f)=>n+f.durationMs,0);
+---
+<div class="cf-motion" data-frames={JSON.stringify(frames)}>
+  <img data-frame src={frames[0].path} alt={frames[0].label} />
+  <p data-caption aria-live="polite">{frames[0].label} · 1 / {frames.length}</p>
+  <div class="motion-controls">
+    <button type="button" data-play>Play</button><button type="button" data-prev aria-label="Previous frame">Previous</button><button type="button" data-next aria-label="Next frame">Next</button>
+    <label>Speed <select data-speed><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+    <label><input data-loop type="checkbox" checked/> Loop</label>
+  </div>
+  <label class="timeline">Timeline <input data-time type="range" min="0" max={total} step="1" value="0"/><output data-clock>0 / {total} ms</output></label>
+  <div class="contact-sheet">
+    {frames.map((f,i)=><button type="button" data-jump={i} title={f.label} aria-label={'Frame '+(i+1)+': '+f.label}><img loading="lazy" src={f.path} alt={f.label}/><small>{f.durationMs} ms</small></button>)}
+  </div>
+  {gif&&<a href={gif}>Open native GIF</a>}
+</div>
+<script>
+  import {motionFrameAt} from '../../../scripts/lib/design-studies.mjs';
+  for(const root of document.querySelectorAll<HTMLElement>('.cf-motion')){
+    const q=(s:string)=>root.querySelector(s)!;
+    const frames=JSON.parse(root.dataset.frames!);
+    const total=frames.reduce((n:number,f:any)=>n+f.durationMs,0);
+    const starts=frames.map((_:any,i:number)=>frames.slice(0,i).reduce((n:number,f:any)=>n+f.durationMs,0));
+    const slider=q('[data-time]') as HTMLInputElement,play=q('[data-play]') as HTMLButtonElement,img=q('[data-frame]') as HTMLImageElement;
+    let time=0,raf=0,last=0,index=-1;
+    function show(t:number){time=Math.max(0,Math.min(total,t));slider.value=String(Math.round(time));q('[data-clock]').textContent=Math.round(time)+' / '+total+' ms';
+      const i=motionFrameAt(frames,time);if(i!==index){index=i;img.src=frames[i].path;img.alt=frames[i].label;q('[data-caption]').textContent=frames[i].label+' · '+(i+1)+' / '+frames.length;root.querySelectorAll('[data-jump]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));}}
+    function stop(){cancelAnimationFrame(raf);raf=0;play.textContent='Play';}
+    function tick(now:number){if(!last)last=now;let next=time+(now-last)*Number((q('[data-speed]') as HTMLSelectElement).value);last=now;
+      if(next>=total){if((q('[data-loop]') as HTMLInputElement).checked)next%=total;else{show(total);stop();return;}}
+      show(next);raf=requestAnimationFrame(tick);}
+    play.addEventListener('click',()=>{if(raf){stop();return;}if(time>=total)show(0);last=0;play.textContent='Pause';raf=requestAnimationFrame(tick);});
+    slider.addEventListener('input',()=>{stop();show(Number(slider.value));});
+    q('[data-prev]').addEventListener('click',()=>{stop();show(starts[Math.max(0,index-1)]);});
+    q('[data-next]').addEventListener('click',()=>{stop();show(starts[Math.min(frames.length-1,index+1)]);});
+    for(const b of root.querySelectorAll<HTMLButtonElement>('[data-jump]'))b.addEventListener('click',()=>{stop();show(starts[Number(b.dataset.jump)]);});
+    root.closest('details')?.addEventListener('toggle',()=>{if(!root.closest('details')?.open)stop();});
+    window.addEventListener('pagehide',stop,{once:true});show(0);
+  }
+</script>
+<style>
+.cf-motion{display:grid;gap:.6rem}.cf-motion>[data-frame]{width:100%;max-height:480px;object-fit:contain;background:#172630}
+.motion-controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.cf-motion button,.cf-motion select{border:1px solid var(--sl-color-gray-4);border-radius:4px;background:var(--sl-color-bg);color:var(--sl-color-text);padding:.3rem;font:inherit;cursor:pointer}
+.timeline{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.5rem}.timeline input{min-width:0;width:100%}
+.contact-sheet{display:flex;overflow-x:auto;gap:.4rem}.contact-sheet button{flex:0 0 90px}.contact-sheet button[aria-pressed=true]{outline:2px solid var(--sl-color-accent)}.contact-sheet img{width:100%;height:60px;object-fit:contain}.contact-sheet small{font-size:.65rem}
+</style>

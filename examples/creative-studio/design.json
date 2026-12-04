@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "artefacts": [
+    {
+      "id": "merchant-form",
+      "title": "Travelling merchant",
+      "section": "characters",
+      "intent": "Explore three distinct silhouettes for a travelling trader. Each communicates a different role and movement personality.",
+      "status": "exploring",
+      "preferred": null,
+      "variants": [
+        {
+          "id": "peddler",
+          "title": "The Peddler",
+          "description": "Wide, grounded and resourceful; carries the shop on their back.",
+          "blocks": [
+            {
+              "kind": "image",
+              "path": "out/peddler-silhouette.png",
+              "alt": "Silhouette — broad pack",
+              "scene": "peddler-silhouette.scene.json"
+            },
+            {
+              "kind": "image",
+              "path": "out/peddler.png",
+              "alt": "Form, material and equipment",
+              "scene": "peddler.scene.json"
+            }
+          ]
+        },
+        {
+          "id": "wayfarer",
+          "title": "The Wayfarer",
+          "description": "Tall, tapered and mysterious; lantern and layered cloak are visual hooks.",
+          "blocks": [
+            {
+              "kind": "image",
+              "path": "out/wayfarer-silhouette.png",
+              "alt": "Silhouette — long cloak and lantern",
+              "scene": "wayfarer-silhouette.scene.json"
+            },
+            {
+              "kind": "image",
+              "path": "out/wayfarer.png",
+              "alt": "Form and material study",
+              "scene": "wayfarer.scene.json"
+            },
+            {
+              "kind": "image",
+              "path": "out/materials.png",
+              "alt": "Oiled canvas, brass and ash wood",
+              "scene": "materials.scene.json"
+            },
+            {
+              "kind": "text",
+              "text": "Reference: hooded head, tapered cloak, warm brass lantern. Restrained gestures, upright posture; lantern leads the eye."
+            }
+          ]
+        },
+        {
+          "id": "courier",
+          "title": "The Courier",
+          "description": "Angular, narrow and energetic; instrument case and pointed hat suggest mobility.",
+          "blocks": [
+            {
+              "kind": "image",
+              "path": "out/courier-silhouette.png",
+              "alt": "Silhouette — angular profile",
+              "scene": "courier-silhouette.scene.json"
+            },
+            {
+              "kind": "image",
+              "path": "out/courier.png",
+              "alt": "Form and material study",
+              "scene": "courier.scene.json"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Which silhouette best communicates an approachable but mysterious merchant?",
+        "Should the lantern or carried equipment drive interaction identity?"
+      ],
+      "related": [
+        "lantern-gesture"
+      ]
+    },
+    {
+      "id": "lantern-gesture",
+      "title": "Lantern lift",
+      "section": "abilities",
+      "intent": "Explore how a slow lantern lift could communicate acknowledgement without dialogue.",
+      "status": "exploring",
+      "preferred": null,
+      "variants": [
+        {
+          "id": "slow-lift",
+          "title": "Seven-frame native motion",
+          "description": "The movement is a rough gesture study, not a finished character animation.",
+          "blocks": [
+            {
+              "kind": "motion",
+              "gif": "out/lantern.gif",
+              "frames": [
+                {
+                  "path": "out/lantern-0.png",
+                  "durationMs": 250,
+                  "label": "Rest"
+                },
+                {
+                  "path": "out/lantern-1.png",
+                  "durationMs": 100,
+                  "label": "Anticipate"
+                },
+                {
+                  "path": "out/lantern-2.png",
+                  "durationMs": 100,
+                  "label": "Lift"
+                },
+                {
+                  "path": "out/lantern-3.png",
+                  "durationMs": 250,
+                  "label": "Hold"
+                },
+                {
+                  "path": "out/lantern-4.png",
+                  "durationMs": 120,
+                  "label": "Lower"
+                },
+                {
+                  "path": "out/lantern-5.png",
+                  "durationMs": 120,
+                  "label": "Settle"
+                },
+                {
+                  "path": "out/lantern-6.png",
+                  "durationMs": 250,
+                  "label": "Rest"
+                }
+              ]
+            }
+          ],
+          "scene": "lantern.scene.json"
+        }
+      ],
+      "questions": [
+        "Does the hold make the gesture feel deliberate?"
+      ],
+      "related": [
+        "merchant-form"
+      ]
+    },
+    {
+      "id": "observatory-composition",
+      "title": "Mountain observatory",
+      "section": "world",
+      "intent": "Explore three compositions around an abandoned observatory: reveal, threshold and discovery.",
+      "status": "exploring",
+      "preferred": null,
+      "variants": [
+        {
+          "id": "ridge",
+          "title": "Distant reveal",
+          "description": "Landscape establishes scale and isolation.",
+          "blocks": [
+            {
+              "kind": "image",
+              "path": "out/ridge.png",
+              "alt": "Wide establishing view",
+              "scene": "ridge.scene.json"
+            }
+          ]
+        },
+        {
+          "id": "threshold",
+          "title": "Threshold",
+          "description": "Foreground architecture frames the destination.",
+          "blocks": [
+            {
+              "kind": "image",
+              "path": "out/threshold.png",
+              "alt": "Framed approach",
+              "scene": "threshold.scene.json"
+            }
+          ]
+        },
+        {
+          "id": "interior",
+          "title": "Interior discovery",
+          "description": "The telescope becomes the focal point.",
+          "blocks": [
+            {
+              "kind": "image",
+              "path": "out/interior.png",
+              "alt": "Interior key art study",
+              "scene": "interior.scene.json"
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Which composition best communicates isolation?",
+        "Should the observatory be visible long before arrival?"
+      ],
+      "related": [
+        "opening-animatic"
+      ]
+    },
+    {
+      "id": "opening-animatic",
+      "title": "Arrival sequence",
+      "section": "storyboards",
+      "intent": "Compare pacing of a quiet arrival using the native concept drawings as storyboard frames.",
+      "status": "exploring",
+      "preferred": null,
+      "variants": [
+        {
+          "id": "patient",
+          "title": "Patient discovery",
+          "description": "Wide reveal, threshold, then interior; longer final hold.",
+          "blocks": [
+            {
+              "kind": "motion",
+              "frames": [
+                {
+                  "path": "out/ridge.png",
+                  "durationMs": 2200,
+                  "label": "Wide · establish isolation",
+                  "scene": "ridge.scene.json"
+                },
+                {
+                  "path": "out/threshold.png",
+                  "durationMs": 1500,
+                  "label": "Approach · frame destination",
+                  "scene": "threshold.scene.json"
+                },
+                {
+                  "path": "out/interior.png",
+                  "durationMs": 3000,
+                  "label": "Interior · reveal telescope",
+                  "scene": "interior.scene.json"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mystery-first",
+          "title": "Mystery first",
+          "description": "Open with the interior, cut outside, then approach; question before explanation.",
+          "blocks": [
+            {
+              "kind": "motion",
+              "frames": [
+                {
+                  "path": "out/interior.png",
+                  "durationMs": 1300,
+                  "label": "Cold open · unexplained telescope",
+                  "scene": "interior.scene.json"
+                },
+                {
+                  "path": "out/ridge.png",
+                  "durationMs": 1700,
+                  "label": "Wide · locate the observatory",
+                  "scene": "ridge.scene.json"
+                },
+                {
+                  "path": "out/threshold.png",
+                  "durationMs": 2000,
+                  "label": "Approach · anticipate entry",
+                  "scene": "threshold.scene.json"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Which ordering creates curiosity without sacrificing orientation?"
+      ],
+      "related": [
+        "observatory-composition"
+      ]
+    }
+  ]
+}

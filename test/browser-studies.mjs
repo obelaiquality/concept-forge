@@ -1,13 +1,23 @@
 // Run after docs-site npm run build. Playwright is isolated from the core runtime.
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
-import {mkdirSync,readFileSync} from 'node:fs';
+import {createServer} from 'node:http';
+import {mkdirSync,readFileSync,statSync,createReadStream} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const pw=process.env.CF_PLAYWRIGHT_ROOT;
 if(!pw)throw Error('Set CF_PLAYWRIGHT_ROOT to an isolated playwright install prefix');
 const {chromium}=await import(pathToFileURL(join(pw,'node_modules/playwright/index.mjs')).href);
-const server=spawn(process.execPath,['node_modules/astro/astro.js','preview','--host','127.0.0.1','--port','4321'],{cwd:resolve('docs-site'),stdio:'inherit'});
+const dist=resolve('docs-site/dist');
+const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.png':'image/png','.gif':'image/gif','.webp':'image/webp','.svg':'image/svg','.json':'application/json','.woff2':'font/woff2'};
+const server=createServer((req,res)=>{try{
+ const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+ if(!p.startsWith('/concept-forge/')){res.writeHead(404).end();return;}
+ let file=resolve(dist,p.slice('/concept-forge/'.length));
+ if(file!==dist&&!file.startsWith(dist+'/')){res.writeHead(403).end();return;}
+ if(statSync(file).isDirectory())file=join(file,'index.html');
+ const ext=file.slice(file.lastIndexOf('.'));res.writeHead(200,{'Content-Type':mime[ext]??'application/octet-stream'});createReadStream(file).pipe(res);
+ }catch{res.writeHead(404).end();}});
+await new Promise((ok,fail)=>{server.once('error',fail);server.listen(4321,'127.0.0.1',ok);});
 const url='http://127.0.0.1:4321/concept-forge/examples/saltline/';
 let browser;
 try{
@@ -36,5 +46,27 @@ try{
  await high.locator('[data-close]').click();await open(high);assert.equal(await high.locator('[data-param=angle]').inputValue(),'40');await high.locator('[data-close]').click();
  await open(low);assert.match(await low.locator('[data-readout]').innerText(),/First impact: cover/);await low.locator('[data-view=side]').click();await low.screenshot({path:join(dir,'projectile-low.png')});await low.locator('[data-close]').click();
  await open(spatial);assert.match(await spatial.locator('[data-readout]').innerText(),/8 objects/);await spatial.locator('[data-camera="0"]').click();await spatial.locator('[data-view=iso]').click();await spatial.screenshot({path:join(dir,'vertical-study.png')});await spatial.locator('[data-layer=routes]').uncheck();assert.equal(await spatial.locator('[data-layer=routes]').isChecked(),false);await spatial.locator('[data-close]').click();
+ await page.goto('http://127.0.0.1:4321/concept-forge/examples/creative-studio/');
+ const art=page.locator('#merchant-form');await art.waitFor();
+ assert.equal(await art.locator('details').count(),3);
+ for(const img of await art.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());assert.ok(await img.evaluate(e=>e.naturalWidth>0));}
+ await art.screenshot({path:join(dir,'merchant-directions.png')});
+ const world=page.locator('#observatory-composition');assert.equal(await world.locator('details').count(),3);
+ for(const img of await world.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());}
+ await world.screenshot({path:join(dir,'observatory-compositions.png')});
+ const motion=page.locator('#lantern-gesture .cf-motion');await motion.waitFor();await motion.locator('[data-frame]').evaluate(e=>e.decode());
+ assert.equal(await motion.locator('[data-jump]').count(),7);
+ await motion.locator('[data-jump="3"]').click();assert.match(await motion.locator('[data-caption]').innerText(),/Hold/);
+ await motion.locator('[data-prev]').click();assert.match(await motion.locator('[data-caption]').innerText(),/Lift/);
+ await motion.locator('[data-time]').evaluate(e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));});
+ assert.match(await motion.locator('[data-caption]').innerText(),/Rest/);
+ await motion.locator('[data-speed]').selectOption('2');await motion.locator('[data-loop]').uncheck();await motion.locator('[data-play]').click();
+ await page.waitForFunction(()=>document.querySelector('#lantern-gesture [data-play]').textContent==='Play',{},{timeout:5000});
+ await motion.locator('[data-jump="3"]').click();await motion.locator('[data-frame]').evaluate(e=>e.decode());await motion.screenshot({path:join(dir,'lantern-motion.png')});
+ const animatic=page.locator('#opening-animatic .cf-motion');assert.equal(await animatic.count(),2);
+ assert.match(await animatic.nth(0).locator('[data-caption]').innerText(),/Wide/);
+ assert.match(await animatic.nth(1).locator('[data-caption]').innerText(),/Cold open/);
+ await page.locator('#opening-animatic').screenshot({path:join(dir,'animatic-variants.png')});
+ console.log('PASS: native creative images, distinct alternatives, motion frame stepping, timeline, playback and storyboard ordering');
  assert.deepEqual(errors,[]);console.log('PASS: projectile variants, saved defaults, parameter export/import/reset, close/reopen, spatial camera and layers');
-}finally{await browser?.close();server.kill();}
+}finally{await browser?.close();server.close();}
