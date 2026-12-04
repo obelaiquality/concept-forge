@@ -46,7 +46,7 @@ function renderDirections(reference,sketch,projectedFaces,projector,shade){
    k.layer("light");const glow=point([-1,1.25,1.72]);if(glow)k.light("light",glow[0],glow[1],night?70:29,"#ffd293",night?.75:.26);
    k.texture("light","grain",night?"#a9b3b9":"#e6d9b9",87,{shape:"rectangle",x:0,y:0,width:w,height:h},{opacity:.09,scale:3});
   }
-  scenes[id]=k.save("out/"+id+".png");
+  scenes[id]=JSON.parse(JSON.stringify(k.save("out/"+id+".png"),(_,v)=>typeof v==='number'?Math.round(v*10000)/10000:v));
  }
  return scenes;
 }
