@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: full-pack-from-one-liner
 expected_outcome: |
-  A concept folder ./lighthouse-cat with a concept.json that passes the validator, a solvable level, drawn character and set art, a generated storyboard board, beat chart and level map, and at least one logged critique round.
+  A concept folder ./lighthouse-cat with a concept.json that passes the validator, a solvable level, drawn character and set art, a generated storyboard board, beat chart and level map, and a clear statement of human review questions. Critique logging is optional unless requested.

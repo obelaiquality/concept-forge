@@ -24,3 +24,38 @@ Existing Astro site and artwork stay intact. DesignDocument renders a project's 
 
 ## Review contract
 Verify that the requested artefact communicates design intent, alternatives survive, untouched art stays byte-identical, and parameters have clear units. Technical checks verify integrity and mechanics assumptions; critics, image gates and level solvability checks are optional design aids. Never treat automated scores as creative approval. Do not infer fun from a simulated interaction.
+
+## Creative continuity and contextual studies
+
+Every study can declare a `parameters` object. Controls initialise from the validated source configuration. Reset restores the saved parameters; export includes version, project, artefact, derived_from, complete study configuration and notes. Import checks identity and kind and changes parameters only. It does not overwrite source. To retain an experiment, copy its study configuration into a new independently named variant and record its provenance in the description/decision. Optional `related` lists existing artefact IDs; links are context, not automatic rebuild dependencies.
+
+Projectile studies include a 1.8 m reference mannequin, launch height, adjustable cover and target, distance ticks, apex and first point impact. A dashed curve shows unobstructed free flight. Collisions are analytic intersections with static rectangles in the trajectory plane, not rigid-body physics. The camera refits the trajectory when settings change. Ability studies have adjustable active and recovery times and remain horizontal footprint checks, not volumetric hit tests.
+
+A `spatial` study defines `scene.objects` (box, wall, platform, stairs, ramp, person, prop), optional routes, sightlines and cameras. Positions and sizes use metres, Y is up, positions are bottom-centres, yaw is degrees around Y. Objects have unique IDs, size, position, optional colour and label; stairs require 2–32 steps. Routes and sightlines are labelled point sequences. Cameras have position and target. Layer toggles are visual only. No solver, collision, mesh editing or automatic geometry conversion is implied. See the independent Saltline vertical study.
+
+The renderer uses bounded schemas shared with Node tests. Agent-authored executable browser code is not required. Existing version-1 documents remain compatible.
+
+### Example: add an independently saved study variant
+
+```json
+{
+  "id": "low-arc",
+  "title": "Low arc alternative",
+  "description": "Derived from ballistic; compare low cover clearance.",
+  "study": {
+    "kind": "projectile",
+    "parameters": {
+      "speed": 10,
+      "angle": 10,
+      "gravity": 9.81,
+      "launchHeight": 1.4,
+      "coverHeight": 1.5,
+      "coverDistance": 4,
+      "targetDistance": 10,
+      "playback": "1"
+    }
+  }
+}
+```
+
+The initial Saltline experiments use a 10° arc and 40° arc with equal speed. The low arc hits cover at 3.825 m; the high arc clears it by at least 1.886 m and first intersects the target at 9.7 m. This is a design experiment, not a proposed Saltline combat mechanic.

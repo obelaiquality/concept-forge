@@ -3,7 +3,7 @@ title: The review loop
 description: How a pack is reviewed - gates first, then a blind critic, then two fixes per round - and why the author's own score is not evidence.
 ---
 
-A pack is not finished when it builds. It is finished when the automatic gates pass and an independent critic passes every page, or when the round limit is reached. This page describes that loop and the commands behind it.
+This is the optional V1 rubric-based review procedure, available when a designer requests structured critique or a full-pack quality audit. It is not the default creative workflow. Human creative direction determines acceptance; technical gates and agent scores are evidence, not approval. The thresholds below describe the historical evaluation protocol.
 
 ## The order of a round
 
@@ -13,7 +13,7 @@ A pack is not finished when it builds. It is finished when the automatic gates p
 4. **Fix the two lowest criteria.** Only those two, in the file that makes the fault. Rebuild, read the new image, run the gates again. A fix that breaks a gate is not a fix.
 5. **Next round**, until a pass or the round limit.
 
-Fix only what the scores name. A review round that adds new features never converges.
+For a bounded rubric audit, fix the named faults; for creative exploration, follow the designer's requested direction and retain alternatives.
 
 ## Round limits
 

@@ -3,7 +3,7 @@ title: Quick start
 description: Clone the repo, run the tests, check and build a bundled example, read the gates and the critique report, and use the skill in Claude Code.
 ---
 
-This page takes you from a fresh clone to a built example and shows how to use the skill. Every command runs from the repo root.
+This page takes you from a fresh clone to a built legacy full-pack example. Checks and critiques below are optional creative aids. Every command runs from the repo root.
 
 ## Requirements
 
@@ -76,7 +76,7 @@ The [CLI reference](/concept-forge/reference/cli/) lists every command and flag.
 
 ## Use the skill in Claude Code
 
-Open the repo folder in Claude Code. The skill sits at `.claude/skills/concept-forge/`. Ask for a game concept, a character sheet, a storyboard or a level plan, and the skill runs the workflow: brief, style lock, check, characters, sets, panels, build, review. For a narrow request, such as a character sheet only, the skill sets `scope` in `concept.json` so the rest is skipped. See the [skill reference](/concept-forge/reference/skill/).
+Open the repo folder in Claude Code. The skill sits at `.claude/skills/concept-forge/`. Ask for a game concept, character, storyboard, level or mechanic. The skill works within the requested scope, preserves alternatives and renders only affected sources. Full packs remain available. Use design.json for creative studies and variants. See the [skill reference](/concept-forge/reference/skill/).
 
 ## Build this documentation site
 

@@ -3,9 +3,9 @@ title: How it works
 description: The concept-forge pipeline from concept.json through validators, drawing scripts, generators, the cached build, image gates, the blind critic and repro.
 ---
 
-concept-forge works like a build system. One data file feeds validators, generators and drawing scripts. A cached build turns scenes into PNGs. Gates and a blind critic judge the result, and a reproducibility check proves the build is stable.
+Concept Forge uses a reproducible drawing pipeline and optional living design studies. The pipeline below is the historical full-pack path; narrower creative requests use only relevant parts. Validators, gates and critics are optional, and human creative direction determines acceptance.
 
-## The pipeline
+## Optional full-pack pipeline
 
 1. **`concept.json`.** The single source of truth for story, cast, palette, beats, storyboard and levels. See the [concept.json reference](/concept-forge/reference/concept-json/).
 2. **`check.mjs`.** Validators lint the file against the spec. They check beat order, pacing and the board shot rules. A level solver searches every grid as a state over position and keys. Unreachable goals, keys behind their own locks, skippable gates and hazard-heavy routes fail here, before anything is drawn. It also lists off-palette hex colours in hand-drawn scenes as warnings.
