@@ -94,5 +94,19 @@ try{
  await state('complete').locator('img').evaluate(e=>e.decode());await ui.screenshot({path:join(dir,'workshop-ui-complete.png')});
  await ui.locator('[data-reset-ui]').click();assert.match(await ui.locator('[data-state-label]').innerText(),/Unexamined/);
  console.log('PASS: workshop pose images, motion frames, environmental effect and keyboard/click UI states');
+ await page.goto('http://127.0.0.1:4321/concept-forge/examples/canal-courier/');
+ const quest=page.locator('#keeper-dialogue .cf-choice').first();
+ const pick=(view,id)=>view.locator('[data-choice-id="'+id+'"]').click();
+ await pick(quest,'ask');await pick(quest,'offer');await pick(quest,'short');assert.match(await quest.locator('[data-node]').innerText(),/shared delivery/i);
+ await quest.locator('[data-illustration]').evaluate(e=>e.decode());await quest.screenshot({path:join(dir,'canal-quest.png')});
+ await quest.locator('[data-undo-choice]').click();assert.match(await quest.locator('[data-node]').innerText(),/Choose the passage/);
+ await quest.locator('[data-reset-choice]').click();await pick(quest,'demand');await pick(quest,'press');assert.equal(await quest.locator('[data-choice-id=short]').isDisabled(),true);
+ const economy=page.locator('#reward-study .cf-choice').first();assert.equal(await economy.locator('[data-choice-id=shortcut]').isDisabled(),true);
+ for(const id of ['salvage','craft','shortcut','deliver'])await pick(economy,id);
+ assert.match(await economy.locator('[data-resources]').innerText(),/Tokens: 4/);
+ const traceEvent=page.waitForEvent('download');await economy.locator('[data-export-choice]').click();const trace=JSON.parse(readFileSync(await (await traceEvent).path(),'utf8'));assert.equal(trace.resources.deliveries,1);assert.equal(trace.history.length,4);
+ await economy.locator('[data-illustration]').evaluate(e=>e.decode());await economy.screenshot({path:join(dir,'canal-economy.png')});
+ const board=page.locator('#delivery-systems img');await board.scrollIntoViewIfNeeded();await board.evaluate(e=>e.decode());await board.screenshot({path:join(dir,'canal-systems-board.png')});
+ console.log('PASS: branching quest, locked choices, undo, crafting progression, economy trace and native diagram');
  assert.deepEqual(errors,[]);console.log('PASS: projectile variants, saved defaults, parameter export/import/reset, close/reopen, spatial camera and layers');
 }finally{await browser?.close();server.close();}

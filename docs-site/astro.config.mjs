@@ -32,6 +32,7 @@ export default defineConfig({
           { label: 'Creative studio studies', slug: 'examples/creative-studio' },
           { label: 'Art direction and composition', slug: 'examples/art-direction' },
           { label: 'Character, motion and interaction', slug: 'examples/workshop-studies' },
+          { label: 'Narrative and systems', slug: 'examples/canal-courier' },
           { label: 'Gallery page', link: '/gallery/' },
         ] },
         { label: 'Guides', items: [

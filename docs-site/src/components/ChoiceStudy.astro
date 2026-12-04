@@ -1,0 +1,42 @@
+---
+import {startChoice,choiceAvailability} from '../../../scripts/lib/choice-study.mjs';
+const {block,identity,assets}=Astro.props;
+const state=startChoice(block),node=block.nodes.find(n=>n.id===state.node);
+---
+<div class="cf-choice" data-choice={JSON.stringify(block)} data-identity={JSON.stringify(identity)} data-assets={JSON.stringify(assets)}>
+ <img data-illustration src={assets[node.id]??undefined} alt={node.title} hidden={!assets[node.id]}/>
+ <p data-objective>{node.objective??''}</p>
+ <h5 data-node>{node.title}</h5>
+ <p data-speaker>{node.speaker??''}</p>
+ <p data-dialogue>{node.text}</p>
+ <div data-resources class="resources">{block.resources.map(r=><span>{r.label}: <b>{r.initial}</b></span>)}</div>
+ <div data-actions class="actions">{node.choices.map(c=><button type="button" disabled={!!choiceAvailability(block,state,c)}>{c.label}</button>)}</div>
+ <p data-feedback role="status"></p>
+ <div class="tools"><button type="button" data-undo-choice disabled>Undo</button><button type="button" data-reset-choice>Restart</button><button type="button" data-export-choice>Export trace</button></div>
+ <details><summary>Decision history</summary><ol data-history></ol></details>
+</div>
+<script>
+import {startChoice,applyChoice,replayChoice,choiceAvailability} from '../../../scripts/lib/choice-study.mjs';
+for(const root of document.querySelectorAll<HTMLElement>('.cf-choice')){
+ const b=JSON.parse(root.dataset.choice!),identity=JSON.parse(root.dataset.identity!),assets=JSON.parse(root.dataset.assets!);
+ let state=startChoice(b);
+ const q=(s:string)=>root.querySelector<HTMLElement>(s)!;
+ function render(){
+  const n=b.nodes.find((n:any)=>n.id===state.node);
+  q('[data-node]').textContent=n.title;q('[data-objective]').textContent=n.objective??'';q('[data-speaker]').textContent=n.speaker??'';q('[data-dialogue]').textContent=n.text;
+  const img=q('[data-illustration]') as HTMLImageElement;img.hidden=!assets[n.id];if(assets[n.id]){img.src=assets[n.id];img.alt=n.title;}else img.removeAttribute('src');
+  q('[data-resources]').replaceChildren(...b.resources.map((r:any)=>{const el=document.createElement('span');el.textContent=r.label+': '+state.resources[r.id]+' / '+r.max;return el;}));
+  q('[data-actions]').replaceChildren(...n.choices.map((c:any)=>{const button=document.createElement('button');button.type='button';button.dataset.choiceId=c.id;const why=choiceAvailability(b,state,c);button.disabled=!!why;button.textContent=c.label+(why?' — '+why:'');button.addEventListener('click',()=>{state=applyChoice(b,state,c.id);render();q('[data-node]').tabIndex=-1;q('[data-node]').focus();});return button;}));
+  q('[data-feedback]').textContent=state.feedback||(!n.choices.length?'End of study.':'');
+  (q('[data-undo-choice]') as HTMLButtonElement).disabled=!state.history.length;
+  q('[data-history]').replaceChildren(...state.history.map((h:any)=>{const el=document.createElement('li'),node=b.nodes.find((n:any)=>n.id===h.node);el.textContent=node.title+' → '+node.choices.find((c:any)=>c.id===h.choice).label;return el;}));
+ }
+ q('[data-undo-choice]').addEventListener('click',()=>{state=replayChoice(b,state.history.slice(0,-1));render();});
+ q('[data-reset-choice]').addEventListener('click',()=>{state=startChoice(b);render();});
+ q('[data-export-choice]').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,...identity,...state},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=identity.artefact+'-'+identity.variant+'-trace.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ render();
+}
+</script>
+<style>
+.cf-choice{display:grid;gap:.55rem;border:1px solid var(--sl-color-gray-5);border-radius:6px;padding:.75rem}.cf-choice img{width:100%;height:auto}.cf-choice [hidden]{display:none!important}.cf-choice h5,.cf-choice p{margin:0}.resources,.tools{display:flex;flex-wrap:wrap;gap:.5rem}.resources span{border:1px solid var(--sl-color-gray-5);border-radius:4px;padding:.25rem .5rem;font-size:.8rem}.actions{display:grid;gap:.4rem}.cf-choice button{font:inherit;text-align:left;padding:.4rem .6rem;border:1px solid var(--sl-color-gray-4);border-radius:4px;color:var(--sl-color-text);background:var(--sl-color-bg);cursor:pointer}.cf-choice button:disabled{opacity:.55;cursor:not-allowed}.cf-choice button:focus-visible{outline:2px solid var(--sl-color-accent)}[data-objective],[data-speaker]{font-size:.85rem;color:var(--sl-color-gray-2)}[data-speaker]{font-weight:bold}
+</style>

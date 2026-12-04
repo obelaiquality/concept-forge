@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validateChoice,startChoice,applyChoice,replayChoice,choiceAvailability} from '../scripts/lib/choice-study.mjs';
+import {validateDocument,mediaPaths,mediaScenePaths} from '../scripts/lib/design-studies.mjs';
+import {buildArt} from '../examples/canal-courier/build.mjs';
+const root=new URL('../examples/canal-courier/',import.meta.url),doc=validateDocument(JSON.parse(readFileSync(new URL('design.json',root),'utf8')));
+const block=(id,v=0)=>doc.artefacts.find(a=>a.id===id).variants[v].blocks[0];
+const run=(b,choices)=>choices.reduce((s,c)=>applyChoice(b,s,c),startChoice(b));
+test('branching quest consequences and replay',()=>{const b=block('keeper-dialogue'),shared=run(b,['ask','offer','short']),alone=run(b,['demand','press','long']);assert.equal(shared.node,'shared');assert.equal(shared.resources.trust,2);assert.equal(alone.node,'alone');assert.deepEqual(replayChoice(b,shared.history),shared);const locked=run(b,['demand','press']);assert.throws(()=>applyChoice(b,locked,'short'));assert.equal(locked.resources.trust,0);});
+test('crafting, progression and rewards',()=>{const lean=block('reward-study'),generous=block('reward-study',1),path=['salvage','craft','shortcut','deliver'];assert.throws(()=>applyChoice(lean,startChoice(lean),'shortcut'));const a=run(lean,path),b=run(generous,path);assert.deepEqual(a.resources,{tokens:4,scrap:0,supplies:2,upgrade:1,deliveries:1});assert.equal(b.resources.tokens,6);assert.throws(()=>applyChoice(lean,a,'craft'));assert.equal(a.resources.tokens,4);assert.equal(replayChoice(lean,a.history.slice(0,-1)).node,'crossing');});
+test('validation and limits',()=>{const b=block('keeper-dialogue');for(const mutate of [x=>x.nodes[0].choices[0].target='missing',x=>x.nodes[0].choices[0].delta={unknown:1},x=>x.nodes.push({id:'orphan',title:'Orphan',text:'No path',choices:[]}),x=>x.nodes[0].image='../escape.png']){const copy=structuredClone(b);mutate(copy);assert.throws(()=>validateChoice(copy));}const s=startChoice(b);s.history=Array(100).fill({node:'arrival',choice:'ask'});assert.match(choiceAvailability(b,s,b.nodes[0].choices[0]),/limit/);});
+test('native art regeneration and media coverage',()=>{const scenes=buildArt(),variants=doc.artefacts.flatMap(a=>a.variants);for(const [id,s] of Object.entries(scenes))assert.equal(readFileSync(new URL(id+'.scene.json',root),'utf8'),JSON.stringify(s)+'\n',id);assert.deepEqual(new Set(variants.flatMap(mediaPaths)),new Set(Object.values(scenes).map(s=>s.save.png)));assert.equal(new Set(variants.flatMap(mediaScenePaths)).size,4);});

@@ -1,3 +1,4 @@
+import {validateChoice} from './choice-study.mjs';
 import {validateUI} from './ui-study.mjs';
 // Dependency-free, bounded design data shared by the browser and Node tests.
 export const SECTIONS = ['vision','art-direction','world','narrative','storyboards','characters','levels','mechanics','abilities','ui','audio','decisions'];
@@ -143,7 +144,7 @@ const isImage=p=>safePath(p)&&/\.(png|jpg|jpeg|webp|gif)$/i.test(p);
 export function validateBlocks(blocks){
  need(Array.isArray(blocks)&&blocks.length<=40,'Invalid media blocks');
  for(const b of blocks){
-  need(b&&['text','image','gallery','motion','study','ui'].includes(b.kind),'Unknown media block');
+  need(b&&['text','image','gallery','motion','study','ui','choice'].includes(b.kind),'Unknown media block');
   if(b.title!==undefined)need(str(b.title),'Invalid block title');
   const source=x=>{if(x.scene!==undefined)need(safePath(x.scene)&&x.scene.endsWith('.scene.json'),'Invalid media scene');};source(b);
   if(b.kind==='text')need(str(b.text),'Invalid text block');
@@ -161,6 +162,7 @@ export function validateBlocks(blocks){
   }
   if(b.kind==='study')validateStudy(b.study);
   if(b.kind==='ui')validateUI(b);
+  if(b.kind==='choice')validateChoice(b);
  }
  return blocks;
 }
@@ -171,6 +173,7 @@ export function mediaPaths(v){
   if(b.kind==='gallery')for(const i of b.images)result.add(i.path);
   if(b.kind==='motion'){for(const frame of b.frames)result.add(frame.path);if(b.gif)result.add(b.gif);}
   if(b.kind==='ui')for(const state of b.states)result.add(state.path);
+  if(b.kind==='choice')for(const node of b.nodes)if(node.image)result.add(node.image);
  }
  return [...result];
 }
@@ -181,4 +184,4 @@ export function motionFrameAt(frames,ms){
  return frames.length-1;
 }
 
-export function mediaScenePaths(v){const paths=new Set(v.scene?[v.scene]:[]);for(const b of v.blocks??[]){if(b.scene)paths.add(b.scene);for(const i of b.images??[])if(i.scene)paths.add(i.scene);for(const f of b.frames??[])if(f.scene)paths.add(f.scene);for(const s of b.states??[])if(s.scene)paths.add(s.scene);}return [...paths];}
+export function mediaScenePaths(v){const paths=new Set(v.scene?[v.scene]:[]);for(const b of v.blocks??[]){if(b.scene)paths.add(b.scene);for(const i of b.images??[])if(i.scene)paths.add(i.scene);for(const f of b.frames??[])if(f.scene)paths.add(f.scene);for(const s of b.states??[])if(s.scene)paths.add(s.scene);for(const n of b.nodes??[])if(n.scene)paths.add(n.scene);}return [...paths];}

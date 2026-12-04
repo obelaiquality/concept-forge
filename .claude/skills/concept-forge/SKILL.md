@@ -69,7 +69,7 @@ node FORGE/scripts/forge.mjs build examples/<concept-id>
 
 ## Specialist references
 
-- Story and narrative: references/story.md; storyboard: references/storyboard.md
+- Story and narrative: references/story.md; storyboard: references/storyboard.md; branching dialogue, quests and systems: references/narrative-systems.md
 - Drawing: references/drawing-recipes.md, references/characters.md, references/sets.md, references/realism.md
 - Level planning: references/level-design.md; spatial studies: docs/DESIGN-STUDIES.md
 - Motion, mechanics, abilities and UI: docs/DESIGN-STUDIES.md
