@@ -1,0 +1,534 @@
+{
+ "id": "mossy-rain-bell",
+ "title": "Mossy and the Rain Bell",
+ "logline": "A tiny moss sprite carries the last raindrops across a sun-baked sky garden to ring the Rain Bell before the Thistle Baron bottles the clouds.",
+ "tone_words": [
+  "cozy",
+  "parched",
+  "hopeful"
+ ],
+ "pillars": [
+  "Every drop matters",
+  "Grow your own path",
+  "Gentle tension, no death screens"
+ ],
+ "core_loop": "catch a raindrop -> water a seed so it grows a bridge -> reach higher clouds for more drops",
+ "structure": "kishotenketsu",
+ "light": "top-left",
+ "palette": {
+  "paper": "#f6eedd",
+  "ink": "#3b2a25",
+  "moss": "#7bbf5a",
+  "moss_shade": "#4f8f62",
+  "leaf": "#c3e27f",
+  "rain": "#5cc8f2",
+  "sky": "#a8dcf0",
+  "sky_shade": "#6fa9d6",
+  "sand": "#ebcf98",
+  "sand_shade": "#c9966f",
+  "terracotta": "#d9774b",
+  "thistle": "#9a62b3",
+  "thistle_shade": "#634184",
+  "gold": "#f2c14e",
+  "terracotta_shade": "#b8583a"
+ },
+ "cast": [
+  {
+   "id": "mossy",
+   "name": "Mossy",
+   "role": "hero",
+   "want": "Ring the Rain Bell so rain comes back to the sky garden",
+   "need": "Learn that a drop shared is not a drop lost",
+   "flaw": "Clutches every drop and will not set one down",
+   "lie": "If I let go of it, it is gone for good",
+   "shape": "circle",
+   "contrast_shape": "triangle",
+   "head_count": 1.5,
+   "hook": "leaf sprout on her head that droops when she is dry, and a raindrop held in both arms",
+   "colors": [
+    "moss",
+    "moss_shade",
+    "leaf",
+    "rain"
+   ],
+   "height_px": 300,
+   "views": {
+    "front": "out/mossy-front.png",
+    "side": "out/mossy-side.png",
+    "back": "out/mossy-back.png"
+   },
+   "expressions": {
+    "neutral": "out/mossy-neutral.png",
+    "happy": "out/mossy-happy.png",
+    "worried": "out/mossy-worried.png",
+    "determined": "out/mossy-determined.png"
+   },
+   "poses": {
+    "carry": "out/mossy-carry.png",
+    "reach": "out/mossy-reach.png",
+    "pour": "out/mossy-pour.png",
+    "run": "out/mossy-run.png"
+   }
+  },
+  {
+   "id": "drizzle",
+   "name": "Drizzle",
+   "role": "support",
+   "want": "Stay close to Mossy",
+   "need": "Grow big enough to rain on its own",
+   "flaw": "Shrinks when scared",
+   "shape": "square",
+   "contrast_shape": "circle",
+   "head_count": 1,
+   "hook": "wide flat puff-cloud pup with long floppy ears and a curled tail that drips",
+   "colors": [
+    "sky",
+    "sky_shade",
+    "rain"
+   ],
+   "height_px": 200,
+   "views": {
+    "front": "out/drizzle-front.png",
+    "side": "out/drizzle-side.png",
+    "back": "out/drizzle-back.png"
+   },
+   "expressions": {
+    "happy": "out/drizzle-happy.png",
+    "scared": "out/drizzle-scared.png",
+    "sleepy": "out/drizzle-sleepy.png"
+   }
+  },
+  {
+   "id": "thistle-baron",
+   "name": "The Thistle Baron",
+   "role": "threat",
+   "want": "Bottle every cloud and sell the rain by the jar",
+   "need": "To be needed",
+   "flaw": "Greed dressed as good manners",
+   "shape": "triangle",
+   "contrast_shape": "circle",
+   "head_count": 2.5,
+   "hook": "spiky thistle crown, tall stovepipe hat and a cloud jar on a chain",
+   "colors": [
+    "thistle",
+    "thistle_shade",
+    "gold",
+    "terracotta"
+   ],
+   "height_px": 420,
+   "views": {
+    "front": "out/baron-front.png",
+    "side": "out/baron-side.png",
+    "back": "out/baron-back.png"
+   },
+   "expressions": {
+    "smug": "out/baron-smug.png",
+    "furious": "out/baron-furious.png",
+    "shocked": "out/baron-shocked.png"
+   }
+  }
+ ],
+ "sets": [
+  {
+   "id": "sky-garden",
+   "name": "The Dry Sky Garden",
+   "mood": [
+    "parched",
+    "airy",
+    "hopeful"
+   ],
+   "time": "late afternoon",
+   "image": "out/set-sky-garden.png",
+   "palette_split": {
+    "dominant": "sand",
+    "secondary": "sky",
+    "accent": "moss"
+   },
+   "props": [
+    "cracked-fountain",
+    "rain-bell"
+   ]
+  },
+  {
+   "id": "jar-fields",
+   "name": "The Jar Fields",
+   "mood": [
+    "stifled",
+    "glinting",
+    "sneaky"
+   ],
+   "time": "noon glare",
+   "image": "out/set-jar-fields.png",
+   "palette_split": {
+    "dominant": "terracotta",
+    "secondary": "sand",
+    "accent": "thistle"
+   },
+   "props": [
+    "cloud-jars",
+    "price-tags"
+   ]
+  }
+ ],
+ "story_props": [
+  {
+   "id": "cracked-fountain",
+   "prop": "A cracked fountain with a ring of dried moss",
+   "implied_past": "The garden once had running water",
+   "player_infers": "Mossy's family lived here when it rained",
+   "set": "sky-garden"
+  },
+  {
+   "id": "rain-bell",
+   "prop": "A green bronze bell on a vine tower, its rope cut",
+   "implied_past": "Someone cut the rope on purpose",
+   "player_infers": "The drought is not natural",
+   "set": "sky-garden"
+  },
+  {
+   "id": "cloud-jars",
+   "prop": "Rows of glass jars, each with a tiny trapped cloud",
+   "implied_past": "The Baron harvested the sky",
+   "player_infers": "The clouds can be freed",
+   "set": "jar-fields"
+  },
+  {
+   "id": "price-tags",
+   "prop": "Gold price tags on every jar",
+   "implied_past": "Rain is being sold",
+   "player_infers": "The Baron profits from the drought",
+   "set": "jar-fields"
+  }
+ ],
+ "beats": [
+  {
+   "n": 1,
+   "step": "ki",
+   "title": "First drop",
+   "player_does": "Catch a falling drop and water a seed",
+   "learns_feels": "Water grows bridges",
+   "loop_change": "Introduce the carry-and-water verb",
+   "intensity": 1,
+   "minutes": 1,
+   "color": "sky",
+   "level": "L1",
+   "zone": "ki"
+  },
+  {
+   "n": 2,
+   "step": "ki",
+   "title": "A little cloud",
+   "player_does": "Meet Drizzle, who refills drops",
+   "learns_feels": "Drops can be refilled",
+   "loop_change": "Drop source becomes mobile",
+   "intensity": 2,
+   "minutes": 1,
+   "color": "rain",
+   "level": "L1",
+   "zone": "ki"
+  },
+  {
+   "n": 3,
+   "step": "sho",
+   "title": "Hot tiles",
+   "player_does": "Cross sun tiles before the drop evaporates",
+   "learns_feels": "Carrying has a timer",
+   "loop_change": "Add a carry timer",
+   "intensity": 3,
+   "minutes": 2,
+   "color": "sand",
+   "level": "L1",
+   "zone": "sho"
+  },
+  {
+   "n": 4,
+   "step": "sho",
+   "title": "Bridge chain",
+   "player_does": "Grow three seed bridges in a row",
+   "learns_feels": "Planning drop routes",
+   "loop_change": "Chains of seeds",
+   "intensity": 3,
+   "minutes": 2,
+   "color": "moss",
+   "level": "L1",
+   "zone": "sho"
+  },
+  {
+   "n": 5,
+   "step": "ten",
+   "title": "Pour it out",
+   "player_does": "Pour your only drop onto a cloud jar",
+   "learns_feels": "Letting go frees more rain",
+   "loop_change": "Water now breaks jars, not just grows seeds",
+   "intensity": 4,
+   "minutes": 2,
+   "color": "thistle",
+   "level": "L1",
+   "zone": "ten"
+  },
+  {
+   "n": 6,
+   "step": "ten",
+   "title": "Thorn chase",
+   "player_does": "Outrun the Baron's thorn vines",
+   "learns_feels": "Freed clouds fight back",
+   "loop_change": "Freed clouds rain bridges behind you",
+   "intensity": 5,
+   "minutes": 2,
+   "color": "terracotta",
+   "level": "L1",
+   "zone": "ten"
+  },
+  {
+   "n": 7,
+   "step": "ketsu",
+   "title": "Ring the bell",
+   "player_does": "Climb the vine tower and ring the Rain Bell",
+   "learns_feels": "Shared drops are stronger",
+   "loop_change": "Retire the drop timer",
+   "intensity": 4,
+   "minutes": 1,
+   "color": "gold",
+   "level": "L1",
+   "zone": "ketsu"
+  },
+  {
+   "n": 8,
+   "step": "ketsu",
+   "title": "Rain returns",
+   "player_does": "Walk the green garden in the rain",
+   "learns_feels": "Calm and relief",
+   "loop_change": "Free roam, no timer",
+   "intensity": 1,
+   "minutes": 1,
+   "color": "leaf",
+   "level": "L1",
+   "zone": "ketsu"
+  }
+ ],
+ "storyboard": {
+  "columns": 4,
+  "panels": [
+   {
+    "id": "1.1",
+    "beat": 1,
+    "shot": "WS",
+    "angle": "side-on",
+    "camera_move": "pan_right",
+    "subject_move": "a single drop falls",
+    "action": "A lone raindrop falls toward the dry sky garden",
+    "caption": "The last drop in the sky.",
+    "color": "sky",
+    "image": "out/p01.png"
+   },
+   {
+    "id": "1.2",
+    "beat": 1,
+    "shot": "MS",
+    "angle": "eye",
+    "camera_move": "none",
+    "subject_move": "Mossy reaches up",
+    "action": "Mossy catches the drop in both arms",
+    "caption": "Mossy will not let it go.",
+    "color": "rain",
+    "image": "out/p02.png"
+   },
+   {
+    "id": "2.1",
+    "beat": 2,
+    "shot": "FS",
+    "angle": "eye",
+    "camera_move": "none",
+    "subject_move": "Drizzle bounces in",
+    "action": "A puff-cloud pup drips on Mossy's sprout",
+    "caption": "A friend who makes rain.",
+    "color": "rain",
+    "image": "out/p03.png"
+   },
+   {
+    "id": "3.1",
+    "beat": 3,
+    "shot": "WS",
+    "angle": "high",
+    "camera_move": "tilt_down",
+    "subject_move": "Mossy runs across hot tiles",
+    "action": "Heat shimmer rises; the drop shrinks",
+    "caption": "The sun drinks every drop.",
+    "color": "sand",
+    "image": "out/p04.png"
+   },
+   {
+    "id": "5.1",
+    "beat": 5,
+    "shot": "MS",
+    "angle": "low",
+    "camera_move": "dolly_in",
+    "subject_move": "the Baron looms",
+    "action": "The Thistle Baron taps a jar with a trapped cloud",
+    "caption": "Rain, one coin a jar.",
+    "color": "thistle",
+    "image": "out/p05.png"
+   },
+   {
+    "id": "5.2",
+    "beat": 5,
+    "shot": "CU",
+    "angle": "eye",
+    "camera_move": "zoom_in",
+    "subject_move": "Mossy tips the drop",
+    "action": "Mossy pours her only drop onto the jar",
+    "caption": "Let it go.",
+    "color": "rain",
+    "image": "out/p06.png"
+   },
+   {
+    "id": "6.1",
+    "beat": 6,
+    "shot": "WS",
+    "angle": "side-on",
+    "camera_move": "truck_right",
+    "subject_move": "clouds burst free, vines chase",
+    "action": "Freed clouds rain a bridge as thorns chase Mossy",
+    "caption": "The sky fights back.",
+    "color": "terracotta",
+    "image": "out/p07.png"
+   },
+   {
+    "id": "8.1",
+    "beat": 8,
+    "shot": "WS",
+    "angle": "eye",
+    "camera_move": "zoom_out",
+    "subject_move": "rain falls everywhere",
+    "action": "The bell rings; rain greens the whole garden",
+    "caption": "Shared drops make rain.",
+    "color": "leaf",
+    "image": "out/p08.png"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "id": "L1",
+   "name": "Terrace Runoff",
+   "verb": "water",
+   "view": "top-down",
+   "cell_m": 2,
+   "grid": [
+    "########################",
+    "#S..T...#.....~~~~....*#",
+    "#.......#..1..~~~~...2.#",
+    "#..##...#.....AAAA.....#",
+    "#.......^^....~~~~..E..#",
+    "#.......^^....~~~~.....#",
+    "#####################B##",
+    "#?..#......#....#......#",
+    "#...#..3...#.E.......L.#",
+    "#...#......#.E..#......#",
+    "#...###.####..*.########",
+    "#..........^^...#......#",
+    "#..!............C....G.#",
+    "########################"
+   ],
+   "zones": [
+    {
+     "step": "ki",
+     "label": "Learn to water",
+     "x": 1,
+     "y": 1,
+     "w": 7,
+     "h": 5
+    },
+    {
+     "step": "sho",
+     "label": "Bridge chain",
+     "x": 8,
+     "y": 1,
+     "w": 15,
+     "h": 5
+    },
+    {
+     "step": "ten",
+     "label": "Jar fields",
+     "x": 1,
+     "y": 7,
+     "w": 15,
+     "h": 6
+    },
+    {
+     "step": "ketsu",
+     "label": "Bell tower",
+     "x": 17,
+     "y": 7,
+     "w": 6,
+     "h": 6
+    }
+   ],
+   "beats": [
+    {
+     "n": 1,
+     "x": 4,
+     "y": 2
+    },
+    {
+     "n": 2,
+     "x": 6,
+     "y": 4
+    },
+    {
+     "n": 3,
+     "x": 9,
+     "y": 5
+    },
+    {
+     "n": 4,
+     "x": 15,
+     "y": 3
+    },
+    {
+     "n": 5,
+     "x": 13,
+     "y": 8
+    },
+    {
+     "n": 6,
+     "x": 8,
+     "y": 11
+    },
+    {
+     "n": 7,
+     "x": 19,
+     "y": 8
+    },
+    {
+     "n": 8,
+     "x": 20,
+     "y": 12
+    }
+   ],
+   "sightlines": [
+    {
+     "from": [
+      3,
+      2
+     ],
+     "to": [
+      21,
+      7
+     ]
+    },
+    {
+     "from": [
+      14,
+      9
+     ],
+     "to": [
+      20,
+      8
+     ]
+    }
+   ],
+   "notes": "Bridge A needs the drop from cloud well 1. The tower hatch B needs well 2, past the bridge. The thorn gate C needs well 3, hidden in the jar fields."
+  }
+ ]
+}

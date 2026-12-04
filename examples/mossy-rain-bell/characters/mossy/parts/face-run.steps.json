@@ -1,0 +1,104 @@
+[
+ {
+  "tool": "add_layer",
+  "name": "face-cheeks",
+  "opacity": 0.3
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-cheeks",
+  "color": "#d9774b",
+  "shape": "ellipse",
+  "cx": 296,
+  "cy": 436,
+  "rx": 17,
+  "ry": 10
+ },
+ {
+  "tool": "add_layer",
+  "name": "face-eyes"
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-eyes",
+  "color": "#3b2a25",
+  "shape": "ellipse",
+  "cx": 322,
+  "cy": 406,
+  "rx": 18,
+  "ry": 26
+ },
+ {
+  "tool": "add_layer",
+  "name": "face-glint"
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-glint",
+  "color": "#ffffff",
+  "shape": "ellipse",
+  "cx": 316,
+  "cy": 396,
+  "rx": 7,
+  "ry": 8
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-glint",
+  "color": "#ffffff",
+  "shape": "ellipse",
+  "cx": 328,
+  "cy": 416,
+  "rx": 3.5,
+  "ry": 3.5
+ },
+ {
+  "tool": "add_layer",
+  "name": "face-lines"
+ },
+ {
+  "tool": "stroke",
+  "layer": "face-lines",
+  "brush": "ink",
+  "size": 7,
+  "color": "#3b2a25",
+  "points": [
+   [
+    298,
+    376,
+    0.45
+   ],
+   [
+    314,
+    370,
+    1
+   ],
+   [
+    330,
+    364,
+    0.45
+   ]
+  ],
+  "smooth": true
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-lines",
+  "color": "#3b2a25",
+  "shape": "ellipse",
+  "cx": 340,
+  "cy": 446,
+  "rx": 13,
+  "ry": 15
+ },
+ {
+  "tool": "draw_gradient",
+  "layer": "face-lines",
+  "color": "#d9774b",
+  "shape": "ellipse",
+  "cx": 340,
+  "cy": 452,
+  "rx": 8,
+  "ry": 7
+ }
+]

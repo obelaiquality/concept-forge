@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: level-plan-only
+expected_outcome: |
+  A concept folder ./pie-heist whose concept.json level grid the solver accepts, with the four teaching zones marked, and a generated level sheet PNG that shows the critical path and a legend.

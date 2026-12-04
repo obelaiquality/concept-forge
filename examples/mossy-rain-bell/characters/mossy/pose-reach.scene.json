@@ -1,0 +1,322 @@
+{
+ "canvas": {
+  "width": 512,
+  "height": 640
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "feet"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "feet",
+   "color": "#4f8f62",
+   "shape": "ellipse",
+   "cx": 206,
+   "cy": 583,
+   "rx": 34,
+   "ry": 18
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "feet",
+   "color": "#4f8f62",
+   "shape": "ellipse",
+   "cx": 306,
+   "cy": 583,
+   "rx": 34,
+   "ry": 18
+  },
+  {
+   "tool": "add_layer",
+   "name": "feet-ink",
+   "below": "feet"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "feet",
+   "targetLayer": "feet-ink",
+   "size": 5,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "add_layer",
+   "name": "body"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "body",
+   "color": "#7bbf5a",
+   "shape": "ellipse",
+   "cx": 256,
+   "cy": 462,
+   "rx": 130,
+   "ry": 112
+  },
+  {
+   "tool": "add_layer",
+   "name": "body-ink",
+   "below": "body"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "body",
+   "targetLayer": "body-ink",
+   "size": 6,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "add_layer",
+   "name": "body-shade",
+   "above": "body",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "body-shade",
+   "color": "#4f8f62"
+  },
+  {
+   "tool": "erase",
+   "layer": "body-shade",
+   "shape": "ellipse",
+   "cx": 242,
+   "cy": 450,
+   "rx": 130,
+   "ry": 112
+  },
+  {
+   "tool": "add_layer",
+   "name": "body-hi",
+   "above": "body-shade",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "body-hi",
+   "color": "#c3e27f",
+   "shape": "ellipse",
+   "cx": 172,
+   "cy": 392,
+   "rx": 30,
+   "ry": 14,
+   "rotation": -38
+  },
+  {
+   "tool": "add_layer",
+   "name": "arms"
+  },
+  {
+   "tool": "stroke",
+   "layer": "arms",
+   "brush": "ink",
+   "size": 32,
+   "color": "#7bbf5a",
+   "points": [
+    [
+     168,
+     480,
+     1
+    ],
+    [
+     128,
+     400,
+     1
+    ],
+    [
+     140,
+     306,
+     1
+    ]
+   ],
+   "smooth": true,
+   "outline": "#3b2a25",
+   "outlineWidth": 4,
+   "join": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "arms",
+   "brush": "ink",
+   "size": 32,
+   "color": "#7bbf5a",
+   "points": [
+    [
+     344,
+     480,
+     1
+    ],
+    [
+     384,
+     400,
+     1
+    ],
+    [
+     372,
+     306,
+     1
+    ]
+   ],
+   "smooth": true,
+   "outline": "#3b2a25",
+   "outlineWidth": 4,
+   "join": true
+  },
+  {
+   "tool": "add_layer",
+   "name": "hands"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "hands",
+   "color": "#7bbf5a",
+   "shape": "ellipse",
+   "cx": 140,
+   "cy": 292,
+   "rx": 25,
+   "ry": 25
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "hands",
+   "color": "#7bbf5a",
+   "shape": "ellipse",
+   "cx": 372,
+   "cy": 292,
+   "rx": 25,
+   "ry": 25
+  },
+  {
+   "tool": "add_layer",
+   "name": "hands-ink",
+   "below": "hands"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "hands",
+   "targetLayer": "hands-ink",
+   "size": 4,
+   "color": "#3b2a25"
+  },
+  {
+   "tool": "add_layer",
+   "name": "hands-shade",
+   "above": "hands",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "hands-shade",
+   "color": "#4f8f62"
+  },
+  {
+   "tool": "erase",
+   "layer": "hands-shade",
+   "shape": "ellipse",
+   "cx": 132,
+   "cy": 285,
+   "rx": 25,
+   "ry": 25
+  },
+  {
+   "tool": "erase",
+   "layer": "hands-shade",
+   "shape": "ellipse",
+   "cx": 364,
+   "cy": 285,
+   "rx": 25,
+   "ry": 25
+  },
+  {
+   "use": "parts/sprout-up.steps.json",
+   "dy": 6
+  },
+  {
+   "use": "parts/face-reach.steps.json"
+  },
+  {
+   "tool": "transform_layer",
+   "updates": [
+    {
+     "layer": "body",
+     "rotate": 0,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -10
+    },
+    {
+     "layer": "body-ink",
+     "rotate": 0,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -10
+    },
+    {
+     "layer": "body-shade",
+     "rotate": 0,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -10
+    },
+    {
+     "layer": "body-hi",
+     "rotate": 0,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -10
+    },
+    {
+     "layer": "arms",
+     "rotate": 0,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -10
+    },
+    {
+     "layer": "hands",
+     "rotate": 0,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -10
+    },
+    {
+     "layer": "hands-ink",
+     "rotate": 0,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -10
+    },
+    {
+     "layer": "hands-shade",
+     "rotate": 0,
+     "anchor": [
+      256,
+      590
+     ],
+     "dy": -10
+    }
+   ]
+  }
+ ],
+ "save": {
+  "png": "../../out/mossy-reach.png"
+ }
+}

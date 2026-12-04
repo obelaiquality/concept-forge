@@ -1,0 +1,12847 @@
+{
+ "canvas": {
+  "width": 960,
+  "height": 540,
+  "background": "#2f405f"
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "sky"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "sky",
+   "type": "linear",
+   "x0": 0,
+   "y0": 0,
+   "x1": 0,
+   "y1": 360,
+   "stops": [
+    {
+     "offset": 0,
+     "color": "#384d6d"
+    },
+    {
+     "offset": 0.62,
+     "color": "#3e5577"
+    },
+    {
+     "offset": 0.86,
+     "color": "#916769"
+    },
+    {
+     "offset": 1,
+     "color": "#e08a56"
+    }
+   ]
+  },
+  {
+   "tool": "draw_light",
+   "layer": "sky",
+   "kind": "pool",
+   "cx": 900,
+   "cy": 330,
+   "radius": 380,
+   "color": "#f0a35e",
+   "coreColor": "#f0be8c",
+   "intensity": 0.8,
+   "blend": "add",
+   "falloff": 2.2,
+   "innerRadius": 10
+  },
+  {
+   "tool": "add_layer",
+   "name": "bg-flat"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bg-flat",
+   "type": "linear",
+   "x0": 0,
+   "y0": 352,
+   "x1": 0,
+   "y1": 540,
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     -10,
+     352
+    ],
+    [
+     970,
+     352
+    ],
+    [
+     970,
+     550
+    ],
+    [
+     -10,
+     550
+    ]
+   ],
+   "stops": [
+    {
+     "offset": 0,
+     "color": "#af8c72"
+    },
+    {
+     "offset": 0.12,
+     "color": "#3e5577"
+    },
+    {
+     "offset": 1,
+     "color": "#2c333e"
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "bg-bokeh",
+   "blendMode": "screen"
+  },
+  {
+   "tool": "draw_scatter",
+   "layer": "bg-bokeh",
+   "kind": "bokeh",
+   "count": 22,
+   "seed": 5,
+   "color": "#f0a35e",
+   "size": [
+    8,
+    22
+   ],
+   "opacity": 0.35,
+   "area": {
+    "x": 300,
+    "y": 320,
+    "width": 660,
+    "height": 120
+   }
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "bg-bokeh",
+   "blur": 3
+  },
+  {
+   "tool": "merge_layers",
+   "all": true
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "Background",
+   "blur": 10
+  },
+  {
+   "tool": "add_layer",
+   "name": "bracket-cast-far",
+   "blendMode": "multiply"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bracket-cast-far",
+   "color": "#2b2d30",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     300,
+     360
+    ],
+    [
+     700,
+     360
+    ],
+    [
+     760,
+     440
+    ],
+    [
+     240,
+     446
+    ]
+   ]
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "bracket-cast-far",
+   "blur": 22
+  },
+  {
+   "tool": "add_layer",
+   "name": "bracket-cast-near",
+   "blendMode": "multiply"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bracket-cast-near",
+   "color": "#2a2634",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     381,
+     382.5
+    ],
+    [
+     601,
+     382.5
+    ],
+    [
+     634,
+     426.5
+    ],
+    [
+     348,
+     429.8
+    ]
+   ]
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "bracket-cast-near",
+   "blur": 6
+  },
+  {
+   "tool": "add_layer",
+   "name": "roof"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof",
+   "type": "linear",
+   "x0": 920.6,
+   "y0": 81.3,
+   "x1": 165.3,
+   "y1": 764.8,
+   "shape": "polygon",
+   "points": [
+    [
+     -20,
+     436
+    ],
+    [
+     260,
+     418
+    ],
+    [
+     620,
+     410
+    ],
+    [
+     980,
+     400
+    ],
+    [
+     980,
+     560
+    ],
+    [
+     -20,
+     560
+    ]
+   ],
+   "stops": [
+    {
+     "offset": 0,
+     "color": "#c6b79b"
+    },
+    {
+     "offset": 0.18,
+     "color": "#a1a896"
+    },
+    {
+     "offset": 0.4,
+     "color": "#7b9890"
+    },
+    {
+     "offset": 0.58,
+     "color": "#5e7574"
+    },
+    {
+     "offset": 0.7,
+     "color": "#415257"
+    },
+    {
+     "offset": 0.8,
+     "color": "#222f36"
+    },
+    {
+     "offset": 1,
+     "color": "#2e3d43"
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "roof-tex",
+   "blendMode": "soft_light",
+   "opacity": 0.85,
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 17.7,
+   "color": "#454545",
+   "points": [
+    [
+     454.4,
+     545.2
+    ],
+    [
+     640.1,
+     545.9
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 0
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 10,
+   "color": "#ffffff",
+   "points": [
+    [
+     453.8,
+     485.2
+    ],
+    [
+     598.2,
+     508.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 1
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 16.3,
+   "color": "#ffffff",
+   "points": [
+    [
+     516.8,
+     479.8
+    ],
+    [
+     666.8,
+     485.9
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 2
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 13.6,
+   "color": "#454545",
+   "points": [
+    [
+     448.3,
+     450.9
+    ],
+    [
+     519.9,
+     435.2
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 3
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 12.2,
+   "color": "#808080",
+   "points": [
+    [
+     707.1,
+     506.4
+    ],
+    [
+     849.3,
+     467.4
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 4
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 14.5,
+   "color": "#ffffff",
+   "points": [
+    [
+     754.8,
+     503.3
+    ],
+    [
+     837.8,
+     507.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 5
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 8.3,
+   "color": "#454545",
+   "points": [
+    [
+     179.4,
+     547.6
+    ],
+    [
+     325.5,
+     523.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 10,
+   "color": "#808080",
+   "points": [
+    [
+     322.1,
+     473.9
+    ],
+    [
+     505.8,
+     477.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 7
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 14.9,
+   "color": "#ffffff",
+   "points": [
+    [
+     651.4,
+     449.4
+    ],
+    [
+     712,
+     447.7
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 8
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 17.8,
+   "color": "#454545",
+   "points": [
+    [
+     666.6,
+     446.7
+    ],
+    [
+     807.1,
+     435.9
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 10.4,
+   "color": "#808080",
+   "points": [
+    [
+     722.2,
+     442.6
+    ],
+    [
+     892.1,
+     421.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 10
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 9.1,
+   "color": "#454545",
+   "points": [
+    [
+     570.5,
+     528.6
+    ],
+    [
+     686.1,
+     501.1
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 11
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 10.2,
+   "color": "#000000",
+   "points": [
+    [
+     -2.3,
+     542.2
+    ],
+    [
+     57.6,
+     546.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 12
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 15.4,
+   "color": "#808080",
+   "points": [
+    [
+     934.5,
+     408.8
+    ],
+    [
+     1049.5,
+     403.8
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 13
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 16.2,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     56.6,
+     495
+    ],
+    [
+     145.7,
+     498.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 14
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 15.9,
+   "color": "#454545",
+   "points": [
+    [
+     306.3,
+     455.8
+    ],
+    [
+     421.8,
+     422.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 15
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 8.1,
+   "color": "#ffffff",
+   "points": [
+    [
+     121.1,
+     441.3
+    ],
+    [
+     195.7,
+     447.4
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 16
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 13.9,
+   "color": "#ffffff",
+   "points": [
+    [
+     815.7,
+     481.7
+    ],
+    [
+     972.8,
+     450.4
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 17
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 9.4,
+   "color": "#808080",
+   "points": [
+    [
+     513.6,
+     432
+    ],
+    [
+     685.8,
+     448.2
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 18
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 10.2,
+   "color": "#ffffff",
+   "points": [
+    [
+     382.4,
+     419.5
+    ],
+    [
+     503.7,
+     409.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 19
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 17.3,
+   "color": "#ffffff",
+   "points": [
+    [
+     886.3,
+     534.8
+    ],
+    [
+     990.9,
+     537
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 20
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 14.7,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     176.4,
+     466.1
+    ],
+    [
+     322.9,
+     489.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 21
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 16.1,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     203.6,
+     474.1
+    ],
+    [
+     264.3,
+     464.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 22
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 8.8,
+   "color": "#ffffff",
+   "points": [
+    [
+     850.6,
+     449.7
+    ],
+    [
+     921.1,
+     443.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 23
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 14.3,
+   "color": "#000000",
+   "points": [
+    [
+     591,
+     506.8
+    ],
+    [
+     652.5,
+     496.7
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 24
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 13.1,
+   "color": "#454545",
+   "points": [
+    [
+     632.4,
+     476
+    ],
+    [
+     775,
+     443.7
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 25
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 14.6,
+   "color": "#ffffff",
+   "points": [
+    [
+     122.3,
+     545.4
+    ],
+    [
+     208.8,
+     537.8
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 26
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 10.6,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     932.6,
+     438.3
+    ],
+    [
+     1080.7,
+     459
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 27
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 13.8,
+   "color": "#000000",
+   "points": [
+    [
+     146.2,
+     524.1
+    ],
+    [
+     344.1,
+     531.9
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 28
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 14.3,
+   "color": "#ffffff",
+   "points": [
+    [
+     976.3,
+     465.1
+    ],
+    [
+     1105.2,
+     487.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 29
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 15.4,
+   "color": "#808080",
+   "points": [
+    [
+     517.2,
+     442.8
+    ],
+    [
+     683.6,
+     415.1
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 30
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 13.1,
+   "color": "#000000",
+   "points": [
+    [
+     421.3,
+     538.2
+    ],
+    [
+     566.3,
+     565.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 31
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 9.3,
+   "color": "#000000",
+   "points": [
+    [
+     164,
+     555.9
+    ],
+    [
+     233.8,
+     562
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 32
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 14.4,
+   "color": "#ffffff",
+   "points": [
+    [
+     566.5,
+     509.6
+    ],
+    [
+     715.1,
+     533.1
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 33
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 15.9,
+   "color": "#ffffff",
+   "points": [
+    [
+     202.7,
+     553.9
+    ],
+    [
+     291,
+     570.9
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 34
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 8.6,
+   "color": "#ffffff",
+   "points": [
+    [
+     262.3,
+     469
+    ],
+    [
+     358.7,
+     463.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 35
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 9.4,
+   "color": "#ffffff",
+   "points": [
+    [
+     275.7,
+     461.9
+    ],
+    [
+     419.6,
+     460.2
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 36
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 14.9,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     125.1,
+     549.5
+    ],
+    [
+     233.6,
+     543.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 37
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 14.2,
+   "color": "#ffffff",
+   "points": [
+    [
+     527.3,
+     498.1
+    ],
+    [
+     606.2,
+     514.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 38
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 15.4,
+   "color": "#000000",
+   "points": [
+    [
+     -1.2,
+     479.7
+    ],
+    [
+     109.3,
+     500.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 39
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 13.1,
+   "color": "#ffffff",
+   "points": [
+    [
+     2.3,
+     500.4
+    ],
+    [
+     73.2,
+     503.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 40
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 8.8,
+   "color": "#808080",
+   "points": [
+    [
+     306.2,
+     453.5
+    ],
+    [
+     375.1,
+     438.2
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 41
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 17.8,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     365.6,
+     523.6
+    ],
+    [
+     551,
+     473
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 42
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 11.6,
+   "color": "#000000",
+   "points": [
+    [
+     717.9,
+     421.7
+    ],
+    [
+     910.7,
+     446.1
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 43
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 17.1,
+   "color": "#454545",
+   "points": [
+    [
+     698.4,
+     479.4
+    ],
+    [
+     768.6,
+     492.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 44
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 13.2,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     970.1,
+     532.6
+    ],
+    [
+     1149.9,
+     482.1
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 45
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 14.1,
+   "color": "#ffffff",
+   "points": [
+    [
+     635.3,
+     511.1
+    ],
+    [
+     750.5,
+     500.8
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 46
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 17.2,
+   "color": "#808080",
+   "points": [
+    [
+     75.1,
+     507.3
+    ],
+    [
+     170.2,
+     485
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 47
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 15.3,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     326.2,
+     465.2
+    ],
+    [
+     490.8,
+     498.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 48
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 8.9,
+   "color": "#808080",
+   "points": [
+    [
+     441.9,
+     477.6
+    ],
+    [
+     579.8,
+     498.4
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 49
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 8.2,
+   "color": "#000000",
+   "points": [
+    [
+     305.3,
+     500.9
+    ],
+    [
+     432,
+     469.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 50
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 14.9,
+   "color": "#454545",
+   "points": [
+    [
+     98.4,
+     483.4
+    ],
+    [
+     247.5,
+     501.2
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 51
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 11.2,
+   "color": "#ffffff",
+   "points": [
+    [
+     248.3,
+     550.4
+    ],
+    [
+     357.7,
+     518.4
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 52
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 15.9,
+   "color": "#454545",
+   "points": [
+    [
+     621.5,
+     434
+    ],
+    [
+     706.4,
+     432.4
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 53
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 17.4,
+   "color": "#000000",
+   "points": [
+    [
+     672,
+     556.1
+    ],
+    [
+     805,
+     548.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 54
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 14.6,
+   "color": "#808080",
+   "points": [
+    [
+     404.4,
+     511.7
+    ],
+    [
+     492.4,
+     497.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 55
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 17.2,
+   "color": "#000000",
+   "points": [
+    [
+     825.1,
+     526.6
+    ],
+    [
+     912.9,
+     543.4
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 56
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 10.2,
+   "color": "#ffffff",
+   "points": [
+    [
+     210.2,
+     497.8
+    ],
+    [
+     314.7,
+     518.2
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 57
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 16.9,
+   "color": "#ffffff",
+   "points": [
+    [
+     500.6,
+     458.8
+    ],
+    [
+     689.9,
+     487.2
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 58
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 9.8,
+   "color": "#ffffff",
+   "points": [
+    [
+     47.3,
+     559.4
+    ],
+    [
+     226,
+     533.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 59
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 16.7,
+   "color": "#808080",
+   "points": [
+    [
+     474.2,
+     446.2
+    ],
+    [
+     563.9,
+     463.9
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 60
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 11.3,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     636.1,
+     487.2
+    ],
+    [
+     794.7,
+     482.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 61
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 8.8,
+   "color": "#454545",
+   "points": [
+    [
+     862.8,
+     504.8
+    ],
+    [
+     969.7,
+     499.2
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 62
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 15.1,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     271.6,
+     546.4
+    ],
+    [
+     337.7,
+     548.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 63
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 16.3,
+   "color": "#808080",
+   "points": [
+    [
+     578.3,
+     459.4
+    ],
+    [
+     732.3,
+     439.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 64
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 10,
+   "color": "#ffffff",
+   "points": [
+    [
+     652.1,
+     422.8
+    ],
+    [
+     778.5,
+     413
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 65
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 9.5,
+   "color": "#454545",
+   "points": [
+    [
+     850,
+     444.7
+    ],
+    [
+     1022,
+     416
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 66
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 14.6,
+   "color": "#808080",
+   "points": [
+    [
+     639.7,
+     419.3
+    ],
+    [
+     715.6,
+     415.1
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 67
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 15.2,
+   "color": "#000000",
+   "points": [
+    [
+     651,
+     535.5
+    ],
+    [
+     722.1,
+     528.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 68
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 15.5,
+   "color": "#ffffff",
+   "points": [
+    [
+     843.9,
+     479.7
+    ],
+    [
+     929,
+     466.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 69
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 9.9,
+   "color": "#000000",
+   "points": [
+    [
+     475.1,
+     489.7
+    ],
+    [
+     540.2,
+     495.2
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 70
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 17.9,
+   "color": "#808080",
+   "points": [
+    [
+     796.4,
+     458
+    ],
+    [
+     958.8,
+     456.9
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 71
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 16.9,
+   "color": "#454545",
+   "points": [
+    [
+     624.3,
+     526.9
+    ],
+    [
+     739.6,
+     502.7
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 72
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 17.8,
+   "color": "#454545",
+   "points": [
+    [
+     930.3,
+     437.6
+    ],
+    [
+     1046.9,
+     408.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 73
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 10.1,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     386.8,
+     421.8
+    ],
+    [
+     513.2,
+     415
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 74
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 17.2,
+   "color": "#808080",
+   "points": [
+    [
+     375.1,
+     492.3
+    ],
+    [
+     530.9,
+     493.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 75
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 11.4,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     839.3,
+     558.4
+    ],
+    [
+     966.6,
+     544.3
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 76
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 16.4,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     83.8,
+     521.1
+    ],
+    [
+     261.5,
+     550.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 77
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 17.4,
+   "color": "#808080",
+   "points": [
+    [
+     732.5,
+     420.7
+    ],
+    [
+     826.6,
+     403.8
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 78
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 11.4,
+   "color": "#000000",
+   "points": [
+    [
+     304.9,
+     490.1
+    ],
+    [
+     500.2,
+     514.6
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 79
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 13.3,
+   "color": "#ffffff",
+   "points": [
+    [
+     733.2,
+     543.6
+    ],
+    [
+     839.9,
+     512.7
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 80
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 16.1,
+   "color": "#000000",
+   "points": [
+    [
+     442.3,
+     457.4
+    ],
+    [
+     564.2,
+     457.2
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 81
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 17.1,
+   "color": "#ffffff",
+   "points": [
+    [
+     944.4,
+     404.8
+    ],
+    [
+     1120.5,
+     373.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 82
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 11.5,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     818.7,
+     405.9
+    ],
+    [
+     954.2,
+     378.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 83
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 13.4,
+   "color": "#454545",
+   "points": [
+    [
+     940.5,
+     423.6
+    ],
+    [
+     1022.3,
+     420
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 84
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 12.6,
+   "color": "#454545",
+   "points": [
+    [
+     523.4,
+     540.9
+    ],
+    [
+     684.2,
+     551.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 85
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "dry_brush",
+   "size": 8.9,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     496.5,
+     497.1
+    ],
+    [
+     654.2,
+     530.4
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 86
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 16.7,
+   "color": "#c4c4c4",
+   "points": [
+    [
+     440.8,
+     488.4
+    ],
+    [
+     543.4,
+     488.7
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 87
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 16.8,
+   "color": "#454545",
+   "points": [
+    [
+     649.9,
+     427.6
+    ],
+    [
+     785.4,
+     425.4
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 88
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-tex",
+   "brush": "oil",
+   "size": 16.9,
+   "color": "#454545",
+   "points": [
+    [
+     249,
+     452.3
+    ],
+    [
+     364.7,
+     459.5
+    ]
+   ],
+   "opacity": 0.35,
+   "seed": 89
+  },
+  {
+   "tool": "add_layer",
+   "name": "roof-rust",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     124.273197541263,
+     504.5779176930381
+    ],
+    [
+     119.4783736731218,
+     508.5861468260844
+    ],
+    [
+     110.00203198616096,
+     510.17141671684936
+    ],
+    [
+     98.13806106619951,
+     511.0892224834503
+    ],
+    [
+     97.12200737416299,
+     506.09411761549705
+    ],
+    [
+     96.86924718973818,
+     503.02491889716384
+    ],
+    [
+     99.27953614136264,
+     498.8574500329283
+    ],
+    [
+     109.47788476763013,
+     500.1734533057297
+    ],
+    [
+     116.40179169084529,
+     501.60231208263775
+    ]
+   ],
+   "opacity": 0.3880765
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     670.172733365691,
+     485.77054528295184
+    ],
+    [
+     669.4602453400457,
+     488.00040399915974
+    ],
+    [
+     664.5207412588329,
+     489.63632067815456
+    ],
+    [
+     659.3501663857897,
+     488.1721886521155
+    ],
+    [
+     656.318081563093,
+     486.7166580176213
+    ],
+    [
+     654.1367427022083,
+     484.5068555817983
+    ],
+    [
+     657.8006739111469,
+     482.2953820369774
+    ],
+    [
+     663.7281983639386,
+     483.7026635321816
+    ],
+    [
+     667.5104867812111,
+     484.1951032417851
+    ]
+   ],
+   "opacity": 0.806557
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     917.9509016039424,
+     469.5489201468346
+    ],
+    [
+     912.6620296813185,
+     471.3009969901543
+    ],
+    [
+     908.7427287979013,
+     472.4998214613693
+    ],
+    [
+     902.19947122944,
+     473.18099519750933
+    ],
+    [
+     898.6772957323335,
+     470.8249450860177
+    ],
+    [
+     898.6840453003672,
+     468.2738778643948
+    ],
+    [
+     903.1713423289344,
+     466.59017714525265
+    ],
+    [
+     908.4954933320992,
+     467.15887563324736
+    ],
+    [
+     912.1483930956483,
+     467.9692402113528
+    ]
+   ],
+   "opacity": 0.698878
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     671.66805829056,
+     464.41641343230333
+    ],
+    [
+     673.0143048268976,
+     465.96419138088396
+    ],
+    [
+     669.0141410082474,
+     465.8030668095493
+    ],
+    [
+     666.528769026312,
+     465.71483560248333
+    ],
+    [
+     662.9757663039989,
+     465.2065365696325
+    ],
+    [
+     664.0164937497293,
+     463.7778078198661
+    ],
+    [
+     666.733376832372,
+     463.2597477084118
+    ],
+    [
+     669.0240423107367,
+     463.00729882433814
+    ],
+    [
+     671.771294090705,
+     463.2858394238381
+    ]
+   ],
+   "opacity": 0.7977829999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     400.590336593751,
+     480.32352729975696
+    ],
+    [
+     393.15665664751816,
+     483.2586362692151
+    ],
+    [
+     387.1579743760503,
+     486.5531680842055
+    ],
+    [
+     377.8926370309041,
+     484.8401636066882
+    ],
+    [
+     376.79328630169147,
+     481.4326980094942
+    ],
+    [
+     369.7662603551098,
+     478.19130527803094
+    ],
+    [
+     377.73248826525764,
+     475.69593667327814
+    ],
+    [
+     386.80834643504255,
+     474.88702194949536
+    ],
+    [
+     396.4508387669815,
+     476.2827595297098
+    ]
+   ],
+   "opacity": 0.6534475
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     604.4051143011676,
+     506.936069817705
+    ],
+    [
+     600.2973570064366,
+     509.38836097985114
+    ],
+    [
+     595.8640674920155,
+     513.4535692507966
+    ],
+    [
+     588.6656190381171,
+     509.9328093657468
+    ],
+    [
+     578.5787738820374,
+     509.0343241678097
+    ],
+    [
+     577.3479293008006,
+     504.6586191513691
+    ],
+    [
+     586.656855257605,
+     502.5476178983628
+    ],
+    [
+     595.2392085779901,
+     501.83607078418845
+    ],
+    [
+     604.1530659729926,
+     503.1896490668533
+    ]
+   ],
+   "opacity": 0.491993
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     461.7393235327155,
+     505.4818533195498
+    ],
+    [
+     461.49786024239984,
+     507.46055102318064
+    ],
+    [
+     456.4925445268567,
+     507.5007945463112
+    ],
+    [
+     452.49503856023233,
+     507.6348073272647
+    ],
+    [
+     450.9112218838645,
+     506.16485629281055
+    ],
+    [
+     451.622407946081,
+     504.9023905693578
+    ],
+    [
+     453.43812779497034,
+     503.98229070008995
+    ],
+    [
+     456.9560881688267,
+     502.4113574410669
+    ],
+    [
+     458.7980958429559,
+     504.40930414065457
+    ]
+   ],
+   "opacity": 0.497151
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     125.4035215814952,
+     427.13428713223436
+    ],
+    [
+     122.84951660378456,
+     428.4048573666548
+    ],
+    [
+     119.70189162391395,
+     428.5813524000702
+    ],
+    [
+     116.00944912758675,
+     429.2505420543638
+    ],
+    [
+     113.96489993834368,
+     427.8766553898295
+    ],
+    [
+     113.72424248770999,
+     426.3568820151652
+    ],
+    [
+     117.27171751631249,
+     425.89255740292936
+    ],
+    [
+     119.93195031714018,
+     425.16533079066295
+    ],
+    [
+     123.07305556475073,
+     425.78868831393373
+    ]
+   ],
+   "opacity": 0.4382755
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     546.849777792036,
+     478.28407943752825
+    ],
+    [
+     545.9445935792452,
+     480.8170975466887
+    ],
+    [
+     540.0737724097576,
+     482.0861349210931
+    ],
+    [
+     533.6628065046383,
+     481.5645514477051
+    ],
+    [
+     529.6440947591936,
+     479.55850887288193
+    ],
+    [
+     528.3107763184724,
+     476.8155347120863
+    ],
+    [
+     532.1076692481242,
+     473.9261767309411
+    ],
+    [
+     539.5678779211125,
+     475.62965204040245
+    ],
+    [
+     544.5474005814965,
+     476.2200149800056
+    ]
+   ],
+   "opacity": 0.5566099999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     255.8342409901407,
+     485.7112934042476
+    ],
+    [
+     254.89305569344583,
+     491.4382006439577
+    ],
+    [
+     240.6673733475253,
+     492.14700355167173
+    ],
+    [
+     232.4493346774023,
+     489.4394048192821
+    ],
+    [
+     221.4859886105128,
+     488.09084510119754
+    ],
+    [
+     226.76461347549042,
+     484.1002466387814
+    ],
+    [
+     229.66167968471925,
+     480.0518379566931
+    ],
+    [
+     241.15857125131052,
+     478.1612945601949
+    ],
+    [
+     248.09931037857953,
+     482.2646378397442
+    ]
+   ],
+   "opacity": 0.581423
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     32.1151854125961,
+     526.8985022166617
+    ],
+    [
+     33.70013327649078,
+     531.7543695256069
+    ],
+    [
+     21.50341696512687,
+     532.0497886641539
+    ],
+    [
+     14.937849607575751,
+     529.8740202836766
+    ],
+    [
+     7.736963038540157,
+     528.5721359113461
+    ],
+    [
+     3.9403791369676835,
+     524.6721311091505
+    ],
+    [
+     11.878356551618992,
+     521.8033051823181
+    ],
+    [
+     21.396584669105795,
+     521.9895661924382
+    ],
+    [
+     33.6591549076166,
+     522.0563888813998
+    ]
+   ],
+   "opacity": 0.48817
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     366.3399801347138,
+     467.8623018841504
+    ],
+    [
+     363.38085867334723,
+     469.6817580895383
+    ],
+    [
+     360.0972896315087,
+     472.7107706163235
+    ],
+    [
+     352.1120524681144,
+     471.9138787822396
+    ],
+    [
+     347.7302373324647,
+     469.3516335299866
+    ],
+    [
+     344.97294813087933,
+     465.9715417596579
+    ],
+    [
+     353.46911264664004,
+     464.7509238573152
+    ],
+    [
+     359.2703528980462,
+     464.8897496569613
+    ],
+    [
+     365.74256157115275,
+     465.2501640665629
+    ]
+   ],
+   "opacity": 0.36823399999999995
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     195.5561713147368,
+     469.14551989320586
+    ],
+    [
+     196.24529999283433,
+     470.01137001822
+    ],
+    [
+     194.2156106649728,
+     470.3932260871483
+    ],
+    [
+     192.36445908787798,
+     470.0469767602466
+    ],
+    [
+     190.65391040775967,
+     469.58398603977577
+    ],
+    [
+     189.67151170309054,
+     468.5640281919635
+    ],
+    [
+     191.70622042156617,
+     467.78802190074174
+    ],
+    [
+     194.15062805617887,
+     468.0452275744011
+    ],
+    [
+     195.59908225964648,
+     468.49656619282297
+    ]
+   ],
+   "opacity": 0.368423
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     150.72235725144193,
+     521.6438227523594
+    ],
+    [
+     150.7182417697382,
+     522.8347809476736
+    ],
+    [
+     147.99089080830188,
+     523.5062054801831
+    ],
+    [
+     143.33345757191594,
+     524.3018018910676
+    ],
+    [
+     141.61445303592396,
+     522.4526325973085
+    ],
+    [
+     142.66387874115088,
+     520.9877967953208
+    ],
+    [
+     144.96656206469865,
+     520.1172915958786
+    ],
+    [
+     147.98950680283053,
+     519.7845796585627
+    ],
+    [
+     150.63786817822063,
+     520.4798411374446
+    ]
+   ],
+   "opacity": 0.7065809999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     931.9020883741189,
+     471.59354431901556
+    ],
+    [
+     930.0528475727115,
+     473.88643694888907
+    ],
+    [
+     924.907293316656,
+     475.41792402513295
+    ],
+    [
+     919.9219180263426,
+     473.8795201986414
+    ],
+    [
+     918.890620398093,
+     472.22406008904386
+    ],
+    [
+     915.9533760231394,
+     470.5354007396877
+    ],
+    [
+     918.2902302665748,
+     468.1771019985873
+    ],
+    [
+     924.6001134782085,
+     468.46600598615424
+    ],
+    [
+     929.9609384002819,
+     469.33150007021703
+    ]
+   ],
+   "opacity": 0.7626865
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     774.3447914149992,
+     448.51841366909355
+    ],
+    [
+     772.8271539561716,
+     452.05835146217817
+    ],
+    [
+     763.7030863489751,
+     451.7459772404961
+    ],
+    [
+     757.4516545980692,
+     451.8638111926512
+    ],
+    [
+     752.1987354959023,
+     449.98617233858596
+    ],
+    [
+     753.0619266076163,
+     447.17632534806
+    ],
+    [
+     757.9778908225087,
+     445.5376032965408
+    ],
+    [
+     763.989728475602,
+     444.6405987851009
+    ],
+    [
+     770.8682104976922,
+     445.6359753694118
+    ]
+   ],
+   "opacity": 0.7555054999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     929.9071149817739,
+     469.39700752897687
+    ],
+    [
+     926.8746620455615,
+     473.07168058676206
+    ],
+    [
+     917.9128649747543,
+     473.90332860762936
+    ],
+    [
+     912.6472150867027,
+     471.66889347987455
+    ],
+    [
+     908.0607336623094,
+     470.54215489681246
+    ],
+    [
+     904.9365422488426,
+     467.79701508888047
+    ],
+    [
+     908.8590009138941,
+     464.5005698111764
+    ],
+    [
+     917.6454942632384,
+     465.4972203124514
+    ],
+    [
+     923.7643832775946,
+     466.76626797801555
+    ]
+   ],
+   "opacity": 0.5279604999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     100.8285053077089,
+     462.78570631052077
+    ],
+    [
+     98.59899838504852,
+     465.6006635087758
+    ],
+    [
+     92.26627202926058,
+     467.4454855933222
+    ],
+    [
+     85.2071137596855,
+     466.25330406350326
+    ],
+    [
+     73.34401130369332,
+     465.2415079235735
+    ],
+    [
+     70.57957282158436,
+     459.9274353686889
+    ],
+    [
+     84.67116350721359,
+     458.94679133049397
+    ],
+    [
+     92.28987743317417,
+     458.0723778684954
+    ],
+    [
+     99.82777244763874,
+     459.5583235671778
+    ]
+   ],
+   "opacity": 0.5845549999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     141.86791265102747,
+     496.66211252602284
+    ],
+    [
+     134.8418581927734,
+     499.4583745199601
+    ],
+    [
+     130.13243060707705,
+     504.8780091347559
+    ],
+    [
+     120.69525566032868,
+     500.6911844083891
+    ],
+    [
+     113.66000002888705,
+     498.53302434937297
+    ],
+    [
+     107.94911456849837,
+     493.95976377511863
+    ],
+    [
+     118.91303810908238,
+     491.3982841040967
+    ],
+    [
+     129.5569372033184,
+     489.7517300285083
+    ],
+    [
+     138.73837317531604,
+     492.55802481819427
+    ]
+   ],
+   "opacity": 0.4175645
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     450.806121251475,
+     457.4311310579083
+    ],
+    [
+     451.8019841577716,
+     458.7715639066411
+    ],
+    [
+     448.6652966601388,
+     459.3751935189009
+    ],
+    [
+     446.266894565625,
+     458.4990619252749
+    ],
+    [
+     444.9910743629767,
+     457.84128847970544
+    ],
+    [
+     445.3979614361229,
+     457.08021154944436
+    ],
+    [
+     445.43667064207506,
+     455.7880041836426
+    ],
+    [
+     448.7715356150148,
+     455.2460641755863
+    ],
+    [
+     450.29844941709,
+     456.5953443877228
+    ]
+   ],
+   "opacity": 0.8009445
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     672.1410389861072,
+     526.3418099306324
+    ],
+    [
+     667.7768222489224,
+     528.6552620709925
+    ],
+    [
+     662.5178667502656,
+     530.0478944871796
+    ],
+    [
+     655.6230277822582,
+     529.9868292532188
+    ],
+    [
+     652.6689817052948,
+     527.5378420780174
+    ],
+    [
+     651.7515239723458,
+     525.012206860851
+    ],
+    [
+     658.2224974156909,
+     524.4977559991811
+    ],
+    [
+     662.4261906543657,
+     522.8436937644733
+    ],
+    [
+     666.8084994258945,
+     524.3533655197375
+    ]
+   ],
+   "opacity": 0.48949449999999994
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     484.58429551509016,
+     470.4350802707654
+    ],
+    [
+     490.34405984366606,
+     476.2649229334106
+    ],
+    [
+     475.6954697508588,
+     476.6071357098755
+    ],
+    [
+     467.2739911209444,
+     474.3846610942452
+    ],
+    [
+     454.09595944222644,
+     473.18360303191275
+    ],
+    [
+     454.6041029194824,
+     467.76053714980117
+    ],
+    [
+     461.14406065600656,
+     462.23855904243095
+    ],
+    [
+     476.38483672721617,
+     462.69918707163123
+    ],
+    [
+     486.8824501090695,
+     465.76709178875205
+    ]
+   ],
+   "opacity": 0.40072599999999997
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     930.2702663976995,
+     531.1702998667988
+    ],
+    [
+     930.3979581434288,
+     532.4258205270004
+    ],
+    [
+     927.1186269827965,
+     532.2168713692264
+    ],
+    [
+     924.1622004861589,
+     532.8989416615576
+    ],
+    [
+     924.3447606593032,
+     531.5069751492703
+    ],
+    [
+     922.0997219365639,
+     530.5067736763866
+    ],
+    [
+     924.5141899324639,
+     529.6855235139313
+    ],
+    [
+     927.5541039611456,
+     529.1358432963018
+    ],
+    [
+     928.8235482475832,
+     530.4432139117675
+    ]
+   ],
+   "opacity": 0.350012
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     803.8673859446692,
+     511.202207652003
+    ],
+    [
+     803.1586240477799,
+     512.5843672102774
+    ],
+    [
+     800.2315795680415,
+     513.9038692202018
+    ],
+    [
+     794.0703636352135,
+     514.6457161285906
+    ],
+    [
+     791.3979197579464,
+     512.3148967227755
+    ],
+    [
+     793.9053190154812,
+     510.454566059296
+    ],
+    [
+     796.7488021489687,
+     509.6143758117247
+    ],
+    [
+     800.7640552050732,
+     507.29261832392945
+    ],
+    [
+     804.622710157534,
+     509.328642447846
+    ]
+   ],
+   "opacity": 0.7611785
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     884.652964717116,
+     491.0477000903095
+    ],
+    [
+     876.8600197872877,
+     493.2873643392797
+    ],
+    [
+     872.2432464068171,
+     495.7118675332184
+    ],
+    [
+     865.4845499980695,
+     494.3057915837325
+    ],
+    [
+     859.3254239400751,
+     492.62904536114064
+    ],
+    [
+     859.5730340616311,
+     489.50240390505815
+    ],
+    [
+     864.348649294548,
+     487.0026335045455
+    ],
+    [
+     873.0000120523547,
+     484.6668001485011
+    ],
+    [
+     881.8342803577525,
+     487.13847575731654
+    ]
+   ],
+   "opacity": 0.616384
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     12.708241615677752,
+     497.0793205653585
+    ],
+    [
+     14.488266093632205,
+     501.7475426475278
+    ],
+    [
+     2.1989132235828714,
+     500.75220878037265
+    ],
+    [
+     -9.75083470570687,
+     504.2366219520589
+    ],
+    [
+     -12.238542660708145,
+     498.9455244613312
+    ],
+    [
+     -18.51914565781363,
+     494.29873565171
+    ],
+    [
+     -4.72155923068763,
+     493.4064034378555
+    ],
+    [
+     4.011425717236696,
+     489.29472468910876
+    ],
+    [
+     8.813722294002615,
+     494.3157015269366
+    ]
+   ],
+   "opacity": 0.5505519999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     458.0846578536513,
+     466.73005461330445
+    ],
+    [
+     456.8794374811173,
+     469.58683223378205
+    ],
+    [
+     449.60758545341935,
+     469.5420699916404
+    ],
+    [
+     445.80152071474606,
+     468.5081636207576
+    ],
+    [
+     442.16258340598927,
+     467.63348938588103
+    ],
+    [
+     442.87799972724696,
+     465.93077593914626
+    ],
+    [
+     444.9683952026152,
+     464.37473931941435
+    ],
+    [
+     449.8744688153285,
+     463.312610931627
+    ],
+    [
+     456.22522142401226,
+     464.0928579737177
+    ]
+   ],
+   "opacity": 0.7201685
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     324.7352010028668,
+     456.6130523754409
+    ],
+    [
+     323.67595235428814,
+     460.21941947047065
+    ],
+    [
+     315.46458835959413,
+     462.36007611375976
+    ],
+    [
+     307.65477338574016,
+     460.26866796676353
+    ],
+    [
+     306.4860549118799,
+     457.55138876248196
+    ],
+    [
+     299.20657216910126,
+     454.6149099727094
+    ],
+    [
+     306.75538139611393,
+     452.334319735337
+    ],
+    [
+     314.19002188101894,
+     453.75739891625693
+    ],
+    [
+     320.98434079020535,
+     453.9100973886889
+    ]
+   ],
+   "opacity": 0.652522
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     398.69418121522756,
+     523.6726728594475
+    ],
+    [
+     394.696526407899,
+     526.2014796378684
+    ],
+    [
+     389.60578365526663,
+     529.2158827424698
+    ],
+    [
+     379.7189364443003,
+     528.8295448332995
+    ],
+    [
+     376.35961668079256,
+     525.2454061955201
+    ],
+    [
+     378.3875906734107,
+     522.3951883910465
+    ],
+    [
+     379.6269056540846,
+     518.4520400837898
+    ],
+    [
+     388.494478174029,
+     520.6504736051389
+    ],
+    [
+     395.6502059864421,
+     520.82377320798
+    ]
+   ],
+   "opacity": 0.725132
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     490.3381424728464,
+     460.3870825569011
+    ],
+    [
+     486.12300282276715,
+     462.7131885123045
+    ],
+    [
+     480.26943968649624,
+     462.82981635105955
+    ],
+    [
+     473.81176712447814,
+     464.11506064069033
+    ],
+    [
+     472.68510773602173,
+     461.3345017739471
+    ],
+    [
+     468.6277011130119,
+     458.848953244219
+    ],
+    [
+     475.6811219049829,
+     457.9542314559942
+    ],
+    [
+     480.3618575357967,
+     457.73469769532437
+    ],
+    [
+     484.67812936496836,
+     458.54593371571235
+    ]
+   ],
+   "opacity": 0.8006715
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     85.7602405661946,
+     460.670674540394
+    ],
+    [
+     86.75931325796631,
+     464.45936150659634
+    ],
+    [
+     78.9094540003025,
+     468.47003453961486
+    ],
+    [
+     66.82629895865813,
+     466.66014852364935
+    ],
+    [
+     60.417413499827006,
+     462.8623499141135
+    ],
+    [
+     66.26608071610687,
+     459.3304954774162
+    ],
+    [
+     70.709623297854,
+     457.371646580241
+    ],
+    [
+     77.46909995059607,
+     456.13877603553817
+    ],
+    [
+     88.84082003492755,
+     456.18335094665514
+    ]
+   ],
+   "opacity": 0.709786
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     616.6344323768496,
+     508.2630692130157
+    ],
+    [
+     613.0107041772719,
+     510.01166698008643
+    ],
+    [
+     609.0177966500402,
+     511.0234786413427
+    ],
+    [
+     604.9774342739663,
+     510.21926521860286
+    ],
+    [
+     598.8204495171603,
+     509.57052461472335
+    ],
+    [
+     599.6653867798783,
+     507.07862661668867
+    ],
+    [
+     605.4312698544701,
+     506.62129972091446
+    ],
+    [
+     609.1843702539802,
+     505.1247854440271
+    ],
+    [
+     611.45858328958,
+     507.03542507170687
+    ]
+   ],
+   "opacity": 0.7264895
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     193.2599491122813,
+     515.6278663570282
+    ],
+    [
+     192.51960003260436,
+     518.1963167750199
+    ],
+    [
+     186.0134620631971,
+     518.2281764368391
+    ],
+    [
+     180.9354634050375,
+     518.3518533748094
+    ],
+    [
+     179.28492309580497,
+     516.4405794100517
+    ],
+    [
+     176.0579994805459,
+     514.3453516463228
+    ],
+    [
+     181.0074008037588,
+     512.953719031067
+    ],
+    [
+     186.33913427881558,
+     512.2887647109807
+    ],
+    [
+     190.0063813786588,
+     513.9029522772739
+    ]
+   ],
+   "opacity": 0.7072905
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     361.6299096588924,
+     471.83667491439803
+    ],
+    [
+     360.99185376328074,
+     475.2950588713874
+    ],
+    [
+     352.2570664016804,
+     475.3961220174472
+    ],
+    [
+     347.28173500234334,
+     474.19660453039194
+    ],
+    [
+     343.2775987276505,
+     472.9155411092395
+    ],
+    [
+     339.800895350192,
+     470.2516421024495
+    ],
+    [
+     344.7805366721008,
+     467.74386426328954
+    ],
+    [
+     352.47957277452207,
+     467.7724692725304
+    ],
+    [
+     356.45071225409555,
+     469.9024790236011
+    ]
+   ],
+   "opacity": 0.799322
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     838.913336039871,
+     464.3692682751379
+    ],
+    [
+     831.9432952220437,
+     466.6027283673567
+    ],
+    [
+     827.1248709847255,
+     468.534055711182
+    ],
+    [
+     822.0054143361017,
+     466.64417544267565
+    ],
+    [
+     818.2933733755726,
+     465.38774239614685
+    ],
+    [
+     819.0562832936062,
+     463.46186475476526
+    ],
+    [
+     820.055197192069,
+     460.7432110358976
+    ],
+    [
+     826.404731247441,
+     461.8381269989521
+    ],
+    [
+     834.3269152407449,
+     461.3357703114956
+    ]
+   ],
+   "opacity": 0.6048765
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     374.09527334721747,
+     506.68801616854824
+    ],
+    [
+     373.9139165599548,
+     508.8638204959658
+    ],
+    [
+     368.97167074091055,
+     510.18223068914347
+    ],
+    [
+     364.67904946117466,
+     508.5948728451293
+    ],
+    [
+     362.4998358058391,
+     507.40598737504354
+    ],
+    [
+     358.76862176497895,
+     505.42682462263326
+    ],
+    [
+     365.12810409132015,
+     505.0922736658816
+    ],
+    [
+     368.42336453334514,
+     504.4376412585728
+    ],
+    [
+     373.16688110703876,
+     504.7629467103379
+    ]
+   ],
+   "opacity": 0.384857
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     142.080149577156,
+     532.1133772645225
+    ],
+    [
+     144.87964772792068,
+     536.2271832741156
+    ],
+    [
+     135.33350600193438,
+     538.2621038883074
+    ],
+    [
+     127.501860089085,
+     535.6614347846848
+    ],
+    [
+     118.09213588012842,
+     534.2289038951662
+    ],
+    [
+     122.14827602693805,
+     530.5883763456591
+    ],
+    [
+     126.139079378388,
+     527.6211575721593
+    ],
+    [
+     134.68177556248312,
+     527.443109437758
+    ],
+    [
+     144.27968034896833,
+     528.2009442174882
+    ]
+   ],
+   "opacity": 0.7758624999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     359.269461836643,
+     451.2597724403197
+    ],
+    [
+     360.8150882513466,
+     454.00634297375814
+    ],
+    [
+     354.49820906358474,
+     455.4932914538852
+    ],
+    [
+     348.2833866619179,
+     454.27258013793164
+    ],
+    [
+     343.9626807880472,
+     452.52192209812085
+    ],
+    [
+     345.731658168201,
+     450.255164827105
+    ],
+    [
+     349.01755233871353,
+     448.755609644061
+    ],
+    [
+     354.44600079794446,
+     447.1446885418579
+    ],
+    [
+     359.1223171945477,
+     449.0813633346523
+    ]
+   ],
+   "opacity": 0.4078745
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     25.1610616465491,
+     429.5195227314606
+    ],
+    [
+     22.984003020004245,
+     432.0945526932512
+    ],
+    [
+     16.390517080480475,
+     431.96615245573105
+    ],
+    [
+     12.512011492550402,
+     431.4594116736653
+    ],
+    [
+     9.314611645811965,
+     430.3926710691643
+    ],
+    [
+     9.896261877235503,
+     428.7310557421538
+    ],
+    [
+     10.579495713297595,
+     426.2407475828182
+    ],
+    [
+     16.939454367920348,
+     425.827621783843
+    ],
+    [
+     19.730627523329986,
+     428.0364552414062
+    ]
+   ],
+   "opacity": 0.6185255
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     863.6189004675009,
+     517.8375527555877
+    ],
+    [
+     859.5048908539627,
+     519.321541016731
+    ],
+    [
+     855.9918106995426,
+     519.8980217680855
+    ],
+    [
+     851.673711231287,
+     520.1999375681895
+    ],
+    [
+     849.4035249013004,
+     518.6644924142695
+    ],
+    [
+     850.9751714189302,
+     517.239426117388
+    ],
+    [
+     852.2025782078842,
+     515.8415777325505
+    ],
+    [
+     856.426905930487,
+     514.790064673867
+    ],
+    [
+     858.435331215913,
+     516.7125513335683
+    ]
+   ],
+   "opacity": 0.753845
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     618.0512360626627,
+     520.4980232995462
+    ],
+    [
+     621.6465725312355,
+     525.1686842877607
+    ],
+    [
+     611.1407727253486,
+     528.2334083475927
+    ],
+    [
+     599.6440589806954,
+     526.1007372504068
+    ],
+    [
+     589.2982059401459,
+     523.1816011778333
+    ],
+    [
+     587.9631410311212,
+     517.6200758661798
+    ],
+    [
+     601.5403811440764,
+     516.2091198824835
+    ],
+    [
+     609.4849218473828,
+     516.5189570435818
+    ],
+    [
+     620.5607092463027,
+     516.1918213040901
+    ]
+   ],
+   "opacity": 0.45775449999999995
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     561.7170660089002,
+     495.96614610962024
+    ],
+    [
+     556.1403626067946,
+     499.3683670619329
+    ],
+    [
+     547.930240153935,
+     500.33620937774833
+    ],
+    [
+     538.4704348408653,
+     501.18544230546934
+    ],
+    [
+     536.8403600667516,
+     497.3002396848195
+    ],
+    [
+     536.2794170396494,
+     494.55038590842724
+    ],
+    [
+     539.4652821138686,
+     491.43610032281634
+    ],
+    [
+     549.2937860197452,
+     488.5028616898983
+    ],
+    [
+     558.3864255338782,
+     491.8100569278209
+    ]
+   ],
+   "opacity": 0.785366
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     137.6240690915976,
+     436.6413441653998
+    ],
+    [
+     135.3280318360712,
+     441.8817401442647
+    ],
+    [
+     121.46213152449619,
+     440.60500648746967
+    ],
+    [
+     110.0014815912855,
+     443.3709839886207
+    ],
+    [
+     105.01218755363567,
+     438.7818811310187
+    ],
+    [
+     104.72705435272091,
+     434.45929520060736
+    ],
+    [
+     113.84324860280009,
+     432.5733586040931
+    ],
+    [
+     121.7439246240614,
+     432.0384306103468
+    ],
+    [
+     134.8677945599399,
+     431.5554221579972
+    ]
+   ],
+   "opacity": 0.4056955
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     145.7347789808181,
+     488.4768021658829
+    ],
+    [
+     142.00206800725542,
+     491.0138595086852
+    ],
+    [
+     136.2674377145933,
+     492.6151086400565
+    ],
+    [
+     128.6096914884182,
+     492.5183754172609
+    ],
+    [
+     127.36579136736884,
+     489.50718859708945
+    ],
+    [
+     122.3345890527645,
+     486.7139325806414
+    ],
+    [
+     127.89408139223751,
+     483.9394396965071
+    ],
+    [
+     137.0741769756435,
+     482.5083974099629
+    ],
+    [
+     145.9824189961601,
+     484.6037804043821
+    ]
+   ],
+   "opacity": 0.41397399999999995
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     915.1499340258796,
+     492.19659429441367
+    ],
+    [
+     909.855264230006,
+     493.9065532193676
+    ],
+    [
+     905.7936251238187,
+     494.539934195473
+    ],
+    [
+     900.8449044276913,
+     494.90949547851113
+    ],
+    [
+     897.2231719101819,
+     493.29395990498375
+    ],
+    [
+     895.7938246680552,
+     490.8911327436178
+    ],
+    [
+     899.7889816880398,
+     488.7521283767387
+    ],
+    [
+     905.7185257855923,
+     490.023618197974
+    ],
+    [
+     911.6459084702368,
+     489.8856238008408
+    ]
+   ],
+   "opacity": 0.370783
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     544.0271760808309,
+     485.95981644246467
+    ],
+    [
+     546.4313671686868,
+     488.3675111918706
+    ],
+    [
+     540.1371912302518,
+     487.9544544195205
+    ],
+    [
+     535.2501764451264,
+     488.73646262676385
+    ],
+    [
+     532.6562670179385,
+     486.9209385154347
+    ],
+    [
+     533.6739014987048,
+     485.1468498336394
+    ],
+    [
+     536.1582671626243,
+     483.81231396240076
+    ],
+    [
+     540.655380942563,
+     482.78965850759124
+    ],
+    [
+     543.3376154902235,
+     484.5905080499998
+    ]
+   ],
+   "opacity": 0.618265
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     730.8868986627156,
+     522.4227098311284
+    ],
+    [
+     717.1841986536451,
+     525.7308428931618
+    ],
+    [
+     711.395358177979,
+     531.6495636265867
+    ],
+    [
+     700.0807329492791,
+     527.4437637302758
+    ],
+    [
+     691.793209770214,
+     524.684390326813
+    ],
+    [
+     696.765844935863,
+     520.8849858099085
+    ],
+    [
+     700.8040021133272,
+     517.9027515078527
+    ],
+    [
+     710.9954928269365,
+     514.1029556739351
+    ],
+    [
+     716.1193135371764,
+     519.4719946524849
+    ]
+   ],
+   "opacity": 0.678724
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     357.1709443112397,
+     489.4634824869985
+    ],
+    [
+     357.96696094044216,
+     493.7219469948583
+    ],
+    [
+     348.8626690743279,
+     497.5922647299214
+    ],
+    [
+     334.50038749234517,
+     496.93137370165704
+    ],
+    [
+     325.8608450136933,
+     492.2905870664656
+    ],
+    [
+     328.0121288515794,
+     486.94957922051077
+    ],
+    [
+     334.9015336086276,
+     482.273513454204
+    ],
+    [
+     349.00861718409857,
+     481.0036150994557
+    ],
+    [
+     356.77815714561314,
+     485.60402790945193
+    ]
+   ],
+   "opacity": 0.751147
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     963.1820022933612,
+     498.18934499867004
+    ],
+    [
+     959.5780485836797,
+     501.565012131936
+    ],
+    [
+     951.3671252424945,
+     502.37812027305057
+    ],
+    [
+     944.7524212968556,
+     501.4928638208485
+    ],
+    [
+     937.0282415977478,
+     500.00808946787583
+    ],
+    [
+     941.0441108877703,
+     496.955263283973
+    ],
+    [
+     942.460513965589,
+     493.2979461988943
+    ],
+    [
+     951.1699124771551,
+     494.4479493925557
+    ],
+    [
+     956.2387958644402,
+     495.9344641554527
+    ]
+   ],
+   "opacity": 0.7150755
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     663.445452775137,
+     442.76062709881495
+    ],
+    [
+     663.3042706181847,
+     444.5224780890882
+    ],
+    [
+     659.3598251531754,
+     445.7205488258991
+    ],
+    [
+     655.856827933565,
+     444.28359309276556
+    ],
+    [
+     653.1842573200539,
+     443.46975506404686
+    ],
+    [
+     653.4963373071238,
+     442.0969342639845
+    ],
+    [
+     655.4386891914037,
+     440.9479660864498
+    ],
+    [
+     659.1325572092004,
+     440.3162655952698
+    ],
+    [
+     662.227105267162,
+     441.3603157280457
+    ]
+   ],
+   "opacity": 0.47273849999999995
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     237.29834548983436,
+     423.18833444116603
+    ],
+    [
+     235.41977039024079,
+     424.9076463600301
+    ],
+    [
+     231.44704181247624,
+     425.7965837467609
+    ],
+    [
+     226.7192146825005,
+     425.6672908102497
+    ],
+    [
+     225.61721447027466,
+     423.86969626006015
+    ],
+    [
+     226.83486160528864,
+     422.68424754746576
+    ],
+    [
+     226.42254034733648,
+     420.50383606336004
+    ],
+    [
+     231.13407647956947,
+     421.2900509766451
+    ],
+    [
+     235.00986683674063,
+     421.60660249052603
+    ]
+   ],
+   "opacity": 0.4653485
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     339.6869061108294,
+     445.1067968571902
+    ],
+    [
+     341.6982684908895,
+     447.15855941242876
+    ],
+    [
+     336.4963202962704,
+     447.1735033648612
+    ],
+    [
+     331.57747180223447,
+     447.8834878273986
+    ],
+    [
+     331.11145856329364,
+     445.7581319917435
+    ],
+    [
+     331.9668622563874,
+     444.57999831566394
+    ],
+    [
+     332.2611792543513,
+     442.8037923048137
+    ],
+    [
+     337.0043095218455,
+     441.8877103256929
+    ],
+    [
+     341.7362977499346,
+     443.0422701670562
+    ]
+   ],
+   "opacity": 0.6828125
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     523.1258579970357,
+     464.18623121714904
+    ],
+    [
+     518.6179216407095,
+     468.57511218112256
+    ],
+    [
+     509.2844054415638,
+     472.67647003715535
+    ],
+    [
+     498.49909803593175,
+     469.06553055406863
+    ],
+    [
+     485.567080652676,
+     467.09430670572414
+    ],
+    [
+     494.87238079748704,
+     462.6328966380236
+    ],
+    [
+     496.7003495391251,
+     458.06072236562653
+    ],
+    [
+     509.57673656200177,
+     455.0328355296833
+    ],
+    [
+     515.3452190416266,
+     460.89579967071285
+    ]
+   ],
+   "opacity": 0.46009199999999995
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     726.3229056043192,
+     516.9702777334304
+    ],
+    [
+     729.2356897206539,
+     521.4517980086373
+    ],
+    [
+     718.9095038848875,
+     523.8347606905578
+    ],
+    [
+     710.974810344646,
+     520.3711315425013
+    ],
+    [
+     703.6997355932588,
+     518.7440916793386
+    ],
+    [
+     702.9341965526589,
+     515.0850104179434
+    ],
+    [
+     707.3024508129835,
+     511.0251386073598
+    ],
+    [
+     718.4071215925305,
+     511.2454554007598
+    ],
+    [
+     724.2480378056348,
+     514.1628122111568
+    ]
+   ],
+   "opacity": 0.41512249999999995
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     502.6764554157225,
+     507.1528547002929
+    ],
+    [
+     503.8706539574484,
+     509.4741714558458
+    ],
+    [
+     498.5911705375711,
+     510.86552653530157
+    ],
+    [
+     493.00350116888814,
+     509.89022855596465
+    ],
+    [
+     488.84291672098163,
+     508.33381338211217
+    ],
+    [
+     489.57070130607667,
+     506.07785278884654
+    ],
+    [
+     493.1288416566563,
+     504.5023192818451
+    ],
+    [
+     498.602988391871,
+     503.4133739123891
+    ],
+    [
+     502.9968626749631,
+     505.12481712188367
+    ]
+   ],
+   "opacity": 0.6317995
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     77.89992080344337,
+     524.3741840812778
+    ],
+    [
+     78.67008349175002,
+     527.3311455023288
+    ],
+    [
+     71.34607478286887,
+     527.7450006787119
+    ],
+    [
+     64.61810141950801,
+     528.0059888003436
+    ],
+    [
+     60.853263869112716,
+     525.6854809191859
+    ],
+    [
+     60.579616712027885,
+     523.0230474754214
+    ],
+    [
+     63.60568102453163,
+     520.0409539371248
+    ],
+    [
+     71.68951181625621,
+     520.2242762023903
+    ],
+    [
+     79.48572308874715,
+     521.1434615062212
+    ]
+   ],
+   "opacity": 0.8413919999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     728.6195079725386,
+     478.3229445176536
+    ],
+    [
+     722.0073645638046,
+     480.6200114973828
+    ],
+    [
+     717.5305277556643,
+     483.6925317382904
+    ],
+    [
+     707.3308521237813,
+     483.749576005823
+    ],
+    [
+     704.1674212806756,
+     479.9238455684083
+    ],
+    [
+     697.307790158816,
+     475.7233628483377
+    ],
+    [
+     706.540082246882,
+     472.34845158793036
+    ],
+    [
+     716.8672531005632,
+     474.45800429417164
+    ],
+    [
+     724.5841530762782,
+     475.161004621749
+    ]
+   ],
+   "opacity": 0.6170825
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     613.6725836773056,
+     499.67757136749805
+    ],
+    [
+     611.5552835549041,
+     501.4261487872862
+    ],
+    [
+     607.5955386915576,
+     502.5130731983252
+    ],
+    [
+     603.278180985984,
+     501.80274159964944
+    ],
+    [
+     600.7569460058842,
+     500.4912128488865
+    ],
+    [
+     598.6232578938444,
+     498.55329030131355
+    ],
+    [
+     602.2394876071224,
+     496.83277325307716
+    ],
+    [
+     607.6487624725833,
+     496.7213307119903
+    ],
+    [
+     612.6212228713274,
+     497.5712222328026
+    ]
+   ],
+   "opacity": 0.841682
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     439.02250851691383,
+     515.2157323498294
+    ],
+    [
+     434.3370388420702,
+     518.6706474953884
+    ],
+    [
+     426.44053443070237,
+     520.653390094711
+    ],
+    [
+     417.0010544060913,
+     520.0948956375116
+    ],
+    [
+     405.2205517018748,
+     517.956132422251
+    ],
+    [
+     408.6457366570413,
+     512.9739984256227
+    ],
+    [
+     416.43392521133296,
+     509.94365043023635
+    ],
+    [
+     427.1881595306518,
+     508.08207755005475
+    ],
+    [
+     438.318873369898,
+     510.4243548507867
+    ]
+   ],
+   "opacity": 0.5532035
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     286.0241439683766,
+     475.7007309320511
+    ],
+    [
+     285.5864235178523,
+     476.72661532185987
+    ],
+    [
+     283.69986581842954,
+     478.3547679120499
+    ],
+    [
+     280.1638444720719,
+     477.33999614361784
+    ],
+    [
+     278.80185014597265,
+     476.24349351530356
+    ],
+    [
+     277.20921997948574,
+     474.9261003588804
+    ],
+    [
+     278.9671147391991,
+     473.2323470403788
+    ],
+    [
+     283.6963650645761,
+     473.05463545672575
+    ],
+    [
+     288.3817874655598,
+     473.7366109992313
+    ]
+   ],
+   "opacity": 0.6903225
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     959.5301866732465,
+     490.06386997484043
+    ],
+    [
+     958.9774345894897,
+     492.74785922872053
+    ],
+    [
+     953.2328915642341,
+     495.17276835258275
+    ],
+    [
+     942.0628987271981,
+     496.2423732153908
+    ],
+    [
+     943.2716089524281,
+     491.1862364034755
+    ],
+    [
+     942.9541097087151,
+     488.89527943656
+    ],
+    [
+     946.2637211798485,
+     486.79578190291676
+    ],
+    [
+     953.1250335319704,
+     485.1996489160889
+    ],
+    [
+     962.2985825189469,
+     486.2651711198832
+    ]
+   ],
+   "opacity": 0.747859
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     860.2548168715921,
+     450.86057542930445
+    ],
+    [
+     863.0798385865833,
+     454.9174135749391
+    ],
+    [
+     853.4337870752473,
+     456.39762271597675
+    ],
+    [
+     846.4751955111001,
+     453.99057448186653
+    ],
+    [
+     840.5975498131345,
+     452.37402338170716
+    ],
+    [
+     843.7648901456712,
+     449.8082545180354
+    ],
+    [
+     846.3132397276561,
+     447.6183701185405
+    ],
+    [
+     852.7646630094755,
+     446.8414446023444
+    ],
+    [
+     857.5473151764787,
+     448.6606726248292
+    ]
+   ],
+   "opacity": 0.78767
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     45.1910169399564,
+     471.1045193847299
+    ],
+    [
+     46.14033184956059,
+     473.1524634857512
+    ],
+    [
+     41.08943123852541,
+     473.48807120261677
+    ],
+    [
+     34.7425666028823,
+     474.7738020921244
+    ],
+    [
+     30.39219106709376,
+     472.50893914295614
+    ],
+    [
+     35.46902926055216,
+     470.4392268211455
+    ],
+    [
+     37.3274555348349,
+     469.2261002621611
+    ],
+    [
+     41.6621017072254,
+     467.4218573197349
+    ],
+    [
+     44.08935625029587,
+     469.74496443126725
+    ]
+   ],
+   "opacity": 0.7543569999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     18.8451560359818,
+     519.8246968880081
+    ],
+    [
+     16.71521237634542,
+     521.3216010816468
+    ],
+    [
+     13.039460230706464,
+     521.6034382412736
+    ],
+    [
+     8.157705866163152,
+     522.6636349486681
+    ],
+    [
+     8.471238292153814,
+     520.3756199538068
+    ],
+    [
+     7.128147730474324,
+     519.0782358276595
+    ],
+    [
+     9.530481436354346,
+     517.9368456413323
+    ],
+    [
+     13.407726945803866,
+     517.2105378043018
+    ],
+    [
+     17.481028881025544,
+     518.0707541557189
+    ]
+   ],
+   "opacity": 0.5696995
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     639.7511038863506,
+     481.6435978919478
+    ],
+    [
+     629.8727023286975,
+     484.15441971793064
+    ],
+    [
+     625.4367435422183,
+     488.5506373705001
+    ],
+    [
+     614.1604680810832,
+     487.3465704950234
+    ],
+    [
+     607.6566835377384,
+     483.7888845258502
+    ],
+    [
+     613.1607304217774,
+     480.29963495156375
+    ],
+    [
+     611.8634243021045,
+     474.3491866759118
+    ],
+    [
+     625.9398031435985,
+     473.5953613047989
+    ],
+    [
+     630.2252420339439,
+     479.01444969130597
+    ]
+   ],
+   "opacity": 0.3996015
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     723.9273359496855,
+     483.3450452870218
+    ],
+    [
+     722.351412058547,
+     484.95205267119917
+    ],
+    [
+     718.1790700236652,
+     484.74142835033297
+    ],
+    [
+     713.9528602954296,
+     485.8465837098848
+    ],
+    [
+     711.5006259876789,
+     484.22773046862005
+    ],
+    [
+     713.7453555206909,
+     482.78916599902135
+    ],
+    [
+     715.5847287721458,
+     481.9740985093358
+    ],
+    [
+     718.4104247811855,
+     481.4238310116277
+    ],
+    [
+     721.3802490678052,
+     482.06399890578217
+    ]
+   ],
+   "opacity": 0.371998
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     554.9943099459,
+     516.5814745682799
+    ],
+    [
+     551.9834618650393,
+     518.0336210159768
+    ],
+    [
+     548.8815853884373,
+     519.3595528487945
+    ],
+    [
+     544.3865303660689,
+     518.8472946836989
+    ],
+    [
+     542.9824603888713,
+     517.2620260556957
+    ],
+    [
+     543.5827930802592,
+     515.9883243729928
+    ],
+    [
+     545.337835325328,
+     514.9747378620325
+    ],
+    [
+     548.4894881714704,
+     514.6928738150082
+    ],
+    [
+     551.2930227021642,
+     515.3610670193505
+    ]
+   ],
+   "opacity": 0.8452415
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     485.42768283049503,
+     481.6657089584682
+    ],
+    [
+     482.24584978569897,
+     483.1464210160994
+    ],
+    [
+     478.9891360311501,
+     484.2856053044723
+    ],
+    [
+     474.3451007576085,
+     484.08305553547
+    ],
+    [
+     471.11045651307234,
+     482.6446117788251
+    ],
+    [
+     473.60664685756774,
+     481.0502217318949
+    ],
+    [
+     474.8941850796255,
+     479.6287791588156
+    ],
+    [
+     478.59110025750203,
+     479.9487618311233
+    ],
+    [
+     483.30979075355765,
+     479.8278959113471
+    ]
+   ],
+   "opacity": 0.6114425
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     243.13355794507785,
+     464.09932701900163
+    ],
+    [
+     240.61736436442587,
+     465.7793804782171
+    ],
+    [
+     236.80440298291603,
+     466.80467132450593
+    ],
+    [
+     229.72964736091703,
+     468.1746296233214
+    ],
+    [
+     226.7646443637359,
+     465.38737336633363
+    ],
+    [
+     227.1891869576334,
+     462.8730890186124
+    ],
+    [
+     230.4685033819518,
+     460.53591888184604
+    ],
+    [
+     236.946876741728,
+     461.07077917824813
+    ],
+    [
+     241.50694325808158,
+     462.12069543115837
+    ]
+   ],
+   "opacity": 0.657453
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     538.0638437726568,
+     483.60631550120763
+    ],
+    [
+     537.3375321234222,
+     486.2795970160834
+    ],
+    [
+     531.1521757634745,
+     487.64285206827213
+    ],
+    [
+     524.1284452412901,
+     487.2397110592081
+    ],
+    [
+     523.3372701047598,
+     484.4850167931641
+    ],
+    [
+     522.5116822705073,
+     482.6074184502751
+    ],
+    [
+     524.6306419453977,
+     480.32085202597034
+    ],
+    [
+     530.77214878128,
+     480.43187498017676
+    ],
+    [
+     534.5788289662039,
+     481.85896470703165
+    ]
+   ],
+   "opacity": 0.376332
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     370.2966533752257,
+     429.31147125272497
+    ],
+    [
+     369.5646836401391,
+     432.85235208772195
+    ],
+    [
+     360.56439361781133,
+     432.82619965466586
+    ],
+    [
+     355.53068805214235,
+     431.72550109478135
+    ],
+    [
+     348.1002022798792,
+     430.90054166951296
+    ],
+    [
+     352.5633738853356,
+     428.3721854818603
+    ],
+    [
+     351.5568312934342,
+     424.14427268743515
+    ],
+    [
+     360.2761694898161,
+     426.4505829536139
+    ],
+    [
+     366.4149790168748,
+     426.82775681280737
+    ]
+   ],
+   "opacity": 0.6278965
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     766.5349002490696,
+     523.9317857765263
+    ],
+    [
+     763.6341077903343,
+     525.1224304911312
+    ],
+    [
+     761.0905760307767,
+     526.2090459592691
+    ],
+    [
+     757.4512484483604,
+     525.7576940282632
+    ],
+    [
+     755.5517537108748,
+     524.5920228735832
+    ],
+    [
+     754.1321805228044,
+     523.0648757251414
+    ],
+    [
+     757.6725892556161,
+     522.2592269343716
+    ],
+    [
+     761.0668768050062,
+     521.7082875890839
+    ],
+    [
+     762.9635702597124,
+     522.9662001797756
+    ]
+   ],
+   "opacity": 0.5581735
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     198.80661496180292,
+     443.1096680704512
+    ],
+    [
+     196.58773572849736,
+     444.3923680353587
+    ],
+    [
+     193.87311689754844,
+     445.6209953627362
+    ],
+    [
+     190.58307611065615,
+     444.62209753023683
+    ],
+    [
+     188.5826038314879,
+     443.7187323908914
+    ],
+    [
+     186.93678481263854,
+     442.2609920964709
+    ],
+    [
+     190.93374105544538,
+     441.8401864109889
+    ],
+    [
+     193.47212001293184,
+     441.50800731474607
+    ],
+    [
+     195.3556868606376,
+     442.24049280578913
+    ]
+   ],
+   "opacity": 0.823944
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     730.6231045281313,
+     474.49660210581465
+    ],
+    [
+     732.7953597079952,
+     478.01308731654984
+    ],
+    [
+     724.1888556320231,
+     478.7397545139322
+    ],
+    [
+     715.2859105977981,
+     479.36885368513606
+    ],
+    [
+     710.3415577312421,
+     476.2402877403463
+    ],
+    [
+     706.5212738907112,
+     472.1967286295224
+    ],
+    [
+     717.1402374912108,
+     470.9090658837861
+    ],
+    [
+     724.8269685909671,
+     468.8058823285284
+    ],
+    [
+     732.5146175941755,
+     471.0743451367442
+    ]
+   ],
+   "opacity": 0.5839055
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     267.40122894622414,
+     430.0334436441628
+    ],
+    [
+     264.0453561998248,
+     435.8968557818338
+    ],
+    [
+     249.8574732063012,
+     437.47750737874617
+    ],
+    [
+     236.89662588862473,
+     436.73951074271037
+    ],
+    [
+     230.89233888729916,
+     432.3167979678994
+    ],
+    [
+     235.29592440744645,
+     428.39119894177793
+    ],
+    [
+     238.61787250433903,
+     424.5198911819245
+    ],
+    [
+     250.54664274395228,
+     421.0259900417734
+    ],
+    [
+     255.84015424172264,
+     426.92402428120323
+    ]
+   ],
+   "opacity": 0.554271
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     350.83561639242004,
+     442.61591570890675
+    ],
+    [
+     344.5317245346412,
+     445.68990838375316
+    ],
+    [
+     337.96101448083255,
+     448.4865872770006
+    ],
+    [
+     325.415363554797,
+     449.514851745902
+    ],
+    [
+     315.27898927080196,
+     445.54138189645954
+    ],
+    [
+     322.2761250957354,
+     440.70914918751134
+    ],
+    [
+     327.80273254299266,
+     437.3709974254992
+    ],
+    [
+     339.38818595930354,
+     433.5076874770812
+    ],
+    [
+     352.58347402656517,
+     436.83943502245825
+    ]
+   ],
+   "opacity": 0.7863335
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     119.22154683492076,
+     470.2731016638349
+    ],
+    [
+     114.78301747395685,
+     472.87454462054046
+    ],
+    [
+     109.46502941822501,
+     475.7917339422318
+    ],
+    [
+     100.73751545074636,
+     474.6342701850441
+    ],
+    [
+     100.68467136254286,
+     471.1972437284808
+    ],
+    [
+     98.91538633529905,
+     469.0913727648491
+    ],
+    [
+     101.56646003138324,
+     466.4862427947545
+    ],
+    [
+     108.54837366013308,
+     466.83391463972384
+    ],
+    [
+     115.3937188534191,
+     467.46668298622285
+    ]
+   ],
+   "opacity": 0.846408
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     558.2424154769568,
+     536.5652216685685
+    ],
+    [
+     557.9037079520076,
+     537.8710580348054
+    ],
+    [
+     555.0695904164719,
+     538.9618382549289
+    ],
+    [
+     550.7693258043696,
+     538.81258821102
+    ],
+    [
+     548.7794699352064,
+     537.3271788046286
+    ],
+    [
+     550.1660673008527,
+     536.0051365997112
+    ],
+    [
+     552.0647929324632,
+     535.2153810802744
+    ],
+    [
+     554.9704589393903,
+     534.393486099698
+    ],
+    [
+     557.6639338295633,
+     535.339863053415
+    ]
+   ],
+   "opacity": 0.39934549999999996
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     464.05895702627026,
+     488.30565572124766
+    ],
+    [
+     458.76344543794175,
+     490.5926000964216
+    ],
+    [
+     454.1096953796494,
+     493.20549662130946
+    ],
+    [
+     443.67052819910356,
+     494.0416757719647
+    ],
+    [
+     433.12221345797496,
+     491.04672233147113
+    ],
+    [
+     433.3333366618872,
+     485.595326135819
+    ],
+    [
+     445.2475397733457,
+     483.66222133881524
+    ],
+    [
+     454.06847401274405,
+     483.49932601666995
+    ],
+    [
+     466.57247861958336,
+     483.39768860104704
+    ]
+   ],
+   "opacity": 0.724949
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     689.1604543227983,
+     446.0877152694839
+    ],
+    [
+     688.9322280765371,
+     447.18187033536157
+    ],
+    [
+     686.6487491854646,
+     448.30275730455156
+    ],
+    [
+     682.8173150571507,
+     448.065720716234
+    ],
+    [
+     679.2494774460595,
+     447.022804673089
+    ],
+    [
+     680.696082018777,
+     445.36323426796787
+    ],
+    [
+     682.2838188487314,
+     443.7400928072828
+    ],
+    [
+     686.3374491390688,
+     444.5788613518446
+    ],
+    [
+     691.0505103182575,
+     444.2825802645035
+    ]
+   ],
+   "opacity": 0.7446135
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     516.6151167061948,
+     503.1411303027277
+    ],
+    [
+     503.9041080085769,
+     506.3694312093403
+    ],
+    [
+     497.63692192507955,
+     510.7432837828471
+    ],
+    [
+     484.8084767867785,
+     509.7071847199354
+    ],
+    [
+     474.91132037955526,
+     505.96181803369956
+    ],
+    [
+     478.37926574445845,
+     500.82533412651026
+    ],
+    [
+     486.6835808648871,
+     497.87418609862544
+    ],
+    [
+     496.6436222993162,
+     497.79228966621827
+    ],
+    [
+     505.8014681260503,
+     499.2759997262021
+    ]
+   ],
+   "opacity": 0.5139454999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     832.8611566320905,
+     439.66702782709467
+    ],
+    [
+     830.4371061462346,
+     440.8346202448065
+    ],
+    [
+     827.7186120158734,
+     441.39157846096583
+    ],
+    [
+     824.807279562958,
+     441.15736778315727
+    ],
+    [
+     823.4368322865058,
+     440.17972615736056
+    ],
+    [
+     824.1287378759934,
+     439.25506271262714
+    ],
+    [
+     825.2372506454842,
+     438.4745805753204
+    ],
+    [
+     827.6663000022612,
+     438.061147661922
+    ],
+    [
+     829.4263164087471,
+     438.8386967277522
+    ]
+   ],
+   "opacity": 0.5616795
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     468.9290388238387,
+     427.5621437687134
+    ],
+    [
+     466.4115506004779,
+     432.8939407774888
+    ],
+    [
+     454.2978659868762,
+     436.11848828665734
+    ],
+    [
+     440.2394455137789,
+     434.68893319632343
+    ],
+    [
+     429.2042048650108,
+     430.66635492386405
+    ],
+    [
+     432.0134824852563,
+     424.8669299869865
+    ],
+    [
+     438.76811060327657,
+     419.4159836131274
+    ],
+    [
+     454.17903789919137,
+     419.2753622801082
+    ],
+    [
+     461.24656562061534,
+     423.9639215565935
+    ]
+   ],
+   "opacity": 0.7695209999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     782.6748417077283,
+     474.83570730751956
+    ],
+    [
+     776.2032472728777,
+     477.5481228011574
+    ],
+    [
+     770.2283218920333,
+     479.614106809558
+    ],
+    [
+     762.2629559956797,
+     478.8949166415996
+    ],
+    [
+     754.1835588021524,
+     476.8649667437066
+    ],
+    [
+     757.3872335147688,
+     473.272864765598
+    ],
+    [
+     763.0272406334076,
+     471.3060099030352
+    ],
+    [
+     769.8688383847137,
+     470.87280071728634
+    ],
+    [
+     777.3747293152097,
+     471.7300957540211
+    ]
+   ],
+   "opacity": 0.7688725
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     406.1848814220162,
+     451.6204550707524
+    ],
+    [
+     404.3143383489597,
+     453.94580097850127
+    ],
+    [
+     398.3790235923564,
+     453.8725972860107
+    ],
+    [
+     393.80247410761484,
+     454.1033609139698
+    ],
+    [
+     390.9052850385726,
+     452.56400494898423
+    ],
+    [
+     389.0954503234003,
+     450.4134148064149
+    ],
+    [
+     394.024016134884,
+     449.2910380464318
+    ],
+    [
+     398.84958700256976,
+     448.300833770166
+    ],
+    [
+     403.3449650473193,
+     449.6204694749554
+    ]
+   ],
+   "opacity": 0.584886
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     300.01151630886284,
+     452.5838243885211
+    ],
+    [
+     285.366710776256,
+     455.436384122033
+    ],
+    [
+     280.842222453936,
+     461.5997615706071
+    ],
+    [
+     268.25299256673486,
+     458.55236577006895
+    ],
+    [
+     263.18077164685036,
+     454.5764985784865
+    ],
+    [
+     265.25349213470673,
+     450.89291362316914
+    ],
+    [
+     270.8414750227762,
+     448.408636258319
+    ],
+    [
+     279.9299395201211,
+     445.63741265319203
+    ],
+    [
+     287.29060912530315,
+     449.085527696966
+    ]
+   ],
+   "opacity": 0.845378
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#b3562f",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     782.5426247098084,
+     425.85653618792975
+    ],
+    [
+     783.6271471974802,
+     429.72706354161795
+    ],
+    [
+     775.4314835472329,
+     433.4245749164978
+    ],
+    [
+     763.104796023891,
+     432.0853816260574
+    ],
+    [
+     754.2713970302534,
+     428.4514929789901
+    ],
+    [
+     755.0465413981849,
+     423.3744311877439
+    ],
+    [
+     762.9622736785615,
+     419.5289483724722
+    ],
+    [
+     773.8124894140451,
+     421.96120625680794
+    ],
+    [
+     783.739925848255,
+     421.9481558245336
+    ]
+   ],
+   "opacity": 0.42438549999999997
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     831.030028853952,
+     442.8776545353675
+    ],
+    [
+     830.6470061541579,
+     445.7886341902402
+    ],
+    [
+     824.2812951967913,
+     448.1116015751709
+    ],
+    [
+     817.5801189363456,
+     445.9218800588591
+    ],
+    [
+     810.5537098116956,
+     444.5403244605051
+    ],
+    [
+     814.0635219459879,
+     441.72597146812944
+    ],
+    [
+     815.37223925856,
+     438.30376510030663
+    ],
+    [
+     824.5556712328129,
+     437.0212819656329
+    ],
+    [
+     828.7567741487903,
+     440.6011120719122
+    ]
+   ],
+   "opacity": 0.5989945
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     880.6973223772853,
+     470.86432734437875
+    ],
+    [
+     881.580042050453,
+     472.1504596704787
+    ],
+    [
+     878.7751638161535,
+     473.19409857287036
+    ],
+    [
+     874.9987736956343,
+     472.76915805189697
+    ],
+    [
+     873.6037501565916,
+     471.467704073019
+    ],
+    [
+     873.4761658707359,
+     470.2423758627739
+    ],
+    [
+     875.2350366478202,
+     469.12318441171334
+    ],
+    [
+     878.3184527962254,
+     469.5706108775422
+    ],
+    [
+     880.4207369911298,
+     469.9673039973588
+    ]
+   ],
+   "opacity": 0.6091519999999999
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-rust",
+   "color": "#7a3524",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     242.4650404580847,
+     449.78493309069677
+    ],
+    [
+     235.30545890518542,
+     452.61392692216083
+    ],
+    [
+     229.00959967861644,
+     454.62321630758635
+    ],
+    [
+     219.7734469227616,
+     454.70628046424787
+    ],
+    [
+     210.5463088930462,
+     452.16245816024883
+    ],
+    [
+     215.0350905496667,
+     448.0609211855967
+    ],
+    [
+     221.61089382771397,
+     446.1366062753808
+    ],
+    [
+     228.64553758902585,
+     445.77252935777005
+    ],
+    [
+     241.44078500548252,
+     444.89667931206804
+    ]
+   ],
+   "opacity": 0.48858899999999994
+  },
+  {
+   "tool": "add_layer",
+   "name": "roof-detail"
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 3,
+   "color": "#c7b8a8",
+   "points": [
+    [
+     -20,
+     440
+    ],
+    [
+     980,
+     404
+    ]
+   ],
+   "opacity": 0.4
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2b2d30",
+   "points": [
+    [
+     -20,
+     446
+    ],
+    [
+     980,
+     410
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 3.5,
+   "color": "#2b2d30",
+   "points": [
+    [
+     70,
+     448
+    ],
+    [
+     48,
+     548
+    ]
+   ],
+   "opacity": 0.75
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 2,
+   "color": "#d7b08a",
+   "points": [
+    [
+     74,
+     448
+    ],
+    [
+     52,
+     548
+    ]
+   ],
+   "opacity": 0.55
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 3.5,
+   "color": "#2b2d30",
+   "points": [
+    [
+     245,
+     442
+    ],
+    [
+     223,
+     548
+    ]
+   ],
+   "opacity": 0.75
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 2,
+   "color": "#d7b08a",
+   "points": [
+    [
+     249,
+     442
+    ],
+    [
+     227,
+     548
+    ]
+   ],
+   "opacity": 0.55
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 3.5,
+   "color": "#2b2d30",
+   "points": [
+    [
+     420,
+     436
+    ],
+    [
+     398,
+     548
+    ]
+   ],
+   "opacity": 0.75
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 2,
+   "color": "#d7b08a",
+   "points": [
+    [
+     424,
+     436
+    ],
+    [
+     402,
+     548
+    ]
+   ],
+   "opacity": 0.55
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 3.5,
+   "color": "#2b2d30",
+   "points": [
+    [
+     595,
+     430
+    ],
+    [
+     573,
+     548
+    ]
+   ],
+   "opacity": 0.75
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 2,
+   "color": "#d7b08a",
+   "points": [
+    [
+     599,
+     430
+    ],
+    [
+     577,
+     548
+    ]
+   ],
+   "opacity": 0.55
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 3.5,
+   "color": "#2b2d30",
+   "points": [
+    [
+     770,
+     424
+    ],
+    [
+     748,
+     548
+    ]
+   ],
+   "opacity": 0.75
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 2,
+   "color": "#d7b08a",
+   "points": [
+    [
+     774,
+     424
+    ],
+    [
+     752,
+     548
+    ]
+   ],
+   "opacity": 0.55
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 3.5,
+   "color": "#2b2d30",
+   "points": [
+    [
+     945,
+     418
+    ],
+    [
+     923,
+     548
+    ]
+   ],
+   "opacity": 0.75
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 2,
+   "color": "#d7b08a",
+   "points": [
+    [
+     949,
+     418
+    ],
+    [
+     927,
+     548
+    ]
+   ],
+   "opacity": 0.55
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2b2d30",
+   "points": [
+    [
+     -20,
+     500
+    ],
+    [
+     980,
+     484
+    ]
+   ],
+   "opacity": 0.55
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-detail",
+   "brush": "pen",
+   "size": 1.6,
+   "color": "#c7b8a8",
+   "points": [
+    [
+     -20,
+     504
+    ],
+    [
+     980,
+     488
+    ]
+   ],
+   "opacity": 0.4
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#2b2d30",
+   "shape": "ellipse",
+   "cx": 40,
+   "cy": 503.27508,
+   "rx": 5,
+   "ry": 3,
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#c7b8a8",
+   "shape": "ellipse",
+   "cx": 39,
+   "cy": 501.77508,
+   "rx": 3,
+   "ry": 1.2,
+   "opacity": 0.3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#2b2d30",
+   "shape": "ellipse",
+   "cx": 138,
+   "cy": 494.06772,
+   "rx": 5,
+   "ry": 3,
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#c7b8a8",
+   "shape": "ellipse",
+   "cx": 137,
+   "cy": 492.56772,
+   "rx": 3,
+   "ry": 1.2,
+   "opacity": 0.3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#2b2d30",
+   "shape": "ellipse",
+   "cx": 236,
+   "cy": 504.47524,
+   "rx": 5,
+   "ry": 3,
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#c7b8a8",
+   "shape": "ellipse",
+   "cx": 235,
+   "cy": 502.97524,
+   "rx": 3,
+   "ry": 1.2,
+   "opacity": 0.3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#2b2d30",
+   "shape": "ellipse",
+   "cx": 334,
+   "cy": 473.37932,
+   "rx": 5,
+   "ry": 3,
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#c7b8a8",
+   "shape": "ellipse",
+   "cx": 333,
+   "cy": 471.87932,
+   "rx": 3,
+   "ry": 1.2,
+   "opacity": 0.3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#2b2d30",
+   "shape": "ellipse",
+   "cx": 432,
+   "cy": 490.3438,
+   "rx": 5,
+   "ry": 3,
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#c7b8a8",
+   "shape": "ellipse",
+   "cx": 431,
+   "cy": 488.8438,
+   "rx": 3,
+   "ry": 1.2,
+   "opacity": 0.3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#2b2d30",
+   "shape": "ellipse",
+   "cx": 530,
+   "cy": 501.96968,
+   "rx": 5,
+   "ry": 3,
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#c7b8a8",
+   "shape": "ellipse",
+   "cx": 529,
+   "cy": 500.46968,
+   "rx": 3,
+   "ry": 1.2,
+   "opacity": 0.3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#2b2d30",
+   "shape": "ellipse",
+   "cx": 628,
+   "cy": 480.9732,
+   "rx": 5,
+   "ry": 3,
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#c7b8a8",
+   "shape": "ellipse",
+   "cx": 627,
+   "cy": 479.4732,
+   "rx": 3,
+   "ry": 1.2,
+   "opacity": 0.3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#2b2d30",
+   "shape": "ellipse",
+   "cx": 726,
+   "cy": 471.54444,
+   "rx": 5,
+   "ry": 3,
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#c7b8a8",
+   "shape": "ellipse",
+   "cx": 725,
+   "cy": 470.04444,
+   "rx": 3,
+   "ry": 1.2,
+   "opacity": 0.3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#2b2d30",
+   "shape": "ellipse",
+   "cx": 824,
+   "cy": 470.01892,
+   "rx": 5,
+   "ry": 3,
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#c7b8a8",
+   "shape": "ellipse",
+   "cx": 823,
+   "cy": 468.51892,
+   "rx": 3,
+   "ry": 1.2,
+   "opacity": 0.3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#2b2d30",
+   "shape": "ellipse",
+   "cx": 922,
+   "cy": 476.10596,
+   "rx": 5,
+   "ry": 3,
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-detail",
+   "color": "#c7b8a8",
+   "shape": "ellipse",
+   "cx": 921,
+   "cy": 474.60596,
+   "rx": 3,
+   "ry": 1.2,
+   "opacity": 0.3
+  },
+  {
+   "tool": "add_layer",
+   "name": "roof-dark",
+   "blendMode": "multiply",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "roof-dark",
+   "type": "linear",
+   "x0": 0,
+   "y0": 430,
+   "x1": 0,
+   "y1": 545,
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     -20,
+     436
+    ],
+    [
+     260,
+     418
+    ],
+    [
+     620,
+     410
+    ],
+    [
+     980,
+     400
+    ],
+    [
+     980,
+     560
+    ],
+    [
+     -20,
+     560
+    ]
+   ],
+   "stops": [
+    {
+     "offset": 0,
+     "color": "#ffffff"
+    },
+    {
+     "offset": 0.35,
+     "color": "#6c707c"
+    },
+    {
+     "offset": 1,
+     "color": "#2c2c33"
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "roof-glint",
+   "blendMode": "screen"
+  },
+  {
+   "tool": "stroke",
+   "layer": "roof-glint",
+   "brush": "pen",
+   "size": 3,
+   "color": "#efcba4",
+   "points": [
+    [
+     -20,
+     437
+    ],
+    [
+     260,
+     419
+    ],
+    [
+     620,
+     411
+    ],
+    [
+     980,
+     401
+    ]
+   ],
+   "opacity": 0.9
+  },
+  {
+   "tool": "merge_layers",
+   "all": true
+  },
+  {
+   "tool": "add_layer",
+   "name": "mast"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "mast",
+   "type": "linear",
+   "x0": 195,
+   "y0": 205,
+   "x1": 225,
+   "y1": 205,
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     221,
+     -10
+    ],
+    [
+     219.5,
+     -15.5
+    ],
+    [
+     215.5,
+     -19.5
+    ],
+    [
+     210,
+     -21
+    ],
+    [
+     204.5,
+     -19.5
+    ],
+    [
+     200.5,
+     -15.5
+    ],
+    [
+     199,
+     -10
+    ],
+    [
+     195,
+     416
+    ],
+    [
+     197,
+     423.5
+    ],
+    [
+     202.5,
+     429
+    ],
+    [
+     210,
+     431
+    ],
+    [
+     217.5,
+     429
+    ],
+    [
+     223,
+     423.5
+    ],
+    [
+     225,
+     416
+    ]
+   ],
+   "stops": [
+    {
+     "offset": 0,
+     "color": "#111111"
+    },
+    {
+     "offset": 0.1,
+     "color": "#6b6d6c"
+    },
+    {
+     "offset": 0.2,
+     "color": "#c6c7c7"
+    },
+    {
+     "offset": 0.3,
+     "color": "#9d9f9e"
+    },
+    {
+     "offset": 0.46,
+     "color": "#4e4f4f"
+    },
+    {
+     "offset": 0.6,
+     "color": "#343535"
+    },
+    {
+     "offset": 0.7,
+     "color": "#727373"
+    },
+    {
+     "offset": 0.82,
+     "color": "#262727"
+    },
+    {
+     "offset": 0.93,
+     "color": "#515252"
+    },
+    {
+     "offset": 1,
+     "color": "#0c0c0c"
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "mast-brush",
+   "blendMode": "overlay",
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     222.2,
+     163.3
+    ],
+    [
+     221.7,
+     429.9
+    ]
+   ],
+   "opacity": 0.107
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     206.4,
+     296.8
+    ],
+    [
+     206.6,
+     386.1
+    ]
+   ],
+   "opacity": 0.318
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     221.9,
+     89.2
+    ],
+    [
+     222,
+     200
+    ]
+   ],
+   "opacity": 0.142
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     196.1,
+     118.7
+    ],
+    [
+     196.3,
+     341.5
+    ]
+   ],
+   "opacity": 0.20600000000000002
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     207.4,
+     163
+    ],
+    [
+     208,
+     396.7
+    ]
+   ],
+   "opacity": 0.22899999999999998
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     206.7,
+     71.9
+    ],
+    [
+     206.4,
+     361.1
+    ]
+   ],
+   "opacity": 0.22699999999999998
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     223.3,
+     -14.2
+    ],
+    [
+     223.3,
+     258
+    ]
+   ],
+   "opacity": 0.187
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     224.3,
+     35.8
+    ],
+    [
+     224.8,
+     317.7
+    ]
+   ],
+   "opacity": 0.204
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     222.8,
+     179.6
+    ],
+    [
+     222.5,
+     267.7
+    ]
+   ],
+   "opacity": 0.132
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     202.3,
+     -12
+    ],
+    [
+     201.8,
+     79.3
+    ]
+   ],
+   "opacity": 0.131
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     211,
+     146.5
+    ],
+    [
+     211.2,
+     285.4
+    ]
+   ],
+   "opacity": 0.278
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     200.7,
+     251.3
+    ],
+    [
+     201,
+     412.7
+    ]
+   ],
+   "opacity": 0.20199999999999999
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     211.5,
+     140.6
+    ],
+    [
+     211.9,
+     422.6
+    ]
+   ],
+   "opacity": 0.187
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     213.7,
+     94.9
+    ],
+    [
+     213.3,
+     234.5
+    ]
+   ],
+   "opacity": 0.21100000000000002
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     218.7,
+     71.4
+    ],
+    [
+     218.9,
+     303
+    ]
+   ],
+   "opacity": 0.215
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     211.7,
+     52.1
+    ],
+    [
+     211.7,
+     225.1
+    ]
+   ],
+   "opacity": 0.35200000000000004
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     210.8,
+     81.7
+    ],
+    [
+     211,
+     343.7
+    ]
+   ],
+   "opacity": 0.184
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     222.8,
+     61.1
+    ],
+    [
+     222.6,
+     340.9
+    ]
+   ],
+   "opacity": 0.215
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     212.9,
+     106
+    ],
+    [
+     212.8,
+     391.1
+    ]
+   ],
+   "opacity": 0.293
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     210.3,
+     220.1
+    ],
+    [
+     210.7,
+     323.1
+    ]
+   ],
+   "opacity": 0.175
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     217,
+     297.3
+    ],
+    [
+     217.2,
+     385.8
+    ]
+   ],
+   "opacity": 0.34700000000000003
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     203.4,
+     116.2
+    ],
+    [
+     203.2,
+     398.9
+    ]
+   ],
+   "opacity": 0.171
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     220.1,
+     119.8
+    ],
+    [
+     220.2,
+     381.7
+    ]
+   ],
+   "opacity": 0.245
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     211,
+     147.2
+    ],
+    [
+     210.8,
+     352.9
+    ]
+   ],
+   "opacity": 0.19899999999999998
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     218,
+     39.9
+    ],
+    [
+     218.6,
+     212.5
+    ]
+   ],
+   "opacity": 0.188
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     216.5,
+     94.6
+    ],
+    [
+     217,
+     369.7
+    ]
+   ],
+   "opacity": 0.31
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     205.7,
+     287
+    ],
+    [
+     205.4,
+     334.4
+    ]
+   ],
+   "opacity": 0.319
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     218.4,
+     22.6
+    ],
+    [
+     217.9,
+     83.1
+    ]
+   ],
+   "opacity": 0.272
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     203.6,
+     194.7
+    ],
+    [
+     204.1,
+     299
+    ]
+   ],
+   "opacity": 0.337
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     198.3,
+     193.1
+    ],
+    [
+     198.1,
+     374.4
+    ]
+   ],
+   "opacity": 0.331
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     202.7,
+     283.4
+    ],
+    [
+     202.2,
+     383.4
+    ]
+   ],
+   "opacity": 0.33899999999999997
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     208.3,
+     186.1
+    ],
+    [
+     207.8,
+     418.2
+    ]
+   ],
+   "opacity": 0.08900000000000001
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     206.4,
+     115.7
+    ],
+    [
+     205.8,
+     205.7
+    ]
+   ],
+   "opacity": 0.278
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     197.6,
+     26
+    ],
+    [
+     197.9,
+     88.8
+    ]
+   ],
+   "opacity": 0.092
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     223.9,
+     -14.1
+    ],
+    [
+     224.3,
+     128.3
+    ]
+   ],
+   "opacity": 0.11800000000000001
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     224.4,
+     14.5
+    ],
+    [
+     224.7,
+     251.2
+    ]
+   ],
+   "opacity": 0.23399999999999999
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     195.1,
+     81.3
+    ],
+    [
+     194.8,
+     280.2
+    ]
+   ],
+   "opacity": 0.313
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     199.8,
+     -5.6
+    ],
+    [
+     199.9,
+     40.7
+    ]
+   ],
+   "opacity": 0.35600000000000004
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     214.7,
+     144
+    ],
+    [
+     214.6,
+     384.1
+    ]
+   ],
+   "opacity": 0.16399999999999998
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     210.4,
+     -10.5
+    ],
+    [
+     210.7,
+     115.1
+    ]
+   ],
+   "opacity": 0.242
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     214,
+     285.4
+    ],
+    [
+     214.4,
+     342.5
+    ]
+   ],
+   "opacity": 0.157
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     207.6,
+     200.4
+    ],
+    [
+     207.6,
+     407.6
+    ]
+   ],
+   "opacity": 0.125
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     202.1,
+     2
+    ],
+    [
+     202.5,
+     219.4
+    ]
+   ],
+   "opacity": 0.17300000000000001
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     198.2,
+     -13.6
+    ],
+    [
+     198.8,
+     148.3
+    ]
+   ],
+   "opacity": 0.337
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     199,
+     117.2
+    ],
+    [
+     199,
+     314.9
+    ]
+   ],
+   "opacity": 0.195
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     211.2,
+     106
+    ],
+    [
+     210.9,
+     188.7
+    ]
+   ],
+   "opacity": 0.18
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     203.2,
+     168
+    ],
+    [
+     203.5,
+     322.6
+    ]
+   ],
+   "opacity": 0.085
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     212.6,
+     13.2
+    ],
+    [
+     212,
+     233.2
+    ]
+   ],
+   "opacity": 0.154
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     199.1,
+     40.2
+    ],
+    [
+     199.3,
+     129.9
+    ]
+   ],
+   "opacity": 0.213
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     202.3,
+     68.5
+    ],
+    [
+     201.7,
+     352.6
+    ]
+   ],
+   "opacity": 0.354
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     202.8,
+     32.8
+    ],
+    [
+     202.5,
+     264.1
+    ]
+   ],
+   "opacity": 0.102
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     197.5,
+     194.3
+    ],
+    [
+     197.9,
+     299
+    ]
+   ],
+   "opacity": 0.312
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     214.6,
+     211.9
+    ],
+    [
+     214.6,
+     350.9
+    ]
+   ],
+   "opacity": 0.281
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     203.8,
+     95.5
+    ],
+    [
+     203.2,
+     336.4
+    ]
+   ],
+   "opacity": 0.124
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     207.1,
+     135.4
+    ],
+    [
+     207.4,
+     222.4
+    ]
+   ],
+   "opacity": 0.23
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     197.8,
+     75
+    ],
+    [
+     197.4,
+     146.8
+    ]
+   ],
+   "opacity": 0.086
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     218.6,
+     71.1
+    ],
+    [
+     218.7,
+     143.7
+    ]
+   ],
+   "opacity": 0.087
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     216.1,
+     119.5
+    ],
+    [
+     216.3,
+     283
+    ]
+   ],
+   "opacity": 0.237
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     207,
+     29.9
+    ],
+    [
+     206.6,
+     253.5
+    ]
+   ],
+   "opacity": 0.303
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     217.9,
+     227.3
+    ],
+    [
+     217.4,
+     385.5
+    ]
+   ],
+   "opacity": 0.23
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     213.3,
+     223
+    ],
+    [
+     213.8,
+     281.5
+    ]
+   ],
+   "opacity": 0.203
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     211.5,
+     198.2
+    ],
+    [
+     211.8,
+     290.6
+    ]
+   ],
+   "opacity": 0.10800000000000001
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     220.2,
+     135.6
+    ],
+    [
+     220.8,
+     276.3
+    ]
+   ],
+   "opacity": 0.23199999999999998
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     198.7,
+     178.3
+    ],
+    [
+     199.3,
+     319
+    ]
+   ],
+   "opacity": 0.28300000000000003
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     206.7,
+     108.9
+    ],
+    [
+     206.6,
+     159.1
+    ]
+   ],
+   "opacity": 0.281
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     198.2,
+     15
+    ],
+    [
+     198.6,
+     140
+    ]
+   ],
+   "opacity": 0.327
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     216.2,
+     327.5
+    ],
+    [
+     215.6,
+     376.8
+    ]
+   ],
+   "opacity": 0.213
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     207.9,
+     166.2
+    ],
+    [
+     208.4,
+     338.1
+    ]
+   ],
+   "opacity": 0.141
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     213.5,
+     228.3
+    ],
+    [
+     213,
+     292.8
+    ]
+   ],
+   "opacity": 0.163
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     206.7,
+     31.3
+    ],
+    [
+     206.4,
+     320.3
+    ]
+   ],
+   "opacity": 0.102
+  },
+  {
+   "tool": "add_layer",
+   "name": "mast-spec",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "mast-spec",
+   "color": "#ffffff",
+   "shape": "rectangle",
+   "x": 198.5,
+   "y": -19,
+   "width": 5,
+   "height": 448,
+   "opacity": 0.6
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "mast-spec",
+   "blur": 2
+  },
+  {
+   "tool": "add_layer",
+   "name": "mast-arm"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "mast-arm",
+   "type": "linear",
+   "x0": 216,
+   "y0": 89,
+   "x1": 216,
+   "y1": 103,
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     320,
+     103
+    ],
+    [
+     323.5,
+     102.1
+    ],
+    [
+     326.1,
+     99.5
+    ],
+    [
+     327,
+     96
+    ],
+    [
+     326.1,
+     92.5
+    ],
+    [
+     323.5,
+     89.9
+    ],
+    [
+     320,
+     89
+    ],
+    [
+     112,
+     89
+    ],
+    [
+     108.5,
+     89.9
+    ],
+    [
+     105.9,
+     92.5
+    ],
+    [
+     105,
+     96
+    ],
+    [
+     105.9,
+     99.5
+    ],
+    [
+     108.5,
+     102.1
+    ],
+    [
+     112,
+     103
+    ]
+   ],
+   "stops": [
+    {
+     "offset": 0,
+     "color": "#101111"
+    },
+    {
+     "offset": 0.1,
+     "color": "#6a6c6c"
+    },
+    {
+     "offset": 0.2,
+     "color": "#c4c6c6"
+    },
+    {
+     "offset": 0.3,
+     "color": "#9b9e9e"
+    },
+    {
+     "offset": 0.46,
+     "color": "#4e4f4f"
+    },
+    {
+     "offset": 0.6,
+     "color": "#343434"
+    },
+    {
+     "offset": 0.7,
+     "color": "#717272"
+    },
+    {
+     "offset": 0.82,
+     "color": "#262626"
+    },
+    {
+     "offset": 0.93,
+     "color": "#505151"
+    },
+    {
+     "offset": 1,
+     "color": "#0c0c0c"
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "mast-arm-brush",
+   "blendMode": "overlay",
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     185.9,
+     92.5
+    ],
+    [
+     277.7,
+     93
+    ]
+   ],
+   "opacity": 0.18899999999999997
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     164.5,
+     97.9
+    ],
+    [
+     266.8,
+     98
+    ]
+   ],
+   "opacity": 0.099
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     193.2,
+     89.2
+    ],
+    [
+     322.6,
+     89.3
+    ]
+   ],
+   "opacity": 0.156
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     126.7,
+     92.4
+    ],
+    [
+     240.7,
+     92.9
+    ]
+   ],
+   "opacity": 0.239
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     179.4,
+     97.1
+    ],
+    [
+     252.4,
+     96.7
+    ]
+   ],
+   "opacity": 0.33299999999999996
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     225.1,
+     92.4
+    ],
+    [
+     266.7,
+     92.5
+    ]
+   ],
+   "opacity": 0.35200000000000004
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     258.8,
+     94.7
+    ],
+    [
+     282.9,
+     94.2
+    ]
+   ],
+   "opacity": 0.308
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     203.7,
+     91.3
+    ],
+    [
+     301.6,
+     91.7
+    ]
+   ],
+   "opacity": 0.168
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     181.8,
+     89.5
+    ],
+    [
+     314.9,
+     89.6
+    ]
+   ],
+   "opacity": 0.21899999999999997
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     189.2,
+     99.6
+    ],
+    [
+     323.9,
+     99.9
+    ]
+   ],
+   "opacity": 0.29
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     171.8,
+     102.5
+    ],
+    [
+     244.6,
+     102.6
+    ]
+   ],
+   "opacity": 0.315
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     284.2,
+     95.5
+    ],
+    [
+     323.5,
+     95
+    ]
+   ],
+   "opacity": 0.187
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     124.5,
+     89.5
+    ],
+    [
+     210,
+     89.8
+    ]
+   ],
+   "opacity": 0.156
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     202.7,
+     95.4
+    ],
+    [
+     305.1,
+     95.3
+    ]
+   ],
+   "opacity": 0.168
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     236.4,
+     96.4
+    ],
+    [
+     308,
+     96.5
+    ]
+   ],
+   "opacity": 0.183
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     158.4,
+     97.6
+    ],
+    [
+     255.4,
+     97.4
+    ]
+   ],
+   "opacity": 0.345
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     182.6,
+     99
+    ],
+    [
+     323.8,
+     98.8
+    ]
+   ],
+   "opacity": 0.331
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     183,
+     97.9
+    ],
+    [
+     294.2,
+     98.4
+    ]
+   ],
+   "opacity": 0.285
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     152.7,
+     93.8
+    ],
+    [
+     290.7,
+     93.3
+    ]
+   ],
+   "opacity": 0.247
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     223.8,
+     99.5
+    ],
+    [
+     273,
+     99.6
+    ]
+   ],
+   "opacity": 0.324
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     159.9,
+     92.9
+    ],
+    [
+     198.1,
+     93.4
+    ]
+   ],
+   "opacity": 0.222
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     200.6,
+     98.4
+    ],
+    [
+     234.1,
+     97.9
+    ]
+   ],
+   "opacity": 0.315
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     274.8,
+     95
+    ],
+    [
+     316.3,
+     95
+    ]
+   ],
+   "opacity": 0.166
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     143.3,
+     100.3
+    ],
+    [
+     277.3,
+     100.4
+    ]
+   ],
+   "opacity": 0.09300000000000001
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     260,
+     98
+    ],
+    [
+     287.9,
+     98.2
+    ]
+   ],
+   "opacity": 0.29100000000000004
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     155.3,
+     93.9
+    ],
+    [
+     290.2,
+     93.9
+    ]
+   ],
+   "opacity": 0.162
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     111,
+     92.5
+    ],
+    [
+     172.9,
+     92
+    ]
+   ],
+   "opacity": 0.10300000000000001
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     215,
+     97.8
+    ],
+    [
+     241.2,
+     97.7
+    ]
+   ],
+   "opacity": 0.138
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     211.3,
+     93.3
+    ],
+    [
+     267.2,
+     92.7
+    ]
+   ],
+   "opacity": 0.28300000000000003
+  },
+  {
+   "tool": "stroke",
+   "layer": "mast-arm-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     161.9,
+     101.7
+    ],
+    [
+     224.3,
+     102.3
+    ]
+   ],
+   "opacity": 0.121
+  },
+  {
+   "tool": "add_layer",
+   "name": "mast-arm-spec",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "mast-arm-spec",
+   "color": "#ffffff",
+   "shape": "rectangle",
+   "x": 107,
+   "y": 89.3,
+   "width": 218,
+   "height": 5,
+   "opacity": 0.6
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "mast-arm-spec",
+   "blur": 2
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "mast",
+   "blur": 1.5
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "mast-arm",
+   "blur": 1.5
+  },
+  {
+   "tool": "merge_layers",
+   "all": true
+  },
+  {
+   "tool": "add_layer",
+   "name": "lamp-cast-far",
+   "blendMode": "multiply"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lamp-cast-far",
+   "color": "#2b2d30",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     380,
+     418
+    ],
+    [
+     720,
+     410
+    ],
+    [
+     790,
+     456
+    ],
+    [
+     310,
+     462
+    ]
+   ]
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "lamp-cast-far",
+   "blur": 22
+  },
+  {
+   "tool": "add_layer",
+   "name": "lamp-cast-near",
+   "blendMode": "multiply"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lamp-cast-near",
+   "color": "#2a2634",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     440.8,
+     418.9
+    ],
+    [
+     627.8,
+     414.5
+    ],
+    [
+     666.3,
+     439.8
+    ],
+    [
+     402.3,
+     443.1
+    ]
+   ]
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "lamp-cast-near",
+   "blur": 6
+  },
+  {
+   "tool": "add_layer",
+   "name": "bracket"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bracket",
+   "type": "linear",
+   "x0": 440,
+   "y0": 389,
+   "x1": 590,
+   "y1": 389,
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     582,
+     354
+    ],
+    [
+     584.1,
+     354.3
+    ],
+    [
+     586,
+     355.1
+    ],
+    [
+     587.7,
+     356.3
+    ],
+    [
+     588.9,
+     358
+    ],
+    [
+     589.7,
+     359.9
+    ],
+    [
+     590,
+     362
+    ],
+    [
+     590,
+     416
+    ],
+    [
+     589.7,
+     418.1
+    ],
+    [
+     588.9,
+     420
+    ],
+    [
+     587.7,
+     421.7
+    ],
+    [
+     586,
+     422.9
+    ],
+    [
+     584.1,
+     423.7
+    ],
+    [
+     582,
+     424
+    ],
+    [
+     448,
+     424
+    ],
+    [
+     445.9,
+     423.7
+    ],
+    [
+     444,
+     422.9
+    ],
+    [
+     442.3,
+     421.7
+    ],
+    [
+     441.1,
+     420
+    ],
+    [
+     440.3,
+     418.1
+    ],
+    [
+     440,
+     416
+    ],
+    [
+     440,
+     362
+    ],
+    [
+     440.3,
+     359.9
+    ],
+    [
+     441.1,
+     358
+    ],
+    [
+     442.3,
+     356.3
+    ],
+    [
+     444,
+     355.1
+    ],
+    [
+     445.9,
+     354.3
+    ],
+    [
+     448,
+     354
+    ]
+   ],
+   "stops": [
+    {
+     "offset": 0,
+     "color": "#898f8f"
+    },
+    {
+     "offset": 0.18,
+     "color": "#3f4d5a"
+    },
+    {
+     "offset": 0.5,
+     "color": "#353d45"
+    },
+    {
+     "offset": 0.8,
+     "color": "#8e9291"
+    },
+    {
+     "offset": 1,
+     "color": "#333a41"
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "bracket-brush",
+   "blendMode": "overlay",
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     477.1,
+     372.7
+    ],
+    [
+     477.1,
+     383.9
+    ]
+   ],
+   "opacity": 0.196
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     464.4,
+     359.7
+    ],
+    [
+     464.5,
+     369.4
+    ]
+   ],
+   "opacity": 0.198
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     584.4,
+     363.3
+    ],
+    [
+     584.1,
+     402.6
+    ]
+   ],
+   "opacity": 0.09699999999999999
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     521.8,
+     381.3
+    ],
+    [
+     521.5,
+     402.8
+    ]
+   ],
+   "opacity": 0.309
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     570.1,
+     359.8
+    ],
+    [
+     570.6,
+     377.4
+    ]
+   ],
+   "opacity": 0.35700000000000004
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     444,
+     386.3
+    ],
+    [
+     444.4,
+     419.1
+    ]
+   ],
+   "opacity": 0.156
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     482.7,
+     365.4
+    ],
+    [
+     482.9,
+     379.1
+    ]
+   ],
+   "opacity": 0.165
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     576.4,
+     375.9
+    ],
+    [
+     576.3,
+     417.4
+    ]
+   ],
+   "opacity": 0.33799999999999997
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     453.6,
+     388.1
+    ],
+    [
+     453.5,
+     419.6
+    ]
+   ],
+   "opacity": 0.27699999999999997
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     519.6,
+     368.6
+    ],
+    [
+     519.3,
+     382.7
+    ]
+   ],
+   "opacity": 0.21899999999999997
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     454.1,
+     379
+    ],
+    [
+     454.6,
+     423.8
+    ]
+   ],
+   "opacity": 0.33399999999999996
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     526.1,
+     398.8
+    ],
+    [
+     525.9,
+     418
+    ]
+   ],
+   "opacity": 0.34700000000000003
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     530,
+     374.2
+    ],
+    [
+     530.4,
+     416.9
+    ]
+   ],
+   "opacity": 0.32899999999999996
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     520,
+     363.5
+    ],
+    [
+     519.7,
+     387.2
+    ]
+   ],
+   "opacity": 0.256
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     507.8,
+     380.7
+    ],
+    [
+     507.5,
+     394.2
+    ]
+   ],
+   "opacity": 0.17
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     567.8,
+     405.2
+    ],
+    [
+     567.8,
+     414
+    ]
+   ],
+   "opacity": 0.094
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     538.5,
+     366.4
+    ],
+    [
+     538.5,
+     394.3
+    ]
+   ],
+   "opacity": 0.27
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     550.2,
+     374.5
+    ],
+    [
+     549.7,
+     387.4
+    ]
+   ],
+   "opacity": 0.13699999999999998
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     504.9,
+     406.5
+    ],
+    [
+     504.9,
+     421.7
+    ]
+   ],
+   "opacity": 0.266
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     483.5,
+     363.4
+    ],
+    [
+     483.6,
+     384.7
+    ]
+   ],
+   "opacity": 0.299
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     490.4,
+     380.9
+    ],
+    [
+     490.2,
+     410.5
+    ]
+   ],
+   "opacity": 0.34600000000000003
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     455.9,
+     407.3
+    ],
+    [
+     455.6,
+     416.8
+    ]
+   ],
+   "opacity": 0.147
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     560.3,
+     377.3
+    ],
+    [
+     559.9,
+     409.1
+    ]
+   ],
+   "opacity": 0.15
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     492.1,
+     408.7
+    ],
+    [
+     491.5,
+     422.9
+    ]
+   ],
+   "opacity": 0.215
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     446.7,
+     367
+    ],
+    [
+     446.5,
+     402.2
+    ]
+   ],
+   "opacity": 0.34299999999999997
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     555.6,
+     389.3
+    ],
+    [
+     555.3,
+     409.5
+    ]
+   ],
+   "opacity": 0.175
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     490.6,
+     359.1
+    ],
+    [
+     491.1,
+     397.4
+    ]
+   ],
+   "opacity": 0.201
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     588.4,
+     388.6
+    ],
+    [
+     587.9,
+     420.7
+    ]
+   ],
+   "opacity": 0.32
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     486.1,
+     389.8
+    ],
+    [
+     485.9,
+     404.5
+    ]
+   ],
+   "opacity": 0.21
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     461.5,
+     366.5
+    ],
+    [
+     461.3,
+     388.9
+    ]
+   ],
+   "opacity": 0.127
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     530.1,
+     354.5
+    ],
+    [
+     529.8,
+     376.1
+    ]
+   ],
+   "opacity": 0.214
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     497.4,
+     379.1
+    ],
+    [
+     497.6,
+     418.6
+    ]
+   ],
+   "opacity": 0.165
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     455.3,
+     379.2
+    ],
+    [
+     454.9,
+     394.5
+    ]
+   ],
+   "opacity": 0.349
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     457.9,
+     357.8
+    ],
+    [
+     457.5,
+     367.3
+    ]
+   ],
+   "opacity": 0.29600000000000004
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     533.7,
+     394.4
+    ],
+    [
+     533.8,
+     407.5
+    ]
+   ],
+   "opacity": 0.092
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     517.2,
+     386.3
+    ],
+    [
+     516.7,
+     403.4
+    ]
+   ],
+   "opacity": 0.09
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     571.3,
+     382.4
+    ],
+    [
+     571.5,
+     401.2
+    ]
+   ],
+   "opacity": 0.2
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     471.5,
+     381.5
+    ],
+    [
+     471.4,
+     396.6
+    ]
+   ],
+   "opacity": 0.209
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     517.4,
+     356.1
+    ],
+    [
+     517.1,
+     371.9
+    ]
+   ],
+   "opacity": 0.21
+  },
+  {
+   "tool": "stroke",
+   "layer": "bracket-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     541.8,
+     396.6
+    ],
+    [
+     541.9,
+     420.9
+    ]
+   ],
+   "opacity": 0.14300000000000002
+  },
+  {
+   "tool": "add_layer",
+   "name": "hous-occl",
+   "blendMode": "multiply"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "hous-occl",
+   "color": "#2b2d30",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     627,
+     358
+    ],
+    [
+     623.2,
+     360.6
+    ],
+    [
+     612,
+     363
+    ],
+    [
+     594.2,
+     365.1
+    ],
+    [
+     571,
+     366.7
+    ],
+    [
+     544,
+     367.7
+    ],
+    [
+     515,
+     368
+    ],
+    [
+     486,
+     367.7
+    ],
+    [
+     459,
+     366.7
+    ],
+    [
+     435.8,
+     365.1
+    ],
+    [
+     418,
+     363
+    ],
+    [
+     406.8,
+     360.6
+    ],
+    [
+     403,
+     358
+    ],
+    [
+     406.8,
+     355.4
+    ],
+    [
+     418,
+     353
+    ],
+    [
+     435.8,
+     350.9
+    ],
+    [
+     459,
+     349.3
+    ],
+    [
+     486,
+     348.3
+    ],
+    [
+     515,
+     348
+    ],
+    [
+     544,
+     348.3
+    ],
+    [
+     571,
+     349.3
+    ],
+    [
+     594.2,
+     350.9
+    ],
+    [
+     612,
+     353
+    ],
+    [
+     623.2,
+     355.4
+    ]
+   ]
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "hous-occl",
+   "blur": 4
+  },
+  {
+   "tool": "add_layer",
+   "name": "housing"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "housing",
+   "type": "linear",
+   "x0": 484,
+   "y0": 194,
+   "x1": 484,
+   "y1": 362,
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     648,
+     194
+    ],
+    [
+     653.2,
+     194.7
+    ],
+    [
+     658,
+     196.7
+    ],
+    [
+     662.1,
+     199.9
+    ],
+    [
+     665.3,
+     204
+    ],
+    [
+     667.3,
+     208.8
+    ],
+    [
+     668,
+     214
+    ],
+    [
+     668,
+     342
+    ],
+    [
+     667.3,
+     347.2
+    ],
+    [
+     665.3,
+     352
+    ],
+    [
+     662.1,
+     356.1
+    ],
+    [
+     658,
+     359.3
+    ],
+    [
+     653.2,
+     361.3
+    ],
+    [
+     648,
+     362
+    ],
+    [
+     320,
+     362
+    ],
+    [
+     314.8,
+     361.3
+    ],
+    [
+     310,
+     359.3
+    ],
+    [
+     305.9,
+     356.1
+    ],
+    [
+     302.7,
+     352
+    ],
+    [
+     300.7,
+     347.2
+    ],
+    [
+     300,
+     342
+    ],
+    [
+     300,
+     214
+    ],
+    [
+     300.7,
+     208.8
+    ],
+    [
+     302.7,
+     204
+    ],
+    [
+     305.9,
+     199.9
+    ],
+    [
+     310,
+     196.7
+    ],
+    [
+     314.8,
+     194.7
+    ],
+    [
+     320,
+     194
+    ]
+   ],
+   "stops": [
+    {
+     "offset": 0,
+     "color": "#e3d8c5"
+    },
+    {
+     "offset": 0.1,
+     "color": "#9c9d9f"
+    },
+    {
+     "offset": 0.26,
+     "color": "#3d5375"
+    },
+    {
+     "offset": 0.42,
+     "color": "#2d3240"
+    },
+    {
+     "offset": 0.47,
+     "color": "#e2aa78"
+    },
+    {
+     "offset": 0.6,
+     "color": "#db8153"
+    },
+    {
+     "offset": 0.74,
+     "color": "#72463c"
+    },
+    {
+     "offset": 0.86,
+     "color": "#2b2828"
+    },
+    {
+     "offset": 0.96,
+     "color": "#496c76"
+    },
+    {
+     "offset": 1,
+     "color": "#7b9890"
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "housing-brush",
+   "blendMode": "overlay",
+   "clipToBelow": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     397.7,
+     233.9
+    ],
+    [
+     514.2,
+     234.2
+    ]
+   ],
+   "opacity": 0.13699999999999998
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     327,
+     201.7
+    ],
+    [
+     392.8,
+     201.7
+    ]
+   ],
+   "opacity": 0.318
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     381.9,
+     230.9
+    ],
+    [
+     554.9,
+     230.9
+    ]
+   ],
+   "opacity": 0.215
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     392.6,
+     273.8
+    ],
+    [
+     534.4,
+     274.4
+    ]
+   ],
+   "opacity": 0.136
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     431.8,
+     340.3
+    ],
+    [
+     487.6,
+     340.7
+    ]
+   ],
+   "opacity": 0.149
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     501.9,
+     197.5
+    ],
+    [
+     595.3,
+     197.5
+    ]
+   ],
+   "opacity": 0.2
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     539.6,
+     352.9
+    ],
+    [
+     656.8,
+     353.1
+    ]
+   ],
+   "opacity": 0.113
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     316.1,
+     239.5
+    ],
+    [
+     525.7,
+     239.7
+    ]
+   ],
+   "opacity": 0.193
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     422,
+     340.1
+    ],
+    [
+     481.6,
+     340
+    ]
+   ],
+   "opacity": 0.09699999999999999
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     526.8,
+     235.3
+    ],
+    [
+     581.9,
+     235.5
+    ]
+   ],
+   "opacity": 0.345
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     571.3,
+     285
+    ],
+    [
+     652.3,
+     284.6
+    ]
+   ],
+   "opacity": 0.317
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     314.6,
+     300.9
+    ],
+    [
+     466,
+     300.9
+    ]
+   ],
+   "opacity": 0.091
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     360.9,
+     317.6
+    ],
+    [
+     429.2,
+     317.8
+    ]
+   ],
+   "opacity": 0.33299999999999996
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     458.4,
+     274.4
+    ],
+    [
+     619.2,
+     274.1
+    ]
+   ],
+   "opacity": 0.21100000000000002
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     356,
+     292.2
+    ],
+    [
+     574.3,
+     291.7
+    ]
+   ],
+   "opacity": 0.205
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     463.2,
+     221.9
+    ],
+    [
+     627.6,
+     222.2
+    ]
+   ],
+   "opacity": 0.23600000000000002
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     488.1,
+     249.3
+    ],
+    [
+     600.6,
+     249.7
+    ]
+   ],
+   "opacity": 0.26899999999999996
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     405,
+     281.1
+    ],
+    [
+     574.2,
+     280.7
+    ]
+   ],
+   "opacity": 0.171
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     450.2,
+     256.7
+    ],
+    [
+     547.3,
+     256.2
+    ]
+   ],
+   "opacity": 0.273
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     441.5,
+     336.4
+    ],
+    [
+     660.1,
+     336.6
+    ]
+   ],
+   "opacity": 0.348
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     359.5,
+     290
+    ],
+    [
+     469.4,
+     289.4
+    ]
+   ],
+   "opacity": 0.34700000000000003
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     402.4,
+     246.1
+    ],
+    [
+     485.9,
+     246
+    ]
+   ],
+   "opacity": 0.09
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     405.9,
+     238.9
+    ],
+    [
+     506,
+     239.4
+    ]
+   ],
+   "opacity": 0.287
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     335.2,
+     267.4
+    ],
+    [
+     511.6,
+     267.1
+    ]
+   ],
+   "opacity": 0.114
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     404.6,
+     358.3
+    ],
+    [
+     622.2,
+     358.6
+    ]
+   ],
+   "opacity": 0.139
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     396.4,
+     222.3
+    ],
+    [
+     457.9,
+     222.7
+    ]
+   ],
+   "opacity": 0.314
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     355.1,
+     261
+    ],
+    [
+     569.4,
+     261
+    ]
+   ],
+   "opacity": 0.247
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     373.3,
+     353.4
+    ],
+    [
+     439.6,
+     353.4
+    ]
+   ],
+   "opacity": 0.24600000000000002
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     437.7,
+     265.7
+    ],
+    [
+     491.5,
+     265.5
+    ]
+   ],
+   "opacity": 0.10099999999999999
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     332.3,
+     320.3
+    ],
+    [
+     376.3,
+     319.8
+    ]
+   ],
+   "opacity": 0.275
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     419.8,
+     328.6
+    ],
+    [
+     568.5,
+     329.1
+    ]
+   ],
+   "opacity": 0.125
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     420.5,
+     359
+    ],
+    [
+     560.9,
+     359.1
+    ]
+   ],
+   "opacity": 0.124
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     365.2,
+     205.1
+    ],
+    [
+     405.6,
+     204.9
+    ]
+   ],
+   "opacity": 0.121
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     444.6,
+     262.1
+    ],
+    [
+     603.1,
+     261.8
+    ]
+   ],
+   "opacity": 0.298
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     386.5,
+     255.9
+    ],
+    [
+     501,
+     256.4
+    ]
+   ],
+   "opacity": 0.27
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     370.1,
+     281.9
+    ],
+    [
+     419.8,
+     281.3
+    ]
+   ],
+   "opacity": 0.261
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     454.9,
+     349.5
+    ],
+    [
+     652.9,
+     349.7
+    ]
+   ],
+   "opacity": 0.32
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     348.4,
+     224.3
+    ],
+    [
+     456.8,
+     223.8
+    ]
+   ],
+   "opacity": 0.21
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     342.6,
+     208.7
+    ],
+    [
+     507.9,
+     209.1
+    ]
+   ],
+   "opacity": 0.226
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     547.3,
+     277.4
+    ],
+    [
+     616.9,
+     276.9
+    ]
+   ],
+   "opacity": 0.11599999999999999
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     477.8,
+     296.3
+    ],
+    [
+     610.6,
+     296.6
+    ]
+   ],
+   "opacity": 0.11699999999999999
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     395.6,
+     271.4
+    ],
+    [
+     586.4,
+     272
+    ]
+   ],
+   "opacity": 0.29
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     446.4,
+     277
+    ],
+    [
+     566.8,
+     277
+    ]
+   ],
+   "opacity": 0.18600000000000003
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     315.4,
+     233.7
+    ],
+    [
+     394.2,
+     233.3
+    ]
+   ],
+   "opacity": 0.21100000000000002
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     339.3,
+     213.1
+    ],
+    [
+     530,
+     213.2
+    ]
+   ],
+   "opacity": 0.28800000000000003
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     610.3,
+     301.7
+    ],
+    [
+     651.9,
+     302.2
+    ]
+   ],
+   "opacity": 0.187
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     472.4,
+     270.2
+    ],
+    [
+     529,
+     270.3
+    ]
+   ],
+   "opacity": 0.302
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     456,
+     282.5
+    ],
+    [
+     642.4,
+     282.6
+    ]
+   ],
+   "opacity": 0.139
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     374.6,
+     234.4
+    ],
+    [
+     523,
+     234.5
+    ]
+   ],
+   "opacity": 0.298
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     367.8,
+     308
+    ],
+    [
+     406.1,
+     307.8
+    ]
+   ],
+   "opacity": 0.26
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     314.5,
+     354.1
+    ],
+    [
+     509.1,
+     354.6
+    ]
+   ],
+   "opacity": 0.35200000000000004
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     346.2,
+     265
+    ],
+    [
+     517.2,
+     265.1
+    ]
+   ],
+   "opacity": 0.10300000000000001
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     497.3,
+     267.9
+    ],
+    [
+     612.5,
+     268.2
+    ]
+   ],
+   "opacity": 0.35600000000000004
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     374.6,
+     343.8
+    ],
+    [
+     520.9,
+     344.3
+    ]
+   ],
+   "opacity": 0.264
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     416,
+     256.9
+    ],
+    [
+     642.8,
+     257.3
+    ]
+   ],
+   "opacity": 0.271
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     346.8,
+     213.3
+    ],
+    [
+     486.6,
+     213.4
+    ]
+   ],
+   "opacity": 0.191
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     555.3,
+     343.2
+    ],
+    [
+     658.3,
+     343.1
+    ]
+   ],
+   "opacity": 0.165
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     361.3,
+     302
+    ],
+    [
+     576.9,
+     302.1
+    ]
+   ],
+   "opacity": 0.281
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     428,
+     358.9
+    ],
+    [
+     619.3,
+     359.1
+    ]
+   ],
+   "opacity": 0.321
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     456,
+     300.6
+    ],
+    [
+     569.7,
+     300.2
+    ]
+   ],
+   "opacity": 0.20600000000000002
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     488.9,
+     280.3
+    ],
+    [
+     637.9,
+     279.8
+    ]
+   ],
+   "opacity": 0.326
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     354.3,
+     241.4
+    ],
+    [
+     405.6,
+     241.9
+    ]
+   ],
+   "opacity": 0.295
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     372.9,
+     241.7
+    ],
+    [
+     575.3,
+     242.2
+    ]
+   ],
+   "opacity": 0.263
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     377.4,
+     339.3
+    ],
+    [
+     476.1,
+     339.8
+    ]
+   ],
+   "opacity": 0.316
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     376.7,
+     282.8
+    ],
+    [
+     472.4,
+     282.7
+    ]
+   ],
+   "opacity": 0.266
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     405.7,
+     237.1
+    ],
+    [
+     494.7,
+     237.1
+    ]
+   ],
+   "opacity": 0.312
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     433.6,
+     325.7
+    ],
+    [
+     523.4,
+     326.1
+    ]
+   ],
+   "opacity": 0.319
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     385.4,
+     299.1
+    ],
+    [
+     598.3,
+     299.1
+    ]
+   ],
+   "opacity": 0.188
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     318.1,
+     331.5
+    ],
+    [
+     523.2,
+     331
+    ]
+   ],
+   "opacity": 0.19399999999999998
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     329.6,
+     309.3
+    ],
+    [
+     532,
+     309.9
+    ]
+   ],
+   "opacity": 0.20600000000000002
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     413.8,
+     202
+    ],
+    [
+     643.8,
+     202.1
+    ]
+   ],
+   "opacity": 0.086
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     497.6,
+     227.7
+    ],
+    [
+     590.5,
+     227.7
+    ]
+   ],
+   "opacity": 0.10800000000000001
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     472.3,
+     275
+    ],
+    [
+     651.1,
+     275.6
+    ]
+   ],
+   "opacity": 0.163
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     329.6,
+     293.7
+    ],
+    [
+     393.2,
+     294.2
+    ]
+   ],
+   "opacity": 0.185
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     318.2,
+     309
+    ],
+    [
+     422.9,
+     309.4
+    ]
+   ],
+   "opacity": 0.091
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     313.1,
+     356
+    ],
+    [
+     532.2,
+     356.4
+    ]
+   ],
+   "opacity": 0.272
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     573.9,
+     258.5
+    ],
+    [
+     626.6,
+     258.8
+    ]
+   ],
+   "opacity": 0.14800000000000002
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     402.8,
+     200.5
+    ],
+    [
+     607.3,
+     200.3
+    ]
+   ],
+   "opacity": 0.145
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     398.2,
+     325.1
+    ],
+    [
+     504.3,
+     325.6
+    ]
+   ],
+   "opacity": 0.233
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     471.2,
+     214.1
+    ],
+    [
+     661.1,
+     214
+    ]
+   ],
+   "opacity": 0.182
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     345.6,
+     222.1
+    ],
+    [
+     436.5,
+     221.7
+    ]
+   ],
+   "opacity": 0.19399999999999998
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     426.1,
+     270
+    ],
+    [
+     628.9,
+     270
+    ]
+   ],
+   "opacity": 0.109
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     323.2,
+     233.2
+    ],
+    [
+     422.2,
+     233
+    ]
+   ],
+   "opacity": 0.132
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     364.3,
+     326
+    ],
+    [
+     424.2,
+     325.5
+    ]
+   ],
+   "opacity": 0.095
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     444.3,
+     291.9
+    ],
+    [
+     637.3,
+     291.5
+    ]
+   ],
+   "opacity": 0.322
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     475.6,
+     292.6
+    ],
+    [
+     581.8,
+     292.3
+    ]
+   ],
+   "opacity": 0.33899999999999997
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     420.5,
+     323.7
+    ],
+    [
+     558.9,
+     324
+    ]
+   ],
+   "opacity": 0.245
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#ffffff",
+   "points": [
+    [
+     326.3,
+     358.9
+    ],
+    [
+     392.3,
+     358.5
+    ]
+   ],
+   "opacity": 0.3
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     397.6,
+     233.7
+    ],
+    [
+     480.7,
+     233.3
+    ]
+   ],
+   "opacity": 0.131
+  },
+  {
+   "tool": "stroke",
+   "layer": "housing-brush",
+   "brush": "pen",
+   "size": 1,
+   "color": "#000000",
+   "points": [
+    [
+     490,
+     217.8
+    ],
+    [
+     620.2,
+     218.3
+    ]
+   ],
+   "opacity": 0.284
+  },
+  {
+   "tool": "add_layer",
+   "name": "housing-spec",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "housing-spec",
+   "color": "#ffffff",
+   "shape": "rectangle",
+   "x": 302,
+   "y": 191.5,
+   "width": 364,
+   "height": 5,
+   "opacity": 0.6
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "housing-spec",
+   "blur": 2
+  },
+  {
+   "tool": "add_layer",
+   "name": "hous-seam"
+  },
+  {
+   "tool": "stroke",
+   "layer": "hous-seam",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2a2320",
+   "points": [
+    [
+     480,
+     196
+    ],
+    [
+     480,
+     360
+    ]
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "hous-seam",
+   "brush": "pen",
+   "size": 1.5,
+   "color": "#efe6d2",
+   "points": [
+    [
+     484,
+     197
+    ],
+    [
+     484,
+     359
+    ]
+   ],
+   "opacity": 0.45
+  },
+  {
+   "tool": "stroke",
+   "layer": "hous-seam",
+   "brush": "pen",
+   "size": 2,
+   "color": "#2a2320",
+   "points": [
+    [
+     334,
+     196
+    ],
+    [
+     334,
+     360
+    ]
+   ],
+   "opacity": 0.45
+  },
+  {
+   "tool": "add_layer",
+   "name": "ring"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ring",
+   "type": "linear",
+   "x0": 630,
+   "y0": 278,
+   "x1": 706,
+   "y1": 278,
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     706,
+     278
+    ],
+    [
+     705.7,
+     289
+    ],
+    [
+     704.7,
+     299.7
+    ],
+    [
+     703.1,
+     310.1
+    ],
+    [
+     700.9,
+     320
+    ],
+    [
+     698.1,
+     329.1
+    ],
+    [
+     694.9,
+     337.4
+    ],
+    [
+     691.1,
+     344.6
+    ],
+    [
+     687,
+     350.7
+    ],
+    [
+     682.5,
+     355.6
+    ],
+    [
+     677.8,
+     359.1
+    ],
+    [
+     673,
+     361.3
+    ],
+    [
+     668,
+     362
+    ],
+    [
+     663,
+     361.3
+    ],
+    [
+     658.2,
+     359.1
+    ],
+    [
+     653.5,
+     355.6
+    ],
+    [
+     649,
+     350.7
+    ],
+    [
+     644.9,
+     344.6
+    ],
+    [
+     641.1,
+     337.4
+    ],
+    [
+     637.9,
+     329.1
+    ],
+    [
+     635.1,
+     320
+    ],
+    [
+     632.9,
+     310.1
+    ],
+    [
+     631.3,
+     299.7
+    ],
+    [
+     630.3,
+     289
+    ],
+    [
+     630,
+     278
+    ],
+    [
+     630.3,
+     267
+    ],
+    [
+     631.3,
+     256.3
+    ],
+    [
+     632.9,
+     245.9
+    ],
+    [
+     635.1,
+     236
+    ],
+    [
+     637.9,
+     226.9
+    ],
+    [
+     641.1,
+     218.6
+    ],
+    [
+     644.9,
+     211.4
+    ],
+    [
+     649,
+     205.3
+    ],
+    [
+     653.5,
+     200.4
+    ],
+    [
+     658.2,
+     196.9
+    ],
+    [
+     663,
+     194.7
+    ],
+    [
+     668,
+     194
+    ],
+    [
+     673,
+     194.7
+    ],
+    [
+     677.8,
+     196.9
+    ],
+    [
+     682.5,
+     200.4
+    ],
+    [
+     687,
+     205.3
+    ],
+    [
+     691.1,
+     211.4
+    ],
+    [
+     694.9,
+     218.6
+    ],
+    [
+     698.1,
+     226.9
+    ],
+    [
+     700.9,
+     236
+    ],
+    [
+     703.1,
+     245.9
+    ],
+    [
+     704.7,
+     256.3
+    ],
+    [
+     705.7,
+     267
+    ]
+   ],
+   "stops": [
+    {
+     "offset": 0,
+     "color": "#353d45"
+    },
+    {
+     "offset": 0.3,
+     "color": "#d7cab9"
+    },
+    {
+     "offset": 0.55,
+     "color": "#9b9b96"
+    },
+    {
+     "offset": 1,
+     "color": "#e3d8c5"
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "glass"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "glass",
+   "type": "radial",
+   "cx": 715.5,
+   "cy": 247.2,
+   "r": 111.6,
+   "shape": "polygon",
+   "points": [
+    [
+     700,
+     278
+    ],
+    [
+     699.8,
+     287.3
+    ],
+    [
+     699,
+     296.4
+    ],
+    [
+     697.9,
+     305.2
+    ],
+    [
+     696.2,
+     313.5
+    ],
+    [
+     694.2,
+     321.2
+    ],
+    [
+     691.8,
+     328.2
+    ],
+    [
+     689,
+     334.3
+    ],
+    [
+     686,
+     339.5
+    ],
+    [
+     682.7,
+     343.6
+    ],
+    [
+     679.2,
+     346.6
+    ],
+    [
+     675.7,
+     348.4
+    ],
+    [
+     672,
+     349
+    ],
+    [
+     668.3,
+     348.4
+    ],
+    [
+     664.8,
+     346.6
+    ],
+    [
+     661.3,
+     343.6
+    ],
+    [
+     658,
+     339.5
+    ],
+    [
+     655,
+     334.3
+    ],
+    [
+     652.2,
+     328.2
+    ],
+    [
+     649.8,
+     321.2
+    ],
+    [
+     647.8,
+     313.5
+    ],
+    [
+     646.1,
+     305.2
+    ],
+    [
+     645,
+     296.4
+    ],
+    [
+     644.2,
+     287.3
+    ],
+    [
+     644,
+     278
+    ],
+    [
+     644.2,
+     268.7
+    ],
+    [
+     645,
+     259.6
+    ],
+    [
+     646.1,
+     250.8
+    ],
+    [
+     647.8,
+     242.5
+    ],
+    [
+     649.8,
+     234.8
+    ],
+    [
+     652.2,
+     227.8
+    ],
+    [
+     655,
+     221.7
+    ],
+    [
+     658,
+     216.5
+    ],
+    [
+     661.3,
+     212.4
+    ],
+    [
+     664.8,
+     209.4
+    ],
+    [
+     668.3,
+     207.6
+    ],
+    [
+     672,
+     207
+    ],
+    [
+     675.7,
+     207.6
+    ],
+    [
+     679.2,
+     209.4
+    ],
+    [
+     682.7,
+     212.4
+    ],
+    [
+     686,
+     216.5
+    ],
+    [
+     689,
+     221.7
+    ],
+    [
+     691.8,
+     227.8
+    ],
+    [
+     694.2,
+     234.8
+    ],
+    [
+     696.2,
+     242.5
+    ],
+    [
+     697.9,
+     250.8
+    ],
+    [
+     699,
+     259.6
+    ],
+    [
+     699.8,
+     268.7
+    ]
+   ],
+   "stops": [
+    {
+     "offset": 0,
+     "color": "#f9c47a"
+    },
+    {
+     "offset": 0.18,
+     "color": "#cd9d5c"
+    },
+    {
+     "offset": 0.4,
+     "color": "#a0763e"
+    },
+    {
+     "offset": 0.58,
+     "color": "#8b693c"
+    },
+    {
+     "offset": 0.7,
+     "color": "#755b39"
+    },
+    {
+     "offset": 0.8,
+     "color": "#53312a"
+    },
+    {
+     "offset": 1,
+     "color": "#614230"
+    }
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "glass-inner",
+   "blendMode": "screen",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "glass-inner",
+   "type": "radial",
+   "cx": 666,
+   "cy": 284,
+   "r": 30,
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     700,
+     278
+    ],
+    [
+     699.8,
+     287.3
+    ],
+    [
+     699,
+     296.4
+    ],
+    [
+     697.9,
+     305.2
+    ],
+    [
+     696.2,
+     313.5
+    ],
+    [
+     694.2,
+     321.2
+    ],
+    [
+     691.8,
+     328.2
+    ],
+    [
+     689,
+     334.3
+    ],
+    [
+     686,
+     339.5
+    ],
+    [
+     682.7,
+     343.6
+    ],
+    [
+     679.2,
+     346.6
+    ],
+    [
+     675.7,
+     348.4
+    ],
+    [
+     672,
+     349
+    ],
+    [
+     668.3,
+     348.4
+    ],
+    [
+     664.8,
+     346.6
+    ],
+    [
+     661.3,
+     343.6
+    ],
+    [
+     658,
+     339.5
+    ],
+    [
+     655,
+     334.3
+    ],
+    [
+     652.2,
+     328.2
+    ],
+    [
+     649.8,
+     321.2
+    ],
+    [
+     647.8,
+     313.5
+    ],
+    [
+     646.1,
+     305.2
+    ],
+    [
+     645,
+     296.4
+    ],
+    [
+     644.2,
+     287.3
+    ],
+    [
+     644,
+     278
+    ],
+    [
+     644.2,
+     268.7
+    ],
+    [
+     645,
+     259.6
+    ],
+    [
+     646.1,
+     250.8
+    ],
+    [
+     647.8,
+     242.5
+    ],
+    [
+     649.8,
+     234.8
+    ],
+    [
+     652.2,
+     227.8
+    ],
+    [
+     655,
+     221.7
+    ],
+    [
+     658,
+     216.5
+    ],
+    [
+     661.3,
+     212.4
+    ],
+    [
+     664.8,
+     209.4
+    ],
+    [
+     668.3,
+     207.6
+    ],
+    [
+     672,
+     207
+    ],
+    [
+     675.7,
+     207.6
+    ],
+    [
+     679.2,
+     209.4
+    ],
+    [
+     682.7,
+     212.4
+    ],
+    [
+     686,
+     216.5
+    ],
+    [
+     689,
+     221.7
+    ],
+    [
+     691.8,
+     227.8
+    ],
+    [
+     694.2,
+     234.8
+    ],
+    [
+     696.2,
+     242.5
+    ],
+    [
+     697.9,
+     250.8
+    ],
+    [
+     699,
+     259.6
+    ],
+    [
+     699.8,
+     268.7
+    ]
+   ],
+   "stops": [
+    {
+     "offset": 0,
+     "color": [
+      255,
+      177,
+      74,
+      230
+     ]
+    },
+    {
+     "offset": 1,
+     "color": [
+      255,
+      177,
+      74,
+      0
+     ]
+    }
+   ],
+   "opacity": 0.6
+  },
+  {
+   "tool": "add_layer",
+   "name": "glass-slide",
+   "blendMode": "screen",
+   "clipToBelow": true
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "glass-slide",
+   "color": "#bff3f2",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     666,
+     194
+    ],
+    [
+     678,
+     194
+    ],
+    [
+     690,
+     362
+    ],
+    [
+     678,
+     362
+    ]
+   ],
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "glass-slide",
+   "color": "#efe6d2",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     680,
+     194
+    ],
+    [
+     684,
+     194
+    ],
+    [
+     696,
+     362
+    ],
+    [
+     692,
+     362
+    ]
+   ],
+   "opacity": 0.9
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "glass-slide",
+   "blur": 0.8
+  },
+  {
+   "tool": "add_layer",
+   "name": "hous-rim",
+   "blendMode": "screen"
+  },
+  {
+   "tool": "stroke",
+   "layer": "hous-rim",
+   "brush": "brush",
+   "size": 2.4,
+   "color": "#efd5b5",
+   "points": [
+    [
+     648,
+     194
+    ],
+    [
+     653.2,
+     194.7
+    ],
+    [
+     658,
+     196.7
+    ],
+    [
+     662.1,
+     199.9
+    ],
+    [
+     665.3,
+     204
+    ]
+   ],
+   "opacity": 0.9,
+   "hardness": 0.6,
+   "smooth": false
+  },
+  {
+   "tool": "stroke",
+   "layer": "hous-rim",
+   "brush": "brush",
+   "size": 2.4,
+   "color": "#efd5b5",
+   "points": [
+    [
+     302.7,
+     204
+    ],
+    [
+     305.9,
+     199.9
+    ],
+    [
+     310,
+     196.7
+    ],
+    [
+     314.8,
+     194.7
+    ],
+    [
+     320,
+     194
+    ],
+    [
+     648,
+     194
+    ]
+   ],
+   "opacity": 0.9,
+   "hardness": 0.6,
+   "smooth": false
+  },
+  {
+   "tool": "add_layer",
+   "name": "ring-rim",
+   "blendMode": "screen"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ring-rim",
+   "brush": "brush",
+   "size": 2.4,
+   "color": "#f0c598",
+   "points": [
+    [
+     706,
+     278
+    ],
+    [
+     705.7,
+     289
+    ],
+    [
+     704.7,
+     299.7
+    ],
+    [
+     703.1,
+     310.1
+    ],
+    [
+     700.9,
+     320
+    ],
+    [
+     698.1,
+     329.1
+    ],
+    [
+     694.9,
+     337.4
+    ],
+    [
+     691.1,
+     344.6
+    ],
+    [
+     687,
+     350.7
+    ]
+   ],
+   "opacity": 0.9,
+   "hardness": 0.6,
+   "smooth": false
+  },
+  {
+   "tool": "stroke",
+   "layer": "ring-rim",
+   "brush": "brush",
+   "size": 2.4,
+   "color": "#f0c598",
+   "points": [
+    [
+     668,
+     194
+    ],
+    [
+     673,
+     194.7
+    ],
+    [
+     677.8,
+     196.9
+    ],
+    [
+     682.5,
+     200.4
+    ],
+    [
+     687,
+     205.3
+    ],
+    [
+     691.1,
+     211.4
+    ],
+    [
+     694.9,
+     218.6
+    ],
+    [
+     698.1,
+     226.9
+    ],
+    [
+     700.9,
+     236
+    ],
+    [
+     703.1,
+     245.9
+    ],
+    [
+     704.7,
+     256.3
+    ],
+    [
+     705.7,
+     267
+    ],
+    [
+     706,
+     278
+    ]
+   ],
+   "opacity": 0.9,
+   "hardness": 0.6,
+   "smooth": false
+  },
+  {
+   "tool": "merge_layers",
+   "all": true
+  },
+  {
+   "tool": "add_layer",
+   "name": "cold",
+   "blendMode": "screen",
+   "opacity": 0.7
+  },
+  {
+   "tool": "draw_light",
+   "layer": "cold",
+   "kind": "beam",
+   "x0": 1040,
+   "y0": 140,
+   "x1": 560,
+   "y1": 300,
+   "radius": 130,
+   "coreWidth": 45.5,
+   "color": "#bff3f2",
+   "intensity": 0.22,
+   "blend": "add",
+   "taper": 0.2
+  },
+  {
+   "tool": "draw_light",
+   "layer": "cold",
+   "kind": "beam",
+   "x0": 1040,
+   "y0": 140,
+   "x1": 330,
+   "y1": 420,
+   "radius": 100,
+   "coreWidth": 35,
+   "color": "#bff3f2",
+   "intensity": 0.22,
+   "blend": "add",
+   "taper": 0.2
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "cold",
+   "blur": 12
+  },
+  {
+   "tool": "add_layer",
+   "name": "cold-dust",
+   "blendMode": "screen"
+  },
+  {
+   "tool": "draw_scatter",
+   "layer": "cold-dust",
+   "kind": "dust",
+   "count": 50,
+   "seed": 4,
+   "size": [
+    1,
+    3
+   ],
+   "color": "#bff3f2",
+   "opacity": 0.6,
+   "area": {
+    "x": 380,
+    "y": 100,
+    "width": 580,
+    "height": 330
+   }
+  },
+  {
+   "tool": "merge_layers",
+   "all": true
+  },
+  {
+   "tool": "add_layer",
+   "name": "grain",
+   "blendMode": "overlay",
+   "opacity": 0.12
+  },
+  {
+   "tool": "draw_texture",
+   "layer": "grain",
+   "kind": "grain",
+   "scale": 2,
+   "contrast": 1,
+   "color": "#000000",
+   "secondaryColor": "#ffffff",
+   "opacity": 0.5,
+   "seed": 2
+  },
+  {
+   "tool": "add_layer",
+   "name": "vignette",
+   "blendMode": "multiply"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "vignette",
+   "type": "radial",
+   "cx": 480,
+   "cy": 280.8,
+   "r": 638.8,
+   "r0": 264.3,
+   "stops": [
+    {
+     "offset": 0,
+     "color": "#ffffff"
+    },
+    {
+     "offset": 1,
+     "color": "#3a3040"
+    }
+   ],
+   "opacity": 0.55
+  }
+ ],
+ "save": {
+  "png": "../out/p06.png"
+ }
+}

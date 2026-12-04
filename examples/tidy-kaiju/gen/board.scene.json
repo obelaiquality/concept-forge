@@ -1,0 +1,1633 @@
+{
+ "canvas": {
+  "width": 2450,
+  "height": 1244,
+  "subject": "Tidy Kaiju storyboard",
+  "background": "#fbf3e4"
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "cards"
+  },
+  {
+   "tool": "add_layer",
+   "name": "chips"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 196,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 636,
+   "y": 196,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 1232,
+   "y": 196,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 1828,
+   "y": 196,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 699.8,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 636,
+   "y": 699.8,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 1232,
+   "y": 699.8,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 1828,
+   "y": 699.8,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 26,
+   "width": 2370,
+   "height": 132,
+   "radius": 18,
+   "color": "#44302f"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p01.png",
+   "layer": "panels",
+   "x": 62,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p02.png",
+   "layer": "panels",
+   "x": 658,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p03.png",
+   "layer": "panels",
+   "x": 1254,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p04.png",
+   "layer": "panels",
+   "x": 1850,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p05.png",
+   "layer": "panels",
+   "x": 62,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p06.png",
+   "layer": "panels",
+   "x": 658,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p07.png",
+   "layer": "panels",
+   "x": 1254,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p08.png",
+   "layer": "panels",
+   "x": 1850,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "add_layer",
+   "name": "ink"
+  },
+  {
+   "tool": "add_layer",
+   "name": "text"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Tidy Kaiju",
+   "x": 68,
+   "y": 40,
+   "size": 44,
+   "font": "round",
+   "align": "left",
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "rounded_rectangle",
+   "x": 2241,
+   "y": 44,
+   "width": 141,
+   "height": 26,
+   "radius": 13,
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "KISHOTENKETSU",
+   "x": 2311.5,
+   "y": 48.8,
+   "size": 15,
+   "font": "bold",
+   "align": "center",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Shy kaiju Pom sets a wrecked harbour right before the Squall Imp blows in.",
+   "x": 68,
+   "y": 100,
+   "size": 19,
+   "font": "sans",
+   "align": "left",
+   "color": "#fbf3e4",
+   "maxWidth": 2314
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "STORYBOARD  -  8 panels  -  light top-left",
+   "x": 2382,
+   "y": 132,
+   "size": 13,
+   "font": "mono",
+   "align": "right",
+   "color": "#f2dfb4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "1.1",
+   "x": 62,
+   "y": 206,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "WS  eye",
+   "x": 150,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "PAN RIGHT",
+   "x": 540,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 548,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#8fd3d6"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 548,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 62,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 5,
+   "color": "#44302f",
+   "points": [
+    [
+     82,
+     587
+    ],
+    [
+     550.1,
+     587
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     562,
+     587
+    ],
+    [
+     545,
+     596.4
+    ],
+    [
+     545,
+     577.7
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Morning after the storm.",
+   "x": 62,
+   "y": 613,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Pom's eyes rise over the wall above a wrecked harbour",
+   "x": 62,
+   "y": 644.6,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "1.2",
+   "x": 658,
+   "y": 206,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "MS  eye",
+   "x": 746,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1144,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#bfe6f5"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1144,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 658,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Gently now.",
+   "x": 658,
+   "y": 613,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Pom lifts a stranded boat in both paws",
+   "x": 658,
+   "y": 644.6,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "2.1",
+   "x": 1254,
+   "y": 206,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "FS  high",
+   "x": 1342,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "TILT DOWN",
+   "x": 1732,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1740,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1740,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1254,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 5,
+   "color": "#44302f",
+   "points": [
+    [
+     1798,
+     286
+    ],
+    [
+     1798,
+     531.1
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1798,
+     543
+    ],
+    [
+     1788.7,
+     526
+    ],
+    [
+     1807.4,
+     526
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Watch the tiny feet.",
+   "x": 1254,
+   "y": 613,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Pom tiptoes around tiny Pip on the road",
+   "x": 1254,
+   "y": 644.6,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "3.1",
+   "x": 1850,
+   "y": 206,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "WS  high",
+   "x": 1938,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "PAN LEFT",
+   "x": 2328,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 2336,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#a9e0b8"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 2336,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1850,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 5,
+   "color": "#44302f",
+   "points": [
+    [
+     2350,
+     587
+    ],
+    [
+     1881.9,
+     587
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1870,
+     587
+    ],
+    [
+     1887,
+     577.7
+    ],
+    [
+     1887,
+     596.4
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "One, two, three boats home.",
+   "x": 1850,
+   "y": 613,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "A row of boats floats back onto the water",
+   "x": 1850,
+   "y": 644.6,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "5.1",
+   "x": 62,
+   "y": 709.8,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "MS  low",
+   "x": 150,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "DOLLY IN",
+   "x": 540,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 548,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#7d7fb8"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 548,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 62,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     47.2,
+     757
+    ],
+    [
+     52.5,
+     762.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     58.5,
+     768.3
+    ],
+    [
+     45.3,
+     764.4
+    ],
+    [
+     54.6,
+     755.1
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     596.8,
+     757
+    ],
+    [
+     591.5,
+     762.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     585.5,
+     768.3
+    ],
+    [
+     589.4,
+     755.1
+    ],
+    [
+     598.7,
+     764.4
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     47.2,
+     1079.6
+    ],
+    [
+     52.5,
+     1074.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     58.5,
+     1068.3
+    ],
+    [
+     54.6,
+     1081.5
+    ],
+    [
+     45.3,
+     1072.2
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     596.8,
+     1079.6
+    ],
+    [
+     591.5,
+     1074.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     585.5,
+     1068.3
+    ],
+    [
+     598.7,
+     1072.2
+    ],
+    [
+     589.4,
+     1081.5
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Zig is not done yet.",
+   "x": 62,
+   "y": 1116.8,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Zig the Squall Imp puffs up and aims a gust",
+   "x": 62,
+   "y": 1148.4,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "5.2",
+   "x": 658,
+   "y": 709.8,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "CU  eye",
+   "x": 746,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "ZOOM IN",
+   "x": 1136,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1144,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#f58f7c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1144,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 658,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     643.2,
+     757
+    ],
+    [
+     648.5,
+     762.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     654.5,
+     768.3
+    ],
+    [
+     641.3,
+     764.4
+    ],
+    [
+     650.6,
+     755.1
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     1192.8,
+     757
+    ],
+    [
+     1187.5,
+     762.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1181.5,
+     768.3
+    ],
+    [
+     1185.4,
+     755.1
+    ],
+    [
+     1194.7,
+     764.4
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     643.2,
+     1079.6
+    ],
+    [
+     648.5,
+     1074.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     654.5,
+     1068.3
+    ],
+    [
+     650.6,
+     1081.5
+    ],
+    [
+     641.3,
+     1072.2
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     1192.8,
+     1079.6
+    ],
+    [
+     1187.5,
+     1074.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1181.5,
+     1068.3
+    ],
+    [
+     1194.7,
+     1072.2
+    ],
+    [
+     1185.4,
+     1081.5
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Someone is still inside.",
+   "x": 658,
+   "y": 1116.8,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Pom lifts the lighthouse; Pip waves from the window",
+   "x": 658,
+   "y": 1148.4,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "6.1",
+   "x": 1254,
+   "y": 709.8,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "WS  side-on",
+   "x": 1342,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "TRUCK RIGHT",
+   "x": 1732,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1740,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1740,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1254,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 5,
+   "color": "#44302f",
+   "points": [
+    [
+     1285.9,
+     1090.8
+    ],
+    [
+     1742.1,
+     1090.8
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1754,
+     1090.8
+    ],
+    [
+     1737,
+     1100.1
+    ],
+    [
+     1737,
+     1081.5
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1274,
+     1090.8
+    ],
+    [
+     1291,
+     1081.5
+    ],
+    [
+     1291,
+     1100.1
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The lamp is lit.",
+   "x": 1254,
+   "y": 1116.8,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The lighthouse stands; its beam pushes Zig away",
+   "x": 1254,
+   "y": 1148.4,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "8.1",
+   "x": 1850,
+   "y": 709.8,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "FS  eye",
+   "x": 1938,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "ZOOM OUT",
+   "x": 2328,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 2336,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#f7b8c8"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 2336,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1850,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     1846.5,
+     768.3
+    ],
+    [
+     1841.1,
+     762.9
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1835.2,
+     757
+    ],
+    [
+     1848.3,
+     760.8
+    ],
+    [
+     1839,
+     770.1
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     2373.5,
+     768.3
+    ],
+    [
+     2378.9,
+     762.9
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     2384.8,
+     757
+    ],
+    [
+     2381,
+     770.1
+    ],
+    [
+     2371.7,
+     760.8
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     1846.5,
+     1068.3
+    ],
+    [
+     1841.1,
+     1073.7
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1835.2,
+     1079.6
+    ],
+    [
+     1839,
+     1066.5
+    ],
+    [
+     1848.3,
+     1075.8
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     2373.5,
+     1068.3
+    ],
+    [
+     2378.9,
+     1073.7
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     2384.8,
+     1079.6
+    ],
+    [
+     2371.7,
+     1075.8
+    ],
+    [
+     2381,
+     1066.5
+    ]
+   ],
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Seen at last.",
+   "x": 1850,
+   "y": 1116.8,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Pom, smiling, waves paw-free at the cheering town",
+   "x": 1850,
+   "y": 1148.4,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#44302f",
+   "maxWidth": 520,
+   "opacity": 0.85
+  }
+ ],
+ "save": {
+  "png": "../out/board.png"
+ }
+}

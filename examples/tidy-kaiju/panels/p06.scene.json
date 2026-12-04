@@ -1,0 +1,1382 @@
+{
+ "canvas": {
+  "width": 960,
+  "height": 540
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "set"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#f2dfb4",
+   "shape": "rounded_rectangle",
+   "x": 0,
+   "y": 0,
+   "width": 960,
+   "height": 540,
+   "radius": 0
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     1880,
+     330
+    ],
+    [
+     1853.0993925645225,
+     603.1264508225795
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     1773.4313455158015,
+     865.7568053111257
+    ],
+    [
+     1644.0574572235632,
+     1107.7983262274429
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     1469.9494936611666,
+     1319.9494936611663
+    ],
+    [
+     1257.7983262274433,
+     1494.0574572235632
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     1015.7568053111257,
+     1623.4313455158015
+    ],
+    [
+     753.1264508225797,
+     1703.0993925645225
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     480.0000000000001,
+     1730
+    ],
+    [
+     206.87354917742056,
+     1703.0993925645225
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     -55.75680531112562,
+     1623.4313455158015
+    ],
+    [
+     -297.7983262274428,
+     1494.0574572235635
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     -509.94949366116646,
+     1319.9494936611666
+    ],
+    [
+     -684.0574572235635,
+     1107.7983262274429
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     -813.4313455158015,
+     865.7568053111258
+    ],
+    [
+     -893.0993925645225,
+     603.1264508225801
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     -920,
+     330.00000000000017
+    ],
+    [
+     -893.0993925645225,
+     56.87354917742027
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     -813.4313455158017,
+     -205.7568053111255
+    ],
+    [
+     -684.0574572235637,
+     -447.7983262274428
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     -509.9494936611668,
+     -659.9494936611665
+    ],
+    [
+     -297.798326227443,
+     -834.0574572235632
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     -55.75680531112653,
+     -963.431345515801
+    ],
+    [
+     206.87354917741987,
+     -1043.0993925645225
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     479.9999999999997,
+     -1070
+    ],
+    [
+     753.1264508225796,
+     -1043.0993925645225
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     1015.756805311126,
+     -963.4313455158012
+    ],
+    [
+     1257.7983262274438,
+     -834.057457223563
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     1469.9494936611663,
+     -659.9494936611668
+    ],
+    [
+     1644.0574572235632,
+     -447.798326227443
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "set",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     480,
+     330
+    ],
+    [
+     1773.431345515801,
+     -205.75680531112653
+    ],
+    [
+     1853.0993925645225,
+     56.87354917741982
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "shadow",
+   "opacity": 0.22
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "shadow",
+   "color": "#44302f",
+   "shape": "ellipse",
+   "cx": 380,
+   "cy": 564,
+   "rx": 160,
+   "ry": 14
+  },
+  {
+   "tool": "add_layer",
+   "name": "cast"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/pom-lift.png",
+   "layer": "cast",
+   "x": 124,
+   "y": -40,
+   "width": 512,
+   "height": 640
+  },
+  {
+   "tool": "add_layer",
+   "name": "lh"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh",
+   "color": "#f58f7c",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     633.5,
+     288.6
+    ],
+    [
+     666.5,
+     101.4
+    ],
+    [
+     586.6,
+     94.1
+    ],
+    [
+     555.9,
+     268.2
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     555.9,
+     268.2
+    ],
+    [
+     586.6,
+     94.1
+    ],
+    [
+     506.8,
+     86.7
+    ],
+    [
+     478.4,
+     247.8
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh",
+   "color": "#f58f7c",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     478.4,
+     247.8
+    ],
+    [
+     506.8,
+     86.7
+    ],
+    [
+     426.9,
+     79.3
+    ],
+    [
+     400.8,
+     227.4
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh",
+   "color": "#fbf3e4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     400.8,
+     227.4
+    ],
+    [
+     426.9,
+     79.3
+    ],
+    [
+     347.1,
+     71.9
+    ],
+    [
+     323.3,
+     207
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh",
+   "color": "#f58f7c",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     323.3,
+     207
+    ],
+    [
+     347.1,
+     71.9
+    ],
+    [
+     267.2,
+     64.6
+    ],
+    [
+     245.7,
+     186.7
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh",
+   "color": "#d1566b",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     240.3,
+     217.2
+    ],
+    [
+     272.6,
+     34
+    ],
+    [
+     251.3,
+     30.3
+    ],
+    [
+     219,
+     213.4
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh",
+   "color": "#ffe08a",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     226,
+     173.8
+    ],
+    [
+     244.4,
+     70
+    ],
+    [
+     159.3,
+     55
+    ],
+    [
+     141,
+     158.8
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh",
+   "color": "#f58f7c",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     138.8,
+     171
+    ],
+    [
+     161.4,
+     42.7
+    ],
+    [
+     96.9,
+     97.5
+    ]
+   ]
+  },
+  {
+   "tool": "erase",
+   "layer": "lh",
+   "shape": "ellipse",
+   "cx": 252,
+   "cy": 192,
+   "rx": 36,
+   "ry": 38
+  },
+  {
+   "tool": "erase",
+   "layer": "lh",
+   "shape": "ellipse",
+   "cx": 510,
+   "cy": 188,
+   "rx": 36,
+   "ry": 38
+  },
+  {
+   "tool": "add_layer",
+   "name": "lh-ink",
+   "below": "lh"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "lh",
+   "targetLayer": "lh-ink",
+   "size": 6,
+   "color": "#44302f"
+  },
+  {
+   "tool": "add_layer",
+   "name": "lh-shade",
+   "clipToBelow": true,
+   "above": "lh"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh-shade",
+   "color": "#d1566b",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     655.8,
+     162.3
+    ],
+    [
+     666.5,
+     101.4
+    ],
+    [
+     586.6,
+     94.1
+    ],
+    [
+     576.7,
+     150.7
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh-shade",
+   "color": "#f2dfb4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     576.7,
+     150.7
+    ],
+    [
+     586.6,
+     94.1
+    ],
+    [
+     506.8,
+     86.7
+    ],
+    [
+     497.6,
+     139
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh-shade",
+   "color": "#d1566b",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     497.6,
+     139
+    ],
+    [
+     506.8,
+     86.7
+    ],
+    [
+     426.9,
+     79.3
+    ],
+    [
+     418.5,
+     127.4
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh-shade",
+   "color": "#f2dfb4",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     418.5,
+     127.4
+    ],
+    [
+     426.9,
+     79.3
+    ],
+    [
+     347.1,
+     71.9
+    ],
+    [
+     339.3,
+     115.8
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh-shade",
+   "color": "#d1566b",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     339.3,
+     115.8
+    ],
+    [
+     347.1,
+     71.9
+    ],
+    [
+     267.2,
+     64.6
+    ],
+    [
+     260.2,
+     104.2
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "lh-shade",
+   "color": "#e8b94e",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     238.4,
+     103.5
+    ],
+    [
+     244.4,
+     70
+    ],
+    [
+     159.3,
+     55
+    ],
+    [
+     153.3,
+     88.5
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "win"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "win",
+   "color": "#ffe08a",
+   "shape": "ellipse",
+   "cx": 421.3,
+   "cy": 154.7,
+   "rx": 62,
+   "ry": 66
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "win",
+   "color": "#bfe6f5",
+   "shape": "ellipse",
+   "cx": 421.3,
+   "cy": 154.7,
+   "rx": 54,
+   "ry": 58
+  },
+  {
+   "tool": "add_layer",
+   "name": "win-ink",
+   "below": "win"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "win",
+   "targetLayer": "win-ink",
+   "size": 5,
+   "color": "#44302f"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/pip-cheer.png",
+   "layer": "win",
+   "x": 221.62,
+   "y": -261.3,
+   "width": 399.36,
+   "height": 499.2
+  },
+  {
+   "tool": "add_layer",
+   "name": "face"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "face",
+   "color": "#f7b8c8",
+   "shape": "ellipse",
+   "cx": 379,
+   "cy": 392,
+   "rx": 26,
+   "ry": 14
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "face",
+   "color": "#f7b8c8",
+   "shape": "ellipse",
+   "cx": 344,
+   "cy": 307,
+   "rx": 22,
+   "ry": 8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "face",
+   "color": "#f7b8c8",
+   "shape": "ellipse",
+   "cx": 426,
+   "cy": 307,
+   "rx": 24,
+   "ry": 8
+  },
+  {
+   "tool": "stroke",
+   "layer": "face",
+   "brush": "ink",
+   "size": 7,
+   "color": "#44302f",
+   "points": [
+    [
+     320,
+     322,
+     0.4
+    ],
+    [
+     342,
+     308,
+     1
+    ],
+    [
+     366,
+     296,
+     0.5
+    ]
+   ],
+   "smooth": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "face",
+   "brush": "ink",
+   "size": 7,
+   "color": "#44302f",
+   "points": [
+    [
+     442,
+     322,
+     0.4
+    ],
+    [
+     420,
+     308,
+     1
+    ],
+    [
+     394,
+     296,
+     0.5
+    ]
+   ],
+   "smooth": true
+  },
+  {
+   "tool": "stroke",
+   "layer": "face",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "points": [
+    [
+     356,
+     396
+    ],
+    [
+     368,
+     388
+    ],
+    [
+     380,
+     396
+    ],
+    [
+     392,
+     388
+    ],
+    [
+     404,
+     396
+    ]
+   ],
+   "smooth": true
+  },
+  {
+   "tool": "add_layer",
+   "name": "sw"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "sw",
+   "color": "#8fd3d6",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     496,
+     243.5
+    ],
+    [
+     497.1,
+     244.2
+    ],
+    [
+     498.2,
+     246.2
+    ],
+    [
+     499.3,
+     248.8
+    ],
+    [
+     500.3,
+     251.8
+    ],
+    [
+     501.3,
+     254.5
+    ],
+    [
+     502.1,
+     256.7
+    ],
+    [
+     502.7,
+     258.3
+    ],
+    [
+     503.3,
+     259.6
+    ],
+    [
+     503.8,
+     260.8
+    ],
+    [
+     504.1,
+     261.8
+    ],
+    [
+     504.3,
+     262.8
+    ],
+    [
+     504.2,
+     263.9
+    ],
+    [
+     504,
+     264.9
+    ],
+    [
+     503.4,
+     265.9
+    ],
+    [
+     502.7,
+     266.9
+    ],
+    [
+     501.9,
+     267.9
+    ],
+    [
+     501.1,
+     268.7
+    ],
+    [
+     500.4,
+     269.4
+    ],
+    [
+     499.7,
+     269.9
+    ],
+    [
+     499,
+     270.3
+    ],
+    [
+     498.2,
+     270.6
+    ],
+    [
+     497.5,
+     270.8
+    ],
+    [
+     496.7,
+     271
+    ],
+    [
+     496,
+     271
+    ],
+    [
+     495.3,
+     271
+    ],
+    [
+     494.5,
+     270.8
+    ],
+    [
+     493.8,
+     270.6
+    ],
+    [
+     493,
+     270.3
+    ],
+    [
+     492.3,
+     269.9
+    ],
+    [
+     491.6,
+     269.4
+    ],
+    [
+     490.9,
+     268.7
+    ],
+    [
+     490.1,
+     267.9
+    ],
+    [
+     489.3,
+     266.9
+    ],
+    [
+     488.6,
+     265.9
+    ],
+    [
+     488,
+     264.9
+    ],
+    [
+     487.8,
+     263.9
+    ],
+    [
+     487.7,
+     262.8
+    ],
+    [
+     487.9,
+     261.8
+    ],
+    [
+     488.2,
+     260.8
+    ],
+    [
+     488.7,
+     259.6
+    ],
+    [
+     489.3,
+     258.3
+    ],
+    [
+     489.9,
+     256.7
+    ],
+    [
+     490.7,
+     254.5
+    ],
+    [
+     491.7,
+     251.8
+    ],
+    [
+     492.7,
+     248.8
+    ],
+    [
+     493.8,
+     246.2
+    ],
+    [
+     494.9,
+     244.2
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "sw-ink",
+   "below": "sw"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "sw",
+   "targetLayer": "sw-ink",
+   "size": 3,
+   "color": "#44302f"
+  },
+  {
+   "tool": "add_layer",
+   "name": "fx"
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#e8b94e",
+   "points": [
+    [
+     122.69999999999999,
+     55.900000000000006
+    ],
+    [
+     77.69999999999999,
+     31.15
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#e8b94e",
+   "points": [
+    [
+     122.69999999999999,
+     101.4
+    ],
+    [
+     77.69999999999999,
+     105.9
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#e8b94e",
+   "points": [
+    [
+     143.7,
+     150.4
+    ],
+    [
+     112.19999999999999,
+     186.4
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#e8b94e",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     830,
+     402
+    ],
+    [
+     835.04,
+     414.96
+    ],
+    [
+     848,
+     420
+    ],
+    [
+     835.04,
+     425.04
+    ],
+    [
+     830,
+     438
+    ],
+    [
+     824.96,
+     425.04
+    ],
+    [
+     812,
+     420
+    ],
+    [
+     824.96,
+     414.96
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "points": [
+    [
+     830,
+     402
+    ],
+    [
+     835.04,
+     414.96
+    ],
+    [
+     848,
+     420
+    ],
+    [
+     835.04,
+     425.04
+    ],
+    [
+     830,
+     438
+    ],
+    [
+     824.96,
+     425.04
+    ],
+    [
+     812,
+     420
+    ],
+    [
+     824.96,
+     414.96
+    ],
+    [
+     830,
+     402
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#e8b94e",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     110,
+     456
+    ],
+    [
+     113.92,
+     466.08
+    ],
+    [
+     124,
+     470
+    ],
+    [
+     113.92,
+     473.92
+    ],
+    [
+     110,
+     484
+    ],
+    [
+     106.08,
+     473.92
+    ],
+    [
+     96,
+     470
+    ],
+    [
+     106.08,
+     466.08
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "points": [
+    [
+     110,
+     456
+    ],
+    [
+     113.92,
+     466.08
+    ],
+    [
+     124,
+     470
+    ],
+    [
+     113.92,
+     473.92
+    ],
+    [
+     110,
+     484
+    ],
+    [
+     106.08,
+     473.92
+    ],
+    [
+     96,
+     470
+    ],
+    [
+     106.08,
+     466.08
+    ],
+    [
+     110,
+     456
+    ]
+   ]
+  }
+ ],
+ "save": {
+  "png": "../out/p06.png"
+ }
+}

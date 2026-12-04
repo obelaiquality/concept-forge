@@ -1,0 +1,282 @@
+{
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "bf-lines"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#3b2a25",
+   "shape": "ellipse",
+   "cx": 222,
+   "cy": 322,
+   "rx": 22,
+   "ry": 20
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#ffffff",
+   "shape": "ellipse",
+   "cx": 222,
+   "cy": 322,
+   "rx": 19,
+   "ry": 17
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#3b2a25",
+   "shape": "ellipse",
+   "cx": 225,
+   "cy": 327,
+   "rx": 8,
+   "ry": 8.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#ffffff",
+   "shape": "ellipse",
+   "cx": 222.5,
+   "cy": 324,
+   "rx": 2.5,
+   "ry": 2.5
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#ebcf98",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     200,
+     301
+    ],
+    [
+     244,
+     304
+    ],
+    [
+     244,
+     319
+    ],
+    [
+     200,
+     322
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "bf-lines",
+   "brush": "ink",
+   "size": 4,
+   "color": "#3b2a25",
+   "points": [
+    [
+     200,
+     322,
+     0.9
+    ],
+    [
+     244,
+     319,
+     0.9
+    ]
+   ],
+   "taper": 0
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#3b2a25",
+   "shape": "ellipse",
+   "cx": 290,
+   "cy": 322,
+   "rx": 27,
+   "ry": 25
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#f2c14e",
+   "shape": "ellipse",
+   "cx": 290,
+   "cy": 322,
+   "rx": 24,
+   "ry": 22
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#ffffff",
+   "shape": "ellipse",
+   "cx": 290,
+   "cy": 322,
+   "rx": 19,
+   "ry": 17
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#3b2a25",
+   "shape": "ellipse",
+   "cx": 293,
+   "cy": 327,
+   "rx": 8,
+   "ry": 8.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#ffffff",
+   "shape": "ellipse",
+   "cx": 290.5,
+   "cy": 324,
+   "rx": 2.5,
+   "ry": 2.5
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#ebcf98",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     268,
+     301
+    ],
+    [
+     312,
+     298
+    ],
+    [
+     312,
+     325
+    ],
+    [
+     268,
+     322
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "bf-lines",
+   "brush": "ink",
+   "size": 4,
+   "color": "#3b2a25",
+   "points": [
+    [
+     268,
+     322,
+     0.9
+    ],
+    [
+     312,
+     325,
+     0.9
+    ]
+   ],
+   "taper": 0
+  },
+  {
+   "tool": "stroke",
+   "layer": "bf-lines",
+   "brush": "ink",
+   "size": 7,
+   "color": "#634184",
+   "points": [
+    [
+     198,
+     296,
+     0.5
+    ],
+    [
+     222,
+     290,
+     1
+    ],
+    [
+     246,
+     288,
+     0.5
+    ]
+   ],
+   "taper": 0,
+   "outline": "#3b2a25",
+   "outlineWidth": 2
+  },
+  {
+   "tool": "stroke",
+   "layer": "bf-lines",
+   "brush": "ink",
+   "size": 7,
+   "color": "#634184",
+   "points": [
+    [
+     268,
+     282,
+     0.5
+    ],
+    [
+     293,
+     285,
+     1
+    ],
+    [
+     318,
+     292,
+     0.5
+    ]
+   ],
+   "taper": 0,
+   "outline": "#3b2a25",
+   "outlineWidth": 2
+  },
+  {
+   "tool": "stroke",
+   "layer": "bf-lines",
+   "brush": "ink",
+   "size": 4,
+   "color": "#3b2a25",
+   "points": [
+    [
+     234,
+     380,
+     0.8
+    ],
+    [
+     256,
+     384,
+     1
+    ],
+    [
+     284,
+     378,
+     1
+    ],
+    [
+     296,
+     370,
+     0.7
+    ]
+   ],
+   "taper": 0
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bf-lines",
+   "color": "#ebcf98",
+   "shape": "ellipse",
+   "cx": 178,
+   "cy": 340,
+   "rx": 0.1,
+   "ry": 0.1
+  }
+ ]
+}

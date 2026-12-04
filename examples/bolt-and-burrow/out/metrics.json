@@ -1,0 +1,1139 @@
+{
+  "style": "cartoon",
+  "results": [
+    {
+      "file": "bolt-front.png",
+      "style": "cartoon",
+      "kind": "sprite",
+      "value": {
+        "eta": 0.96,
+        "thresholds": [
+          33,
+          66
+        ],
+        "groups": [
+          {
+            "share": 0.447,
+            "mean": 11.7
+          },
+          {
+            "share": 0.222,
+            "mean": 53.4
+          },
+          {
+            "share": 0.331,
+            "mean": 76.9
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.897,
+        "thresholds": [
+          32,
+          59
+        ],
+        "groups": [
+          {
+            "share": 0.284,
+            "mean": 17.1
+          },
+          {
+            "share": 0.412,
+            "mean": 46.1
+          },
+          {
+            "share": 0.304,
+            "mean": 70.7
+          }
+        ]
+      },
+      "flat": 0.708,
+      "palette": {
+        "offShare": 0.047,
+        "dE": 12,
+        "mixes": false
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.96,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.897,
+          "want": ">= 0.7"
+        },
+        {
+          "name": "palette",
+          "ok": true,
+          "got": 0.047,
+          "want": "<= 0.08"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "gloom-front.png",
+      "style": "cartoon",
+      "kind": "sprite",
+      "value": {
+        "eta": 0.914,
+        "thresholds": [
+          29,
+          66
+        ],
+        "groups": [
+          {
+            "share": 0.23,
+            "mean": 9.2
+          },
+          {
+            "share": 0.651,
+            "mean": 48.1
+          },
+          {
+            "share": 0.118,
+            "mean": 82.6
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.89,
+        "thresholds": [
+          37,
+          66
+        ],
+        "groups": [
+          {
+            "share": 0.288,
+            "mean": 23.4
+          },
+          {
+            "share": 0.606,
+            "mean": 49.8
+          },
+          {
+            "share": 0.106,
+            "mean": 80.4
+          }
+        ]
+      },
+      "flat": 0.768,
+      "palette": {
+        "offShare": 0.029,
+        "dE": 12,
+        "mixes": false
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.914,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.89,
+          "want": ">= 0.7"
+        },
+        {
+          "name": "palette",
+          "ok": true,
+          "got": 0.029,
+          "want": "<= 0.08"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "mull-front.png",
+      "style": "cartoon",
+      "kind": "sprite",
+      "value": {
+        "eta": 0.925,
+        "thresholds": [
+          27,
+          59
+        ],
+        "groups": [
+          {
+            "share": 0.293,
+            "mean": 8.2
+          },
+          {
+            "share": 0.272,
+            "mean": 45
+          },
+          {
+            "share": 0.434,
+            "mean": 72.8
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.869,
+        "thresholds": [
+          39,
+          59
+        ],
+        "groups": [
+          {
+            "share": 0.308,
+            "mean": 28.4
+          },
+          {
+            "share": 0.327,
+            "mean": 48.5
+          },
+          {
+            "share": 0.365,
+            "mean": 68.6
+          }
+        ]
+      },
+      "flat": 0.555,
+      "palette": {
+        "offShare": 0.075,
+        "dE": 12,
+        "mixes": false
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.925,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.869,
+          "want": ">= 0.7"
+        },
+        {
+          "name": "palette",
+          "ok": true,
+          "got": 0.075,
+          "want": "<= 0.08"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "p01.png",
+      "style": "cartoon",
+      "kind": "panel",
+      "value": {
+        "eta": 0.836,
+        "thresholds": [
+          26,
+          51
+        ],
+        "groups": [
+          {
+            "share": 0.545,
+            "mean": 17.6
+          },
+          {
+            "share": 0.406,
+            "mean": 32.9
+          },
+          {
+            "share": 0.048,
+            "mean": 68.1
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.816,
+        "thresholds": [
+          28,
+          48
+        ],
+        "groups": [
+          {
+            "share": 0.682,
+            "mean": 21.1
+          },
+          {
+            "share": 0.279,
+            "mean": 34.6
+          },
+          {
+            "share": 0.039,
+            "mean": 59.7
+          }
+        ]
+      },
+      "flat": 0.646,
+      "depth": {
+        "far": {
+          "contrast": 8.68,
+          "chroma": 47.19,
+          "lightness": 25.5
+        },
+        "near": {
+          "contrast": 16.56,
+          "chroma": 45.67,
+          "lightness": 28.4
+        },
+        "contrastRatio": 1.91,
+        "chromaRatio": 1.03,
+        "haze": 0.64
+      },
+      "focal": {
+        "box": {
+          "x": 0.125,
+          "y": 0.667,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.92,
+        "thirdsDist": 0.151,
+        "edges": 5.9
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.836,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.816,
+          "want": ">= 0.7"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "p02.png",
+      "style": "cartoon",
+      "kind": "panel",
+      "value": {
+        "eta": 0.902,
+        "thresholds": [
+          26,
+          53
+        ],
+        "groups": [
+          {
+            "share": 0.316,
+            "mean": 14.9
+          },
+          {
+            "share": 0.464,
+            "mean": 36.4
+          },
+          {
+            "share": 0.219,
+            "mean": 67.8
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.882,
+        "thresholds": [
+          29,
+          52
+        ],
+        "groups": [
+          {
+            "share": 0.308,
+            "mean": 19.1
+          },
+          {
+            "share": 0.517,
+            "mean": 37.4
+          },
+          {
+            "share": 0.175,
+            "mean": 65.3
+          }
+        ]
+      },
+      "flat": 0.592,
+      "depth": {
+        "far": {
+          "contrast": 22.06,
+          "chroma": 35.95,
+          "lightness": 39.3
+        },
+        "near": {
+          "contrast": 19.81,
+          "chroma": 41.67,
+          "lightness": 34.9
+        },
+        "contrastRatio": 0.9,
+        "chromaRatio": 0.86,
+        "haze": 1.9
+      },
+      "focal": {
+        "box": {
+          "x": 0.25,
+          "y": 0.333,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.53,
+        "thirdsDist": 0.133,
+        "edges": 1.54
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.902,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.882,
+          "want": ">= 0.7"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "p03.png",
+      "style": "cartoon",
+      "kind": "panel",
+      "value": {
+        "eta": 0.798,
+        "thresholds": [
+          24,
+          46
+        ],
+        "groups": [
+          {
+            "share": 0.354,
+            "mean": 15.7
+          },
+          {
+            "share": 0.517,
+            "mean": 31.8
+          },
+          {
+            "share": 0.129,
+            "mean": 58.5
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.816,
+        "thresholds": [
+          25,
+          44
+        ],
+        "groups": [
+          {
+            "share": 0.348,
+            "mean": 18.3
+          },
+          {
+            "share": 0.527,
+            "mean": 31
+          },
+          {
+            "share": 0.125,
+            "mean": 55.5
+          }
+        ]
+      },
+      "flat": 0.583,
+      "depth": {
+        "far": {
+          "contrast": 10.12,
+          "chroma": 47.55,
+          "lightness": 30.2
+        },
+        "near": {
+          "contrast": 17.67,
+          "chroma": 47.66,
+          "lightness": 34
+        },
+        "contrastRatio": 1.75,
+        "chromaRatio": 1,
+        "haze": 0.7
+      },
+      "focal": {
+        "box": {
+          "x": 0.5,
+          "y": 0.556,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.68,
+        "thirdsDist": 0.044,
+        "edges": 2.69
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.798,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.816,
+          "want": ">= 0.7"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "p04.png",
+      "style": "cartoon",
+      "kind": "panel",
+      "value": {
+        "eta": 0.876,
+        "thresholds": [
+          19,
+          48
+        ],
+        "groups": [
+          {
+            "share": 0.213,
+            "mean": 11.3
+          },
+          {
+            "share": 0.665,
+            "mean": 25.6
+          },
+          {
+            "share": 0.122,
+            "mean": 70.2
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.875,
+        "thresholds": [
+          32,
+          56
+        ],
+        "groups": [
+          {
+            "share": 0.802,
+            "mean": 21.9
+          },
+          {
+            "share": 0.109,
+            "mean": 41.6
+          },
+          {
+            "share": 0.09,
+            "mean": 68.9
+          }
+        ]
+      },
+      "flat": 0.529,
+      "depth": {
+        "far": {
+          "contrast": 6.4,
+          "chroma": 49.78,
+          "lightness": 22.5
+        },
+        "near": {
+          "contrast": 19.84,
+          "chroma": 41.08,
+          "lightness": 34.2
+        },
+        "contrastRatio": 3.1,
+        "chromaRatio": 1.21,
+        "haze": 0.6
+      },
+      "focal": {
+        "box": {
+          "x": 0.313,
+          "y": 0.444,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.82,
+        "thirdsDist": 0.142,
+        "edges": 4.38
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.876,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.875,
+          "want": ">= 0.7"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "p05.png",
+      "style": "cartoon",
+      "kind": "panel",
+      "value": {
+        "eta": 0.888,
+        "thresholds": [
+          31,
+          58
+        ],
+        "groups": [
+          {
+            "share": 0.458,
+            "mean": 16.8
+          },
+          {
+            "share": 0.33,
+            "mean": 43.4
+          },
+          {
+            "share": 0.212,
+            "mean": 72.4
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.88,
+        "thresholds": [
+          30,
+          50
+        ],
+        "groups": [
+          {
+            "share": 0.398,
+            "mean": 20.9
+          },
+          {
+            "share": 0.317,
+            "mean": 37.5
+          },
+          {
+            "share": 0.285,
+            "mean": 61.7
+          }
+        ]
+      },
+      "flat": 0.5,
+      "depth": {
+        "far": {
+          "contrast": 19.98,
+          "chroma": 48.39,
+          "lightness": 38.8
+        },
+        "near": {
+          "contrast": 21.78,
+          "chroma": 39.08,
+          "lightness": 33.1
+        },
+        "contrastRatio": 1.09,
+        "chromaRatio": 1.24,
+        "haze": 0.33
+      },
+      "focal": {
+        "box": {
+          "x": 0.188,
+          "y": 0.444,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.3,
+        "thirdsDist": 0.099,
+        "edges": 0.88
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.888,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.88,
+          "want": ">= 0.7"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "p06.png",
+      "style": "cartoon",
+      "kind": "panel",
+      "value": {
+        "eta": 0.846,
+        "thresholds": [
+          32,
+          59
+        ],
+        "groups": [
+          {
+            "share": 0.195,
+            "mean": 17.7
+          },
+          {
+            "share": 0.55,
+            "mean": 45.5
+          },
+          {
+            "share": 0.255,
+            "mean": 72.2
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.833,
+        "thresholds": [
+          37,
+          58
+        ],
+        "groups": [
+          {
+            "share": 0.246,
+            "mean": 27.2
+          },
+          {
+            "share": 0.5,
+            "mean": 45.4
+          },
+          {
+            "share": 0.254,
+            "mean": 69.5
+          }
+        ]
+      },
+      "flat": 0.585,
+      "depth": {
+        "far": {
+          "contrast": 19.59,
+          "chroma": 35.48,
+          "lightness": 43.4
+        },
+        "near": {
+          "contrast": 20.69,
+          "chroma": 42.12,
+          "lightness": 56.5
+        },
+        "contrastRatio": 1.06,
+        "chromaRatio": 0.84,
+        "haze": 0.47
+      },
+      "focal": {
+        "box": {
+          "x": 0.375,
+          "y": 0.667,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.33,
+        "thirdsDist": 0.209,
+        "edges": 1.09
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.846,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.833,
+          "want": ">= 0.7"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "p07.png",
+      "style": "cartoon",
+      "kind": "panel",
+      "value": {
+        "eta": 0.877,
+        "thresholds": [
+          26,
+          52
+        ],
+        "groups": [
+          {
+            "share": 0.254,
+            "mean": 13.6
+          },
+          {
+            "share": 0.401,
+            "mean": 37
+          },
+          {
+            "share": 0.344,
+            "mean": 66
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.851,
+        "thresholds": [
+          28,
+          50
+        ],
+        "groups": [
+          {
+            "share": 0.174,
+            "mean": 17.4
+          },
+          {
+            "share": 0.518,
+            "mean": 37.2
+          },
+          {
+            "share": 0.308,
+            "mean": 62
+          }
+        ]
+      },
+      "flat": 0.457,
+      "depth": {
+        "far": {
+          "contrast": 17.79,
+          "chroma": 40.21,
+          "lightness": 41
+        },
+        "near": {
+          "contrast": 23.86,
+          "chroma": 31.4,
+          "lightness": 37.6
+        },
+        "contrastRatio": 1.34,
+        "chromaRatio": 1.28,
+        "haze": 0.35
+      },
+      "focal": {
+        "box": {
+          "x": 0.125,
+          "y": 0.444,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.33,
+        "thirdsDist": 0.127,
+        "edges": 1.15
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.877,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.851,
+          "want": ">= 0.7"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "p08.png",
+      "style": "cartoon",
+      "kind": "panel",
+      "value": {
+        "eta": 0.836,
+        "thresholds": [
+          39,
+          60
+        ],
+        "groups": [
+          {
+            "share": 0.44,
+            "mean": 30.3
+          },
+          {
+            "share": 0.475,
+            "mean": 46.4
+          },
+          {
+            "share": 0.085,
+            "mean": 73
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.846,
+        "thresholds": [
+          40,
+          57
+        ],
+        "groups": [
+          {
+            "share": 0.445,
+            "mean": 32.4
+          },
+          {
+            "share": 0.442,
+            "mean": 46
+          },
+          {
+            "share": 0.113,
+            "mean": 67.5
+          }
+        ]
+      },
+      "flat": 0.328,
+      "depth": {
+        "far": {
+          "contrast": 10.32,
+          "chroma": 28.58,
+          "lightness": 40.1
+        },
+        "near": {
+          "contrast": 20.87,
+          "chroma": 28.14,
+          "lightness": 43.6
+        },
+        "contrastRatio": 2.02,
+        "chromaRatio": 1.02,
+        "haze": 0.67
+      },
+      "focal": {
+        "box": {
+          "x": 0.688,
+          "y": 0.667,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.24,
+        "thirdsDist": 0.193,
+        "edges": 2.02
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.836,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.846,
+          "want": ">= 0.7"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "set-lamp-hall.png",
+      "style": "cartoon",
+      "kind": "set",
+      "value": {
+        "eta": 0.819,
+        "thresholds": [
+          26,
+          47
+        ],
+        "groups": [
+          {
+            "share": 0.401,
+            "mean": 18.8
+          },
+          {
+            "share": 0.512,
+            "mean": 31.9
+          },
+          {
+            "share": 0.087,
+            "mean": 60.3
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.83,
+        "thresholds": [
+          29,
+          45
+        ],
+        "groups": [
+          {
+            "share": 0.59,
+            "mean": 23.3
+          },
+          {
+            "share": 0.336,
+            "mean": 34.4
+          },
+          {
+            "share": 0.074,
+            "mean": 54.3
+          }
+        ]
+      },
+      "flat": 0.668,
+      "palette": {
+        "offShare": 0.023,
+        "dE": 12,
+        "mixes": false
+      },
+      "depth": {
+        "far": {
+          "contrast": 11.21,
+          "chroma": 50.89,
+          "lightness": 31.7
+        },
+        "near": {
+          "contrast": 4.56,
+          "chroma": 48.82,
+          "lightness": 22.1
+        },
+        "contrastRatio": 0.41,
+        "chromaRatio": 1.04,
+        "haze": 1.23
+      },
+      "focal": {
+        "box": {
+          "x": 0.188,
+          "y": 0.444,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.77,
+        "thirdsDist": 0.099,
+        "edges": 3.63
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.819,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.83,
+          "want": ">= 0.7"
+        },
+        {
+          "name": "palette",
+          "ok": true,
+          "got": 0.023,
+          "want": "<= 0.08"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "set-sunken-street.png",
+      "style": "cartoon",
+      "kind": "set",
+      "value": {
+        "eta": 0.794,
+        "thresholds": [
+          26,
+          50
+        ],
+        "groups": [
+          {
+            "share": 0.558,
+            "mean": 17.9
+          },
+          {
+            "share": 0.419,
+            "mean": 32.9
+          },
+          {
+            "share": 0.023,
+            "mean": 66.8
+          }
+        ]
+      },
+      "squint": {
+        "eta": 0.79,
+        "thresholds": [
+          26,
+          48
+        ],
+        "groups": [
+          {
+            "share": 0.565,
+            "mean": 19.8
+          },
+          {
+            "share": 0.417,
+            "mean": 31.5
+          },
+          {
+            "share": 0.018,
+            "mean": 63.3
+          }
+        ]
+      },
+      "flat": 0.686,
+      "palette": {
+        "offShare": 0.027,
+        "dE": 12,
+        "mixes": false
+      },
+      "depth": {
+        "far": {
+          "contrast": 8.84,
+          "chroma": 47.27,
+          "lightness": 25.2
+        },
+        "near": {
+          "contrast": 12.49,
+          "chroma": 48.93,
+          "lightness": 25.4
+        },
+        "contrastRatio": 1.41,
+        "chromaRatio": 0.97,
+        "haze": 1.15
+      },
+      "focal": {
+        "box": {
+          "x": 0.688,
+          "y": 0.667,
+          "w": 0.25,
+          "h": 0.252
+        },
+        "ratio": 1.88,
+        "thirdsDist": 0.193,
+        "edges": 3.44
+      },
+      "gates": [
+        {
+          "name": "value_groups",
+          "ok": true,
+          "got": 0.794,
+          "want": ">= 0.75"
+        },
+        {
+          "name": "squint",
+          "ok": true,
+          "got": 0.79,
+          "want": ">= 0.7"
+        },
+        {
+          "name": "palette",
+          "ok": true,
+          "got": 0.027,
+          "want": "<= 0.08"
+        }
+      ],
+      "pass": true
+    }
+  ]
+}

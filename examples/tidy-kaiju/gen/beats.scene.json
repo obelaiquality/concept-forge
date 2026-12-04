@@ -1,0 +1,1790 @@
+{
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "subject": "beat chart and pacing graph",
+  "background": "#fbf3e4"
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "panels"
+  },
+  {
+   "tool": "add_layer",
+   "name": "bands",
+   "opacity": 1
+  },
+  {
+   "tool": "add_layer",
+   "name": "grid"
+  },
+  {
+   "tool": "add_layer",
+   "name": "line"
+  },
+  {
+   "tool": "add_layer",
+   "name": "dots"
+  },
+  {
+   "tool": "add_layer",
+   "name": "chips"
+  },
+  {
+   "tool": "add_layer",
+   "name": "ui"
+  },
+  {
+   "tool": "add_layer",
+   "name": "uitext"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 45,
+   "y": 26,
+   "width": 1840,
+   "height": 148,
+   "radius": 22,
+   "color": "#44302f",
+   "opacity": 0.25
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 20,
+   "width": 1840,
+   "height": 148,
+   "radius": 22,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Tidy Kaiju",
+   "x": 72,
+   "y": 30,
+   "size": 46,
+   "font": "bold",
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Shy kaiju Pom sets a wrecked harbour right before the Squall Imp blows in.",
+   "x": 74,
+   "y": 100,
+   "size": 20,
+   "maxWidth": 1000,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#e9e0d2"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "CORE LOOP",
+   "x": 1830,
+   "y": 34,
+   "size": 18,
+   "align": "right",
+   "font": "bold",
+   "color": "#d6ccc0"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1580,
+   "y": 68,
+   "width": 240,
+   "height": 78,
+   "radius": 14,
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "unlock the next street to tidy",
+   "x": 1700,
+   "y": 76,
+   "size": 18,
+   "align": "center",
+   "maxWidth": 226,
+   "lineHeight": 1.15,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": ">",
+   "x": 1566,
+   "y": 92,
+   "size": 30,
+   "align": "center",
+   "font": "bold",
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1312,
+   "y": 68,
+   "width": 240,
+   "height": 78,
+   "radius": 14,
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "set it back in its place",
+   "x": 1432,
+   "y": 76,
+   "size": 18,
+   "align": "center",
+   "maxWidth": 226,
+   "lineHeight": 1.15,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": ">",
+   "x": 1298,
+   "y": 92,
+   "size": 30,
+   "align": "center",
+   "font": "bold",
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1056,
+   "y": 68,
+   "width": 228,
+   "height": 78,
+   "radius": 14,
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "lift a toppled thing",
+   "x": 1170,
+   "y": 76,
+   "size": 18,
+   "align": "center",
+   "maxWidth": 214,
+   "lineHeight": 1.15,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "panels",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 196,
+   "width": 1776,
+   "height": 354,
+   "radius": 18,
+   "color": "#fdfaf3"
+  },
+  {
+   "tool": "stroke",
+   "layer": "panels",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 196,
+   "width": 1776,
+   "height": 354,
+   "radius": 18
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 202,
+   "y": 222,
+   "width": 413.5,
+   "height": 318,
+   "color": "#fad8cd"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#f58f7c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "KI  intro",
+   "x": 408.75,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 619.5,
+   "y": 222,
+   "width": 413.5,
+   "height": 318,
+   "color": "#daeeea"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#8fd3d6"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "SHO  develop",
+   "x": 826.25,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 1037,
+   "y": 222,
+   "width": 413.5,
+   "height": 318,
+   "color": "#d4d3e0"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#7d7fb8"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "TEN  twist",
+   "x": 1243.75,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 1454.5,
+   "y": 222,
+   "width": 413.5,
+   "height": 318,
+   "color": "#e2f2e0"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#a9e0b8"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "KETSU  conclude",
+   "x": 1661.25,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     510
+    ],
+    [
+     1870,
+     510
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1",
+   "x": 178,
+   "y": 497,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dashed",
+   "size": 1.5,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     454.5
+    ],
+    [
+     1870,
+     454.5
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2",
+   "x": 178,
+   "y": 441.5,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dashed",
+   "size": 1.5,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     399
+    ],
+    [
+     1870,
+     399
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "3",
+   "x": 178,
+   "y": 386,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dashed",
+   "size": 1.5,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     343.5
+    ],
+    [
+     1870,
+     343.5
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "4",
+   "x": 178,
+   "y": 330.5,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     288
+    ],
+    [
+     1870,
+     288
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "5",
+   "x": 178,
+   "y": 275,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "PACE",
+   "x": 110,
+   "y": 214,
+   "size": 18,
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "calm",
+   "x": 110,
+   "y": 522,
+   "size": 18,
+   "font": "round",
+   "color": "#84746e"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "peak",
+   "x": 110,
+   "y": 246,
+   "size": 18,
+   "font": "round",
+   "color": "#84746e"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     304.375,
+     524
+    ],
+    [
+     304.375,
+     526
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     513.125,
+     468.5
+    ],
+    [
+     513.125,
+     526
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     721.875,
+     413
+    ],
+    [
+     721.875,
+     526
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     930.625,
+     413
+    ],
+    [
+     930.625,
+     526
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     1139.375,
+     357.5
+    ],
+    [
+     1139.375,
+     526
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     1348.125,
+     302
+    ],
+    [
+     1348.125,
+     526
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     1556.875,
+     413
+    ],
+    [
+     1556.875,
+     526
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#44302f",
+   "opacity": 0.35,
+   "points": [
+    [
+     1765.625,
+     524
+    ],
+    [
+     1765.625,
+     526
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "line",
+   "brush": "pen",
+   "size": 11,
+   "color": "#ffffff",
+   "opacity": 0.9,
+   "smooth": true,
+   "points": [
+    [
+     304.375,
+     510
+    ],
+    [
+     513.125,
+     454.5
+    ],
+    [
+     721.875,
+     399
+    ],
+    [
+     930.625,
+     399
+    ],
+    [
+     1139.375,
+     343.5
+    ],
+    [
+     1348.125,
+     288
+    ],
+    [
+     1556.875,
+     399
+    ],
+    [
+     1765.625,
+     510
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "line",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "smooth": true,
+   "points": [
+    [
+     304.375,
+     510
+    ],
+    [
+     513.125,
+     454.5
+    ],
+    [
+     721.875,
+     399
+    ],
+    [
+     930.625,
+     399
+    ],
+    [
+     1139.375,
+     343.5
+    ],
+    [
+     1348.125,
+     288
+    ],
+    [
+     1556.875,
+     399
+    ],
+    [
+     1765.625,
+     510
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 304.375,
+   "cy": 510,
+   "rx": 19,
+   "ry": 19,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 304.375,
+   "cy": 510,
+   "rx": 15,
+   "ry": 15,
+   "color": "#8fd3d6"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "1",
+   "x": 304.375,
+   "y": 501,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 513.125,
+   "cy": 454.5,
+   "rx": 19,
+   "ry": 19,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 513.125,
+   "cy": 454.5,
+   "rx": 15,
+   "ry": 15,
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "2",
+   "x": 513.125,
+   "y": 445.5,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 721.875,
+   "cy": 399,
+   "rx": 19,
+   "ry": 19,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 721.875,
+   "cy": 399,
+   "rx": 15,
+   "ry": 15,
+   "color": "#a9e0b8"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "3",
+   "x": 721.875,
+   "y": 390,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 930.625,
+   "cy": 399,
+   "rx": 19,
+   "ry": 19,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 930.625,
+   "cy": 399,
+   "rx": 15,
+   "ry": 15,
+   "color": "#bfe6f5"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "4",
+   "x": 930.625,
+   "y": 390,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1139.375,
+   "cy": 343.5,
+   "rx": 19,
+   "ry": 19,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1139.375,
+   "cy": 343.5,
+   "rx": 15,
+   "ry": 15,
+   "color": "#7d7fb8"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "5",
+   "x": 1139.375,
+   "y": 334.5,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1348.125,
+   "cy": 288,
+   "rx": 19,
+   "ry": 19,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1348.125,
+   "cy": 288,
+   "rx": 15,
+   "ry": 15,
+   "color": "#f58f7c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "6",
+   "x": 1348.125,
+   "y": 279,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1556.875,
+   "cy": 399,
+   "rx": 19,
+   "ry": 19,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1556.875,
+   "cy": 399,
+   "rx": 15,
+   "ry": 15,
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "7",
+   "x": 1556.875,
+   "y": 390,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1765.625,
+   "cy": 510,
+   "rx": 19,
+   "ry": 19,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1765.625,
+   "cy": 510,
+   "rx": 15,
+   "ry": 15,
+   "color": "#f7b8c8"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "8",
+   "x": 1765.625,
+   "y": 501,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "dots",
+   "brush": "pen",
+   "size": 4,
+   "color": "#44302f",
+   "shape": "ellipse",
+   "cx": 1348.125,
+   "cy": 288,
+   "rx": 26,
+   "ry": 26
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1306.125,
+   "y": 322,
+   "width": 84,
+   "height": 32,
+   "radius": 16,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "PEAK",
+   "x": 1348.125,
+   "y": 325,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#fbf3e4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "panels",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 590,
+   "width": 1776,
+   "height": 460,
+   "radius": 18,
+   "color": "#fdfaf3"
+  },
+  {
+   "tool": "stroke",
+   "layer": "panels",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 590,
+   "width": 1776,
+   "height": 460,
+   "radius": 18
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "COLOUR",
+   "x": 110,
+   "y": 606,
+   "size": 18,
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "SCRIPT",
+   "x": 110,
+   "y": 626,
+   "size": 18,
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#8fd3d6"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#1",
+   "x": 220,
+   "y": 613,
+   "size": 20,
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 390.75,
+   "y": 613,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Peek over the pier",
+   "x": 210,
+   "y": 656,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Lift one stranded boat back into the harbour",
+   "x": 210,
+   "y": 760,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5f4d4a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Lifting is gentle; set it on the glowing spot",
+   "x": 210,
+   "y": 904,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 416.75,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 416.75,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#2",
+   "x": 428.75,
+   "y": 613,
+   "size": 20,
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 599.5,
+   "y": 613,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Look out below",
+   "x": 418.75,
+   "y": 656,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Tiptoe around a tiny townsperson",
+   "x": 418.75,
+   "y": 760,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5f4d4a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Tiny people block tiles; wait for them to move",
+   "x": 418.75,
+   "y": 904,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#a9e0b8"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#3",
+   "x": 637.5,
+   "y": 613,
+   "size": 20,
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 808.25,
+   "y": 613,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Boat chain",
+   "x": 627.5,
+   "y": 656,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Move three boats in order to clear a street",
+   "x": 627.5,
+   "y": 760,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5f4d4a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Plan the order of lifts",
+   "x": 627.5,
+   "y": 904,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 834.25,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#bfe6f5"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 834.25,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#4",
+   "x": 846.25,
+   "y": 613,
+   "size": 20,
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 1017,
+   "y": 613,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Washing line maze",
+   "x": 836.25,
+   "y": 656,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Weave between lines of washing and sleeping cats",
+   "x": 836.25,
+   "y": 760,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5f4d4a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Space is tight, patience pays",
+   "x": 836.25,
+   "y": 904,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#7d7fb8"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#5",
+   "x": 1055,
+   "y": 613,
+   "size": 20,
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 1225.75,
+   "y": 613,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Squall returns",
+   "x": 1045,
+   "y": 656,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Gusts knock a boat loose; catch it before it lands",
+   "x": 1045,
+   "y": 760,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5f4d4a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Lifting can also catch",
+   "x": 1045,
+   "y": 904,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1251.75,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#f58f7c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1251.75,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#6",
+   "x": 1263.75,
+   "y": 613,
+   "size": 20,
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 1434.5,
+   "y": 613,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Lighthouse with a keeper",
+   "x": 1253.75,
+   "y": 656,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Raise the tilted lighthouse with Pip still inside",
+   "x": 1253.75,
+   "y": 760,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5f4d4a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Slow, steady lifting beats speed",
+   "x": 1253.75,
+   "y": 904,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#ffe08a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#7",
+   "x": 1472.5,
+   "y": 613,
+   "size": 20,
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 1643.25,
+   "y": 613,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Lamp relit",
+   "x": 1462.5,
+   "y": 656,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Set the lighthouse upright on its base",
+   "x": 1462.5,
+   "y": 760,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5f4d4a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Pride, and the town looks up",
+   "x": 1462.5,
+   "y": 904,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1669.25,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#f7b8c8"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 1669.25,
+   "y": 604,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#8",
+   "x": 1681.25,
+   "y": 613,
+   "size": 20,
+   "font": "bold",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 1852,
+   "y": 613,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Tea on the pier",
+   "x": 1671.25,
+   "y": 656,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Wave back at the townsfolk",
+   "x": 1671.25,
+   "y": 760,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#5f4d4a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Calm, seen at last",
+   "x": 1671.25,
+   "y": 904,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "8 beats  |  about 12 min",
+   "x": 1854,
+   "y": 1016,
+   "size": 18,
+   "align": "right",
+   "font": "round",
+   "color": "#44302f"
+  }
+ ],
+ "save": {
+  "png": "../out/beats.png",
+  "svg": "../out/beats.svg"
+ }
+}

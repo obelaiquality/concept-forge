@@ -1,0 +1,47 @@
+{
+  "name": "drawing-mcp",
+  "mcpName": "io.github.gogoymh/drawing-mcp",
+  "version": "0.1.0",
+  "description": "Give your agents a canvas and a brush over MCP — 26 brushes, RGBA layers, pressure, symmetry, live preview, SVG export, animation & global typography with zero dependencies.",
+  "type": "module",
+  "bin": {
+    "drawing-mcp": "src/server.js"
+  },
+  "main": "src/server.js",
+  "files": [
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "drawing",
+    "painting",
+    "canvas",
+    "procreate",
+    "svg",
+    "animation",
+    "claude",
+    "pixel-art",
+    "zero-dependencies"
+  ],
+  "author": "gogoymh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gogoymh/drawing-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gogoymh/drawing-mcp/issues"
+  },
+  "homepage": "https://github.com/gogoymh/drawing-mcp#readme"
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: character-sheet
+expected_outcome: |
+  A concept folder ./cactus-keeper with a character drawn as transparent PNG views (at least front plus one more) and at least 3 expressions, and a generated character sheet PNG with the turnaround, silhouette strip and expressions.

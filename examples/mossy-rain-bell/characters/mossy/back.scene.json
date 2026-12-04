@@ -1,0 +1,18 @@
+{
+ "canvas": {
+  "width": 512,
+  "height": 640
+ },
+ "steps": [
+  {
+   "use": "parts/body-back.steps.json"
+  },
+  {
+   "use": "parts/sprout-back.steps.json",
+   "dy": 6
+  }
+ ],
+ "save": {
+  "png": "../../out/mossy-back.png"
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "canvas": {
+  "width": 960,
+  "height": 540
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "set"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/set-lamp-hall.png",
+   "layer": "set",
+   "x": -240,
+   "y": -330,
+   "width": 2048,
+   "height": 1152
+  },
+  {
+   "tool": "add_layer",
+   "name": "shadow",
+   "opacity": 0.45
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "shadow",
+   "color": "#160e1c",
+   "shape": "ellipse",
+   "cx": 270,
+   "cy": 522,
+   "rx": 140,
+   "ry": 14
+  },
+  {
+   "tool": "add_layer",
+   "name": "shadow2",
+   "opacity": 0.45
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "shadow2",
+   "color": "#160e1c",
+   "shape": "ellipse",
+   "cx": 610,
+   "cy": 522,
+   "rx": 190,
+   "ry": 14
+  },
+  {
+   "tool": "add_layer",
+   "name": "cast"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/bolt-side.png",
+   "layer": "cast",
+   "x": -62.8,
+   "y": -260,
+   "width": 665.6,
+   "height": 832
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/mull-front.png",
+   "layer": "cast",
+   "x": 302.8,
+   "y": -200,
+   "width": 614.4,
+   "height": 768
+  },
+  {
+   "tool": "add_layer",
+   "name": "fx"
+  },
+  {
+   "tool": "add_layer",
+   "name": "fl"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fl",
+   "color": "#ff9a3c",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     700,
+     36
+    ],
+    [
+     700,
+     36
+    ],
+    [
+     708,
+     50
+    ],
+    [
+     716,
+     63
+    ],
+    [
+     719,
+     77
+    ],
+    [
+     714,
+     89
+    ],
+    [
+     705,
+     95
+    ],
+    [
+     700,
+     96
+    ],
+    [
+     695,
+     95
+    ],
+    [
+     686,
+     89
+    ],
+    [
+     681,
+     77
+    ],
+    [
+     684,
+     63
+    ],
+    [
+     692,
+     50
+    ]
+   ]
+  },
+  {
+   "tool": "add_layer",
+   "name": "fl-ink",
+   "below": "fl"
+  },
+  {
+   "tool": "layer_effect",
+   "effect": "outline",
+   "layer": "fl",
+   "targetLayer": "fl-ink",
+   "size": 4.08,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "add_layer",
+   "name": "fl-core"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fl-core",
+   "color": "#ffd98a",
+   "shape": "polygon",
+   "smooth": true,
+   "points": [
+    [
+     700,
+     54
+    ],
+    [
+     700,
+     54
+    ],
+    [
+     705,
+     62
+    ],
+    [
+     709,
+     70
+    ],
+    [
+     711,
+     78
+    ],
+    [
+     708,
+     85
+    ],
+    [
+     703,
+     88
+    ],
+    [
+     700,
+     89
+    ],
+    [
+     697,
+     88
+    ],
+    [
+     692,
+     85
+    ],
+    [
+     689,
+     78
+    ],
+    [
+     691,
+     70
+    ],
+    [
+     695,
+     62
+    ]
+   ]
+  },
+  {
+   "tool": "draw_light",
+   "layer": "fx",
+   "kind": "pool",
+   "cx": 700,
+   "cy": 80,
+   "radius": 260,
+   "color": "#ffd98a",
+   "intensity": 1,
+   "blend": "screen"
+  },
+  {
+   "tool": "draw_light",
+   "layer": "fx",
+   "kind": "pool",
+   "cx": 450,
+   "cy": 400,
+   "radius": 120,
+   "color": "#ffd98a",
+   "intensity": 1,
+   "blend": "screen"
+  },
+  {
+   "tool": "draw_light",
+   "layer": "fx",
+   "kind": "sparkle",
+   "cx": 450,
+   "cy": 400,
+   "size": 70,
+   "color": "#ffd98a",
+   "blend": "add",
+   "intensity": 1
+  }
+ ],
+ "save": {
+  "png": "../out/p07.png"
+ }
+}

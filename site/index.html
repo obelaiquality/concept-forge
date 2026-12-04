@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>concept-forge gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
+<style>
+/* VOICE occasion: a portfolio piece, an illustrated "art of" book with an engineer's appendix
+   IDEA a studio pre-production binder: each concept is a chapter printed on its own paper and ink
+   PICTURE the storyboard page of the first concept, full width under the title; then each chapter's pages in a scroller
+   COLOUR white ground, ink #221d2b; every chapter band takes its concept's paper, ink and accent from concept.json
+   TYPE Fredoka 600 (rounded, cartoon lettering) + Nunito Sans
+   LAYOUT title and four figures across the top, board beneath; chapters as full-width bands; phone stacks title, board, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17141d);--ink:light-dark(#221d2b,#f1ecf6);--soft:light-dark(#5d566a,#b9b0c6);--rule:light-dark(#e6e1ec,#332d3d);--card:light-dark(#ffffff,#211d29)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:10px max(5vw,16px)}
+nav b{font:600 20px Fredoka,sans-serif;margin-right:auto}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 0;color:var(--soft)}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.lede{font-size:17px;color:var(--soft);max-width:62ch;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.figs div{border-top:2px solid var(--ink);padding-top:8px}
+.figs strong{display:block;font:600 clamp(30px,4vw,42px)/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--soft)}
+.hero{border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#fff;cursor:zoom-in}
+.hero+p{font-size:14px;color:var(--soft);margin-top:10px}
+.ch{background:var(--paper);color:var(--cink);color-scheme:light}
+.ch .head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.ch .log{font-size:18px;margin-top:14px;max-width:60ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{border:1.5px solid var(--cink);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}
+.tags span.sty{background:var(--cink);color:var(--paper)}
+.loop{margin-top:14px;font-size:15px}
+.loop b{box-shadow:inset 0 -4px 0 var(--acc)}
+.pal{display:flex;height:64px;border-radius:10px;overflow:hidden;border:1.5px solid var(--cink)}
+.pal i{flex:1;display:flex;flex-direction:column}
+.pal i u{flex:2;background:var(--c)}
+.pal i s{flex:1;background:var(--s,var(--c))}
+.facts{margin:14px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:15px}
+.facts dt{font-weight:700}
+.facts dd{margin:0}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 2px 12px;margin-top:8px;scrollbar-width:thin}
+.strip{--h:clamp(280px,56vh,560px)}
+.strip figure{flex:none;scroll-snap-align:start;margin:0;width:min(86vw,calc(var(--h) * var(--r)))}
+.strip button.pg{all:unset;display:block;cursor:zoom-in;border-radius:12px;overflow:hidden;border:1.5px solid var(--cink);background:#fff;width:100%}
+.strip button.pg:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.strip img{width:100%;height:auto;aspect-ratio:var(--ar);object-fit:contain}
+.strip figcaption{margin-top:10px;font-size:15px}
+.strip figcaption b{display:block;font:600 18px Fredoka,sans-serif}
+.ctl{display:flex;gap:10px;align-items:center}
+.ctl button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid var(--cink);background:transparent;color:var(--cink);font:700 18px "Nunito Sans",sans-serif;cursor:pointer}
+.ctl button:hover{background:var(--cink);color:var(--paper)}
+.ctl button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctl span{font-size:14px}
+.crit{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px}
+.crit p{font-size:15px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:14px}
+.row .nm{font-weight:700;overflow-wrap:anywhere}
+.row .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{position:relative;height:22px}
+.track::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:color-mix(in srgb,var(--cink) 25%,transparent)}
+.track .pass{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--cink)}
+.track .seg{position:absolute;top:9px;height:4px;background:var(--acc)}
+.track .a,.track .b{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--cink)}
+.track .a{background:var(--paper)}
+.track .b{background:var(--acc)}
+.axis{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:12px;font-size:13px}
+.axis div{display:flex;justify-content:space-between}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;margin-top:24px}
+.flow{display:grid;gap:0}
+.st{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding-bottom:18px;position:relative}
+.st::before{content:"";position:absolute;left:25px;top:44px;bottom:0;width:2px;background:var(--rule)}
+.st:last-child::before{display:none}
+.st i{width:52px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 15px Fredoka,sans-serif;font-style:normal}
+.st b{font:600 18px Fredoka,sans-serif;display:block}
+.st code,.cmd code{font:14px ui-monospace,Menlo,monospace}
+.st p{font-size:15px;color:var(--soft)}
+.cmd{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px;margin-top:16px}
+.cmd pre{margin:0;overflow-x:auto;font:14px/1.7 ui-monospace,Menlo,monospace}
+.cmd button{position:absolute;top:10px;right:10px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:700 14px "Nunito Sans",sans-serif;cursor:pointer}
+ul.chk{padding-left:20px;margin:12px 0 0;font-size:15px}
+ul.chk li{margin-bottom:6px}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:#fff;border-radius:12px;overflow:auto}
+dialog::backdrop{background:rgb(15 12 20 / .82)}
+dialog img{max-width:none;width:min(2400px,94vw);height:auto}
+dialog form{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px;background:#fff;color:#221d2b;border-bottom:1px solid #e6e1ec;font-weight:700}
+dialog button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid #221d2b;background:#fff;font:700 15px "Nunito Sans",sans-serif;cursor:pointer;padding:0 14px}
+@media(max-width:900px){.top,.ch .head,.crit,.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs strong{font-size:28px}.row,.axis{grid-template-columns:7em minmax(0,1fr) 5.5em}.strip{--h:62vh}nav .wrap{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav b{margin-right:8px}nav b,nav a{flex:none}}
+@media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<nav><div class="wrap" id="nav"><b>concept-forge</b></div></nav>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Game concepts drawn as code, checked like a build</h1>
+      <p class="lede">A Claude Code skill turns a one-line game idea into a pre-production pack: story bible, character and set sheets, storyboard, beat chart and a solvable level map. It has a cartoon track and a realism track. Every picture is a list of drawing-mcp calls, so it rebuilds the same way, validators catch story and level faults that a picture hides, and image gates and a blind critic decide what passes.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div id="hero"></div>
+</div></header>
+<main id="chapters"></main>
+<section class="band" id="how"><div class="wrap">
+  <h2>How the pipeline works</h2>
+  <div class="how">
+    <div class="flow">
+      <div class="st"><i>data</i><div><b><code>concept.json</code></b><p>Logline, cast, palette with shade partners, beats, storyboard panels and level grids. One file is the source of truth.</p></div></div>
+      <div class="st"><i>lint</i><div><b>Validators</b><p><code>check.mjs</code> lints the story and board rules, and a level solver searches position and keys held to prove the goal is reachable.</p></div></div>
+      <div class="st"><i>art</i><div><b>Drawing scripts</b><p>Characters, sets and panels are small <code>build.mjs</code> files that use a shared kit (parts, cel shadows in palette colours, sprite placement) to write scene JSON.</p></div></div>
+      <div class="st"><i>gen</i><div><b>Page generators</b><p>Character sheets, set sheets, board, beat chart and level map come from the data, so one edit updates every page.</p></div></div>
+      <div class="st"><i>build</i><div><b><code>forge.mjs build</code></b><p>Finds the links between scenes (load_image in, save out), runs them in dependency order and in parallel, and skips any scene whose content hash did not change.</p></div></div>
+      <div class="st"><i>gate</i><div><b>Image gates</b><p><code>metrics.mjs</code> measures every picture: value groups, a squint test, palette fit, depth contrast and haze, focal contrast and edges, value span, the warm and cool split, and the silhouette at 64 px.</p></div></div>
+      <div class="st"><i>look</i><div><b>Blind critic</b><p>A separate agent that sees only the page and the rubric scores it (10 criteria for cartoon, 12 for realism). Fixers change the two weakest criteria, and the critic scores the next round. The author's own score is not evidence.</p></div></div>
+    </div>
+    <div>
+      <h3>Run it</h3>
+      <div class="cmd"><button type="button" id="copy">Copy</button><pre id="cmds">node scripts/check.mjs examples/mossy-rain-bell
+node scripts/gen.mjs examples/mossy-rain-bell
+node scripts/forge.mjs build examples/mossy-rain-bell
+node scripts/metrics.mjs concept examples/saltline --strict
+node scripts/critique.mjs report examples/saltline
+node scripts/repro.mjs examples/tidy-kaiju
+node --test test/*.test.mjs</pre></div>
+      <h3 style="margin-top:28px">Faults found and fixed while building it</h3>
+      <ul class="chk">
+        <li>A pilot level where the shortest route skipped both locks, so the key puzzle did nothing.</li>
+        <li>A later grid whose critical path crossed seven hazard cells, above the limit of three.</li>
+        <li>Layers that landed under the background and rendered as nothing; the runner now fails the scene.</li>
+        <li>Mirrored digits in the vector font, patched in the vendored drawing-mcp and documented.</li>
+        <li>Authors who scored 8 of 8 of their pages as passing, where the blind critic passed 2. The skill now needs a critic round before it reports a pass.</li>
+      </ul>
+      <h3 style="margin-top:28px">What the realism test found</h3>
+      <p style="margin-top:10px">Saltline ran 4 rounds and then one more pass after tool fixes (98 agents). The mean page score went from 3.05 to 3.43 of 5, and no page reached the pass mark. The engine paints stylised semi-realism, and human figures were its weakest subject in the probe and on the pages. The run also found four faults in the tool:</p>
+      <ul class="chk">
+        <li>Review notes went to the artists for a layout fault in the sheet generator, so the same fault came back for four rounds.</li>
+        <li>The rubric asked for depth on orthographic views and for cast shadows on a top-down map. Rubric v2 leaves out what does not apply to a page type.</li>
+        <li>Fixers painted dimension lines into key art to lift a score, and the overlay hid a failed depth gate.</li>
+        <li>Agents tuned pictures to sit exactly on a gate threshold. With a margin rule, the values on the line went from 6 to 1.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+<footer class="band"><div class="wrap">
+  <p>Drawing engine: <a href="https://github.com/gogoymh/drawing-mcp">drawing-mcp</a>, vendored with one documented patch. All characters, sets and stories are original.</p>
+  <p>Built with Claude Code.</p>
+</div></footer>
+<dialog id="lb"><form method="dialog"><span id="lbt"></span><button value="close" aria-label="Close">Close</button></form><img id="lbi" alt=""></dialog>
+<script>
+{
+const D = {"totals":{"concepts":4,"pages":32,"scenes":139,"steps":36646},"concepts":[{"id":"mossy-rain-bell","title":"Mossy and the Rain Bell","style":"cartoon","gates":{"pass":12,"total":12},"logline":"A tiny moss sprite carries the last raindrops across a sun-baked sky garden to ring the Rain Bell before the Thistle Baron bottles the clouds.","tone":["cozy","parched","hopeful"],"loop":"catch a raindrop -> water a seed so it grows a bridge -> reach higher clouds for more drops","structure":"kishotenketsu","scope":["story","cast","sets","storyboard","levels"],"palette":[["paper","#f6eedd",null],["ink","#3b2a25",null],["moss","#7bbf5a","#4f8f62"],["leaf","#c3e27f",null],["rain","#5cc8f2",null],["sky","#a8dcf0","#6fa9d6"],["sand","#ebcf98","#c9966f"],["terracotta","#d9774b","#b8583a"],["thistle","#9a62b3","#634184"],["gold","#f2c14e",null]],"paper":"#f6eedd","ink":"#3b2a25","accent":"#7bbf5a","hero":"mossy-front.png","cast":[{"name":"Mossy","role":"hero"},{"name":"Drizzle","role":"support"},{"name":"The Thistle Baron","role":"threat"}],"sets":["The Dry Sky Garden","The Jar Fields"],"beats":8,"panels":8,"levels":[{"id":"L1","name":"Terrace Runoff","ok":true,"w":24,"h":14,"walkable":198,"critical":66,"optionalShare":0.67}],"pages":[{"file":"board.png","kind":"Storyboard","title":"Storyboard","caption":"8 panels with shot, angle, camera move and caption","w":2450,"h":1244},{"file":"sheet-mossy.png","kind":"Character","title":"Mossy","caption":"hero, circle shapes: turnaround, head-count ruler, silhouette test, expressions","w":1600,"h":2278},{"file":"sheet-drizzle.png","kind":"Character","title":"Drizzle","caption":"support, square shapes: turnaround, head-count ruler, silhouette test, expressions","w":1600,"h":1465},{"file":"sheet-thistle-baron.png","kind":"Character","title":"The Thistle Baron","caption":"threat, triangle shapes: turnaround, head-count ruler, silhouette test, expressions","w":1600,"h":1873},{"file":"setsheet-sky-garden.png","kind":"Set","title":"The Dry Sky Garden","caption":"parched, airy, hopeful: key art, three-value study, 70/20/10 colour split","w":1600,"h":1102},{"file":"setsheet-jar-fields.png","kind":"Set","title":"The Jar Fields","caption":"stifled, glinting, sneaky: key art, three-value study, 70/20/10 colour split","w":1600,"h":1080},{"file":"beats.png","kind":"Story","title":"Beat chart","caption":"8 beats (kishotenketsu): pacing graph and colour script","w":1920,"h":1080},{"file":"level-L1.png","kind":"Level","title":"Terrace Runoff","caption":"24x14 cells, solver passes: 66-cell critical path, 67% optional","w":1920,"h":1080}],"critique":[{"page":"beats","first":{"round":2,"mean":4.1,"min":3,"by":"critic","rubric":"cartoon"},"last":{"round":3,"mean":4.1,"min":4,"by":"critic","rubric":"cartoon"},"rounds":2,"series":1,"rubric":"cartoon","pass":true,"notes":"Weakest: layout (colour script text crowded, #3 and #5 descriptions wrap to 4 lines) and line (graph curve and tint bands are one weight)."},{"page":"board","first":{"round":2,"mean":3.9,"min":3,"by":"critic","rubric":"cartoon"},"last":{"round":3,"mean":4,"min":3,"by":"critic","rubric":"cartoon"},"rounds":2,"series":1,"rubric":"cartoon","pass":true,"notes":"Weakest: cel_shading (panel 8.1 grass and 3.1 heat shimmer drift from the flat cel style) and palette (panel 8.1 adds many strays)."},{"page":"level-L1","first":{"round":2,"mean":3.8,"min":3,"by":"critic","rubric":"cartoon"},"last":{"round":3,"mean":4.1,"min":4,"by":"critic","rubric":"cartoon"},"rounds":2,"series":1,"rubric":"cartoon","pass":true,"notes":"Weakest: layout (sightline crosses zone labels, beat markers tight in SHO) and line (critical path and walls only two weights)."},{"page":"setsheet-jar-fields","first":{"round":2,"mean":3.6,"min":3,"by":"critic","rubric":"cartoon"},"last":{"round":3,"mean":3.4,"min":3,"by":"critic","rubric":"cartoon"},"rounds":2,"series":1,"rubric":"cartoon","pass":false,"notes":"Weakest: value (value study blows path and sky to white, jars lost in mid gray) and line (jars and tags tiny, thin contour weights at key-art scale)."},{"page":"setsheet-sky-garden","first":{"round":2,"mean":3.6,"min":3,"by":"critic","rubric":"cartoon"},"last":{"round":3,"mean":4.1,"min":4,"by":"critic","rubric":"cartoon"},"rounds":2,"series":1,"rubric":"cartoon","pass":true,"notes":"Weakest: value (ground reads one flat gray, floating islands outline-only in study) and line (tower vines busy, thin outlines on clouds)."},{"page":"sheet-drizzle","first":{"round":2,"mean":3.3,"min":3,"by":"critic","rubric":"cartoon"},"last":{"round":3,"mean":3.5,"min":3,"by":"critic","rubric":"cartoon"},"rounds":2,"series":1,"rubric":"cartoon","pass":false,"notes":"Weakest: silhouette (front and back silhouettes are the same flat blob, only the tail tells them apart) and usability/layout (no poses row, back view tail unclear)."},{"page":"sheet-mossy","first":{"round":2,"mean":4,"min":3,"by":"critic","rubric":"cartoon"},"last":{"round":3,"mean":4,"min":4,"by":"critic","rubric":"cartoon"},"rounds":2,"series":1,"rubric":"cartoon","pass":true,"notes":"Weakest: silhouette (front and back are near-identical round blobs, side arm merges into body) and layout (WANTS/NEEDS header lines cramped)."},{"page":"sheet-thistle-baron","first":{"round":2,"mean":3.7,"min":3,"by":"critic","rubric":"cartoon"},"last":{"round":3,"mean":4.1,"min":3,"by":"critic","rubric":"cartoon"},"rounds":2,"series":1,"rubric":"cartoon","pass":true,"notes":"Weakest: layout (expressions row is off-centre with empty left space, no poses row) and proportion/line (arms thin versus heavy coat, uneven weight)."}],"scenes":41,"steps":3796},{"id":"bolt-and-burrow","title":"Bolt & Burrow","style":"cartoon","gates":{"pass":13,"total":13},"logline":"A square repair robot and a near-sighted mole relight the lanterns of sunken Lowlamp before the spiky Gloom devours the last shadows.","tone":["hushed","warm-against-dark","cooperative"],"loop":"relight a lantern -> push the Gloom back -> the lit area opens a deeper shaft","structure":"kishotenketsu","scope":["story","cast","sets","storyboard","levels"],"palette":[["paper","#ece0c4",null],["ink","#160e1c",null],["night","#2b3a7a","#1c1f5c"],["violet","#5b3fa0","#3a2780"],["steel","#9fb3d6","#6a7fc4"],["lantern","#ff9a3c","#e0602a"],["gold","#ffd98a",null],["clay","#c99a86","#8f5f7e"],["gloom","#b04fd6","#6a2a9c"],["mint","#7fe8c4",null],["sand","#cdbf9e",null]],"paper":"#ece0c4","ink":"#160e1c","accent":"#ff9a3c","hero":"bolt-front.png","cast":[{"name":"Bolt","role":"hero"},{"name":"Mull","role":"support"},{"name":"The Gloom","role":"threat"}],"sets":["Lowlamp Street","The Lamp Hall"],"beats":8,"panels":8,"levels":[{"id":"L1","name":"Lowlamp Descent","ok":true,"w":24,"h":14,"walkable":190,"critical":55,"optionalShare":0.71}],"pages":[{"file":"board.png","kind":"Storyboard","title":"Storyboard","caption":"8 panels with shot, angle, camera move and caption","w":2450,"h":1244},{"file":"sheet-bolt.png","kind":"Character","title":"Bolt","caption":"hero, square shapes: turnaround, head-count ruler, silhouette test, expressions","w":1600,"h":2308},{"file":"sheet-mull.png","kind":"Character","title":"Mull","caption":"support, circle shapes: turnaround, head-count ruler, silhouette test, expressions","w":1600,"h":1859},{"file":"sheet-gloom.png","kind":"Character","title":"The Gloom","caption":"threat, triangle shapes: turnaround, head-count ruler, silhouette test, expressions","w":1600,"h":1895},{"file":"setsheet-sunken-street.png","kind":"Set","title":"Lowlamp Street","caption":"hushed, drowned, waiting: key art, three-value study, 70/20/10 colour split","w":1600,"h":1102},{"file":"setsheet-lamp-hall.png","kind":"Set","title":"The Lamp Hall","caption":"grand, forgotten, hopeful: key art, three-value study, 70/20/10 colour split","w":1600,"h":1102},{"file":"beats.png","kind":"Story","title":"Beat chart","caption":"8 beats (kishotenketsu): pacing graph and colour script","w":1920,"h":1080},{"file":"level-L1.png","kind":"Level","title":"Lowlamp Descent","caption":"24x14 cells, solver passes: 55-cell critical path, 71% optional","w":1920,"h":1080}],"critique":[{"page":"beats","first":{"round":1,"mean":4,"min":3,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.7,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"layout: colour script text cramped, row labels overlap (COLOUR SCRIPT) and beat #4 text is clipped at column edge; silhouette/shape/proportion barely applicable, chart has generic rounded pills and dots."},{"page":"board","first":{"round":1,"mean":3.9,"min":3,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":4,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":true,"notes":"cel_shading: panel 8 and 5.1 use soft glow gradients and haze unlike the hard-shadow panels; layout: captions are small and panel 6.1 crops the Gloom, camera arrows crowd corners."},{"page":"level-L1","first":{"round":1,"mean":3.9,"min":3,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.8,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"layout: beat 5 caption is clipped (stand still wraps out of its box) and design notes panel is mostly empty; shape_language: rooms are uniform rectangles with generic wall blocks, little landmark variety; critical path hugs walls."},{"page":"setsheet-lamp-hall","first":{"round":1,"mean":4,"min":4,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.4,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"silhouette: cluttered props (gears, crystals, portrait) small and overlapping around the lantern tower; usability: no plan or elevation, props too small to build from; line: thin line weights on background arches vs heavy foreground."},{"page":"setsheet-sunken-street","first":{"round":1,"mean":4,"min":4,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.6,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"usability: single perspective key art, no modular kit or prop sheet, mine cart chairs are a scribbly tangle; shape_language: buildings are generic slabs; line: cart outline thin and inconsistent."},{"page":"sheet-bolt","first":{"round":1,"mean":4.3,"min":4,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.8,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"layout: header text lines are cramped, poses row is off-centre with an empty left third, silhouette strip unlabeled; value: steel body and steel_shade sit close, only the dark face and orange lamp separate."},{"page":"sheet-gloom","first":{"round":1,"mean":4,"min":3,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":4.1,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":true,"notes":"layout: expressions row is off-centre with empty margins and only front/back views, header WANTS/FLAW text is tightly leaded; line: shard inner edges are thin and uneven versus the heavy contour."},{"page":"sheet-mull","first":{"round":1,"mean":3.9,"min":3,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.7,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"palette: clay, orange nose and glasses, violet scarf and gold compete, no single focal accent; value: silhouette is a blob with claws only and clay vs clay_shade is low contrast; layout: off-centre expressions row, no side view."}],"scenes":37,"steps":3427},{"id":"tidy-kaiju","title":"Tidy Kaiju","style":"cartoon","gates":{"pass":13,"total":13},"logline":"Shy kaiju Pom sets a wrecked harbour right before the Squall Imp blows in.","tone":["cozy","gentle","sunny"],"loop":"lift a toppled thing -> set it back in its place -> unlock the next street to tidy","structure":"kishotenketsu","scope":["story","cast","sets","storyboard","levels"],"palette":[["paper","#fbf3e4",null],["ink","#44302f",null],["blush","#f7b8c8","#d98aae"],["mint","#a9e0b8","#5fb391"],["sea","#8fd3d6","#58a5c4"],["sky","#bfe6f5","#8cb8e0"],["sand","#f2dfb4","#d9b27f"],["coral","#f58f7c","#d1566b"],["gold","#ffe08a","#e8b94e"],["storm","#7d7fb8","#4b4a8a"]],"paper":"#fbf3e4","ink":"#44302f","accent":"#f58f7c","hero":"pom-front.png","cast":[{"name":"Pom","role":"hero"},{"name":"Zig the Squall Imp","role":"threat"},{"name":"Pip","role":"support"}],"sets":["Pastel Harbour","Hilltop Lane"],"beats":8,"panels":8,"levels":[{"id":"L1","name":"Harbour Row","ok":true,"w":24,"h":14,"walkable":218,"critical":55,"optionalShare":0.75}],"pages":[{"file":"board.png","kind":"Storyboard","title":"Storyboard","caption":"8 panels with shot, angle, camera move and caption","w":2450,"h":1244},{"file":"sheet-pom.png","kind":"Character","title":"Pom","caption":"hero, circle shapes: turnaround, head-count ruler, silhouette test, expressions","w":1600,"h":1780},{"file":"sheet-zig.png","kind":"Character","title":"Zig the Squall Imp","caption":"threat, triangle shapes: turnaround, head-count ruler, silhouette test, expressions","w":1600,"h":1895},{"file":"sheet-pip.png","kind":"Character","title":"Pip","caption":"support, square shapes: turnaround, head-count ruler, silhouette test, expressions","w":1600,"h":1400},{"file":"setsheet-harbour.png","kind":"Set","title":"Pastel Harbour","caption":"sunny, tidy-able, salty: key art, three-value study, 70/20/10 colour split","w":1600,"h":1102},{"file":"setsheet-hilltop-lane.png","kind":"Set","title":"Hilltop Lane","caption":"quiet, breezy, windswept: key art, three-value study, 70/20/10 colour split","w":1600,"h":1102},{"file":"beats.png","kind":"Story","title":"Beat chart","caption":"8 beats (kishotenketsu): pacing graph and colour script","w":1920,"h":1080},{"file":"level-L1.png","kind":"Level","title":"Harbour Row","caption":"24x14 cells, solver passes: 55-cell critical path, 75% optional","w":1920,"h":1080}],"critique":[{"page":"beats","first":{"round":1,"mean":3,"min":2,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.8,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"shape_language and proportion: no imagery at all, purely text and chart so shape criteria barely apply; layout: colour script text blocks are dense with ragged wraps like Lighthouse with a keeper"},{"page":"board","first":{"round":1,"mean":3.9,"min":3,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.8,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"value: panel 5.1 is murky grey-teal with the boss hard to separate; usability: small panels, camera notes only as tiny labels, cropped Pom in 1.2 and 5.2"},{"page":"level-L1","first":{"round":1,"mean":4.1,"min":4,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.8,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"shape_language and proportion: rooms are plain rectangles with little landmark variety, scale reads uniform; layout: design notes and beat captions are small and crowded"},{"page":"setsheet-harbour","first":{"round":1,"mean":3.6,"min":2,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.5,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"value and line: grayscale study puts sea and sky at similar mid grey, thin outlines on sand and boat; usability: no plan or multiple angles, small props hard to build from"},{"page":"setsheet-hilltop-lane","first":{"round":1,"mean":3.7,"min":3,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.3,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"silhouette and cel_shading: hills merge into one flat green mass, lamp post and shirts are tiny, cloud and tree share the same dark shape; value study flat mid grey over most of frame"},{"page":"sheet-pip","first":{"round":1,"mean":3.6,"min":3,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.5,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"layout and usability: only a FRONT view, no side or back, tiny figure in a large empty turnaround panel; story: support role reads only through the hat and lantern, flat value between coral jacket and gold hat"},{"page":"sheet-pom","first":{"round":1,"mean":3.9,"min":3,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":4,"min":4,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":true,"notes":"silhouette: tail and ear tufts are distinctive but the blob body is close to a generic round mascot; proportion/line: back view has odd floating pink dabs and paws, outline weight fairly uniform"},{"page":"sheet-zig","first":{"round":1,"mean":3.8,"min":3,"by":"author","rubric":"cartoon"},"last":{"round":3,"mean":3.9,"min":3,"by":"critic","rubric":"cartoon"},"rounds":3,"series":1,"rubric":"cartoon","pass":false,"notes":"layout and usability: front view only, no side/back, header WANTS text wraps tight against the band edge; silhouette test merges cloud cape into one mass"}],"scenes":34,"steps":3207},{"id":"saltline","title":"Saltline","style":"realism","gates":{"pass":13,"total":13},"logline":"A beacon keeper drives a salt-rusted crawler along a drowned refinery coast to relight the storm beacons before the last low tide closes the causeway.","tone":["lonely","weathered","hopeful"],"loop":"relight a beacon -> the lit beacon reveals the next safe causeway stretch -> the tide clock tightens","structure":"three_act","scope":["story","cast","sets","storyboard","levels"],"palette":[["paper","#efe6d2",null],["ink","#2a2320",null],["dusk_horizon","#f0a35e","#c9654a"],["dusk_sky","#4d6a8f","#2f405f"],["sand","#6f7d84","#3f4d5a"],["rust","#b3562f","#7a3524"],["signal","#5a8a86","#3a625f"],["rubber","#2b2d30",null],["oilskin","#55603f","#35412c"],["gold","#ffb14a",null],["dredger_lamp","#bff3f2",null],["haze","#c7b8a8",null]],"paper":"#efe6d2","ink":"#2a2320","accent":"#ffb14a","hero":"keeper-front.png","cast":[{"name":"The Keeper","role":"hero"},{"name":"Tern","role":"support"},{"name":"The Dredger","role":"threat"}],"sets":["The Causeway at Low Tide","Beacon Seven Lamp Room"],"beats":8,"panels":8,"levels":[{"id":"L1","name":"Causeway to Beacon Seven","ok":true,"w":72,"h":48,"walkable":1851,"critical":57,"optionalShare":0.85,"metrics":{"minPathWidth_m":2.5,"doors":[{"x":16,"y":26,"width_m":1.5}],"jumps":[{"length_m":1.5,"safe":true}],"arenas":[{"w_m":20,"h_m":20,"coverShare":0.144}]}}],"pages":[{"file":"board.png","kind":"Storyboard","title":"Storyboard","caption":"8 panels with shot, angle, camera move and caption","w":2450,"h":1244},{"file":"sheet-keeper.png","kind":"Character","title":"The Keeper","caption":"hero, 1.75 m: orthographic front, side and back on one scale, metres ruler, material callouts, silhouette test","w":1920,"h":1422},{"file":"sheet-tern.png","kind":"Character","title":"Tern","caption":"support, 2.4 m: orthographic front, side and back on one scale, metres ruler, material callouts, silhouette test","w":1920,"h":1456},{"file":"sheet-dredger.png","kind":"Character","title":"The Dredger","caption":"threat, 9 m: orthographic front, side and back on one scale, metres ruler, material callouts, silhouette test","w":1920,"h":1622},{"file":"setsheet-causeway.png","kind":"Set","title":"The Causeway at Low Tide","caption":"lonely, weathered, hopeful: key art, value study, focal window and depth bands, gate results, light setup","w":1920,"h":1590},{"file":"setsheet-lamp-room.png","kind":"Set","title":"Beacon Seven Lamp Room","caption":"quiet, tense, hopeful: key art, value study, focal window and depth bands, gate results, light setup","w":1920,"h":1576},{"file":"beats.png","kind":"Story","title":"Beat chart","caption":"8 beats (three_act): pacing graph and colour script","w":1920,"h":1200},{"file":"level-L1.png","kind":"Level","title":"Causeway to Beacon Seven","caption":"72x48 cells, solver passes: 57-cell critical path, 85% optional","w":1920,"h":1200}],"critique":[{"page":"beats","first":{"round":1,"mean":3.33,"min":2,"by":"critic","rubric":"realism"},"last":{"round":2,"mean":3.38,"min":3,"by":"critic","rubric":"realism-v2"},"rounds":6,"series":2,"rubric":"realism-v2","pass":false,"notes":"Weakest: value_structure and light_logic at 3. value_structure: the sun glare washes out the header and top of the pace chart, and caption text is mid-grey on mid-blue-grey cards. light_logic: one diagonal flare crosses the whole page and does not match the per-thumbnail light."},{"page":"board","first":{"round":1,"mean":3,"min":2,"by":"critic","rubric":"realism"},"last":{"round":2,"mean":3.42,"min":3,"by":"critic","rubric":"realism-v2"},"rounds":6,"series":2,"rubric":"realism-v2","pass":false,"notes":"Weakest: light_logic 3 - panel 1.2 backlights the keeper from the sun while Tern and the shore carry no matching rim or cast shadow, and 2.3 lamp is lit by sky glow with no named key. scale_metrics 3 - Tern is as big as the keeper stands tall on it in 1.2 but a speck in 2.1, and the keeper fills the pump house in 1.3 with no common scale cue."},{"page":"level-L1","first":{"round":1,"mean":2.75,"min":2,"by":"critic","rubric":"realism"},"last":{"round":2,"mean":3.38,"min":3,"by":"critic","rubric":"realism-v2"},"rounds":6,"series":2,"rubric":"realism-v2","pass":false,"notes":"Weakest: value_structure - the arena is one dark mid-grey mass and the thin red route and tan cover blocks barely separate from it in a squint; focal_hierarchy - the beacon and star are small at the edge while the large saturated blue water frame competes and the route line gets lost in cover clutter."},{"page":"setsheet-causeway","first":{"round":1,"mean":3.33,"min":2,"by":"critic","rubric":"realism"},"last":{"round":2,"mean":3.58,"min":3,"by":"critic","rubric":"realism-v2"},"rounds":6,"series":2,"rubric":"realism-v2","pass":false,"notes":"Weakest: light_logic 3 (sun sits behind the tower, yet the front barrel and truck take warm light on their left faces and the cast shadows do not point toward the viewer); form_rendering 3 (truck and barrel read as flat vector shapes with weak core shadow and occlusion)."},{"page":"setsheet-lamp-room","first":{"round":1,"mean":3.25,"min":2,"by":"critic","rubric":"realism"},"last":{"round":2,"mean":3.58,"min":3,"by":"critic","rubric":"realism-v2"},"rounds":6,"series":2,"rubric":"realism-v2","pass":false,"notes":"Weakest: material_fidelity 3, the lamp drum is smooth horizontal banding with no wear and the power panel and floor tiles share one clean vector finish; anatomy_proportion 3, the keeper is a blocky coat shape with no readable hands or face and a stiff stance."},{"page":"sheet-dredger","first":{"round":1,"mean":3.17,"min":2,"by":"critic","rubric":"realism"},"last":{"round":2,"mean":3.45,"min":3,"by":"critic","rubric":"realism-v2"},"rounds":6,"series":2,"rubric":"realism-v2","pass":false,"notes":"Weakest: light_logic 3 (side-view hull and masts fade to near-black at the base with no matching key direction on the front and back views, only a soft blob shadow under each); value_structure 3 (rust-orange mid values fill most of every view, so the lamp is the only clear light accent and the dark bases merge into one mass)."},{"page":"sheet-keeper","first":{"round":1,"mean":2.67,"min":2,"by":"critic","rubric":"realism"},"last":{"round":2,"mean":3,"min":2,"by":"critic","rubric":"realism-v2"},"rounds":6,"series":2,"rubric":"realism-v2","pass":false,"notes":"Weakest: form_rendering (the coat looks translucent and flat, boots and legs show through it, no core shadow or bounce on the arms and torso); anatomy_proportion (the head is small and the arms are stubby blocks, so the figure does not read as 7.5 heads and the side-view hood does not match the front)."},{"page":"sheet-tern","first":{"round":1,"mean":2.92,"min":2,"by":"critic","rubric":"realism"},"last":{"round":2,"mean":3.64,"min":3,"by":"critic","rubric":"realism-v2"},"rounds":6,"series":2,"rubric":"realism-v2","pass":false,"notes":"Weakest: form_rendering 3 (body panels are near flat teal with soft gradient, no clear core shadow or bounce on cab and cargo box); light_logic 3 (lamp glow and haze under tracks suggest a different source than the even top light on the bodies, no cast shadow on the ground line)."}],"scenes":27,"steps":26216}]};
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const n = (x) => Number(x).toLocaleString('en');
+const C = D.concepts;
+document.getElementById('nav').insertAdjacentHTML('beforeend', C.map((c) => `<a href="#${esc(c.id)}">${esc(c.title)}</a>`).join('') + '<a href="#how">How it works</a>');
+const figs = [[D.totals.concepts, 'game concepts'], [D.totals.pages, 'composed pages'], [D.totals.scenes, 'scene files'], [D.totals.steps, 'drawing steps in source']];
+document.getElementById('figs').innerHTML = figs.map(([v, l]) => `<div><strong>${n(v)}</strong><span>${esc(l)}</span></div>`).join('');
+const first = C[0], board = first && first.pages.find((p) => p.file === 'board.png');
+const bw = board ? board.w : 0, bh = board ? board.h : 0;
+if (board) document.getElementById('hero').innerHTML = `<button type="button" class="hero pg" data-src="img/${esc(first.id)}/board.png" data-t="${esc(first.title)}: storyboard" style="all:unset;display:block;cursor:zoom-in;border-radius:14px;overflow:hidden;border:1px solid var(--rule)"><img src="img/${esc(first.id)}/board.png" alt="Storyboard for ${esc(first.title)}" width="${bw}" height="${bh}"></button><p>${esc(first.title)}: the storyboard page, composed from character and set drawings. Select any page to see it at full size.</p>`;
+const pct = (v) => ((v - 1) / 4 * 100).toFixed(1);
+const chapter = (c) => {
+  const pal = c.palette.map(([k, v, s]) => `<i title="${esc(k)}" style="--c:${esc(v)};${s ? `--s:${esc(s)}` : ''}"><u></u><s></s></i>`).join('');
+  const facts = [
+    c.cast.length && ['Cast', c.cast.map((m) => `${m.name} (${m.role})`).join(', ')],
+    c.sets.length && ['Sets', c.sets.join(', ')],
+    c.beats && ['Story', `${c.beats} beats, ${c.structure}`],
+    c.panels && ['Board', `${c.panels} panels`],
+    c.levels.length && ['Levels', c.levels.map((l) => `${l.name}: ${l.ok ? 'solvable' : 'fails the solver'}`).join(', ')],
+    ['Source', `${n(c.scenes)} scenes, ${n(c.steps)} steps`],
+  ].filter(Boolean).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  const shown = c === first && board ? c.pages.filter((p) => p.file !== 'board.png') : c.pages;
+  const pages = shown.map((p, i) => `<figure style="--r:${(p.w / p.h).toFixed(3)}"><button type="button" class="pg" data-src="img/${esc(c.id)}/${esc(p.file)}" data-t="${esc(c.title)}: ${esc(p.title)}" aria-label="Open ${esc(p.title)} at full size"><img loading="${i < 2 ? 'eager' : 'lazy'}" src="img/${esc(c.id)}/${esc(p.file)}" alt="${esc(p.kind)} page: ${esc(p.title)}" width="${p.w}" height="${p.h}" style="--ar:${p.w}/${p.h}"></button><figcaption><b>${esc(p.kind === p.title ? p.kind : `${p.kind}: ${p.title}`)}</b>${esc(p.caption)}</figcaption></figure>`).join('');
+  const cr = c.critique;
+  const passed = cr.filter((r) => r.pass).length;
+  const rows = cr.map((r) => {
+    const a = Math.min(r.first.mean, r.last.mean), b = Math.max(r.first.mean, r.last.mean);
+    const one = r.rounds === 1;
+    return `<div class="row"><span class="nm">${esc(r.page.replace(/^(sheet|setsheet|level)-/, ''))}</span><div class="track"><span class="pass" style="left:75%"></span>${one ? '' : `<span class="seg" style="left:${pct(a)}%;width:${(pct(b) - pct(a)).toFixed(1)}%"></span><span class="a" style="left:${pct(r.first.mean)}%"></span>`}<span class="b" style="left:${pct(r.last.mean)}%"></span></div><span class="v">${one ? '' : `${r.first.mean.toFixed(1)} → `}${r.last.mean.toFixed(1)}</span></div>`;
+  }).join('');
+  const real = c.style === 'realism';
+  const gatesTxt = c.gates ? ` ${c.gates.pass} of ${c.gates.total} images pass the automatic image gates.` : '';
+  const ruleTxt = real
+    ? `A blind critic scored each page 1 to 5 on twelve realism criteria (light logic, value structure, form, materials, edges, depth, scale, hand-off and more). A page passes at a mean of 4.0 with no criterion under 3, at most two at 3, and light logic and value structure at 4. Rubric v2 leaves out the criteria that do not apply to a page type. ${passed} of ${cr.length} pages pass.${gatesTxt} The open dot is the first round of the first rubric, the filled dot is the latest round.`
+    : `Each page was scored 1 to 5 on ten criteria. A page passes at a mean of 4.0 with no criterion under 3. ${passed} of ${cr.length} pages pass at their last round.${gatesTxt} The open dot is round 1, the filled dot is the last round, and the dashed line is the pass mark.`;
+  const crit = cr.length ? `<div class="crit"><div><h3>Critique rounds</h3><p style="margin-top:10px">${ruleTxt}</p></div><div><div class="rows">${rows}</div><div class="axis"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div></div></div>` : '';
+  return `<section class="band ch" id="${esc(c.id)}" style="--paper:${esc(c.paper)};--cink:${esc(c.ink)};--acc:${esc(c.accent)}"><div class="wrap">
+  <div class="head"><div><h2>${esc(c.title)}</h2><p class="log">${esc(c.logline)}</p><div class="tags"><span class="sty">${c.style === 'realism' ? 'realism track' : 'cartoon track'}</span>${c.tone.map((t) => `<span>${esc(t)}</span>`).join('')}</div>${c.loop ? `<p class="loop"><b>Core loop:</b> ${esc(c.loop)}</p>` : ''}</div>
+  <div><div class="pal" aria-label="Palette: ${esc(c.palette.map((p) => p[0]).join(', '))}">${pal}</div><dl class="facts">${facts}</dl></div></div>
+  <div class="strip" id="s-${esc(c.id)}">${pages}</div>
+  <div class="ctl"><button type="button" data-dir="-1" data-s="s-${esc(c.id)}" aria-label="Previous page">←</button><button type="button" data-dir="1" data-s="s-${esc(c.id)}" aria-label="Next page">→</button><span>${shown.length} pages${shown.length < c.pages.length ? ' (storyboard at the top)' : ''}</span></div>
+  ${crit}
+</div></section>`;
+};
+document.getElementById('chapters').innerHTML = C.map(chapter).join('');
+const step = (s, dir) => { const f = s.querySelector('figure'); if (f) s.scrollBy({ left: dir * (f.getBoundingClientRect().width + 20) }); };
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-dir]');
+  if (b) { step(document.getElementById(b.dataset.s), Number(b.dataset.dir)); return; }
+  const p = e.target.closest('button.pg');
+  if (p) { const lb = document.getElementById('lb'); document.getElementById('lbi').src = p.dataset.src; document.getElementById('lbi').alt = p.dataset.t; document.getElementById('lbt').textContent = p.dataset.t; try { lb.showModal(); } catch { window.location.href = p.dataset.src; } }
+});
+document.querySelectorAll('.strip').forEach((s) => s.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(s, e.key === 'ArrowRight' ? 1 : -1); } }));
+document.querySelectorAll('.strip').forEach((s) => s.tabIndex = 0);
+document.getElementById('copy').addEventListener('click', async (e) => { try { await navigator.clipboard.writeText(document.getElementById('cmds').textContent); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select and copy'; } });
+}
+</script>
+</body>
+</html>

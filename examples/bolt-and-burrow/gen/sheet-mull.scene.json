@@ -1,0 +1,858 @@
+{
+ "canvas": {
+  "width": 1600,
+  "height": 1859,
+  "subject": "Mull character sheet",
+  "background": "#ece0c4"
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "cards"
+  },
+  {
+   "tool": "add_layer",
+   "name": "cards2"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 40,
+   "width": 1520,
+   "height": 229.5,
+   "radius": 18,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 287.5,
+   "width": 1520,
+   "height": 132,
+   "radius": 16,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 437.5,
+   "width": 1520,
+   "height": 559,
+   "radius": 16,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 1014.5,
+   "width": 1520,
+   "height": 370,
+   "radius": 16,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 1402.5,
+   "width": 1520,
+   "height": 416,
+   "radius": 16,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/mull-front.png",
+   "layer": "turnaround",
+   "x": -29,
+   "y": -148,
+   "width": 922,
+   "height": 1152,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/mull-back.png",
+   "layer": "turnaround",
+   "x": 707,
+   "y": -152,
+   "width": 922,
+   "height": 1152,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/mull-front.png",
+   "layer": "silhouette",
+   "x": 128,
+   "y": 643,
+   "width": 608,
+   "height": 760,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/mull-back.png",
+   "layer": "silhouette",
+   "x": 864,
+   "y": 641,
+   "width": 608,
+   "height": 760,
+   "placeholder": true
+  },
+  {
+   "tool": "adjust_layer",
+   "layer": "silhouette",
+   "brightness": -100,
+   "lightness": -100
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 240.2,
+   "y": 1450.5,
+   "width": 277.8,
+   "height": 328,
+   "radius": 10,
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 532,
+   "y": 1450.5,
+   "width": 376.7,
+   "height": 328,
+   "radius": 10,
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 922.7,
+   "y": 1450.5,
+   "width": 437.1,
+   "height": 328,
+   "radius": 10,
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/mull-neutral.png",
+   "layer": "expressions",
+   "x": 173,
+   "y": 1274,
+   "width": 412,
+   "height": 515,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/mull-sniff.png",
+   "layer": "expressions",
+   "x": 514,
+   "y": 1264,
+   "width": 412,
+   "height": 515,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/mull-happy.png",
+   "layer": "expressions",
+   "x": 936,
+   "y": 1274,
+   "width": 412,
+   "height": 515,
+   "placeholder": true
+  },
+  {
+   "tool": "add_layer",
+   "name": "guides"
+  },
+  {
+   "tool": "add_layer",
+   "name": "ink"
+  },
+  {
+   "tool": "add_layer",
+   "name": "text"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Mull",
+   "x": 68,
+   "y": 60,
+   "size": 48,
+   "font": "round",
+   "align": "left",
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "rounded_rectangle",
+   "x": 205.3,
+   "y": 71,
+   "width": 97,
+   "height": 26,
+   "radius": 13,
+   "color": "#ffd98a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "SUPPORT",
+   "x": 253.8,
+   "y": 76.5,
+   "size": 15,
+   "font": "bold",
+   "align": "center",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "SHAPE  VS  CONTRAST",
+   "x": 1232,
+   "y": 56,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#cdbf9e",
+   "opacity": 0.9
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "ellipse",
+   "cx": 1256,
+   "cy": 104,
+   "rx": 20,
+   "ry": 20,
+   "color": "#c99a86"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#160e1c",
+   "shape": "ellipse",
+   "cx": 1256,
+   "cy": 104,
+   "rx": 20,
+   "ry": 20
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "vs",
+   "x": 1308,
+   "y": 92,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1366,
+     84
+    ],
+    [
+     1388,
+     121
+    ],
+    [
+     1344,
+     121
+    ]
+   ],
+   "color": "#8f5f7e"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#160e1c",
+   "points": [
+    [
+     1366,
+     84
+    ],
+    [
+     1388,
+     121
+    ],
+    [
+     1344,
+     121
+    ],
+    [
+     1366,
+     84
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "circle / triangle",
+   "x": 1232,
+   "y": 136,
+   "size": 17,
+   "font": "sans",
+   "align": "left",
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "1.5 heads tall",
+   "x": 1232,
+   "y": 161.5,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "WANTS",
+   "x": 68,
+   "y": 138,
+   "size": 14,
+   "font": "mono",
+   "align": "left",
+   "color": "#ffd98a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Find the old lamp-keeper tunnels his family dug",
+   "x": 68,
+   "y": 160,
+   "size": 17,
+   "font": "sans",
+   "align": "left",
+   "color": "#ece0c4",
+   "maxWidth": 360
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "NEEDS",
+   "x": 456,
+   "y": 138,
+   "size": 14,
+   "font": "mono",
+   "align": "left",
+   "color": "#ffd98a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Believe his nose is worth following even when he cannot see",
+   "x": 456,
+   "y": 160,
+   "size": 17,
+   "font": "sans",
+   "align": "left",
+   "color": "#ece0c4",
+   "maxWidth": 360
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "FLAW",
+   "x": 844,
+   "y": 138,
+   "size": 14,
+   "font": "mono",
+   "align": "left",
+   "color": "#ffd98a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Freezes when the light goes out and hides in the dirt",
+   "x": 844,
+   "y": 160,
+   "size": 17,
+   "font": "sans",
+   "align": "left",
+   "color": "#ece0c4",
+   "maxWidth": 360
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Hook: a pink star-nose and big digging claws; round spectacles with thick lenses",
+   "x": 68,
+   "y": 236.5,
+   "size": 17,
+   "font": "round",
+   "align": "left",
+   "color": "#ece0c4",
+   "maxWidth": 1464
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "PALETTE",
+   "x": 64,
+   "y": 301.5,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 64,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12,
+   "color": "#c99a86"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 64,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "clay",
+   "x": 66,
+   "y": 385.5,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "#c99a86",
+   "x": 418,
+   "y": 386.5,
+   "size": 13,
+   "font": "sans",
+   "align": "right",
+   "color": "#160e1c",
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 436,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12,
+   "color": "#8f5f7e"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 436,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "clay_shade",
+   "x": 438,
+   "y": 385.5,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "#8f5f7e",
+   "x": 790,
+   "y": 386.5,
+   "size": 13,
+   "font": "sans",
+   "align": "right",
+   "color": "#160e1c",
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 808,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12,
+   "color": "#ffd98a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 808,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "gold",
+   "x": 810,
+   "y": 385.5,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "#ffd98a",
+   "x": 1162,
+   "y": 386.5,
+   "size": 13,
+   "font": "sans",
+   "align": "right",
+   "color": "#160e1c",
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards2",
+   "shape": "rounded_rectangle",
+   "x": 1180,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12,
+   "color": "#5b3fa0"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 1180,
+   "y": 333.5,
+   "width": 356,
+   "height": 44,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "violet",
+   "x": 1182,
+   "y": 385.5,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "#5b3fa0",
+   "x": 1534,
+   "y": 386.5,
+   "size": 13,
+   "font": "sans",
+   "align": "right",
+   "color": "#160e1c",
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "TURNAROUND",
+   "x": 64,
+   "y": 451.5,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "one shared baseline, one scale, head-count ruler",
+   "x": 208.6,
+   "y": 455.5,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#160e1c",
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guides",
+   "brush": "pen",
+   "size": 3,
+   "color": "#160e1c",
+   "points": [
+    [
+     60,
+     948.5
+    ],
+    [
+     1540,
+     948.5
+    ]
+   ],
+   "opacity": 0.55
+  },
+  {
+   "tool": "stroke",
+   "layer": "guides",
+   "brush": "dashed",
+   "size": 2,
+   "color": "#8f5f7e",
+   "points": [
+    [
+     60,
+     652.1
+    ],
+    [
+     1540,
+     652.1
+    ]
+   ],
+   "opacity": 0.5
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "1",
+   "x": 66,
+   "y": 636.1,
+   "size": 13,
+   "font": "sans",
+   "align": "left",
+   "color": "#160e1c",
+   "opacity": 0.6
+  },
+  {
+   "tool": "stroke",
+   "layer": "guides",
+   "brush": "dashed",
+   "size": 2,
+   "color": "#8f5f7e",
+   "points": [
+    [
+     60,
+     503.9
+    ],
+    [
+     1540,
+     503.9
+    ]
+   ],
+   "opacity": 0.5
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "1.5",
+   "x": 66,
+   "y": 487.9,
+   "size": 13,
+   "font": "sans",
+   "align": "left",
+   "color": "#160e1c",
+   "opacity": 0.6
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "FRONT",
+   "x": 432,
+   "y": 960.5,
+   "size": 15,
+   "font": "bold",
+   "align": "center",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "BACK",
+   "x": 1168,
+   "y": 960.5,
+   "size": 15,
+   "font": "bold",
+   "align": "center",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "SILHOUETTE TEST",
+   "x": 64,
+   "y": 1028.5,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "can you tell it from the other cast at a glance?",
+   "x": 262.2,
+   "y": 1032.5,
+   "size": 13,
+   "font": "mono",
+   "align": "left",
+   "color": "#160e1c",
+   "opacity": 0.6
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "EXPRESSIONS",
+   "x": 240.2,
+   "y": 1416.5,
+   "size": 18,
+   "font": "bold",
+   "align": "left",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 240.2,
+   "y": 1450.5,
+   "width": 277.8,
+   "height": 328,
+   "radius": 10,
+   "opacity": 0.35
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "NEUTRAL",
+   "x": 379.1,
+   "y": 1786.5,
+   "size": 14,
+   "font": "bold",
+   "align": "center",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 532,
+   "y": 1450.5,
+   "width": 376.7,
+   "height": 328,
+   "radius": 10,
+   "opacity": 0.35
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "SNIFF",
+   "x": 720.4,
+   "y": 1786.5,
+   "size": 14,
+   "font": "bold",
+   "align": "center",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 2,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 922.7,
+   "y": 1450.5,
+   "width": 437.1,
+   "height": 328,
+   "radius": 10,
+   "opacity": 0.35
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "HAPPY",
+   "x": 1141.3,
+   "y": 1786.5,
+   "size": 14,
+   "font": "bold",
+   "align": "center",
+   "color": "#160e1c"
+  }
+ ],
+ "save": {
+  "png": "../out/sheet-mull.png"
+ }
+}

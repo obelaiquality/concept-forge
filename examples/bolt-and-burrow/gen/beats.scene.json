@@ -1,0 +1,1790 @@
+{
+ "canvas": {
+  "width": 1920,
+  "height": 1080,
+  "subject": "beat chart and pacing graph",
+  "background": "#ece0c4"
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "panels"
+  },
+  {
+   "tool": "add_layer",
+   "name": "bands",
+   "opacity": 1
+  },
+  {
+   "tool": "add_layer",
+   "name": "grid"
+  },
+  {
+   "tool": "add_layer",
+   "name": "line"
+  },
+  {
+   "tool": "add_layer",
+   "name": "dots"
+  },
+  {
+   "tool": "add_layer",
+   "name": "chips"
+  },
+  {
+   "tool": "add_layer",
+   "name": "ui"
+  },
+  {
+   "tool": "add_layer",
+   "name": "uitext"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 45,
+   "y": 26,
+   "width": 1840,
+   "height": 148,
+   "radius": 22,
+   "color": "#160e1c",
+   "opacity": 0.25
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 20,
+   "width": 1840,
+   "height": 148,
+   "radius": 22,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Bolt & Burrow",
+   "x": 72,
+   "y": 30,
+   "size": 46,
+   "font": "bold",
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "A square repair robot and a near-sighted mole relight the lanterns of sunken Lowlamp before the spiky Gloom devours the last shadows.",
+   "x": 74,
+   "y": 100,
+   "size": 20,
+   "maxWidth": 1000,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#d7cbb3"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "CORE LOOP",
+   "x": 1830,
+   "y": 34,
+   "size": 18,
+   "align": "right",
+   "font": "bold",
+   "color": "#c1b6a2"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1580,
+   "y": 68,
+   "width": 240,
+   "height": 78,
+   "radius": 14,
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "the lit area opens a deeper shaft",
+   "x": 1700,
+   "y": 76,
+   "size": 18,
+   "align": "center",
+   "maxWidth": 226,
+   "lineHeight": 1.15,
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": ">",
+   "x": 1566,
+   "y": 92,
+   "size": 30,
+   "align": "center",
+   "font": "bold",
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1334,
+   "y": 68,
+   "width": 218,
+   "height": 78,
+   "radius": 14,
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "push the Gloom back",
+   "x": 1443,
+   "y": 76,
+   "size": 18,
+   "align": "center",
+   "maxWidth": 204,
+   "lineHeight": 1.15,
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": ">",
+   "x": 1320,
+   "y": 92,
+   "size": 30,
+   "align": "center",
+   "font": "bold",
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1108,
+   "y": 68,
+   "width": 198,
+   "height": 78,
+   "radius": 14,
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "relight a lantern",
+   "x": 1207,
+   "y": 76,
+   "size": 18,
+   "align": "center",
+   "maxWidth": 184,
+   "lineHeight": 1.15,
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "panels",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 196,
+   "width": 1776,
+   "height": 463,
+   "radius": 18,
+   "color": "#f6f1e4"
+  },
+  {
+   "tool": "stroke",
+   "layer": "panels",
+   "brush": "pen",
+   "size": 3,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 196,
+   "width": 1776,
+   "height": 463,
+   "radius": 18
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 202,
+   "y": 222,
+   "width": 413.5,
+   "height": 427,
+   "color": "#f9d5ae"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#ff9a3c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "KI  intro",
+   "x": 408.75,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 619.5,
+   "y": 222,
+   "width": 413.5,
+   "height": 427,
+   "color": "#dadde0"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#9fb3d6"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "SHO  develop",
+   "x": 826.25,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 1037,
+   "y": 222,
+   "width": 413.5,
+   "height": 427,
+   "color": "#e0bde0"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#b04fd6"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "TEN  twist",
+   "x": 1243.75,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "bands",
+   "shape": "rectangle",
+   "x": 1454.5,
+   "y": 222,
+   "width": 413.5,
+   "height": 427,
+   "color": "#d0eeda"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17,
+   "color": "#7fe8c4"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ui",
+   "brush": "pen",
+   "size": 2,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 202,
+   "width": 401.5,
+   "height": 34,
+   "radius": 17
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "KETSU  conclude",
+   "x": 1661.25,
+   "y": 207,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "pen",
+   "size": 2,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     619
+    ],
+    [
+     1870,
+     619
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1",
+   "x": 178,
+   "y": 606,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dashed",
+   "size": 1.5,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     536.25
+    ],
+    [
+     1870,
+     536.25
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2",
+   "x": 178,
+   "y": 523.25,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dashed",
+   "size": 1.5,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     453.5
+    ],
+    [
+     1870,
+     453.5
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "3",
+   "x": 178,
+   "y": 440.5,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dashed",
+   "size": 1.5,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     370.75
+    ],
+    [
+     1870,
+     370.75
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "4",
+   "x": 178,
+   "y": 357.75,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "pen",
+   "size": 2,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     200,
+     288
+    ],
+    [
+     1870,
+     288
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "5",
+   "x": 178,
+   "y": 275,
+   "size": 24,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "PACE",
+   "x": 110,
+   "y": 214,
+   "size": 18,
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "calm",
+   "x": 110,
+   "y": 631,
+   "size": 18,
+   "font": "round",
+   "color": "#615857"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "peak",
+   "x": 110,
+   "y": 246,
+   "size": 18,
+   "font": "round",
+   "color": "#615857"
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     304.375,
+     633
+    ],
+    [
+     304.375,
+     635
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     513.125,
+     550.25
+    ],
+    [
+     513.125,
+     635
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     721.875,
+     467.5
+    ],
+    [
+     721.875,
+     635
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     930.625,
+     467.5
+    ],
+    [
+     930.625,
+     635
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     1139.375,
+     302
+    ],
+    [
+     1139.375,
+     635
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     1348.125,
+     384.75
+    ],
+    [
+     1348.125,
+     635
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     1556.875,
+     384.75
+    ],
+    [
+     1556.875,
+     635
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "grid",
+   "brush": "dotted",
+   "size": 3,
+   "color": "#160e1c",
+   "opacity": 0.35,
+   "points": [
+    [
+     1765.625,
+     633
+    ],
+    [
+     1765.625,
+     635
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "line",
+   "brush": "pen",
+   "size": 11,
+   "color": "#ffffff",
+   "opacity": 0.9,
+   "smooth": true,
+   "points": [
+    [
+     304.375,
+     619
+    ],
+    [
+     513.125,
+     536.25
+    ],
+    [
+     721.875,
+     453.5
+    ],
+    [
+     930.625,
+     453.5
+    ],
+    [
+     1139.375,
+     288
+    ],
+    [
+     1348.125,
+     370.75
+    ],
+    [
+     1556.875,
+     370.75
+    ],
+    [
+     1765.625,
+     619
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "line",
+   "brush": "pen",
+   "size": 6,
+   "color": "#160e1c",
+   "smooth": true,
+   "points": [
+    [
+     304.375,
+     619
+    ],
+    [
+     513.125,
+     536.25
+    ],
+    [
+     721.875,
+     453.5
+    ],
+    [
+     930.625,
+     453.5
+    ],
+    [
+     1139.375,
+     288
+    ],
+    [
+     1348.125,
+     370.75
+    ],
+    [
+     1556.875,
+     370.75
+    ],
+    [
+     1765.625,
+     619
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 304.375,
+   "cy": 619,
+   "rx": 19,
+   "ry": 19,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 304.375,
+   "cy": 619,
+   "rx": 15,
+   "ry": 15,
+   "color": "#2b3a7a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "1",
+   "x": 304.375,
+   "y": 610,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 513.125,
+   "cy": 536.25,
+   "rx": 19,
+   "ry": 19,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 513.125,
+   "cy": 536.25,
+   "rx": 15,
+   "ry": 15,
+   "color": "#ff9a3c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "2",
+   "x": 513.125,
+   "y": 527.25,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 721.875,
+   "cy": 453.5,
+   "rx": 19,
+   "ry": 19,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 721.875,
+   "cy": 453.5,
+   "rx": 15,
+   "ry": 15,
+   "color": "#b04fd6"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "3",
+   "x": 721.875,
+   "y": 444.5,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 930.625,
+   "cy": 453.5,
+   "rx": 19,
+   "ry": 19,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 930.625,
+   "cy": 453.5,
+   "rx": 15,
+   "ry": 15,
+   "color": "#c99a86"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "4",
+   "x": 930.625,
+   "y": 444.5,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1139.375,
+   "cy": 288,
+   "rx": 19,
+   "ry": 19,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1139.375,
+   "cy": 288,
+   "rx": 15,
+   "ry": 15,
+   "color": "#5b3fa0"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "5",
+   "x": 1139.375,
+   "y": 279,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1348.125,
+   "cy": 370.75,
+   "rx": 19,
+   "ry": 19,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1348.125,
+   "cy": 370.75,
+   "rx": 15,
+   "ry": 15,
+   "color": "#7fe8c4"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "6",
+   "x": 1348.125,
+   "y": 361.75,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1556.875,
+   "cy": 370.75,
+   "rx": 19,
+   "ry": 19,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1556.875,
+   "cy": 370.75,
+   "rx": 15,
+   "ry": 15,
+   "color": "#ffd98a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "7",
+   "x": 1556.875,
+   "y": 361.75,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1765.625,
+   "cy": 619,
+   "rx": 19,
+   "ry": 19,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "dots",
+   "shape": "ellipse",
+   "cx": 1765.625,
+   "cy": 619,
+   "rx": 15,
+   "ry": 15,
+   "color": "#e0602a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "dots",
+   "text": "8",
+   "x": 1765.625,
+   "y": 610,
+   "size": 18,
+   "align": "center",
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "dots",
+   "brush": "pen",
+   "size": 4,
+   "color": "#160e1c",
+   "shape": "ellipse",
+   "cx": 1139.375,
+   "cy": 288,
+   "rx": 26,
+   "ry": 26
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ui",
+   "shape": "rounded_rectangle",
+   "x": 1097.375,
+   "y": 322,
+   "width": 84,
+   "height": 32,
+   "radius": 16,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "PEAK",
+   "x": 1139.375,
+   "y": 325,
+   "size": 20,
+   "align": "center",
+   "font": "bold",
+   "color": "#ece0c4"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "panels",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 699,
+   "width": 1776,
+   "height": 351,
+   "radius": 18,
+   "color": "#f6f1e4"
+  },
+  {
+   "tool": "stroke",
+   "layer": "panels",
+   "brush": "pen",
+   "size": 3,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 104,
+   "y": 699,
+   "width": 1776,
+   "height": 351,
+   "radius": 18
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "COLOUR",
+   "x": 110,
+   "y": 715,
+   "size": 18,
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "SCRIPT",
+   "x": 110,
+   "y": 735,
+   "size": 18,
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#2b3a7a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 208,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#1",
+   "x": 220,
+   "y": 722,
+   "size": 20,
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 390.75,
+   "y": 722,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Lights out",
+   "x": 210,
+   "y": 765,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Light the first lantern",
+   "x": 210,
+   "y": 838,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#362e35"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Light pushes dark back",
+   "x": 210,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 416.75,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#ff9a3c"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 416.75,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#2",
+   "x": 428.75,
+   "y": 722,
+   "size": 20,
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 599.5,
+   "y": 722,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "First flame",
+   "x": 418.75,
+   "y": 765,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Relight a lantern, reveal a door",
+   "x": 418.75,
+   "y": 838,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#362e35"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Lit lanterns show the way",
+   "x": 418.75,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#b04fd6"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 625.5,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#3",
+   "x": 637.5,
+   "y": 722,
+   "size": 20,
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 808.25,
+   "y": 722,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Creep",
+   "x": 627.5,
+   "y": 765,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Relight lanterns as Gloom creeps",
+   "x": 627.5,
+   "y": 838,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#362e35"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "The Gloom races the light",
+   "x": 627.5,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 834.25,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#c99a86"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 834.25,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#4",
+   "x": 846.25,
+   "y": 722,
+   "size": 20,
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 1017,
+   "y": 722,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Mull sniffs",
+   "x": 836.25,
+   "y": 765,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Follow Mull to safe lanterns",
+   "x": 836.25,
+   "y": 838,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#362e35"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Mull sees what Bolt cannot",
+   "x": 836.25,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#5b3fa0"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 1043,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#5",
+   "x": 1055,
+   "y": 722,
+   "size": 20,
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 1225.75,
+   "y": 722,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "The spark goes out",
+   "x": 1045,
+   "y": 765,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Hand the spark to Mull, stand still",
+   "x": 1045,
+   "y": 838,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#362e35"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Letting go lights more",
+   "x": 1045,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1251.75,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#7fe8c4"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 1251.75,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#6",
+   "x": 1263.75,
+   "y": 722,
+   "size": 20,
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "2 min",
+   "x": 1434.5,
+   "y": 722,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Cornered",
+   "x": 1253.75,
+   "y": 765,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Hold the beam steady",
+   "x": 1253.75,
+   "y": 838,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#362e35"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Stillness is a weapon",
+   "x": 1253.75,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#ffd98a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 1460.5,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#7",
+   "x": 1472.5,
+   "y": 722,
+   "size": 20,
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 1643.25,
+   "y": 722,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "The great lantern",
+   "x": 1462.5,
+   "y": 765,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Pass the spark, crank the lantern",
+   "x": 1462.5,
+   "y": 838,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#362e35"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Two lights burn longer",
+   "x": 1462.5,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1669.25,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12,
+   "color": "#e0602a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "chips",
+   "brush": "pen",
+   "size": 2.5,
+   "color": "#160e1c",
+   "shape": "rounded_rectangle",
+   "x": 1669.25,
+   "y": 713,
+   "width": 192.75,
+   "height": 40,
+   "radius": 12
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "#8",
+   "x": 1681.25,
+   "y": 722,
+   "size": 20,
+   "font": "bold",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "1 min",
+   "x": 1852,
+   "y": 722,
+   "size": 20,
+   "align": "right",
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Lowlamp wakes",
+   "x": 1671.25,
+   "y": 765,
+   "size": 24,
+   "font": "bold",
+   "maxWidth": 190.75,
+   "lineHeight": 1.25,
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Walk the glowing town",
+   "x": 1671.25,
+   "y": 838,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#362e35"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "Calm and relief",
+   "x": 1671.25,
+   "y": 930,
+   "size": 20,
+   "maxWidth": 190.75,
+   "lineHeight": 1.3,
+   "font": "round",
+   "color": "#160e1c"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "8 beats  |  about 12 min",
+   "x": 1854,
+   "y": 1016,
+   "size": 18,
+   "align": "right",
+   "font": "round",
+   "color": "#160e1c"
+  }
+ ],
+ "save": {
+  "png": "../out/beats.png",
+  "svg": "../out/beats.svg"
+ }
+}

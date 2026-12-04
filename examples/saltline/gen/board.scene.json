@@ -1,0 +1,1585 @@
+{
+ "canvas": {
+  "width": 2450,
+  "height": 1244,
+  "subject": "Saltline storyboard",
+  "background": "#efe6d2"
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "cards"
+  },
+  {
+   "tool": "add_layer",
+   "name": "chips"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 196,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 636,
+   "y": 196,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 1232,
+   "y": 196,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 1828,
+   "y": 196,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 699.8,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 636,
+   "y": 699.8,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 1232,
+   "y": 699.8,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 1828,
+   "y": 699.8,
+   "width": 582,
+   "height": 489.8,
+   "radius": 14,
+   "color": "#ffffff",
+   "opacity": 0.55
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "cards",
+   "shape": "rounded_rectangle",
+   "x": 40,
+   "y": 26,
+   "width": 2370,
+   "height": 132,
+   "radius": 18,
+   "color": "#2a2320"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p01.png",
+   "layer": "panels",
+   "x": 62,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p02.png",
+   "layer": "panels",
+   "x": 658,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p03.png",
+   "layer": "panels",
+   "x": 1254,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p04.png",
+   "layer": "panels",
+   "x": 1850,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p05.png",
+   "layer": "panels",
+   "x": 62,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p06.png",
+   "layer": "panels",
+   "x": 658,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p07.png",
+   "layer": "panels",
+   "x": 1254,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/p08.png",
+   "layer": "panels",
+   "x": 1850,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "placeholder": true
+  },
+  {
+   "tool": "add_layer",
+   "name": "ink"
+  },
+  {
+   "tool": "add_layer",
+   "name": "text"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Saltline",
+   "x": 68,
+   "y": 40,
+   "size": 44,
+   "font": "round",
+   "align": "left",
+   "color": "#efe6d2"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "rounded_rectangle",
+   "x": 2277,
+   "y": 44,
+   "width": 105,
+   "height": 26,
+   "radius": 13,
+   "color": "#ffb14a"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "THREE ACT",
+   "x": 2329.5,
+   "y": 48.8,
+   "size": 15,
+   "font": "bold",
+   "align": "center",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "A beacon keeper drives a salt-rusted crawler along a drowned refinery coast to relight the storm beacons before the last low tide closes the causeway.",
+   "x": 68,
+   "y": 100,
+   "size": 19,
+   "font": "sans",
+   "align": "left",
+   "color": "#efe6d2",
+   "maxWidth": 2314
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "STORYBOARD  -  8 panels  -  light top-right",
+   "x": 2382,
+   "y": 132,
+   "size": 13,
+   "font": "mono",
+   "align": "right",
+   "color": "#6f7d84"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "1.1",
+   "x": 62,
+   "y": 206,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "WS  eye",
+   "x": 150,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "PAN RIGHT",
+   "x": 540,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 548,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#f0a35e"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 548,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 62,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 5,
+   "color": "#2a2320",
+   "points": [
+    [
+     82,
+     587
+    ],
+    [
+     550.1,
+     587
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     562,
+     587
+    ],
+    [
+     545,
+     596.4
+    ],
+    [
+     545,
+     577.7
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The tide is already going out.",
+   "x": 62,
+   "y": 613,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Tern rolls down a shed ramp at dusk",
+   "x": 62,
+   "y": 644.6,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "1.2",
+   "x": 658,
+   "y": 206,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "FS  low",
+   "x": 746,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1144,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#6f7d84"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 1144,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 658,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The road is breaking up.",
+   "x": 658,
+   "y": 613,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The keeper stands on Tern by the gap",
+   "x": 658,
+   "y": 644.6,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "1.3",
+   "x": 1254,
+   "y": 206,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "MS  eye",
+   "x": 1342,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "DOLLY IN",
+   "x": 1732,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1740,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#ffb14a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 1740,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 1254,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     1239.2,
+     253.2
+    ],
+    [
+     1244.5,
+     258.5
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1250.5,
+     264.5
+    ],
+    [
+     1237.3,
+     260.6
+    ],
+    [
+     1246.6,
+     251.3
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     1788.8,
+     253.2
+    ],
+    [
+     1783.5,
+     258.5
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1777.5,
+     264.5
+    ],
+    [
+     1781.4,
+     251.3
+    ],
+    [
+     1790.7,
+     260.6
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     1239.2,
+     575.8
+    ],
+    [
+     1244.5,
+     570.5
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1250.5,
+     564.5
+    ],
+    [
+     1246.6,
+     577.7
+    ],
+    [
+     1237.3,
+     568.4
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     1788.8,
+     575.8
+    ],
+    [
+     1783.5,
+     570.5
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1777.5,
+     564.5
+    ],
+    [
+     1790.7,
+     568.4
+    ],
+    [
+     1781.4,
+     577.7
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "One lamp needs power.",
+   "x": 1254,
+   "y": 613,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The keeper at the pump house panel",
+   "x": 1254,
+   "y": 644.6,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "2.1",
+   "x": 1850,
+   "y": 206,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "WS  high",
+   "x": 1938,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "TILT DOWN",
+   "x": 2328,
+   "y": 211,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 2336,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#c7b8a8"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 2336,
+   "y": 206,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 1850,
+   "y": 268,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 5,
+   "color": "#2a2320",
+   "points": [
+    [
+     2394,
+     286
+    ],
+    [
+     2394,
+     531.1
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     2394,
+     543
+    ],
+    [
+     2384.7,
+     526
+    ],
+    [
+     2403.4,
+     526
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The lit beacon shows the road.",
+   "x": 1850,
+   "y": 613,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Tern crosses the flats toward a lit beacon",
+   "x": 1850,
+   "y": 644.6,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "2.2",
+   "x": 62,
+   "y": 709.8,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "OTS  eye",
+   "x": 150,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 548,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#bff3f2"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 548,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 62,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Something old still works here.",
+   "x": 62,
+   "y": 1116.8,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Over the keeper shoulder: a cold search lamp",
+   "x": 62,
+   "y": 1148.4,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "2.3",
+   "x": 658,
+   "y": 709.8,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "CU  eye",
+   "x": 746,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "ZOOM IN",
+   "x": 1136,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1144,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#2b2d30"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 1144,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 658,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     643.2,
+     757
+    ],
+    [
+     648.5,
+     762.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     654.5,
+     768.3
+    ],
+    [
+     641.3,
+     764.4
+    ],
+    [
+     650.6,
+     755.1
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     1192.8,
+     757
+    ],
+    [
+     1187.5,
+     762.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1181.5,
+     768.3
+    ],
+    [
+     1185.4,
+     755.1
+    ],
+    [
+     1194.7,
+     764.4
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     643.2,
+     1079.6
+    ],
+    [
+     648.5,
+     1074.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     654.5,
+     1068.3
+    ],
+    [
+     650.6,
+     1081.5
+    ],
+    [
+     641.3,
+     1072.2
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     1192.8,
+     1079.6
+    ],
+    [
+     1187.5,
+     1074.3
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1181.5,
+     1068.3
+    ],
+    [
+     1194.7,
+     1072.2
+    ],
+    [
+     1185.4,
+     1081.5
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Wait for the lamp to pass.",
+   "x": 658,
+   "y": 1116.8,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Close on Tern work lamp, cold light passes",
+   "x": 658,
+   "y": 1148.4,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "2.4",
+   "x": 1254,
+   "y": 709.8,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "WS  low",
+   "x": 1342,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "TRUCK RIGHT",
+   "x": 1732,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 1740,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#b3562f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 1740,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 1254,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 5,
+   "color": "#2a2320",
+   "points": [
+    [
+     1285.9,
+     1090.8
+    ],
+    [
+     1742.1,
+     1090.8
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1754,
+     1090.8
+    ],
+    [
+     1737,
+     1100.1
+    ],
+    [
+     1737,
+     1081.5
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1274,
+     1090.8
+    ],
+    [
+     1291,
+     1081.5
+    ],
+    [
+     1291,
+     1100.1
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The road is gone behind us.",
+   "x": 1254,
+   "y": 1116.8,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "The Dredger scoops the road behind Tern",
+   "x": 1254,
+   "y": 1148.4,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520,
+   "opacity": 0.85
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "3.1",
+   "x": 1850,
+   "y": 709.8,
+   "size": 32,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "WS  eye",
+   "x": 1938,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "left",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "ZOOM OUT",
+   "x": 2328,
+   "y": 714.8,
+   "size": 24,
+   "font": "mono",
+   "align": "right",
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "chips",
+   "shape": "rounded_rectangle",
+   "x": 2336,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9,
+   "color": "#ffb14a"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 2336,
+   "y": 709.8,
+   "width": 34,
+   "height": 34,
+   "radius": 9
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "shape": "rounded_rectangle",
+   "x": 1850,
+   "y": 771.8,
+   "width": 520,
+   "height": 293,
+   "radius": 6
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     1846.5,
+     768.3
+    ],
+    [
+     1841.1,
+     762.9
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1835.2,
+     757
+    ],
+    [
+     1848.3,
+     760.8
+    ],
+    [
+     1839,
+     770.1
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     2373.5,
+     768.3
+    ],
+    [
+     2378.9,
+     762.9
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     2384.8,
+     757
+    ],
+    [
+     2381,
+     770.1
+    ],
+    [
+     2371.7,
+     760.8
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     1846.5,
+     1068.3
+    ],
+    [
+     1841.1,
+     1073.7
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     1835.2,
+     1079.6
+    ],
+    [
+     1839,
+     1066.5
+    ],
+    [
+     1848.3,
+     1075.8
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "stroke",
+   "layer": "ink",
+   "brush": "pen",
+   "size": 4,
+   "color": "#2a2320",
+   "points": [
+    [
+     2373.5,
+     1068.3
+    ],
+    [
+     2378.9,
+     1073.7
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "ink",
+   "shape": "polygon",
+   "points": [
+    [
+     2384.8,
+     1079.6
+    ],
+    [
+     2371.7,
+     1075.8
+    ],
+    [
+     2381,
+     1066.5
+    ]
+   ],
+   "color": "#2a2320"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Lit, at last.",
+   "x": 1850,
+   "y": 1116.8,
+   "size": 20,
+   "font": "round",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520
+  },
+  {
+   "tool": "draw_text",
+   "layer": "text",
+   "text": "Seven beacons burn along the coast",
+   "x": 1850,
+   "y": 1148.4,
+   "size": 15,
+   "font": "sans",
+   "align": "left",
+   "color": "#2a2320",
+   "maxWidth": 520,
+   "opacity": 0.85
+  }
+ ],
+ "save": {
+  "png": "../out/board.png"
+ }
+}

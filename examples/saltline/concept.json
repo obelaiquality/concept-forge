@@ -1,0 +1,760 @@
+{
+ "id": "saltline",
+ "title": "Saltline",
+ "logline": "A beacon keeper drives a salt-rusted crawler along a drowned refinery coast to relight the storm beacons before the last low tide closes the causeway.",
+ "tone_words": [
+  "lonely",
+  "weathered",
+  "hopeful"
+ ],
+ "pillars": [
+  "Light is the only map",
+  "Every stretch has a tide clock",
+  "Machines show their age"
+ ],
+ "core_loop": "relight a beacon -> the lit beacon reveals the next safe causeway stretch -> the tide clock tightens",
+ "structure": "three_act",
+ "style": "realism",
+ "light": "top-right",
+ "palette": {
+  "paper": "#efe6d2",
+  "ink": "#2a2320",
+  "dusk_horizon": "#f0a35e",
+  "dusk_horizon_shade": "#c9654a",
+  "dusk_sky": "#4d6a8f",
+  "dusk_sky_shade": "#2f405f",
+  "sand": "#6f7d84",
+  "sand_shade": "#3f4d5a",
+  "rust": "#b3562f",
+  "rust_shade": "#7a3524",
+  "signal": "#5a8a86",
+  "signal_shade": "#3a625f",
+  "rubber": "#2b2d30",
+  "oilskin": "#55603f",
+  "oilskin_shade": "#35412c",
+  "gold": "#ffb14a",
+  "dredger_lamp": "#bff3f2",
+  "haze": "#c7b8a8"
+ },
+ "cast": [
+  {
+   "id": "keeper",
+   "name": "The Keeper",
+   "role": "hero",
+   "want": "Relight every storm beacon before the last low tide closes the causeway",
+   "need": "Accept that the coast can be kept by many hands, not one",
+   "flaw": "Refuses help and tries to carry every lamp part alone",
+   "lie": "If I stop, the lights go out for good",
+   "shape": "square",
+   "contrast_shape": "triangle",
+   "head_count": 7.5,
+   "hook": "hooded oilskin coat, tool satchel and a head lamp that glows sodium-warm",
+   "colors": [
+    "oilskin",
+    "oilskin_shade",
+    "gold",
+    "rubber"
+   ],
+   "height_m": 1.75,
+   "height_px": 560,
+   "views": {
+    "front": "out/keeper-front.png",
+    "side": "out/keeper-side.png",
+    "back": "out/keeper-back.png"
+   },
+   "callouts": [
+    {
+     "part": "hooded coat",
+     "material": "waxed oilskin",
+     "finish": "satin",
+     "color": "oilskin",
+     "at": [
+      274,
+      298
+     ]
+    },
+    {
+     "part": "tool satchel",
+     "material": "worn canvas and leather",
+     "finish": "matte",
+     "color": "rust",
+     "at": [
+      387,
+      458
+     ]
+    },
+    {
+     "part": "head lamp",
+     "material": "brass and glass",
+     "finish": "metal",
+     "color": "gold",
+     "at": [
+      320,
+      116
+     ]
+    },
+    {
+     "part": "boots",
+     "material": "rubber",
+     "finish": "matte",
+     "color": "rubber",
+     "at": [
+      347,
+      585
+     ]
+    },
+    {
+     "part": "belt hooks",
+     "material": "forged steel",
+     "finish": "metal",
+     "color": "sand_shade",
+     "at": [
+      281,
+      395
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tern",
+   "name": "Tern",
+   "role": "support",
+   "want": "Keep rolling and carry the keeper and the lamp parts to the next beacon",
+   "need": "To be trusted with the hard stretch",
+   "flaw": "Stalls when its old tracks slip on wet sand",
+   "shape": "square",
+   "contrast_shape": "circle",
+   "head_count": 1.2,
+   "hook": "small cargo crawler with a tall mast, a work lamp and rust blooming on faded teal paint",
+   "colors": [
+    "signal",
+    "signal_shade",
+    "rust",
+    "rubber",
+    "gold"
+   ],
+   "height_m": 2.4,
+   "height_px": 560,
+   "views": {
+    "front": "out/tern-front.png",
+    "side": "out/tern-side.png",
+    "back": "out/tern-back.png"
+   },
+   "callouts": [
+    {
+     "part": "cab and cargo body",
+     "material": "painted steel",
+     "finish": "satin",
+     "color": "signal",
+     "at": [
+      385,
+      330
+     ]
+    },
+    {
+     "part": "rubber tracks",
+     "material": "segmented rubber",
+     "finish": "matte",
+     "color": "rubber",
+     "at": [
+      700,
+      545
+     ]
+    },
+    {
+     "part": "track guard",
+     "material": "salt-rusted steel",
+     "finish": "matte",
+     "color": "rust",
+     "at": [
+      290,
+      451
+     ]
+    },
+    {
+     "part": "work lamp",
+     "material": "glass and chrome",
+     "finish": "gloss",
+     "color": "gold",
+     "at": [
+      520,
+      212
+     ]
+    },
+    {
+     "part": "antenna mast",
+     "material": "galvanised steel",
+     "finish": "metal",
+     "color": "haze",
+     "at": [
+      337,
+      230
+     ]
+    },
+    {
+     "part": "cargo straps",
+     "material": "woven nylon",
+     "finish": "matte",
+     "color": "oilskin_shade",
+     "at": [
+      668,
+      402
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dredger",
+   "name": "The Dredger",
+   "role": "threat",
+   "want": "Finish its old dredging route and scoop everything on the causeway",
+   "need": "To be switched off",
+   "flaw": "Cannot see anything outside its search lamp cone",
+   "shape": "triangle",
+   "contrast_shape": "circle",
+   "head_count": 1.5,
+   "hook": "derelict autonomous dredger, 9 m tall, with a cold white-cyan search lamp as the threat cue",
+   "colors": [
+    "rust",
+    "rust_shade",
+    "rubber",
+    "dredger_lamp"
+   ],
+   "height_m": 9,
+   "height_px": 560,
+   "views": {
+    "front": "out/dredger-front.png",
+    "side": "out/dredger-side.png",
+    "back": "out/dredger-back.png"
+   },
+   "callouts": [
+    {
+     "part": "search lamp",
+     "material": "cold LED cluster",
+     "finish": "gloss",
+     "color": "dredger_lamp",
+     "at": [
+      286,
+      342
+     ]
+    },
+    {
+     "part": "scoop boom",
+     "material": "rusted structural steel",
+     "finish": "matte",
+     "color": "rust",
+     "at": [
+      366,
+      440
+     ]
+    },
+    {
+     "part": "bucket teeth",
+     "material": "worn cast steel",
+     "finish": "metal",
+     "color": "sand_shade",
+     "at": [
+      336,
+      590
+     ]
+    },
+    {
+     "part": "hull",
+     "material": "chipped paint over steel",
+     "finish": "satin",
+     "color": "rust_shade",
+     "at": [
+      136,
+      455
+     ]
+    },
+    {
+     "part": "drive tracks",
+     "material": "steel plates",
+     "finish": "matte",
+     "color": "rubber",
+     "at": [
+      84,
+      530
+     ]
+    }
+   ]
+  }
+ ],
+ "sets": [
+  {
+   "id": "causeway",
+   "name": "The Causeway at Low Tide",
+   "mood": [
+    "lonely",
+    "weathered",
+    "hopeful"
+   ],
+   "time": "low dusk",
+   "image": "out/set-causeway.png",
+   "palette_split": {
+    "dominant": "dusk_horizon",
+    "secondary": "sand",
+    "accent": "gold"
+   },
+   "props": [
+    "beacon-tower",
+    "refinery-towers",
+    "tern"
+   ],
+   "focal": {
+    "x": 0.62,
+    "y": 0.14,
+    "w": 0.18,
+    "h": 0.34
+   },
+   "depth_bands": {
+    "far": [
+     0.34,
+     0.5
+    ],
+    "near": [
+     0.78,
+     1
+    ],
+    "sky": [
+     0,
+     0.34
+    ]
+   },
+   "notes": "Key: low sun from the right, warm dusk orange, hard. Fill: cool dusk-sky blue from the upper left. Bounce: wet-sand grey-blue from the causeway, with warm streaks from the sun in puddles. Composition: the beacon tower sits at the right third, its dark lamp at about 70% across and 30% down. Refinery towers sit far left in haze with the horizon at 48%. The wet causeway road runs from the lower left to the tower base. Tern stands left of centre in the near band, and a 1.75 m keeper stands beside it as scale. The brightest value is the horizon glow behind the tower and the darkest is the tower silhouette, so the eye lands on the lamp."
+  },
+  {
+   "id": "lamp-room",
+   "name": "Beacon Seven Lamp Room",
+   "mood": [
+    "quiet",
+    "tense",
+    "hopeful"
+   ],
+   "time": "storm dusk",
+   "image": "out/set-lamp-room.png",
+   "palette_split": {
+    "dominant": "dusk_sky_shade",
+    "secondary": "rust",
+    "accent": "gold"
+   },
+   "props": [
+    "great-lens",
+    "power-panel",
+    "tide-log"
+   ],
+   "focal": {
+    "x": 0.42,
+    "y": 0.22,
+    "w": 0.3,
+    "h": 0.34
+   },
+   "depth_bands": {
+    "far": [
+     0.2,
+     0.4
+    ],
+    "near": [
+     0.78,
+     1
+    ],
+    "sky": [
+     0.05,
+     0.22
+    ]
+   },
+   "notes": "Key: warm sodium glow from the great lens and the keeper head lamp, from the right. Fill: cold storm blue through the tall windows on the left and back wall. Bounce: rust and dark oak from the iron floor, warm at the base of the lens. Composition: the great glass lens fills the centre-right, its centre at 53% across and 43% down and the brightest point. The windows at the back show a dark storm sea and a thin dusk band. A power panel sits at the lower left. A small keeper stands at mid distance on the right for scale."
+  }
+ ],
+ "story_props": [
+  {
+   "id": "beacon-tower",
+   "prop": "A dark beacon tower with its lens covered by a salt-stained tarp",
+   "implied_past": "The coast lights failed one by one",
+   "player_infers": "Someone must relight them in order",
+   "set": "causeway"
+  },
+  {
+   "id": "refinery-towers",
+   "prop": "Flooded refinery towers with a high-tide stain line half way up",
+   "implied_past": "The coast was drowned after the industry left",
+   "player_infers": "The tide only gets worse",
+   "set": "causeway"
+  },
+  {
+   "id": "great-lens",
+   "prop": "A huge glass lens with a hand-made brass repair on one panel",
+   "implied_past": "A past keeper kept it lit by hand",
+   "player_infers": "The keeper is not the first to try",
+   "set": "lamp-room"
+  },
+  {
+   "id": "tide-log",
+   "prop": "A tide log with every low-tide time crossed out except one",
+   "implied_past": "Earlier keepers counted the days left",
+   "player_infers": "The last low tide is close",
+   "set": "lamp-room"
+  }
+ ],
+ "beats": [
+  {
+   "n": 1,
+   "step": "act1",
+   "title": "Dark coast",
+   "player_does": "Drive Tern off the shed ramp onto the causeway",
+   "learns_feels": "The coast is empty and quiet",
+   "loop_change": "Introduce driving and the tide clock",
+   "intensity": 1,
+   "minutes": 2,
+   "color": "dusk_horizon",
+   "level": "L1",
+   "zone": "act1"
+  },
+  {
+   "n": 2,
+   "step": "act1",
+   "title": "Wet road",
+   "player_does": "Cross a washed-out gap with the jump ramp",
+   "learns_feels": "The causeway is breaking up",
+   "loop_change": "Add the jump over gaps",
+   "intensity": 2,
+   "minutes": 2,
+   "color": "sand",
+   "level": "L1",
+   "zone": "act1"
+  },
+  {
+   "n": 3,
+   "step": "act1",
+   "title": "First light",
+   "player_does": "Restore power in the pump house and relight the near beacon",
+   "learns_feels": "Light shows the safe road",
+   "loop_change": "Relight reveals the next stretch",
+   "intensity": 3,
+   "minutes": 2,
+   "color": "gold",
+   "level": "L1",
+   "zone": "act1"
+  },
+  {
+   "n": 4,
+   "step": "act2",
+   "title": "Longer stretch",
+   "player_does": "Drive the revealed road past the tidal flats",
+   "learns_feels": "A longer road costs more tide time",
+   "loop_change": "Tide timer gains weight",
+   "intensity": 3,
+   "minutes": 3,
+   "color": "haze",
+   "level": "L1",
+   "zone": "act2"
+  },
+  {
+   "n": 5,
+   "step": "act2",
+   "title": "Search lamp",
+   "player_does": "Hide behind cover from the Dredger search lamp",
+   "learns_feels": "Something old still hunts here",
+   "loop_change": "Add stealth and the threat cue",
+   "intensity": 4,
+   "minutes": 3,
+   "color": "dredger_lamp",
+   "level": "L1",
+   "zone": "act2"
+  },
+  {
+   "n": 6,
+   "step": "act2",
+   "title": "The scoop",
+   "player_does": "Run the flank while the Dredger scoops the road",
+   "learns_feels": "The route is gone if you wait",
+   "loop_change": "Tide, threat and relight collide",
+   "intensity": 5,
+   "minutes": 2,
+   "color": "rust",
+   "level": "L1",
+   "zone": "act2"
+  },
+  {
+   "n": 7,
+   "step": "act3",
+   "title": "Seventh lens",
+   "player_does": "Climb to Beacon Seven and relight the great lens",
+   "learns_feels": "The light carries across the water",
+   "loop_change": "Final relight with all parts",
+   "intensity": 4,
+   "minutes": 3,
+   "color": "gold",
+   "level": "L1",
+   "zone": "act3"
+  },
+  {
+   "n": 8,
+   "step": "act3",
+   "title": "Long road home",
+   "player_does": "Watch the lit coast from the lamp room",
+   "learns_feels": "Calm and a small hope",
+   "loop_change": "Free look, no timer",
+   "intensity": 1,
+   "minutes": 1,
+   "color": "dusk_sky",
+   "level": "L1",
+   "zone": "act3"
+  }
+ ],
+ "storyboard": {
+  "columns": 4,
+  "panels": [
+   {
+    "id": "1.1",
+    "beat": 1,
+    "shot": "WS",
+    "angle": "eye",
+    "camera_move": "pan_right",
+    "subject_move": "Tern rolls down the ramp",
+    "action": "Tern rolls down a shed ramp at dusk",
+    "caption": "The tide is already going out.",
+    "color": "dusk_horizon",
+    "image": "out/p01.png"
+   },
+   {
+    "id": "1.2",
+    "beat": 2,
+    "shot": "FS",
+    "angle": "low",
+    "camera_move": "none",
+    "subject_move": "Keeper looks at the gap",
+    "action": "The keeper stands on Tern by the gap",
+    "caption": "The road is breaking up.",
+    "color": "sand",
+    "image": "out/p02.png"
+   },
+   {
+    "id": "1.3",
+    "beat": 3,
+    "shot": "MS",
+    "angle": "eye",
+    "camera_move": "dolly_in",
+    "subject_move": "Keeper opens the power panel",
+    "action": "The keeper at the pump house panel",
+    "caption": "One lamp needs power.",
+    "color": "gold",
+    "image": "out/p03.png"
+   },
+   {
+    "id": "2.1",
+    "beat": 4,
+    "shot": "WS",
+    "angle": "high",
+    "camera_move": "tilt_down",
+    "subject_move": "Tern crosses the flats",
+    "action": "Tern crosses the flats toward a lit beacon",
+    "caption": "The lit beacon shows the road.",
+    "color": "haze",
+    "image": "out/p04.png"
+   },
+   {
+    "id": "2.2",
+    "beat": 5,
+    "shot": "OTS",
+    "angle": "eye",
+    "camera_move": "none",
+    "subject_move": "Dredger lamp sweeps",
+    "action": "Over the keeper shoulder: a cold search lamp",
+    "caption": "Something old still works here.",
+    "color": "dredger_lamp",
+    "image": "out/p05.png"
+   },
+   {
+    "id": "2.3",
+    "beat": 5,
+    "shot": "CU",
+    "angle": "eye",
+    "camera_move": "zoom_in",
+    "subject_move": "Tern work lamp dims",
+    "action": "Close on Tern work lamp, cold light passes",
+    "caption": "Wait for the lamp to pass.",
+    "color": "rubber",
+    "image": "out/p06.png"
+   },
+   {
+    "id": "2.4",
+    "beat": 6,
+    "shot": "WS",
+    "angle": "low",
+    "camera_move": "truck_right",
+    "subject_move": "Dredger scoops the road",
+    "action": "The Dredger scoops the road behind Tern",
+    "caption": "The road is gone behind us.",
+    "color": "rust",
+    "image": "out/p07.png"
+   },
+   {
+    "id": "3.1",
+    "beat": 8,
+    "shot": "WS",
+    "angle": "eye",
+    "camera_move": "zoom_out",
+    "subject_move": "The coast lit",
+    "action": "Seven beacons burn along the coast",
+    "caption": "Lit, at last.",
+    "color": "gold",
+    "image": "out/p08.png"
+   }
+  ]
+ },
+ "levels": [
+  {
+   "id": "L1",
+   "name": "Causeway to Beacon Seven",
+   "verb": "relight",
+   "view": "top-down",
+   "cell_m": 0.5,
+   "metrics": {
+    "jump_max_m": 2.5
+   },
+   "grid": [
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~########################################~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~#KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKcKKKK~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~#KKKKKKKKKKccKKKKKKKKKKKKKHHHKKKKKKcKK*K~~~~~~~~~~~~",
+    "~..*.....~~~~~~~~~~~#KKKHHHKKKKccKKKKKKKKKKKKKHHHKKKKKKKKKKK~~~~~~~~~~~~",
+    "~........~~~~~~~~~~~#KKKHHHKKKKKcKKKKKKcKKKKKKKKKKHHKKKKKKKK~~~~~~~~~~~~",
+    "~...................KKKKKKKKKKKKKKKKKKKcKKKKKKKKKKKHKKccKKKK~~~~~~~~~~~~",
+    "~.................*.KKKKKKKcKKKKKKKKKKKcKKKKcKKKKKKKKKKKKKKK~~~~~~~~~~~~",
+    "~...................KKKKKKKcKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~~~~~~~~",
+    "~...................KKKKKKKKKKKKKKHKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~~~~~~~~",
+    "~........~~~~~~~~~~~#KKKKKccKKKccKHKKKKKHHKKKKKKKKKcKKKKKKKK~~~~~~~~~~~~",
+    "~........~~~~~~~~~~~#KHHKKKKKKKKKKHKKKKKHHKcccKKKKKcKKKKKKKK~~~~~~~~~~~~",
+    "~........~~~~~~~~~~~#KHHKKKKKKKKKKKKKKKKHHKKKKKKKKKKKKKKKHHK~~~~~~~~~~~~",
+    "~........~~~~~~~~~~~#KKKKKKKKKKKKKKHHKKKHHKKKKKKKKKKKKKKKHHK~~~~~~~~~~~~",
+    "~........~~~~~~~~~~~#KKcKKKKKKKKKKKKKHHKHHKKKKKKKKKKKKKKKKKK~~~~~~~~~~~~",
+    "~........~~~~~~~~~~~#KKcKKKKKcccKKKKKHHHHHKKKKKKcKKKccKKKKKKLLLLLLL~~~~~",
+    "~........~~~~~~~~~~~#KKcKKKKKKKKKKKKKKHHHHKKKKKKcKKKccKccKKKLLLLLLL~~~~~",
+    "~........~~~~~~~~~~~#KKKKKKKKKKHKKKKKKKKKKKKKKKKcKKKKKKKKKKKLLLLLLL~~~~~",
+    "~............___....KKKKKKKKKKKHKKKKKKKKKKKKcKKKKKKKKKKKKKKKLLLLLLL~~~~~",
+    "~....T.......___....KKKKKKccKKKKKKKKKKKKKKKKKKKHHKKKKccKKKKKLLLLLLL~~~~~",
+    "~..S.........___..!.KKKKKKccKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKGKLLLLLLL~~~~~",
+    "~............___....KKKKKKccKKKKKKKKccKKKKKKKKKKKKKKKKKKKKKKLLLLLLL~~~~~",
+    "~............___....KKKKKKccKKKKKKcKccKKKccKKKKKKKKKcKKKKKKKLLLLLLL~~~~~",
+    "~............___....KKKKKKccKKKKKKcKKKKKKccKKKKKKKcKKKKKKKKKLLLLLLL~~~~~",
+    "~........~######DDD##KKKKKcccccKKKKKKKKKKKKKKKKKKKcKKKKKKccKLLLLLLL~~~~~",
+    "~........~#........##KKKKKccKKKKcKKKKKKKKKKKKHKKKKKKKKKKKKKK~~~~~~~~~~~~",
+    "~........~#.*......##ccKKHHKKKKKKKKKKKKKKKKKKHKKKKKKKKKKKKKK~~~~~~~~~~~~",
+    "~........~#........##KKKKHHKKKKKKKKKKKKKcccKKHKKKKKKccKKKKKK~~~~~~~~~~~~",
+    "~........~#......*.##KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK~~~~~~~~~~~~",
+    "~........~#........##KKKKKKKKKKKKKKKHHKKKKKKKKKKKKKKKKKKHKKK~~~~~~~~~~~~",
+    "~........~#...*....##KcccKKKKKKKKKKKHHKKKKKKKKKKKKKKKKKKHKKK~~~~~~~~~~~~",
+    "~........~#........##KKKKKKKKKcKKKKKKKKKKKKKKKKKKcccKKKKHKKK~~~~~~~~~~~~",
+    "~........~###########KKKHHKKKKcKKKKKKKKKKKKKccKKKKKKKKKKKKKK~~~~~~~~~~~~",
+    "~........~~~~~~~~~~~#KKKKKKKcKcKKKKKKKKKKKKKccKKKKKKKKKKKKKK~~~~~~~~~~~~",
+    "~...................KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKcKKKKKKKHH~~~~~~~~~~~~",
+    "~...................KKKKKKKKKKKKKKKKcKKKKKKKKKKKKKcKKKKKKKKK~~~~~~~~~~~~",
+    "~.................*.KKKKKKKKKKKKKKKKKKKKHHKKKKKKKKKKKKKKKKKK~~~~~~~~~~~~",
+    "~...................KKKKKKKKKKKKKKKKccKKKHKKKKKKKKKKKKKcccKK~~~~~~~~~~~~",
+    "~.....?..~~~~~~~~~~~#KKKccKKKKccKKKKKcKKKKKKKKKHHKKKKKKKKKKK~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~#KKKccKKKKKKKHHHKKcKKKKKKKKHHKKKKKKKKKKK~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~#KKKKKKKKKKKKKKKKKcKKKKKKKKKKKKKKKKKKK*K~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~#KKKKKKKKKKKKKKKKKKKKKKccKccKKKKKKKKKKKK~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~########################################~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+   ],
+   "zones": [
+    {
+     "step": "act1",
+     "label": "Shed, gap and pump house",
+     "x": 1,
+     "y": 6,
+     "w": 19,
+     "h": 35
+    },
+    {
+     "step": "act2",
+     "label": "Dredger flats",
+     "x": 20,
+     "y": 4,
+     "w": 22,
+     "h": 40
+    },
+    {
+     "step": "act3",
+     "label": "Beacon Seven approach",
+     "x": 42,
+     "y": 4,
+     "w": 26,
+     "h": 40
+    }
+   ],
+   "beats": [
+    {
+     "n": 1,
+     "x": 3,
+     "y": 22
+    },
+    {
+     "n": 2,
+     "x": 12,
+     "y": 22
+    },
+    {
+     "n": 3,
+     "x": 14,
+     "y": 30
+    },
+    {
+     "n": 4,
+     "x": 24,
+     "y": 22
+    },
+    {
+     "n": 5,
+     "x": 34,
+     "y": 20
+    },
+    {
+     "n": 6,
+     "x": 42,
+     "y": 30
+    },
+    {
+     "n": 7,
+     "x": 55,
+     "y": 22
+    },
+    {
+     "n": 8,
+     "x": 58,
+     "y": 23
+    }
+   ],
+   "sightlines": [
+    {
+     "from": [
+      3,
+      22
+     ],
+     "to": [
+      60,
+      22
+     ]
+    },
+    {
+     "from": [
+      20,
+      22
+     ],
+     "to": [
+      60,
+      22
+     ]
+    }
+   ],
+   "notes": "Main road is 3 m wide with a 1.5 m washed-out gap. The pump house door (1.5 m) leads to the power panel and a reward. Two 2 m flank routes enter the 20 x 20 m Dredger arena from north and south. Low and high cover is uneven. The goal sits at the beacon base and the beacon landmark shows from the start."
+  }
+ ]
+}

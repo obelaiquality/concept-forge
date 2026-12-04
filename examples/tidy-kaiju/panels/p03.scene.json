@@ -1,0 +1,479 @@
+{
+ "canvas": {
+  "width": 960,
+  "height": 540
+ },
+ "steps": [
+  {
+   "tool": "add_layer",
+   "name": "set"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/set-hilltop-lane.png",
+   "layer": "set",
+   "x": -250,
+   "y": -130,
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "tool": "add_layer",
+   "name": "shadow",
+   "opacity": 0.22
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "shadow",
+   "color": "#44302f",
+   "shape": "ellipse",
+   "cx": 190,
+   "cy": 506,
+   "rx": 80,
+   "ry": 9.6
+  },
+  {
+   "tool": "add_layer",
+   "name": "shadow2",
+   "opacity": 0.22
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "shadow2",
+   "color": "#44302f",
+   "shape": "ellipse",
+   "cx": 440,
+   "cy": 498,
+   "rx": 34,
+   "ry": 5
+  },
+  {
+   "tool": "add_layer",
+   "name": "cast"
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/pom-tiptoe.png",
+   "layer": "cast",
+   "x": -35.28,
+   "y": -26,
+   "width": 450.56,
+   "height": 563.2
+  },
+  {
+   "tool": "load_image",
+   "path": "../out/pip-bossy.png",
+   "layer": "cast",
+   "x": 214.72,
+   "y": -34,
+   "width": 450.56,
+   "height": 563.2
+  },
+  {
+   "tool": "add_layer",
+   "name": "fx"
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     270,
+     512
+    ],
+    [
+     272,
+     512.5
+    ],
+    [
+     274.3,
+     513.1
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     282.7,
+     515.4
+    ],
+    [
+     285.9,
+     516.4
+    ],
+    [
+     289.3,
+     517.3
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     300.5,
+     520.5
+    ],
+    [
+     304.5,
+     521.5
+    ],
+    [
+     308.7,
+     522.6
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     321.9,
+     525.6
+    ],
+    [
+     326.5,
+     526.6
+    ],
+    [
+     331.1,
+     527.4
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     345.2,
+     529.5
+    ],
+    [
+     350,
+     530
+    ],
+    [
+     354.9,
+     530.4
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     370.5,
+     531.5
+    ],
+    [
+     376,
+     531.8
+    ],
+    [
+     381.7,
+     532
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     399.2,
+     532.5
+    ],
+    [
+     405.1,
+     532.6
+    ],
+    [
+     411.1,
+     532.6
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     429.3,
+     532.4
+    ],
+    [
+     435.3,
+     532.3
+    ],
+    [
+     441.3,
+     532
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     458.8,
+     531
+    ],
+    [
+     464.5,
+     530.5
+    ],
+    [
+     470,
+     530
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     487.2,
+     527.6
+    ],
+    [
+     493.2,
+     526.6
+    ],
+    [
+     499.3,
+     525.4
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     517.6,
+     521.5
+    ],
+    [
+     523.6,
+     520.1
+    ],
+    [
+     529.6,
+     518.7
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 6,
+   "color": "#44302f",
+   "points": [
+    [
+     546.6,
+     514.5
+    ],
+    [
+     551.9,
+     513.1
+    ],
+    [
+     556.9,
+     511.8
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#44302f",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     597.462565002616,
+     501.634358749346
+    ],
+    [
+     583.0559488754578,
+     518.2237955018312
+    ],
+    [
+     576.9440511245422,
+     493.7762044981688
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#d1566b",
+   "shape": "ellipse",
+   "cx": 620,
+   "cy": 480,
+   "rx": 11,
+   "ry": 6
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#f58f7c",
+   "shape": "ellipse",
+   "cx": 620,
+   "cy": 480,
+   "rx": 6,
+   "ry": 3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#d1566b",
+   "shape": "ellipse",
+   "cx": 655,
+   "cy": 500,
+   "rx": 11,
+   "ry": 6
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#f58f7c",
+   "shape": "ellipse",
+   "cx": 655,
+   "cy": 500,
+   "rx": 6,
+   "ry": 3
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "fx",
+   "color": "#e8b94e",
+   "shape": "polygon",
+   "smooth": false,
+   "points": [
+    [
+     520,
+     395
+    ],
+    [
+     524.2,
+     405.8
+    ],
+    [
+     535,
+     410
+    ],
+    [
+     524.2,
+     414.2
+    ],
+    [
+     520,
+     425
+    ],
+    [
+     515.8,
+     414.2
+    ],
+    [
+     505,
+     410
+    ],
+    [
+     515.8,
+     405.8
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "fx",
+   "brush": "pen",
+   "size": 3,
+   "color": "#44302f",
+   "points": [
+    [
+     520,
+     395
+    ],
+    [
+     524.2,
+     405.8
+    ],
+    [
+     535,
+     410
+    ],
+    [
+     524.2,
+     414.2
+    ],
+    [
+     520,
+     425
+    ],
+    [
+     515.8,
+     414.2
+    ],
+    [
+     505,
+     410
+    ],
+    [
+     515.8,
+     405.8
+    ],
+    [
+     520,
+     395
+    ]
+   ]
+  }
+ ],
+ "save": {
+  "png": "../out/p03.png"
+ }
+}

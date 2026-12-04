@@ -1,0 +1,17 @@
+{
+ "canvas": {
+  "width": 512,
+  "height": 640
+ },
+ "steps": [
+  {
+   "use": "parts/body.steps.json"
+  },
+  {
+   "use": "parts/face-neutral.steps.json"
+  }
+ ],
+ "save": {
+  "png": "../../out/drizzle-front.png"
+ }
+}
