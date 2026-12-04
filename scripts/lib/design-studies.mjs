@@ -20,6 +20,7 @@ export function validateDocument(d){
       for(const k of ['preview','scene']) if(v[k]!==undefined) need(safePath(v[k]),'Unsafe '+k);
       if(v.preview)need(/\.(png|gif|webp|jpg|jpeg)$/i.test(v.preview),'Unsupported preview');
       if(v.scene)need(v.scene.endsWith('.scene.json'),'Unsupported scene');
+      if(v.blocks!==undefined)validateBlocks(v.blocks);
       if(v.study) {need(Object.hasOwn(STUDY_CONTROLS,v.study.kind),'Unknown study kind');validateStudy(v.study);}
     }
     need(a.preferred==null||variants.has(a.preferred),'Unknown preferred variant');
@@ -134,4 +135,44 @@ export function projectileStudy(parameters={}){
  const points=Array.from({length:81},(_,i)=>{const t=flight*i/80,x=vx*t;return {x,y:Math.max(0,y(x)),t};});
  const apex={x:vx*vy/g,y:h+vy*vy/(2*g)};
  return {parameters:p,points,obstacles,impact,range,flight,apex,clearance:p.coverHeight>0&&range>=p.coverDistance+.175?Math.min(y(p.coverDistance-.175),y(p.coverDistance+.175))-p.coverHeight:null};
+}
+
+// Ordered creative media. Existing single-preview variants remain valid.
+const isImage=p=>safePath(p)&&/\.(png|jpg|jpeg|webp|gif)$/i.test(p);
+export function validateBlocks(blocks){
+ need(Array.isArray(blocks)&&blocks.length<=40,'Invalid media blocks');
+ for(const b of blocks){
+  need(b&&['text','image','gallery','motion','study'].includes(b.kind),'Unknown media block');
+  if(b.title!==undefined)need(str(b.title),'Invalid block title');
+  if(b.kind==='text')need(str(b.text),'Invalid text block');
+  if(b.kind==='image')need(isImage(b.path)&&str(b.alt),'Invalid image block');
+  if(b.kind==='gallery'){
+   need(Array.isArray(b.images)&&b.images.length>0&&b.images.length<=16,'Invalid gallery');
+   for(const i of b.images)need(isImage(i.path)&&str(i.alt),'Invalid gallery image');
+  }
+  if(b.kind==='motion'){
+   need(Array.isArray(b.frames)&&b.frames.length>=2&&b.frames.length<=120,'Invalid motion frames');
+   let total=0;
+   for(const frame of b.frames){need(isImage(frame.path)&&/\.png$/i.test(frame.path)&&Number.isInteger(frame.durationMs)&&frame.durationMs>=20&&frame.durationMs<=60000&&str(frame.label),'Invalid motion frame');total+=frame.durationMs;}
+   need(total<=600000,'Motion exceeds ten minutes');
+   if(b.gif!==undefined)need(isImage(b.gif)&&/\.gif$/i.test(b.gif),'Invalid GIF');
+  }
+  if(b.kind==='study')validateStudy(b.study);
+ }
+ return blocks;
+}
+export function mediaPaths(v){
+ const result=new Set(v.preview?[v.preview]:[]);
+ for(const b of v.blocks??[]){
+  if(b.kind==='image')result.add(b.path);
+  if(b.kind==='gallery')for(const i of b.images)result.add(i.path);
+  if(b.kind==='motion'){for(const frame of b.frames)result.add(frame.path);if(b.gif)result.add(b.gif);}
+ }
+ return [...result];
+}
+export function motionFrameAt(frames,ms){
+ const total=frames.reduce((s,f)=>s+f.durationMs,0);
+ const t=Math.max(0,Math.min(total,Number.isFinite(ms)?ms:0));
+ let elapsed=0;for(let i=0;i<frames.length;i++){elapsed+=frames[i].durationMs;if(t<elapsed)return i;}
+ return frames.length-1;
 }

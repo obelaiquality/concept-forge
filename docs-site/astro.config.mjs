@@ -29,6 +29,7 @@ export default defineConfig({
           { label: 'Bolt & Burrow', slug: 'examples/bolt-and-burrow' },
           { label: 'Tidy Kaiju', slug: 'examples/tidy-kaiju' },
           { label: 'Saltline (realism)', slug: 'examples/saltline', badge: { text: 'test', variant: 'caution' } },
+          { label: 'Creative studio studies', slug: 'examples/creative-studio' },
           { label: 'Gallery page', link: '/gallery/' },
         ] },
         { label: 'Guides', items: [

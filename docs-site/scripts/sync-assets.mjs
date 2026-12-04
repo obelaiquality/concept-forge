@@ -11,8 +11,8 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collect } from '../../scripts/gallery.mjs';
-import { validateDocument } from '../../scripts/lib/design-studies.mjs';
-import { loadScene, runScene } from '../../scripts/forge.mjs';
+import { validateDocument, mediaPaths } from '../../scripts/lib/design-studies.mjs';
+import { runScene, plan } from '../../scripts/forge.mjs';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = resolve(SITE, '..');
@@ -25,17 +25,25 @@ rmSync(STUDIES, {recursive:true,force:true});
 let n = 0;
 for (const id of readdirSync(EX)) {
   const dir = join(EX, id);
-  if (!statSync(dir).isDirectory() || !existsSync(join(dir, 'concept.json'))) continue;
+  if (!statSync(dir).isDirectory()) continue;
   if (existsSync(join(dir, 'design.json'))) {
     const design=validateDocument(JSON.parse(readFileSync(join(dir,'design.json'),'utf8')));
-    for (const a of design.artefacts) for (const v of a.variants) {
-      if (v.scene && v.preview) await runScene(loadScene(join(dir,v.scene)));
-      if (!v.preview) continue;
-      const source=join(dir,v.preview), target=join(STUDIES,id,v.preview);
-      if (!existsSync(source)) throw new Error('Missing design preview: '+source);
+    // Build only declared creative scenes and their dependencies, not the full pack.
+    const requested=new Set(design.artefacts.flatMap(a=>a.variants.flatMap(v=>v.scene?[resolve(dir,v.scene)]:[])));
+    if(requested.size){
+      const graph=plan(dir),known=new Map(graph.order.map(s=>[s.path,s]));
+      const needed=new Set();
+      function include(s){if(needed.has(s))return;needed.add(s);for(const dep of graph.edges.get(s))include(dep);}
+      for(const path of requested){if(!known.has(path))throw Error('Missing creative scene: '+path);include(known.get(path));}
+      for(const s of graph.order)if(needed.has(s))await runScene(s);
+    }
+    for (const a of design.artefacts) for (const v of a.variants) for(const path of mediaPaths(v)){
+      const source=join(dir,path), target=join(STUDIES,id,path);
+      if (!existsSync(source)) throw new Error('Missing design media: '+source);
       mkdirSync(dirname(target),{recursive:true});copyFileSync(source,target);
     }
   }
+  if (!existsSync(join(dir,'concept.json'))) continue;
   const c = collect(dir);
   const files = new Set([...c.pages.map((p) => p.file), ...c.shots.map((p) => p.file), ...(c.hero ? [c.hero] : [])]);
   mkdirSync(join(ASSETS, id), { recursive: true });
