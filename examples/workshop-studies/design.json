@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "artefacts": [
+    {
+      "id": "keeper-poses",
+      "section": "characters",
+      "title": "Workshop keeper — proportion and pose",
+      "intent": "Keep a stylised character recognisable across rest, reaching and pulling; test arm contact without changing limb lengths.",
+      "status": "exploring",
+      "related": [
+        "lever-gesture"
+      ],
+      "variants": [
+        {
+          "id": "construction",
+          "title": "Proportion construction",
+          "description": "Fixed-length side-view construction with authored joint angles and explicit hand contact.",
+          "blocks": [
+            {
+              "kind": "gallery",
+              "images": [
+                {
+                  "path": "out/pose-rest.png",
+                  "scene": "pose-rest.scene.json",
+                  "alt": "Rest pose"
+                },
+                {
+                  "path": "out/pose-reach.png",
+                  "scene": "pose-reach.scene.json",
+                  "alt": "Reach and grip"
+                },
+                {
+                  "path": "out/pose-hold.png",
+                  "scene": "pose-hold.scene.json",
+                  "alt": "Pull and hold"
+                }
+              ]
+            },
+            {
+              "kind": "text",
+              "text": "Side-view guide, not anatomical or physical simulation. Shoulder, hip, cap, goggles, apron and tool pouch act as stable identity landmarks."
+            }
+          ]
+        },
+        {
+          "id": "refined",
+          "title": "Costume and form development",
+          "description": "Same proportions developed with native costume layers and material cues.",
+          "blocks": [
+            {
+              "kind": "gallery",
+              "images": [
+                {
+                  "path": "out/character-rest.png",
+                  "scene": "character-rest.scene.json",
+                  "alt": "Rest — native character drawing"
+                },
+                {
+                  "path": "out/character-hold.png",
+                  "scene": "character-hold.scene.json",
+                  "alt": "Hold — native character drawing"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Does the costume remain recognisable across the gesture?",
+        "Does the stance communicate enough weight and effort?"
+      ]
+    },
+    {
+      "id": "lever-gesture",
+      "section": "abilities",
+      "title": "Lever interaction — key poses",
+      "intent": "Explore timing and hand contact for a deliberate physical interaction.",
+      "status": "exploring",
+      "related": [
+        "keeper-poses",
+        "activation-effect"
+      ],
+      "variants": [
+        {
+          "id": "deliberate",
+          "title": "Deliberate pull",
+          "description": "Seven authored frames, including explicit reach, grip and hold. Native PNG frames and GIF.",
+          "blocks": [
+            {
+              "kind": "motion",
+              "scene": "lever.scene.json",
+              "gif": "out/lever.gif",
+              "frames": [
+                {
+                  "path": "out/lever-0.png",
+                  "durationMs": 320,
+                  "label": "Rest"
+                },
+                {
+                  "path": "out/lever-1.png",
+                  "durationMs": 180,
+                  "label": "Reach"
+                },
+                {
+                  "path": "out/lever-2.png",
+                  "durationMs": 160,
+                  "label": "Grip"
+                },
+                {
+                  "path": "out/lever-3.png",
+                  "durationMs": 220,
+                  "label": "Pull"
+                },
+                {
+                  "path": "out/lever-4.png",
+                  "durationMs": 380,
+                  "label": "Hold"
+                },
+                {
+                  "path": "out/lever-5.png",
+                  "durationMs": 200,
+                  "label": "Release"
+                },
+                {
+                  "path": "out/lever-6.png",
+                  "durationMs": 300,
+                  "label": "Return"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Should the lever resist longer before activation?"
+      ]
+    },
+    {
+      "id": "activation-effect",
+      "section": "world",
+      "title": "Workbench activation — environmental feedback",
+      "intent": "Communicate dormant, charging, ignition and steady state through native light and surface treatment.",
+      "status": "exploring",
+      "related": [
+        "lever-gesture",
+        "module-ui"
+      ],
+      "variants": [
+        {
+          "id": "warm-workshop",
+          "title": "Green signal ignition",
+          "description": "Five native keyframes with glow, brief sparks and a steady signal. No particle engine or production simulation.",
+          "blocks": [
+            {
+              "kind": "motion",
+              "scene": "activation.scene.json",
+              "gif": "out/activation.gif",
+              "frames": [
+                {
+                  "path": "out/activation-0.png",
+                  "durationMs": 300,
+                  "label": "Dormant"
+                },
+                {
+                  "path": "out/activation-1.png",
+                  "durationMs": 150,
+                  "label": "Charge"
+                },
+                {
+                  "path": "out/activation-2.png",
+                  "durationMs": 100,
+                  "label": "Ignition"
+                },
+                {
+                  "path": "out/activation-3.png",
+                  "durationMs": 180,
+                  "label": "Settling"
+                },
+                {
+                  "path": "out/activation-4.png",
+                  "durationMs": 450,
+                  "label": "Steady"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Is the activation legible without UI text?",
+        "Should the effect be calmer or more energetic?"
+      ]
+    },
+    {
+      "id": "module-ui",
+      "section": "ui",
+      "title": "Signal module — illustrated interaction flow",
+      "intent": "Explore inspect-before-repair feedback and unavailable actions using native screen artwork.",
+      "status": "exploring",
+      "related": [
+        "activation-effect"
+      ],
+      "variants": [
+        {
+          "id": "tool-strip",
+          "title": "Tool strip and contextual status",
+          "description": "Click the native illustrated controls. Repair is unavailable until inspection, and completion changes the artwork and status.",
+          "blocks": [
+            {
+              "kind": "ui",
+              "initial": "idle",
+              "states": [
+                {
+                  "id": "idle",
+                  "label": "Unexamined module — inspect before repairing",
+                  "path": "out/ui-idle.png",
+                  "scene": "ui-idle.scene.json",
+                  "actions": [
+                    {
+                      "id": "inspect",
+                      "label": "Inspect module",
+                      "rect": [
+                        0.058333333333333334,
+                        0.8023809523809524,
+                        0.28055555555555556,
+                        0.10238095238095238
+                      ],
+                      "target": "inspected"
+                    },
+                    {
+                      "id": "repair",
+                      "label": "Repair unavailable",
+                      "rect": [
+                        0.3611111111111111,
+                        0.8023809523809524,
+                        0.28055555555555556,
+                        0.10238095238095238
+                      ],
+                      "disabled": true
+                    },
+                    {
+                      "id": "reset",
+                      "label": "Reset",
+                      "rect": [
+                        0.6638888888888889,
+                        0.8023809523809524,
+                        0.28055555555555556,
+                        0.10238095238095238
+                      ],
+                      "target": "idle"
+                    }
+                  ]
+                },
+                {
+                  "id": "inspected",
+                  "label": "Contact fault identified — repair available",
+                  "path": "out/ui-inspected.png",
+                  "scene": "ui-inspected.scene.json",
+                  "actions": [
+                    {
+                      "id": "inspect",
+                      "label": "Already inspected",
+                      "rect": [
+                        0.058333333333333334,
+                        0.8023809523809524,
+                        0.28055555555555556,
+                        0.10238095238095238
+                      ],
+                      "disabled": true
+                    },
+                    {
+                      "id": "repair",
+                      "label": "Repair contact",
+                      "rect": [
+                        0.3611111111111111,
+                        0.8023809523809524,
+                        0.28055555555555556,
+                        0.10238095238095238
+                      ],
+                      "target": "complete"
+                    },
+                    {
+                      "id": "reset",
+                      "label": "Reset",
+                      "rect": [
+                        0.6638888888888889,
+                        0.8023809523809524,
+                        0.28055555555555556,
+                        0.10238095238095238
+                      ],
+                      "target": "idle"
+                    }
+                  ]
+                },
+                {
+                  "id": "complete",
+                  "label": "Signal restored — module operational",
+                  "path": "out/ui-complete.png",
+                  "scene": "ui-complete.scene.json",
+                  "actions": [
+                    {
+                      "id": "inspect",
+                      "label": "Inspect again",
+                      "rect": [
+                        0.058333333333333334,
+                        0.8023809523809524,
+                        0.28055555555555556,
+                        0.10238095238095238
+                      ],
+                      "target": "inspected"
+                    },
+                    {
+                      "id": "repair",
+                      "label": "Already repaired",
+                      "rect": [
+                        0.3611111111111111,
+                        0.8023809523809524,
+                        0.28055555555555556,
+                        0.10238095238095238
+                      ],
+                      "disabled": true
+                    },
+                    {
+                      "id": "reset",
+                      "label": "Reset",
+                      "rect": [
+                        0.6638888888888889,
+                        0.8023809523809524,
+                        0.28055555555555556,
+                        0.10238095238095238
+                      ],
+                      "target": "idle"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "text",
+              "text": "This is a bounded interaction sketch. It demonstrates state feedback and a disabled action, not inventory, resource costs, saving or production repair logic."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Does the disabled repair affordance make the required sequence clear?",
+        "Is the status legible enough at the intended screen scale?"
+      ]
+    }
+  ]
+}

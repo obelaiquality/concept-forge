@@ -31,6 +31,7 @@ export default defineConfig({
           { label: 'Saltline (realism)', slug: 'examples/saltline', badge: { text: 'test', variant: 'caution' } },
           { label: 'Creative studio studies', slug: 'examples/creative-studio' },
           { label: 'Art direction and composition', slug: 'examples/art-direction' },
+          { label: 'Character, motion and interaction', slug: 'examples/workshop-studies' },
           { label: 'Gallery page', link: '/gallery/' },
         ] },
         { label: 'Guides', items: [

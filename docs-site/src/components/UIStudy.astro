@@ -1,0 +1,37 @@
+---
+const {block}=Astro.props;
+const initial=block.states.find(s=>s.id===block.initial);
+---
+<div class="cf-ui-study" data-ui-study={JSON.stringify(block)}>
+  <p data-state-label aria-live="polite">{initial.label}</p>
+  <div class="cf-screen" data-screen>
+    {block.states.map(s=><div class="cf-screen-state" data-state={s.id} hidden={s.id!==block.initial}>
+      <img src={s.path} alt={s.label} loading="lazy" />
+      {s.actions.map(a=><button type="button" class="cf-hotspot" data-action={a.id} disabled={a.disabled===true} aria-label={a.label} title={a.label} style={`left:${a.rect[0]*100}%;top:${a.rect[1]*100}%;width:${a.rect[2]*100}%;height:${a.rect[3]*100}%`}></button>)}
+    </div>)}
+  </div>
+  <p class="cf-hint">Select an illustrated control, or use Tab and Enter. Disabled actions are unavailable.</p>
+  <button type="button" data-reset-ui>Reset interaction</button>
+</div>
+<script>
+  for(const root of document.querySelectorAll<HTMLElement>('.cf-ui-study')){
+    const block=JSON.parse(root.dataset.uiStudy!);let state=block.initial;
+    const render=(id:string,focus=false)=>{state=id;const current=block.states.find((s:any)=>s.id===id);
+      root.querySelector('[data-state-label]')!.textContent=current.label;
+      for(const el of root.querySelectorAll<HTMLElement>('[data-state]'))el.hidden=el.dataset.state!==id;
+      if(focus)root.querySelector<HTMLElement>('[data-state="'+id+'"] button:not(:disabled)')?.focus();
+    };
+    for(const el of root.querySelectorAll<HTMLButtonElement>('[data-action]'))el.addEventListener('click',()=>{
+      const current=block.states.find((s:any)=>s.id===state);const a=current.actions.find((a:any)=>a.id===el.dataset.action);
+      if(!a||a.disabled)return;render(a.target,document.activeElement===el);
+    });
+    root.querySelector('[data-reset-ui]')?.addEventListener('click',()=>render(block.initial));
+  }
+</script>
+<style>
+.cf-screen-state{position:relative;line-height:0}.cf-screen-state[hidden]{display:none!important}.cf-screen-state img{display:block;width:100%;height:auto}
+.cf-hotspot{position:absolute;cursor:pointer;border:1px solid transparent;background:transparent;padding:0;margin:0;border-radius:4px}
+.cf-hotspot:not(:disabled):hover,.cf-hotspot:focus-visible{background:#f2dba933;border:2px solid #f2dba9;outline:2px solid #182830;outline-offset:1px}
+.cf-hotspot:disabled{cursor:not-allowed}
+.cf-hint{font-size:.8rem;color:var(--sl-color-gray-2)}.cf-ui-study>[data-reset-ui]{font:inherit;padding:.35rem .6rem;border:1px solid var(--sl-color-gray-4);border-radius:4px;background:var(--sl-color-bg);color:var(--sl-color-text)}
+</style>

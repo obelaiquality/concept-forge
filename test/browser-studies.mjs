@@ -79,5 +79,20 @@ try{
  const artDirection=page.locator('#lighting-directions');for(const img of await artDirection.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());assert.ok(await img.evaluate(e=>e.naturalWidth>0));}
  await artDirection.screenshot({path:join(dir,'observatory-lighting.png')});
  console.log('PASS: composition JSON, PNG capture and native art direction outputs');
+ await page.goto('http://127.0.0.1:4321/concept-forge/examples/workshop-studies/');
+ const keeper=page.locator('#keeper-poses');await keeper.waitFor();
+ for(const img of await keeper.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());}
+ await keeper.screenshot({path:join(dir,'workshop-poses.png')});
+ const lever=page.locator('#lever-gesture .cf-motion');assert.equal(await lever.locator('[data-jump]').count(),7);await lever.locator('[data-jump="4"]').click();assert.match(await lever.locator('[data-caption]').innerText(),/Hold/);await lever.locator('[data-frame]').evaluate(e=>e.decode());await lever.screenshot({path:join(dir,'lever-motion.png')});
+ const effect=page.locator('#activation-effect .cf-motion');assert.equal(await effect.locator('[data-jump]').count(),5);await effect.locator('[data-jump="2"]').click();assert.match(await effect.locator('[data-caption]').innerText(),/Ignition/);await effect.locator('[data-frame]').evaluate(e=>e.decode());await effect.screenshot({path:join(dir,'activation-effect.png')});
+ const ui=page.locator('#module-ui .cf-ui-study'),state=id=>ui.locator('[data-state="'+id+'"]');
+ assert.equal(await state('idle').locator('[data-action=repair]').isDisabled(),true);
+ await state('idle').locator('[data-action=inspect]').focus();await page.keyboard.press('Enter');
+ assert.match(await ui.locator('[data-state-label]').innerText(),/Contact fault/);
+ await state('inspected').locator('[data-action=repair]').click();
+ assert.match(await ui.locator('[data-state-label]').innerText(),/Signal restored/);
+ await state('complete').locator('img').evaluate(e=>e.decode());await ui.screenshot({path:join(dir,'workshop-ui-complete.png')});
+ await ui.locator('[data-reset-ui]').click();assert.match(await ui.locator('[data-state-label]').innerText(),/Unexamined/);
+ console.log('PASS: workshop pose images, motion frames, environmental effect and keyboard/click UI states');
  assert.deepEqual(errors,[]);console.log('PASS: projectile variants, saved defaults, parameter export/import/reset, close/reopen, spatial camera and layers');
 }finally{await browser?.close();server.close();}
