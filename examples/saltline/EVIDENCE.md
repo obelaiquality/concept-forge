@@ -59,6 +59,10 @@ Three pages changed after the v2 round 2 critics, so their v2 r2 scores are for 
   Now the contour pass strokes only the hood and the satchel, which nothing covers. The shoulder arcs are gone, and the spec and ground bounce are weaker. The gates still pass.
 - `board` (and panels p02, p03, p05, p08): these reuse the keeper sprite, so they changed with it.
 
+## Reproducibility
+
+`node scripts/repro.mjs examples/saltline --jobs 4` builds the concept twice from nothing, in two fresh copies, and compares every PNG. On the final commit, both builds (27 scenes, about 9 minutes each) gave 27 identical PNGs, byte for byte. A first run showed one different PNG (`beats.png`), because the beats fix was saved between the two copies. That run did not test one fixed state, so it does not count.
+
 ## Honest reading
 
 - **The engine has a ceiling.** drawing-mcp paints a stylised, painterly semi-realism. The probe in `research/06-realism-engine-probe.md` rated human figures 2 of 5 before any page was drawn. The keeper sheet is the lowest page, or tied for lowest, in five of the six rounds (2.67 to 3.25), and the machine sheets end higher (Tern 3.64, Dredger 3.45). This agrees with the probe. But part of the low keeper score came from a fault in its build script (see above), so the engine is not the whole cause.
