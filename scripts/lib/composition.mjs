@@ -38,9 +38,9 @@ export function projectedFaces(study,camera,{references=true}={}){
   const solids=o.type==='stairs'?Array.from({length:o.steps},(_,i)=>vertices(w,h*(i+1)/o.steps,d/o.steps).map(v=>add(v,[0,0,-d/2+d*(i+.5)/o.steps]))):[vertices(w,h,d)];
   if(o.type==='ramp')solids[0][4][1]=solids[0][5][1]=0;
   for(const solid of solids){const vs=solid.map(world);for(const ix of FACES){
-   const pts=ix.map(i=>vs[i]);const n=cross(sub(pts[1],pts[0]),sub(pts[2],pts[0]));if(Math.hypot(...n)<1e-8)continue;
+   const pts=ix.map(i=>vs[i]).filter((v,i,all)=>all.findIndex(w=>Math.hypot(...sub(v,w))<1e-8)===i);if(pts.length<3)continue;const n=cross(sub(pts[1],pts[0]),sub(pts[2],pts[0]));if(Math.hypot(...n)<1e-8)continue;
    // FACES are inward oriented; reverse the normal for outward lighting.
-   const normal=mul(unit(n),-1),center=mul(pts.reduce(add,[0,0,0]),.25);
+   const normal=mul(unit(n),-1),center=mul(pts.reduce(add,[0,0,0]),1/pts.length);
    if(dot(normal,sub(camera.position,center))<=0)continue;
    const points=proj.face(pts);if(points.length<3)continue;
    const depth=dot(sub(center,camera.position),unit(sub(camera.target,camera.position)));
