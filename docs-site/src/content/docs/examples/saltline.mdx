@@ -1,0 +1,46 @@
+---
+title: Saltline
+description: The realism-track example. A beacon keeper drives a salt-rusted crawler along a drowned refinery coast. The harder test of the skill, with image gates, a blind critic and fix rounds.
+---
+
+import { Aside, LinkCard } from '@astrojs/starlight/components';
+import ConceptHeader from '../../../components/ConceptHeader.astro';
+import PanelViewer from '../../../components/PanelViewer.astro';
+import PageGallery from '../../../components/PageGallery.astro';
+import CritiqueChart from '../../../components/CritiqueChart.astro';
+
+<ConceptHeader id="saltline" />
+
+<Aside type="caution" title="0 of 8 pages pass the realism rubric">
+Saltline was built to test the skill harder than the cartoon packs. All 13 pictures pass the automatic image gates, but no page reached the critic's pass mark. The mean page score went from 3.05 to 3.43 out of 5. The [results page](/concept-forge/about/results/) has the round-by-round numbers and what the run found in the tool.
+</Aside>
+
+<PanelViewer id="saltline" />
+
+## Storyboard and story
+
+<PageGallery id="saltline" kinds={['Storyboard', 'Story']} columns={1} />
+
+## Cast
+
+Realism cast sheets are orthographic: front, side and back on one baseline and one scale, with a 1.8 m figure for scale, a metres ruler and numbered material callouts.
+
+<PageGallery id="saltline" kinds={['Character']} columns={1} />
+
+## Sets
+
+Each set sheet holds the key art, a value study, the focal window and depth bands that the gates measure against, and the light setup.
+
+<PageGallery id="saltline" kinds={['Set']} columns={1} />
+
+## Level
+
+The level map uses a 0.5 m grid with metric checks for corridor width, doors, jumps, arenas and cover.
+
+<PageGallery id="saltline" kinds={['Level']} columns={1} />
+
+## Blind-critic scores
+
+<CritiqueChart id="saltline" />
+
+<LinkCard title="Results and evidence" description="Every round, the four tool faults the run found and fixed, and an honest reading of the engine's ceiling." href="/concept-forge/about/results/" />

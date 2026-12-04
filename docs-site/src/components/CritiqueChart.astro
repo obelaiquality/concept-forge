@@ -1,0 +1,35 @@
+---
+// Blind-critic scores per page: first round (open dot) to latest round (filled dot) on a 1-5 axis,
+// with the pass mark at 4. Read from critique.jsonl through collect().
+import { concept } from '../lib/concepts.mjs';
+
+interface Props { id: string }
+const c = concept(Astro.props.id);
+const rows = c.critique;
+const pct = (v: number) => ((v - 1) / 4) * 100;
+const passed = rows.filter((r) => r.pass).length;
+---
+{rows.length > 0 && (
+<figure class="cf-crit not-content">
+  <div class="cf-crit-rows">
+    {rows.map((r) => {
+      const one = r.rounds === 1;
+      const a = Math.min(r.first.mean, r.last.mean), b = Math.max(r.first.mean, r.last.mean);
+      return (
+        <div class="cf-crit-row">
+          <span class="nm">{r.page.replace(/^(sheet|setsheet|level)-/, '')}</span>
+          <div class="track">
+            <span class="pass" style="left:75%"></span>
+            {!one && <span class="seg" style={`left:${pct(a)}%;width:${pct(b) - pct(a)}%`}></span>}
+            {!one && <span class="a" style={`left:${pct(r.first.mean)}%`}></span>}
+            <span class={r.pass ? 'b ok' : 'b'} style={`left:${pct(r.last.mean)}%`}></span>
+          </div>
+          <span class="v">{one ? '' : `${r.first.mean.toFixed(2)} → `}{r.last.mean.toFixed(2)}{r.pass ? ' pass' : ''}</span>
+        </div>
+      );
+    })}
+    <div class="cf-crit-axis"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>
+  </div>
+  <figcaption>{passed} of {rows.length} pages pass. Open dot: the first critic round. Filled dot: the latest round. Dashed line: the pass mark (mean 4.0).{c.gates ? ` ${c.gates.pass} of ${c.gates.total} images pass the image gates.` : ''}</figcaption>
+</figure>
+)}

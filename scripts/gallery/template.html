@@ -69,6 +69,26 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .ctl button:hover{background:var(--cink);color:var(--paper)}
 .ctl button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ctl span{font-size:14px}
+.pv{margin-top:36px;border-top:1.5px solid var(--cink);padding-top:20px}
+.pvh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+.pvh span{font-size:14px}
+.pvw{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 32px;margin-top:16px;align-items:start}
+.pvs{position:relative}
+.pvs button.pg{all:unset;display:block;cursor:zoom-in;border-radius:12px;overflow:hidden;border:1.5px solid var(--cink);background:#fff;width:100%}
+.pvs button.pg:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.pvs img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.pvc .id{font:600 22px Fredoka,sans-serif;display:block}
+.pvc .sh{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.pvc .sh span{border:1.5px solid var(--cink);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.pvc .ac{font-size:16px}
+.pvc blockquote{margin:14px 0 0;padding-left:14px;border-left:4px solid var(--acc);font:600 19px/1.3 Fredoka,sans-serif}
+.pvc .ctl{margin-top:18px}
+.pvt{position:relative;display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:thin}
+.pvt button{all:unset;flex:none;width:96px;cursor:pointer;border-radius:8px;overflow:hidden;border:1.5px solid color-mix(in srgb,var(--cink) 30%,transparent);opacity:.62;background:#fff}
+.pvt button[aria-current=true]{opacity:1;border-color:var(--cink);box-shadow:0 0 0 2px var(--acc)}
+.pvt button:hover{opacity:1}
+.pvt button:focus-visible{outline:3px solid var(--acc);outline-offset:2px;opacity:1}
+.pvt img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .crit{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px}
 .crit p{font-size:15px}
 .rows{display:grid;gap:10px}
@@ -105,7 +125,7 @@ dialog::backdrop{background:rgb(15 12 20 / .82)}
 dialog img{max-width:none;width:min(2400px,94vw);height:auto}
 dialog form{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px;background:#fff;color:#221d2b;border-bottom:1px solid #e6e1ec;font-weight:700}
 dialog button{min-width:44px;min-height:44px;border-radius:99px;border:1.5px solid #221d2b;background:#fff;font:700 15px "Nunito Sans",sans-serif;cursor:pointer;padding:0 14px}
-@media(max-width:900px){.top,.ch .head,.crit,.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.top,.ch .head,.crit,.how,.pvw{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.figs strong{font-size:28px}.row,.axis{grid-template-columns:7em minmax(0,1fr) 5.5em}.strip{--h:62vh}nav .wrap{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav b{margin-right:8px}nav b,nav a{flex:none}}
 @media(prefers-reduced-motion:no-preference){.strip{scroll-behavior:smooth}}
 </style>
@@ -165,7 +185,6 @@ node --test test/*.test.mjs</pre></div>
 </div></section>
 <footer class="band"><div class="wrap">
   <p>Drawing engine: <a href="https://github.com/gogoymh/drawing-mcp">drawing-mcp</a>, vendored with one documented patch. All characters, sets and stories are original.</p>
-  <p>Built with Claude Code.</p>
 </div></footer>
 <dialog id="lb"><form method="dialog"><span id="lbt"></span><button value="close" aria-label="Close">Close</button></form><img id="lbi" alt=""></dialog>
 <script>
@@ -181,6 +200,38 @@ const first = C[0], board = first && first.pages.find((p) => p.file === 'board.p
 const bw = board ? board.w : 0, bh = board ? board.h : 0;
 if (board) document.getElementById('hero').innerHTML = `<button type="button" class="hero pg" data-src="img/${esc(first.id)}/board.png" data-t="${esc(first.title)}: storyboard" style="all:unset;display:block;cursor:zoom-in;border-radius:14px;overflow:hidden;border:1px solid var(--rule)"><img src="img/${esc(first.id)}/board.png" alt="Storyboard for ${esc(first.title)}" width="${bw}" height="${bh}"></button><p>${esc(first.title)}: the storyboard page, composed from character and set drawings. Select any page to see it at full size.</p>`;
 const pct = (v) => ((v - 1) / 4 * 100).toFixed(1);
+// storyboard panel viewer: one panel at a time, previous and next buttons, thumbnails, arrow keys and swipe
+const shotsView = (c) => {
+  const S = c.shots || [];
+  if (!S.length) return '';
+  const thumbs = S.map((p, i) => `<button type="button" data-i="${i}" aria-label="Panel ${esc(p.id)}" aria-current="${i === 0}"><img loading="lazy" src="img/${esc(c.id)}/${esc(p.file)}" alt="" width="96" height="54"></button>`).join('');
+  return `<div class="pv" id="pv-${esc(c.id)}" data-c="${esc(c.id)}" tabindex="0" aria-roledescription="carousel" aria-label="${esc(c.title)} storyboard panels">
+  <div class="pvh"><h3>Storyboard panels</h3><span>Use the buttons, the thumbnails or the arrow keys</span></div>
+  <div class="pvw"><div class="pvs"><button type="button" class="pg" data-src="" data-t=""><img src="" alt="" width="${S[0].w}" height="${S[0].h}"></button></div>
+  <div class="pvc" aria-live="polite"><span class="id"></span><div class="sh"></div><p class="ac"></p><blockquote></blockquote>
+  <div class="ctl"><button type="button" data-pv="-1" aria-label="Previous panel">←</button><button type="button" data-pv="1" aria-label="Next panel">→</button><span class="n"></span></div></div></div>
+  <div class="pvt">${thumbs}</div>
+</div>`;
+};
+const showShot = (v, i) => {
+  const c = C.find((x) => x.id === v.dataset.c), S = c.shots, k = (i + S.length) % S.length, p = S[k];
+  v.dataset.i = k;
+  const src = `img/${c.id}/${p.file}`, t = `${c.title}: panel ${p.id}`;
+  const b = v.querySelector('.pvs .pg'), im = b.querySelector('img');
+  b.dataset.src = src; b.dataset.t = t; im.src = src; im.alt = `Panel ${p.id}: ${p.action}`;
+  v.querySelector('.id').textContent = `Panel ${p.id} · beat ${p.beat}`;
+  v.querySelector('.sh').innerHTML = [p.shot, p.angle && `${p.angle} angle`, p.move].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('');
+  v.querySelector('.ac').textContent = p.action;
+  const q = v.querySelector('blockquote'); q.textContent = p.caption; q.hidden = !p.caption;
+  v.querySelector('.n').textContent = `${k + 1} / ${S.length}`;
+  const strip = v.querySelector('.pvt');
+  strip.querySelectorAll('button').forEach((t2, j) => {
+    t2.setAttribute('aria-current', String(j === k));
+    // scroll only the thumbnail strip, never the page
+    if (j === k && (t2.offsetLeft < strip.scrollLeft || t2.offsetLeft + t2.offsetWidth > strip.scrollLeft + strip.clientWidth)) strip.scrollLeft = t2.offsetLeft - 8;
+  });
+  const nx = S[(k + 1) % S.length]; if (nx) { const pre = new Image(); pre.src = `img/${c.id}/${nx.file}`; }
+};
 const chapter = (c) => {
   const pal = c.palette.map(([k, v, s]) => `<i title="${esc(k)}" style="--c:${esc(v)};${s ? `--s:${esc(s)}` : ''}"><u></u><s></s></i>`).join('');
   const facts = [
@@ -211,12 +262,24 @@ const chapter = (c) => {
   <div><div class="pal" aria-label="Palette: ${esc(c.palette.map((p) => p[0]).join(', '))}">${pal}</div><dl class="facts">${facts}</dl></div></div>
   <div class="strip" id="s-${esc(c.id)}">${pages}</div>
   <div class="ctl"><button type="button" data-dir="-1" data-s="s-${esc(c.id)}" aria-label="Previous page">←</button><button type="button" data-dir="1" data-s="s-${esc(c.id)}" aria-label="Next page">→</button><span>${shown.length} pages${shown.length < c.pages.length ? ' (storyboard at the top)' : ''}</span></div>
+  ${shotsView(c)}
   ${crit}
 </div></section>`;
 };
 document.getElementById('chapters').innerHTML = C.map(chapter).join('');
+document.querySelectorAll('.pv').forEach((v) => {
+  showShot(v, 0);
+  v.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); showShot(v, Number(v.dataset.i) + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  let x0 = null;
+  v.querySelector('.pvs').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  v.querySelector('.pvs').addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) showShot(v, Number(v.dataset.i) + (dx < 0 ? 1 : -1)); });
+});
 const step = (s, dir) => { const f = s.querySelector('figure'); if (f) s.scrollBy({ left: dir * (f.getBoundingClientRect().width + 20) }); };
 document.addEventListener('click', (e) => {
+  const pvb = e.target.closest('button[data-pv]');
+  if (pvb) { const v = pvb.closest('.pv'); showShot(v, Number(v.dataset.i) + Number(pvb.dataset.pv)); return; }
+  const th = e.target.closest('.pvt button');
+  if (th) { showShot(th.closest('.pv'), Number(th.dataset.i)); return; }
   const b = e.target.closest('button[data-dir]');
   if (b) { step(document.getElementById(b.dataset.s), Number(b.dataset.dir)); return; }
   const p = e.target.closest('button.pg');

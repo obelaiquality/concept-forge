@@ -26,7 +26,7 @@ Copy this checklist into your reply and tick it as you go.
 
 ```
 - [ ] 1 Brief: one-page story bible in concept.json (logline, tone, loop, cast, beats)
-- [ ] 2 Style lock: palette (6-14 named colours), light direction, line weight
+- [ ] 2 Style lock: palette (6-18 named colours), light direction, line weight
 - [ ] 3 Check: node FORGE/scripts/check.mjs <dir> passes with 0 errors
 - [ ] 4 Characters: front view per cast member, then other views and expressions
 - [ ] 5 Sets: key art per set

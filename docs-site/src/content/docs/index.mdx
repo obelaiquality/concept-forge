@@ -1,0 +1,95 @@
+---
+title: Game concepts drawn as code, checked like a build
+description: concept-forge is a Claude Code skill and a small build toolchain that turn a one-line game idea into a checked concept pack, with story, cast and set sheets, storyboard, beat chart and a solvable level map.
+template: splash
+hero:
+  title: Game concepts drawn as code, checked like a build
+  tagline: A Claude Code skill turns a one-line game idea into a pre-production pack. Every picture is a list of drawing calls that rebuilds the same way. Validators, image gates and a blind critic decide what passes, not the author.
+  image:
+    file: ../../assets/examples/saltline/p01.png
+    alt: Saltline storyboard panel 1.1, a tracked crawler rolls down a shed ramp at dusk
+  actions:
+    - text: Quick start
+      link: /concept-forge/start/quick-start/
+      icon: right-arrow
+    - text: See the examples
+      link: /concept-forge/examples/
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/obelaiquality/concept-forge
+      icon: github
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Figures from '../../components/Figures.astro';
+import PanelViewer from '../../components/PanelViewer.astro';
+import ConceptCards from '../../components/ConceptCards.astro';
+import ResultsTable from '../../components/ResultsTable.astro';
+
+<Figures />
+
+## What you get from one line
+
+Give the skill an idea such as "a beacon keeper races the tide along a drowned coast". It writes a `concept.json` with the story, cast, sets, beats, storyboard and level, checks it, and then draws every page with [drawing-mcp](https://github.com/gogoymh/drawing-mcp), an MCP server that gives an agent a paint app.
+
+<CardGrid>
+  <Card title="Story bible and beat chart" icon="open-book">
+    Logline, three pillars, a core loop and 6 to 12 beats in a named structure, with a pacing graph and a colour script.
+  </Card>
+  <Card title="Cast sheets" icon="seti:image">
+    Turnarounds on shared guide lines and a silhouette test at 64 px. Expressions for cartoon; metres and material callouts for realism.
+  </Card>
+  <Card title="Set sheets and key art" icon="puzzle">
+    Key art per set with a value study and a 70/20/10 colour split. For realism, also a focal window, depth bands and the gate results.
+  </Card>
+  <Card title="Storyboard and level map" icon="list-format">
+    Panels with shot, angle and camera move, and a grid level that a solver proves can be finished.
+  </Card>
+</CardGrid>
+
+## Saltline, panel by panel
+
+Saltline is the realism example: a beacon keeper, a tracked crawler and a dredger on a drowned refinery coast. Use the buttons, the thumbnails or the arrow keys.
+
+<PanelViewer id="saltline" />
+
+## Built like a build system
+
+<CardGrid>
+  <Card title="Scenes are code" icon="seti:json">
+    Each picture is a JSON list of drawing-mcp calls, written by small build scripts. A change is a diff, not a repaint.
+  </Card>
+  <Card title="Validators before pixels" icon="approve-check">
+    `check.mjs` lints the story and board rules, and a level solver searches position and keys held to prove the goal is reachable.
+  </Card>
+  <Card title="Image gates before opinions" icon="setting">
+    `metrics.mjs` measures value groups, a squint test, palette fit, depth, focal contrast, edges and the silhouette at 64 px.
+  </Card>
+  <Card title="A blind critic, not self-grading" icon="warning">
+    A separate agent scores each page against a rubric. In the first packs, authors passed 8 of 8 of their pages; the blind critic passed 2.
+  </Card>
+  <Card title="Dependency graph and cache" icon="random">
+    `forge.mjs build` runs scenes in dependency order, in parallel, and skips any scene whose content hash did not change.
+  </Card>
+  <Card title="Reproducible" icon="star">
+    `repro.mjs` builds a concept twice from nothing and compares every PNG byte for byte. Saltline gave 27 of 27 identical.
+  </Card>
+</CardGrid>
+
+## Four example packs
+
+Three cartoon packs and one realism test. Every number on the cards comes from the pack's own logs.
+
+<ConceptCards />
+
+## Results, as measured
+
+A page passes the blind critic at a mean of 4.0 out of 5 with no criterion under 3. The realism rubric adds more conditions. The realism pack did not reach the bar, and the [results page](/concept-forge/about/results/) says why.
+
+<ResultsTable />
+
+<CardGrid>
+  <LinkCard title="Quick start" description="Run the checks and build an example in a few minutes. Node 18 or later, no npm install." href="/concept-forge/start/quick-start/" />
+  <LinkCard title="How it works" description="From concept.json to gates and critics, step by step." href="/concept-forge/start/how-it-works/" />
+</CardGrid>

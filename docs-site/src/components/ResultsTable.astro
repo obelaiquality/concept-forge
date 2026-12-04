@@ -1,0 +1,26 @@
+---
+// Measured results per example: image gates and blind-critic page passes, from out/metrics.json
+// and critique.jsonl. The mean is over the latest critic round of each page.
+import { allConcepts } from '../lib/concepts.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rows = allConcepts().map((c) => {
+  const cr = c.critique;
+  const mean = (k: 'first' | 'last') => (cr.length ? cr.reduce((a, r) => a + r[k].mean, 0) / cr.length : 0);
+  return { id: c.id, title: c.title, track: c.style, gates: c.gates, passed: cr.filter((r) => r.pass).length, total: cr.length, first: mean('first'), last: mean('last') };
+});
+---
+<table>
+  <thead><tr><th>Concept</th><th>Track</th><th>Image gates</th><th>Blind critic: pages that pass</th><th>Mean page score, first → latest</th></tr></thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr>
+        <td><a href={`${base}/examples/${r.id}/`}>{r.title}</a></td>
+        <td>{r.track}</td>
+        <td>{r.gates ? `${r.gates.pass} of ${r.gates.total}` : 'not measured'}</td>
+        <td>{r.passed} of {r.total}</td>
+        <td>{r.first.toFixed(2)} → {r.last.toFixed(2)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

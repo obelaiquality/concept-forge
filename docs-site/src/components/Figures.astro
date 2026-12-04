@@ -1,0 +1,14 @@
+---
+// Headline counts across all example concepts, computed at build time.
+import { allConcepts } from '../lib/concepts.mjs';
+
+const cs = allConcepts();
+const n = (x: number) => Number(x).toLocaleString('en');
+const figs: [number, string][] = [
+  [cs.length, 'example concepts'],
+  [cs.reduce((a, c) => a + c.pages.length, 0), 'composed pages'],
+  [cs.reduce((a, c) => a + c.scenes, 0), 'scene files'],
+  [cs.reduce((a, c) => a + c.steps, 0), 'drawing steps in source'],
+];
+---
+<div class="cf-figs not-content">{figs.map(([v, l]) => <div><strong>{n(v)}</strong><span>{l}</span></div>)}</div>
