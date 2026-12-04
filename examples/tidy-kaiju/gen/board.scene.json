@@ -966,7 +966,7 @@
   {
    "tool": "draw_text",
    "layer": "text",
-   "text": "Zig is not done yet.",
+   "text": "Zig is not done yet. Wait for the lull.",
    "x": 62,
    "y": 1116.8,
    "size": 20,

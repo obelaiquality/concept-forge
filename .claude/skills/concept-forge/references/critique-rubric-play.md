@@ -24,6 +24,8 @@ Give each critic only what a player could learn from the pack:
 
 Never give a critic `critique.jsonl`, `EVIDENCE.md`, any art score, gate number, author note or an earlier round's play notes. In round 2, use fresh critics with the same inputs.
 
+Give the critic only these sections of this file: the persona table, the evidence rule, the criteria table and the pass rule. Do not give it the logging example or the fix rules: an example score line anchors the critic's scores.
+
 ## The evidence rule: play the first session
 
 Before any score, the critic writes a short walkthrough of a first session, in the first person, traced on the real level grid and its critical path:

@@ -52,6 +52,7 @@ A warning is a design smell. It does not fail the run.
 | `N walkable cells cannot be reached, e.g. ...` | Dead floor, tested with all keys held. Turn it into walls or connect it. |
 | `no sightlines` | The level declares none. |
 | `lock X is not on the critical path, so the player can skip it` | The gate teaches nothing. Put it on the route, or put a reward behind it. |
+| `critical path crosses no hazard or enemy cell` | The route is one forced line with nothing to weigh. Add a fork: a short way with 1 to 3 risky cells beside a safe way more than about 5 cells longer per risky cell (a risky cell costs the solver 6, a floor cell 1). |
 | `only N% of walkable cells are on the critical path: the level may feel aimless` | More than 75% of the walkable cells are off the route. Cut dead floor or add walls that guide. |
 
 ## Stats

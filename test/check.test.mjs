@@ -80,9 +80,9 @@ const cases = [
   ['bad shot enum', (c) => { c.storyboard.panels[0].shot = 'XWS'; }, /shot "XWS" invalid/],
   ['bad camera_move enum', (c) => { c.storyboard.panels[0].camera_move = 'spin'; }, /camera_move "spin" invalid/],
   ['level missing S', (c) => { c.levels[0].grid = c.levels[0].grid.map((r) => r.replace('S', '.')); }, /exactly one S, found 0/],
-  ['level two G', (c) => { c.levels[0].grid[1] = c.levels[0].grid[1].replace('..*', 'G.*'); }, /exactly one G, found 2/],
+  ['level two G', (c) => { const g = c.levels[0].grid; const y = g.findIndex((r) => r.includes('.')); g[y] = g[y].replace('.', 'G'); }, /exactly one G, found 2/],
   ['level ragged row', (c) => { c.levels[0].grid[3] += '.'; }, /row 3 has 25 cells/],
-  ['level unknown char', (c) => { c.levels[0].grid[1] = c.levels[0].grid[1].replace('T', 'x'); }, /unknown cell "x"/],
+  ['level unknown char', (c) => { c.levels[0].grid = c.levels[0].grid.map((r) => r.replace('T', 'x')); }, /unknown cell "x"/],
   ['level lock with no key', (c) => { c.levels[0].grid = c.levels[0].grid.map((r) => r.replace('2', '.')); }, /lock B has no key 2/],
   ['zone step wrong for structure', (c) => { c.levels[0].zones[0].step = 'act1'; }, /not a kishotenketsu step/],
 ];

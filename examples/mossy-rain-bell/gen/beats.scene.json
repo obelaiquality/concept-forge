@@ -109,7 +109,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "reach higher clouds for more drops",
+   "text": "freed clouds rain bridges, refill you",
    "x": 1700,
    "y": 76,
    "size": 18,
@@ -144,7 +144,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "water a seed so it grows a bridge",
+   "text": "spend it: bridge or jar",
    "x": 1432,
    "y": 76,
    "size": 18,
@@ -169,9 +169,9 @@
    "tool": "draw_gradient",
    "layer": "ui",
    "shape": "rounded_rectangle",
-   "x": 1096,
+   "x": 1136,
    "y": 68,
-   "width": 188,
+   "width": 148,
    "height": 78,
    "radius": 14,
    "color": "#f6eedd"
@@ -179,12 +179,12 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "catch a raindrop",
-   "x": 1190,
+   "text": "catch a drop",
+   "x": 1210,
    "y": 76,
    "size": 18,
    "align": "center",
-   "maxWidth": 174,
+   "maxWidth": 134,
    "lineHeight": 1.15,
    "font": "round",
    "color": "#3b2a25"
@@ -196,7 +196,7 @@
    "x": 104,
    "y": 196,
    "width": 1776,
-   "height": 437,
+   "height": 411,
    "radius": 18,
    "color": "#fbf7f0"
   },
@@ -210,7 +210,7 @@
    "x": 104,
    "y": 196,
    "width": 1776,
-   "height": 437,
+   "height": 411,
    "radius": 18
   },
   {
@@ -220,7 +220,7 @@
    "x": 202,
    "y": 222,
    "width": 413.5,
-   "height": 401,
+   "height": 375,
    "color": "#c8e8f1"
   },
   {
@@ -265,7 +265,7 @@
    "x": 619.5,
    "y": 222,
    "width": 413.5,
-   "height": 401,
+   "height": 375,
    "color": "#f8e6bc"
   },
   {
@@ -310,7 +310,7 @@
    "x": 1037,
    "y": 222,
    "width": 413.5,
-   "height": 401,
+   "height": 375,
    "color": "#dcc7dc"
   },
   {
@@ -355,7 +355,7 @@
    "x": 1454.5,
    "y": 222,
    "width": 413.5,
-   "height": 401,
+   "height": 375,
    "color": "#d2e5c0"
   },
   {
@@ -403,11 +403,11 @@
    "points": [
     [
      200,
-     593
+     567
     ],
     [
      1870,
-     593
+     567
     ]
    ]
   },
@@ -416,7 +416,7 @@
    "layer": "uitext",
    "text": "1",
    "x": 178,
-   "y": 580,
+   "y": 554,
    "size": 24,
    "align": "center",
    "font": "bold",
@@ -432,11 +432,11 @@
    "points": [
     [
      200,
-     516.75
+     497.25
     ],
     [
      1870,
-     516.75
+     497.25
     ]
    ]
   },
@@ -445,7 +445,7 @@
    "layer": "uitext",
    "text": "2",
    "x": 178,
-   "y": 503.75,
+   "y": 484.25,
    "size": 24,
    "align": "center",
    "font": "bold",
@@ -461,11 +461,11 @@
    "points": [
     [
      200,
-     440.5
+     427.5
     ],
     [
      1870,
-     440.5
+     427.5
     ]
    ]
   },
@@ -474,7 +474,7 @@
    "layer": "uitext",
    "text": "3",
    "x": 178,
-   "y": 427.5,
+   "y": 414.5,
    "size": 24,
    "align": "center",
    "font": "bold",
@@ -490,11 +490,11 @@
    "points": [
     [
      200,
-     364.25
+     357.75
     ],
     [
      1870,
-     364.25
+     357.75
     ]
    ]
   },
@@ -503,7 +503,7 @@
    "layer": "uitext",
    "text": "4",
    "x": 178,
-   "y": 351.25,
+   "y": 344.75,
    "size": 24,
    "align": "center",
    "font": "bold",
@@ -553,7 +553,7 @@
    "layer": "uitext",
    "text": "calm",
    "x": 110,
-   "y": 605,
+   "y": 579,
    "size": 18,
    "font": "round",
    "color": "#7c6f65"
@@ -578,11 +578,11 @@
    "points": [
     [
      304.375,
-     607
+     581
     ],
     [
      304.375,
-     609
+     583
     ]
    ]
   },
@@ -596,11 +596,11 @@
    "points": [
     [
      513.125,
-     530.75
+     511.25
     ],
     [
      513.125,
-     609
+     583
     ]
    ]
   },
@@ -614,11 +614,11 @@
    "points": [
     [
      721.875,
-     454.5
+     441.5
     ],
     [
      721.875,
-     609
+     583
     ]
    ]
   },
@@ -632,11 +632,11 @@
    "points": [
     [
      930.625,
-     454.5
+     441.5
     ],
     [
      930.625,
-     609
+     583
     ]
    ]
   },
@@ -650,11 +650,11 @@
    "points": [
     [
      1139.375,
-     378.25
+     371.75
     ],
     [
      1139.375,
-     609
+     583
     ]
    ]
   },
@@ -672,7 +672,7 @@
     ],
     [
      1348.125,
-     609
+     583
     ]
    ]
   },
@@ -686,11 +686,11 @@
    "points": [
     [
      1556.875,
-     378.25
+     371.75
     ],
     [
      1556.875,
-     609
+     583
     ]
    ]
   },
@@ -704,11 +704,11 @@
    "points": [
     [
      1765.625,
-     607
+     581
     ],
     [
      1765.625,
-     609
+     583
     ]
    ]
   },
@@ -723,23 +723,23 @@
    "points": [
     [
      304.375,
-     593
+     567
     ],
     [
      513.125,
-     516.75
+     497.25
     ],
     [
      721.875,
-     440.5
+     427.5
     ],
     [
      930.625,
-     440.5
+     427.5
     ],
     [
      1139.375,
-     364.25
+     357.75
     ],
     [
      1348.125,
@@ -747,11 +747,11 @@
     ],
     [
      1556.875,
-     364.25
+     357.75
     ],
     [
      1765.625,
-     593
+     567
     ]
    ]
   },
@@ -765,23 +765,23 @@
    "points": [
     [
      304.375,
-     593
+     567
     ],
     [
      513.125,
-     516.75
+     497.25
     ],
     [
      721.875,
-     440.5
+     427.5
     ],
     [
      930.625,
-     440.5
+     427.5
     ],
     [
      1139.375,
-     364.25
+     357.75
     ],
     [
      1348.125,
@@ -789,11 +789,11 @@
     ],
     [
      1556.875,
-     364.25
+     357.75
     ],
     [
      1765.625,
-     593
+     567
     ]
    ]
   },
@@ -802,7 +802,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 304.375,
-   "cy": 593,
+   "cy": 567,
    "rx": 19,
    "ry": 19,
    "color": "#3b2a25"
@@ -812,7 +812,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 304.375,
-   "cy": 593,
+   "cy": 567,
    "rx": 15,
    "ry": 15,
    "color": "#a8dcf0"
@@ -822,7 +822,7 @@
    "layer": "dots",
    "text": "1",
    "x": 304.375,
-   "y": 584,
+   "y": 558,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -833,7 +833,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 513.125,
-   "cy": 516.75,
+   "cy": 497.25,
    "rx": 19,
    "ry": 19,
    "color": "#3b2a25"
@@ -843,7 +843,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 513.125,
-   "cy": 516.75,
+   "cy": 497.25,
    "rx": 15,
    "ry": 15,
    "color": "#5cc8f2"
@@ -853,7 +853,7 @@
    "layer": "dots",
    "text": "2",
    "x": 513.125,
-   "y": 507.75,
+   "y": 488.25,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -864,7 +864,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 721.875,
-   "cy": 440.5,
+   "cy": 427.5,
    "rx": 19,
    "ry": 19,
    "color": "#3b2a25"
@@ -874,7 +874,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 721.875,
-   "cy": 440.5,
+   "cy": 427.5,
    "rx": 15,
    "ry": 15,
    "color": "#ebcf98"
@@ -884,7 +884,7 @@
    "layer": "dots",
    "text": "3",
    "x": 721.875,
-   "y": 431.5,
+   "y": 418.5,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -895,7 +895,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 930.625,
-   "cy": 440.5,
+   "cy": 427.5,
    "rx": 19,
    "ry": 19,
    "color": "#3b2a25"
@@ -905,7 +905,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 930.625,
-   "cy": 440.5,
+   "cy": 427.5,
    "rx": 15,
    "ry": 15,
    "color": "#7bbf5a"
@@ -915,7 +915,7 @@
    "layer": "dots",
    "text": "4",
    "x": 930.625,
-   "y": 431.5,
+   "y": 418.5,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -926,7 +926,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1139.375,
-   "cy": 364.25,
+   "cy": 357.75,
    "rx": 19,
    "ry": 19,
    "color": "#3b2a25"
@@ -936,7 +936,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1139.375,
-   "cy": 364.25,
+   "cy": 357.75,
    "rx": 15,
    "ry": 15,
    "color": "#9a62b3"
@@ -946,7 +946,7 @@
    "layer": "dots",
    "text": "5",
    "x": 1139.375,
-   "y": 355.25,
+   "y": 348.75,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -988,7 +988,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1556.875,
-   "cy": 364.25,
+   "cy": 357.75,
    "rx": 19,
    "ry": 19,
    "color": "#3b2a25"
@@ -998,7 +998,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1556.875,
-   "cy": 364.25,
+   "cy": 357.75,
    "rx": 15,
    "ry": 15,
    "color": "#f2c14e"
@@ -1008,7 +1008,7 @@
    "layer": "dots",
    "text": "7",
    "x": 1556.875,
-   "y": 355.25,
+   "y": 348.75,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -1019,7 +1019,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1765.625,
-   "cy": 593,
+   "cy": 567,
    "rx": 19,
    "ry": 19,
    "color": "#3b2a25"
@@ -1029,7 +1029,7 @@
    "layer": "dots",
    "shape": "ellipse",
    "cx": 1765.625,
-   "cy": 593,
+   "cy": 567,
    "rx": 15,
    "ry": 15,
    "color": "#c3e27f"
@@ -1039,7 +1039,7 @@
    "layer": "dots",
    "text": "8",
    "x": 1765.625,
-   "y": 584,
+   "y": 558,
    "size": 18,
    "align": "center",
    "font": "bold",
@@ -1084,9 +1084,9 @@
    "layer": "panels",
    "shape": "rounded_rectangle",
    "x": 104,
-   "y": 673,
+   "y": 647,
    "width": 1776,
-   "height": 377,
+   "height": 403,
    "radius": 18,
    "color": "#fbf7f0"
   },
@@ -1098,9 +1098,9 @@
    "color": "#3b2a25",
    "shape": "rounded_rectangle",
    "x": 104,
-   "y": 673,
+   "y": 647,
    "width": 1776,
-   "height": 377,
+   "height": 403,
    "radius": 18
   },
   {
@@ -1108,7 +1108,7 @@
    "layer": "uitext",
    "text": "COLOUR",
    "x": 110,
-   "y": 689,
+   "y": 663,
    "size": 18,
    "font": "bold",
    "color": "#3b2a25"
@@ -1118,7 +1118,7 @@
    "layer": "uitext",
    "text": "SCRIPT",
    "x": 110,
-   "y": 709,
+   "y": 683,
    "size": 18,
    "font": "bold",
    "color": "#3b2a25"
@@ -1128,7 +1128,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 208,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1142,7 +1142,7 @@
    "color": "#3b2a25",
    "shape": "rounded_rectangle",
    "x": 208,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1152,7 +1152,7 @@
    "layer": "uitext",
    "text": "#1",
    "x": 220,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#3b2a25"
@@ -1162,7 +1162,7 @@
    "layer": "uitext",
    "text": "1 min",
    "x": 390.75,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1173,7 +1173,7 @@
    "layer": "uitext",
    "text": "First drop",
    "x": 210,
-   "y": 739,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1183,9 +1183,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Catch a falling drop and water a seed",
+   "text": "Catch a falling drop and water the first seed",
    "x": 210,
-   "y": 812,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1197,7 +1197,7 @@
    "layer": "uitext",
    "text": "Water grows bridges",
    "x": 210,
-   "y": 930,
+   "y": 904,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1209,7 +1209,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 416.75,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1223,7 +1223,7 @@
    "color": "#3b2a25",
    "shape": "rounded_rectangle",
    "x": 416.75,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1233,7 +1233,7 @@
    "layer": "uitext",
    "text": "#2",
    "x": 428.75,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#3b2a25"
@@ -1243,7 +1243,7 @@
    "layer": "uitext",
    "text": "1 min",
    "x": 599.5,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1254,7 +1254,7 @@
    "layer": "uitext",
    "text": "A little cloud",
    "x": 418.75,
-   "y": 739,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1264,9 +1264,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Meet Drizzle, who refills drops",
+   "text": "Drizzle refills your drop at a checkpoint",
    "x": 418.75,
-   "y": 812,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1276,9 +1276,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Drops can be refilled",
+   "text": "A lost drop is only a short walk back",
    "x": 418.75,
-   "y": 930,
+   "y": 904,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1290,7 +1290,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 625.5,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1304,7 +1304,7 @@
    "color": "#3b2a25",
    "shape": "rounded_rectangle",
    "x": 625.5,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1314,7 +1314,7 @@
    "layer": "uitext",
    "text": "#3",
    "x": 637.5,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#3b2a25"
@@ -1324,7 +1324,7 @@
    "layer": "uitext",
    "text": "2 min",
    "x": 808.25,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1335,7 +1335,7 @@
    "layer": "uitext",
    "text": "Hot tiles",
    "x": 627.5,
-   "y": 739,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1345,9 +1345,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Cross sun tiles before the drop evaporates",
+   "text": "Run five sun tiles; a reward glints",
    "x": 627.5,
-   "y": 812,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1357,9 +1357,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Carrying has a timer",
+   "text": "Carrying has a timer, and risk can pay",
    "x": 627.5,
-   "y": 930,
+   "y": 904,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1371,7 +1371,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 834.25,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1385,7 +1385,7 @@
    "color": "#3b2a25",
    "shape": "rounded_rectangle",
    "x": 834.25,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1395,7 +1395,7 @@
    "layer": "uitext",
    "text": "#4",
    "x": 846.25,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#3b2a25"
@@ -1405,7 +1405,7 @@
    "layer": "uitext",
    "text": "2 min",
    "x": 1017,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1414,9 +1414,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Bridge chain",
+   "text": "Choose the bridge",
    "x": 836.25,
-   "y": 739,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1426,9 +1426,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Grow three seed bridges in a row",
+   "text": "Spend it on a bridge, or run the sun lane",
    "x": 836.25,
-   "y": 812,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1438,9 +1438,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Planning drop routes",
+   "text": "Safe and slow against fast and risky",
    "x": 836.25,
-   "y": 930,
+   "y": 904,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1452,7 +1452,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 1043,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1466,7 +1466,7 @@
    "color": "#3b2a25",
    "shape": "rounded_rectangle",
    "x": 1043,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1476,7 +1476,7 @@
    "layer": "uitext",
    "text": "#5",
    "x": 1055,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#3b2a25"
@@ -1486,7 +1486,7 @@
    "layer": "uitext",
    "text": "2 min",
    "x": 1225.75,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1497,7 +1497,7 @@
    "layer": "uitext",
    "text": "Pour it out",
    "x": 1045,
-   "y": 739,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1507,9 +1507,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Pour your only drop onto a cloud jar",
+   "text": "Wall jar for the key, high jar for a shortcut",
    "x": 1045,
-   "y": 812,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1519,9 +1519,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Letting go frees more rain",
+   "text": "Letting go frees rain; the pour picks the route",
    "x": 1045,
-   "y": 930,
+   "y": 904,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1533,7 +1533,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 1251.75,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1547,7 +1547,7 @@
    "color": "#3b2a25",
    "shape": "rounded_rectangle",
    "x": 1251.75,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1557,7 +1557,7 @@
    "layer": "uitext",
    "text": "#6",
    "x": 1263.75,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#3b2a25"
@@ -1567,7 +1567,7 @@
    "layer": "uitext",
    "text": "2 min",
    "x": 1434.5,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1578,7 +1578,7 @@
    "layer": "uitext",
    "text": "Thorn chase",
    "x": 1253.75,
-   "y": 739,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1588,9 +1588,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Outrun the Baron's thorn vines",
+   "text": "Run the thorns; the ledge skips a gate",
    "x": 1253.75,
-   "y": 812,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1602,7 +1602,7 @@
    "layer": "uitext",
    "text": "Freed clouds fight back",
    "x": 1253.75,
-   "y": 930,
+   "y": 904,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1614,7 +1614,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 1460.5,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1628,7 +1628,7 @@
    "color": "#3b2a25",
    "shape": "rounded_rectangle",
    "x": 1460.5,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1638,7 +1638,7 @@
    "layer": "uitext",
    "text": "#7",
    "x": 1472.5,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#3b2a25"
@@ -1648,7 +1648,7 @@
    "layer": "uitext",
    "text": "1 min",
    "x": 1643.25,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1659,7 +1659,7 @@
    "layer": "uitext",
    "text": "Ring the bell",
    "x": 1462.5,
-   "y": 739,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1669,9 +1669,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Climb the vine tower and ring the Rain Bell",
+   "text": "Unlock the tower and ring the Rain Bell",
    "x": 1462.5,
-   "y": 812,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1683,7 +1683,7 @@
    "layer": "uitext",
    "text": "Shared drops are stronger",
    "x": 1462.5,
-   "y": 930,
+   "y": 904,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1695,7 +1695,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 1669.25,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12,
@@ -1709,7 +1709,7 @@
    "color": "#3b2a25",
    "shape": "rounded_rectangle",
    "x": 1669.25,
-   "y": 687,
+   "y": 661,
    "width": 192.75,
    "height": 40,
    "radius": 12
@@ -1719,7 +1719,7 @@
    "layer": "uitext",
    "text": "#8",
    "x": 1681.25,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "font": "bold",
    "color": "#3b2a25"
@@ -1729,7 +1729,7 @@
    "layer": "uitext",
    "text": "1 min",
    "x": 1852,
-   "y": 696,
+   "y": 670,
    "size": 20,
    "align": "right",
    "font": "round",
@@ -1740,7 +1740,7 @@
    "layer": "uitext",
    "text": "Rain returns",
    "x": 1671.25,
-   "y": 739,
+   "y": 713,
    "size": 24,
    "font": "bold",
    "maxWidth": 190.75,
@@ -1750,9 +1750,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Walk the green garden in the rain",
+   "text": "Walk the green terraces in the rain",
    "x": 1671.25,
-   "y": 812,
+   "y": 786,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,
@@ -1764,7 +1764,7 @@
    "layer": "uitext",
    "text": "Calm and relief",
    "x": 1671.25,
-   "y": 930,
+   "y": 904,
    "size": 20,
    "maxWidth": 190.75,
    "lineHeight": 1.3,

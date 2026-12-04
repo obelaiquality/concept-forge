@@ -83,7 +83,7 @@
    "x": 36,
    "y": 130,
    "width": 1268,
-   "height": 748,
+   "height": 740,
    "radius": 18,
    "color": "#44302f",
    "opacity": 0.25
@@ -95,7 +95,7 @@
    "x": 34,
    "y": 126,
    "width": 1268,
-   "height": 748,
+   "height": 740,
    "radius": 18,
    "color": "#e9e0d2"
   },
@@ -109,287 +109,447 @@
    "x": 34,
    "y": 126,
    "width": 1268,
-   "height": 748,
+   "height": 740,
    "radius": 18
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 98,
-   "y": 192,
-   "width": 364,
-   "height": 52,
+   "x": 94,
+   "y": 188,
+   "width": 240,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 514,
-   "y": 192,
-   "width": 260,
-   "height": 52,
+   "x": 382,
+   "y": 188,
+   "width": 240,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 982,
-   "y": 192,
-   "width": 260,
-   "height": 52,
+   "x": 1102,
+   "y": 188,
+   "width": 144,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 98,
-   "y": 244,
-   "width": 676,
-   "height": 52,
+   "x": 94,
+   "y": 236,
+   "width": 240,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 982,
-   "y": 244,
-   "width": 260,
-   "height": 52,
+   "x": 382,
+   "y": 236,
+   "width": 240,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 98,
-   "y": 296,
-   "width": 104,
-   "height": 52,
+   "x": 1102,
+   "y": 236,
+   "width": 144,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 306,
-   "y": 296,
-   "width": 936,
-   "height": 52,
+   "x": 94,
+   "y": 284,
+   "width": 1152,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 98,
-   "y": 348,
-   "width": 364,
-   "height": 52,
+   "x": 94,
+   "y": 332,
+   "width": 1152,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 514,
-   "y": 348,
-   "width": 728,
-   "height": 52,
+   "x": 94,
+   "y": 380,
+   "width": 240,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 98,
-   "y": 400,
-   "width": 364,
-   "height": 52,
+   "x": 382,
+   "y": 380,
+   "width": 144,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 514,
-   "y": 400,
-   "width": 260,
-   "height": 52,
+   "x": 1102,
+   "y": 380,
+   "width": 144,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 982,
-   "y": 400,
-   "width": 260,
-   "height": 52,
+   "x": 430,
+   "y": 428,
+   "width": 144,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 1086,
-   "y": 452,
-   "width": 104,
-   "height": 52,
+   "x": 622,
+   "y": 428,
+   "width": 144,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 98,
-   "y": 504,
-   "width": 364,
-   "height": 52,
+   "x": 814,
+   "y": 428,
+   "width": 144,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 514,
-   "y": 504,
-   "width": 364,
-   "height": 52,
+   "x": 1006,
+   "y": 428,
+   "width": 240,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 930,
-   "y": 504,
-   "width": 312,
-   "height": 52,
+   "x": 430,
+   "y": 476,
+   "width": 144,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 98,
-   "y": 556,
-   "width": 364,
-   "height": 52,
+   "x": 622,
+   "y": 476,
+   "width": 48,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 514,
-   "y": 556,
-   "width": 364,
-   "height": 52,
+   "x": 718,
+   "y": 476,
+   "width": 48,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 930,
-   "y": 556,
-   "width": 312,
-   "height": 52,
+   "x": 814,
+   "y": 476,
+   "width": 48,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 98,
-   "y": 608,
-   "width": 364,
-   "height": 52,
+   "x": 910,
+   "y": 476,
+   "width": 48,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 514,
-   "y": 608,
-   "width": 364,
-   "height": 52,
+   "x": 1006,
+   "y": 476,
+   "width": 48,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 930,
-   "y": 608,
-   "width": 312,
-   "height": 52,
+   "x": 1102,
+   "y": 476,
+   "width": 144,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 98,
-   "y": 660,
-   "width": 1144,
-   "height": 52,
+   "x": 430,
+   "y": 524,
+   "width": 144,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 98,
-   "y": 712,
-   "width": 1144,
-   "height": 52,
+   "x": 622,
+   "y": 524,
+   "width": 48,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 98,
+   "x": 718,
+   "y": 524,
+   "width": 48,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 814,
+   "y": 524,
+   "width": 48,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 910,
+   "y": 524,
+   "width": 48,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 1006,
+   "y": 524,
+   "width": 48,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 1102,
+   "y": 524,
+   "width": 144,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 430,
+   "y": 572,
+   "width": 240,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 718,
+   "y": 572,
+   "width": 144,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 910,
+   "y": 572,
+   "width": 144,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 1102,
+   "y": 572,
+   "width": 144,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 94,
+   "y": 620,
+   "width": 336,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 1102,
+   "y": 620,
+   "width": 144,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 94,
+   "y": 668,
+   "width": 576,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 718,
+   "y": 668,
+   "width": 528,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 94,
+   "y": 716,
+   "width": 576,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 718,
+   "y": 716,
+   "width": 144,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 910,
+   "y": 716,
+   "width": 336,
+   "height": 48,
+   "color": "#F2E8CF"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "floor",
+   "shape": "rectangle",
+   "x": 94,
    "y": 764,
-   "width": 364,
-   "height": 52,
+   "width": 336,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 514,
+   "x": 478,
    "y": 764,
-   "width": 364,
-   "height": 52,
+   "width": 384,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "floor",
    "shape": "rectangle",
-   "x": 930,
+   "x": 910,
    "y": 764,
-   "width": 312,
-   "height": 52,
+   "width": 336,
+   "height": 48,
    "color": "#F2E8CF"
   },
   {
    "tool": "draw_gradient",
    "layer": "zones",
    "shape": "rectangle",
-   "x": 98,
-   "y": 192,
-   "width": 364,
-   "height": 260,
+   "x": 94,
+   "y": 620,
+   "width": 336,
+   "height": 192,
    "color": "#f58f7c"
   },
   {
@@ -399,19 +559,19 @@
    "size": 3,
    "color": "#a56459",
    "shape": "rectangle",
-   "x": 98,
-   "y": 192,
-   "width": 364,
-   "height": 260
+   "x": 94,
+   "y": 620,
+   "width": 336,
+   "height": 192
   },
   {
    "tool": "draw_gradient",
    "layer": "zones",
    "shape": "rectangle",
-   "x": 514,
-   "y": 192,
-   "width": 728,
-   "height": 260,
+   "x": 478,
+   "y": 428,
+   "width": 768,
+   "height": 384,
    "color": "#8fd3d6"
   },
   {
@@ -421,19 +581,19 @@
    "size": 3,
    "color": "#6d8a8b",
    "shape": "rectangle",
-   "x": 514,
-   "y": 192,
-   "width": 728,
-   "height": 260
+   "x": 478,
+   "y": 428,
+   "width": 768,
+   "height": 384
   },
   {
    "tool": "draw_gradient",
    "layer": "zones",
    "shape": "rectangle",
-   "x": 514,
-   "y": 504,
-   "width": 728,
-   "height": 312,
+   "x": 382,
+   "y": 188,
+   "width": 864,
+   "height": 240,
    "color": "#7d7fb8"
   },
   {
@@ -443,19 +603,19 @@
    "size": 3,
    "color": "#635b7a",
    "shape": "rectangle",
-   "x": 514,
-   "y": 504,
-   "width": 728,
-   "height": 312
+   "x": 382,
+   "y": 188,
+   "width": 864,
+   "height": 240
   },
   {
    "tool": "draw_gradient",
    "layer": "zones",
    "shape": "rectangle",
-   "x": 98,
-   "y": 504,
-   "width": 364,
-   "height": 312,
+   "x": 94,
+   "y": 188,
+   "width": 240,
+   "height": 240,
    "color": "#a9e0b8"
   },
   {
@@ -465,10 +625,10 @@
    "size": 3,
    "color": "#7c917a",
    "shape": "rectangle",
-   "x": 98,
-   "y": 504,
-   "width": 364,
-   "height": 312
+   "x": 94,
+   "y": 188,
+   "width": 240,
+   "height": 240
   },
   {
    "tool": "stroke",
@@ -484,117 +644,127 @@
      ],
      [
       46,
-      868
+      860
      ]
     ],
     [
      [
-      98,
+      94,
       140
      ],
      [
-      98,
-      868
+      94,
+      860
      ]
     ],
     [
      [
-      150,
+      142,
       140
      ],
      [
-      150,
-      868
+      142,
+      860
      ]
     ],
     [
      [
-      202,
+      190,
       140
      ],
      [
-      202,
-      868
+      190,
+      860
      ]
     ],
     [
      [
-      254,
+      238,
       140
      ],
      [
-      254,
-      868
+      238,
+      860
      ]
     ],
     [
      [
-      306,
+      286,
       140
      ],
      [
-      306,
-      868
+      286,
+      860
      ]
     ],
     [
      [
-      358,
+      334,
       140
      ],
      [
-      358,
-      868
+      334,
+      860
      ]
     ],
     [
      [
-      410,
+      382,
       140
      ],
      [
-      410,
-      868
+      382,
+      860
      ]
     ],
     [
      [
-      462,
+      430,
       140
      ],
      [
-      462,
-      868
+      430,
+      860
      ]
     ],
     [
      [
-      514,
+      478,
       140
      ],
      [
-      514,
-      868
+      478,
+      860
      ]
     ],
     [
      [
-      566,
+      526,
       140
      ],
      [
-      566,
-      868
+      526,
+      860
      ]
     ],
     [
      [
-      618,
+      574,
       140
      ],
      [
-      618,
-      868
+      574,
+      860
+     ]
+    ],
+    [
+     [
+      622,
+      140
+     ],
+     [
+      622,
+      860
      ]
     ],
     [
@@ -604,117 +774,127 @@
      ],
      [
       670,
-      868
+      860
      ]
     ],
     [
      [
-      722,
+      718,
       140
      ],
      [
-      722,
-      868
+      718,
+      860
      ]
     ],
     [
      [
-      774,
+      766,
       140
      ],
      [
-      774,
-      868
+      766,
+      860
      ]
     ],
     [
      [
-      826,
+      814,
       140
      ],
      [
-      826,
-      868
+      814,
+      860
      ]
     ],
     [
      [
-      878,
+      862,
       140
      ],
      [
-      878,
-      868
+      862,
+      860
      ]
     ],
     [
      [
-      930,
+      910,
       140
      ],
      [
-      930,
-      868
+      910,
+      860
      ]
     ],
     [
      [
-      982,
+      958,
       140
      ],
      [
-      982,
-      868
+      958,
+      860
      ]
     ],
     [
      [
-      1034,
+      1006,
       140
      ],
      [
-      1034,
-      868
+      1006,
+      860
      ]
     ],
     [
      [
-      1086,
+      1054,
       140
      ],
      [
-      1086,
-      868
+      1054,
+      860
      ]
     ],
     [
      [
-      1138,
+      1102,
       140
      ],
      [
-      1138,
-      868
+      1102,
+      860
      ]
     ],
     [
      [
-      1190,
+      1150,
       140
      ],
      [
-      1190,
-      868
+      1150,
+      860
      ]
     ],
     [
      [
-      1242,
+      1198,
       140
      ],
      [
-      1242,
-      868
+      1198,
+      860
+     ]
+    ],
+    [
+     [
+      1246,
+      140
+     ],
+     [
+      1246,
+      860
      ]
     ],
     [
@@ -724,7 +904,7 @@
      ],
      [
       1294,
-      868
+      860
      ]
     ],
     [
@@ -740,111 +920,121 @@
     [
      [
       46,
-      192
+      188
      ],
      [
       1294,
-      192
+      188
      ]
     ],
     [
      [
       46,
-      244
+      236
      ],
      [
       1294,
-      244
+      236
      ]
     ],
     [
      [
       46,
-      296
+      284
      ],
      [
       1294,
-      296
+      284
      ]
     ],
     [
      [
       46,
-      348
+      332
      ],
      [
       1294,
-      348
+      332
      ]
     ],
     [
      [
       46,
-      400
+      380
      ],
      [
       1294,
-      400
+      380
      ]
     ],
     [
      [
       46,
-      452
+      428
      ],
      [
       1294,
-      452
+      428
      ]
     ],
     [
      [
       46,
-      504
+      476
      ],
      [
       1294,
-      504
+      476
      ]
     ],
     [
      [
       46,
-      556
+      524
      ],
      [
       1294,
-      556
+      524
      ]
     ],
     [
      [
       46,
-      608
+      572
      ],
      [
       1294,
-      608
+      572
      ]
     ],
     [
      [
       46,
-      660
+      620
      ],
      [
       1294,
-      660
+      620
      ]
     ],
     [
      [
       46,
-      712
+      668
      ],
      [
       1294,
-      712
+      668
+     ]
+    ],
+    [
+     [
+      46,
+      716
+     ],
+     [
+      1294,
+      716
      ]
     ],
     [
@@ -860,21 +1050,21 @@
     [
      [
       46,
-      816
+      812
      ],
      [
       1294,
-      816
+      812
      ]
     ],
     [
      [
       46,
-      868
+      860
      ],
      [
       1294,
-      868
+      860
      ]
     ]
    ]
@@ -886,7 +1076,7 @@
    "x": 46,
    "y": 140,
    "width": 1248,
-   "height": 52,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -900,7 +1090,7 @@
    "x": 45,
    "y": 139,
    "width": 1250,
-   "height": 54,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -909,9 +1099,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 192,
-   "width": 52,
-   "height": 52,
+   "y": 188,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -923,9 +1113,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 191,
-   "width": 54,
-   "height": 54,
+   "y": 187,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -933,10 +1123,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 462,
-   "y": 192,
-   "width": 52,
-   "height": 52,
+   "x": 334,
+   "y": 188,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -947,10 +1137,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 461,
-   "y": 191,
-   "width": 54,
-   "height": 54,
+   "x": 333,
+   "y": 187,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -958,10 +1148,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 1242,
-   "y": 192,
-   "width": 52,
-   "height": 52,
+   "x": 622,
+   "y": 188,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -972,10 +1162,35 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 1241,
-   "y": 191,
-   "width": 54,
-   "height": 54,
+   "x": 621,
+   "y": 187,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1246,
+   "y": 188,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1245,
+   "y": 187,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -984,9 +1199,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 244,
-   "width": 52,
-   "height": 52,
+   "y": 236,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -998,9 +1213,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 243,
-   "width": 54,
-   "height": 54,
+   "y": 235,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1008,10 +1223,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 1242,
-   "y": 244,
-   "width": 52,
-   "height": 52,
+   "x": 334,
+   "y": 236,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1022,10 +1237,60 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 1241,
-   "y": 243,
-   "width": 54,
-   "height": 54,
+   "x": 333,
+   "y": 235,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 622,
+   "y": 236,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 621,
+   "y": 235,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1246,
+   "y": 236,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1245,
+   "y": 235,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1034,9 +1299,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 296,
-   "width": 52,
-   "height": 52,
+   "y": 284,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1048,9 +1313,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 295,
-   "width": 54,
-   "height": 54,
+   "y": 283,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1058,10 +1323,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 202,
-   "y": 296,
-   "width": 104,
-   "height": 52,
+   "x": 1246,
+   "y": 284,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1072,35 +1337,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 201,
-   "y": 295,
-   "width": 106,
-   "height": 54,
-   "radius": 6,
-   "opacity": 0.8
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "walls",
-   "shape": "rounded_rectangle",
-   "x": 1242,
-   "y": 296,
-   "width": 52,
-   "height": 52,
-   "radius": 5,
-   "color": "#3D3D3D"
-  },
-  {
-   "tool": "stroke",
-   "layer": "walls",
-   "brush": "pen",
-   "size": 2,
-   "color": "#413736",
-   "shape": "rounded_rectangle",
-   "x": 1241,
-   "y": 295,
-   "width": 54,
-   "height": 54,
+   "x": 1245,
+   "y": 283,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1109,9 +1349,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 348,
-   "width": 52,
-   "height": 52,
+   "y": 332,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1123,9 +1363,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 347,
-   "width": 54,
-   "height": 54,
+   "y": 331,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1133,10 +1373,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 462,
-   "y": 348,
-   "width": 52,
-   "height": 52,
+   "x": 1246,
+   "y": 332,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1147,35 +1387,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 461,
-   "y": 347,
-   "width": 54,
-   "height": 54,
-   "radius": 6,
-   "opacity": 0.8
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "walls",
-   "shape": "rounded_rectangle",
-   "x": 1242,
-   "y": 348,
-   "width": 52,
-   "height": 52,
-   "radius": 5,
-   "color": "#3D3D3D"
-  },
-  {
-   "tool": "stroke",
-   "layer": "walls",
-   "brush": "pen",
-   "size": 2,
-   "color": "#413736",
-   "shape": "rounded_rectangle",
-   "x": 1241,
-   "y": 347,
-   "width": 54,
-   "height": 54,
+   "x": 1245,
+   "y": 331,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1184,9 +1399,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 400,
-   "width": 52,
-   "height": 52,
+   "y": 380,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1198,9 +1413,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 399,
-   "width": 54,
-   "height": 54,
+   "y": 379,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1208,10 +1423,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 462,
-   "y": 400,
-   "width": 52,
-   "height": 52,
+   "x": 334,
+   "y": 380,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1222,10 +1437,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 461,
-   "y": 399,
-   "width": 54,
-   "height": 54,
+   "x": 333,
+   "y": 379,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1233,10 +1448,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 1242,
-   "y": 400,
-   "width": 52,
-   "height": 52,
+   "x": 526,
+   "y": 380,
+   "width": 576,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1247,10 +1462,35 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 1241,
-   "y": 399,
-   "width": 54,
-   "height": 54,
+   "x": 525,
+   "y": 379,
+   "width": 578,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1246,
+   "y": 380,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1245,
+   "y": 379,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1259,9 +1499,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 452,
-   "width": 1040,
-   "height": 52,
+   "y": 428,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1273,9 +1513,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 451,
-   "width": 1042,
-   "height": 54,
+   "y": 427,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1283,10 +1523,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 1190,
-   "y": 452,
-   "width": 104,
-   "height": 52,
+   "x": 574,
+   "y": 428,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1297,10 +1537,85 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 1189,
-   "y": 451,
-   "width": 106,
-   "height": 54,
+   "x": 573,
+   "y": 427,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 766,
+   "y": 428,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 765,
+   "y": 427,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 958,
+   "y": 428,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 957,
+   "y": 427,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1246,
+   "y": 428,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1245,
+   "y": 427,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1309,9 +1624,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 504,
-   "width": 52,
-   "height": 52,
+   "y": 476,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1323,9 +1638,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 503,
-   "width": 54,
-   "height": 54,
+   "y": 475,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1333,10 +1648,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 462,
-   "y": 504,
-   "width": 52,
-   "height": 52,
+   "x": 574,
+   "y": 476,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1347,10 +1662,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 461,
-   "y": 503,
-   "width": 54,
-   "height": 54,
+   "x": 573,
+   "y": 475,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1358,10 +1673,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 878,
-   "y": 504,
-   "width": 52,
-   "height": 52,
+   "x": 670,
+   "y": 476,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1372,10 +1687,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 877,
-   "y": 503,
-   "width": 54,
-   "height": 54,
+   "x": 669,
+   "y": 475,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1383,10 +1698,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 1242,
-   "y": 504,
-   "width": 52,
-   "height": 52,
+   "x": 766,
+   "y": 476,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1397,10 +1712,110 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 1241,
-   "y": 503,
-   "width": 54,
-   "height": 54,
+   "x": 765,
+   "y": 475,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 862,
+   "y": 476,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 861,
+   "y": 475,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 958,
+   "y": 476,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 957,
+   "y": 475,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1054,
+   "y": 476,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1053,
+   "y": 475,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1246,
+   "y": 476,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1245,
+   "y": 475,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1409,9 +1824,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 556,
-   "width": 52,
-   "height": 52,
+   "y": 524,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1423,9 +1838,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 555,
-   "width": 54,
-   "height": 54,
+   "y": 523,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1433,10 +1848,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 462,
-   "y": 556,
-   "width": 52,
-   "height": 52,
+   "x": 574,
+   "y": 524,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1447,10 +1862,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 461,
-   "y": 555,
-   "width": 54,
-   "height": 54,
+   "x": 573,
+   "y": 523,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1458,10 +1873,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 878,
-   "y": 556,
-   "width": 52,
-   "height": 52,
+   "x": 670,
+   "y": 524,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1472,10 +1887,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 877,
-   "y": 555,
-   "width": 54,
-   "height": 54,
+   "x": 669,
+   "y": 523,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1483,10 +1898,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 1242,
-   "y": 556,
-   "width": 52,
-   "height": 52,
+   "x": 766,
+   "y": 524,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1497,10 +1912,110 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 1241,
-   "y": 555,
-   "width": 54,
-   "height": 54,
+   "x": 765,
+   "y": 523,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 862,
+   "y": 524,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 861,
+   "y": 523,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 958,
+   "y": 524,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 957,
+   "y": 523,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1054,
+   "y": 524,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1053,
+   "y": 523,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1246,
+   "y": 524,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1245,
+   "y": 523,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1509,9 +2024,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 608,
-   "width": 52,
-   "height": 52,
+   "y": 572,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1523,9 +2038,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 607,
-   "width": 54,
-   "height": 54,
+   "y": 571,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1533,10 +2048,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 462,
-   "y": 608,
-   "width": 52,
-   "height": 52,
+   "x": 670,
+   "y": 572,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1547,10 +2062,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 461,
-   "y": 607,
-   "width": 54,
-   "height": 54,
+   "x": 669,
+   "y": 571,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1558,10 +2073,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 878,
-   "y": 608,
-   "width": 52,
-   "height": 52,
+   "x": 862,
+   "y": 572,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1572,10 +2087,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 877,
-   "y": 607,
-   "width": 54,
-   "height": 54,
+   "x": 861,
+   "y": 571,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1583,10 +2098,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 1242,
-   "y": 608,
-   "width": 52,
-   "height": 52,
+   "x": 1054,
+   "y": 572,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1597,10 +2112,35 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 1241,
-   "y": 607,
-   "width": 54,
-   "height": 54,
+   "x": 1053,
+   "y": 571,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1246,
+   "y": 572,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1245,
+   "y": 571,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1609,9 +2149,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 660,
-   "width": 52,
-   "height": 52,
+   "y": 620,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1623,9 +2163,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 659,
-   "width": 54,
-   "height": 54,
+   "y": 619,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1633,10 +2173,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 1242,
-   "y": 660,
-   "width": 52,
-   "height": 52,
+   "x": 430,
+   "y": 620,
+   "width": 672,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1647,10 +2187,35 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 1241,
-   "y": 659,
-   "width": 54,
-   "height": 54,
+   "x": 429,
+   "y": 619,
+   "width": 674,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1246,
+   "y": 620,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1245,
+   "y": 619,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1659,9 +2224,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 712,
-   "width": 52,
-   "height": 52,
+   "y": 668,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1673,9 +2238,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 711,
-   "width": 54,
-   "height": 54,
+   "y": 667,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1683,10 +2248,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 1242,
-   "y": 712,
-   "width": 52,
-   "height": 52,
+   "x": 670,
+   "y": 668,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1697,10 +2262,135 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 1241,
-   "y": 711,
-   "width": 54,
-   "height": 54,
+   "x": 669,
+   "y": 667,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1246,
+   "y": 668,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1245,
+   "y": 667,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 46,
+   "y": 716,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 45,
+   "y": 715,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 670,
+   "y": 716,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 669,
+   "y": 715,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 862,
+   "y": 716,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 861,
+   "y": 715,
+   "width": 50,
+   "height": 50,
+   "radius": 6,
+   "opacity": 0.8
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "walls",
+   "shape": "rounded_rectangle",
+   "x": 1246,
+   "y": 716,
+   "width": 48,
+   "height": 48,
+   "radius": 5,
+   "color": "#3D3D3D"
+  },
+  {
+   "tool": "stroke",
+   "layer": "walls",
+   "brush": "pen",
+   "size": 2,
+   "color": "#413736",
+   "shape": "rounded_rectangle",
+   "x": 1245,
+   "y": 715,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1710,8 +2400,8 @@
    "shape": "rounded_rectangle",
    "x": 46,
    "y": 764,
-   "width": 52,
-   "height": 52,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1724,8 +2414,8 @@
    "shape": "rounded_rectangle",
    "x": 45,
    "y": 763,
-   "width": 54,
-   "height": 54,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1733,10 +2423,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 462,
+   "x": 430,
    "y": 764,
-   "width": 52,
-   "height": 52,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1747,10 +2437,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 461,
+   "x": 429,
    "y": 763,
-   "width": 54,
-   "height": 54,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1758,10 +2448,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 878,
+   "x": 862,
    "y": 764,
-   "width": 52,
-   "height": 52,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1772,10 +2462,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 877,
+   "x": 861,
    "y": 763,
-   "width": 54,
-   "height": 54,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1783,10 +2473,10 @@
    "tool": "draw_gradient",
    "layer": "walls",
    "shape": "rounded_rectangle",
-   "x": 1242,
+   "x": 1246,
    "y": 764,
-   "width": 52,
-   "height": 52,
+   "width": 48,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1797,10 +2487,10 @@
    "size": 2,
    "color": "#413736",
    "shape": "rounded_rectangle",
-   "x": 1241,
+   "x": 1245,
    "y": 763,
-   "width": 54,
-   "height": 54,
+   "width": 50,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1809,9 +2499,9 @@
    "layer": "walls",
    "shape": "rounded_rectangle",
    "x": 46,
-   "y": 816,
+   "y": 812,
    "width": 1248,
-   "height": 52,
+   "height": 48,
    "radius": 5,
    "color": "#3D3D3D"
   },
@@ -1823,9 +2513,9 @@
    "color": "#413736",
    "shape": "rounded_rectangle",
    "x": 45,
-   "y": 815,
+   "y": 811,
    "width": 1250,
-   "height": 54,
+   "height": 50,
    "radius": 6,
    "opacity": 0.8
   },
@@ -1833,10 +2523,10 @@
    "tool": "draw_gradient",
    "layer": "water",
    "shape": "rounded_rectangle",
-   "x": 774,
-   "y": 192,
-   "width": 208,
-   "height": 52,
+   "x": 670,
+   "y": 188,
+   "width": 432,
+   "height": 48,
    "radius": 4,
    "color": "#5AA9E6"
   },
@@ -1850,56 +2540,116 @@
    "smooth": true,
    "points": [
     [
-     782,
-     213.16
+     678,
+     207.84
     ],
     [
-     798,
-     205.16
+     693.4074074074074,
+     199.84
     ],
     [
-     814,
-     213.16
+     708.8148148148148,
+     207.84
     ],
     [
-     830,
-     205.16
+     724.2222222222222,
+     199.84
     ],
     [
-     846,
-     213.16
+     739.6296296296297,
+     207.84
     ],
     [
-     862,
-     205.16
+     755.0370370370371,
+     199.84
     ],
     [
-     878,
-     213.16
+     770.4444444444445,
+     207.84
     ],
     [
-     894,
-     205.16
+     785.8518518518518,
+     199.84
     ],
     [
-     910,
-     213.16
+     801.2592592592592,
+     207.84
     ],
     [
-     926,
-     205.16
+     816.6666666666666,
+     199.84
     ],
     [
-     942,
-     213.16
+     832.0740740740741,
+     207.84
     ],
     [
-     958,
-     205.16
+     847.4814814814815,
+     199.84
     ],
     [
-     974,
-     213.16
+     862.8888888888889,
+     207.84
+    ],
+    [
+     878.2962962962963,
+     199.84
+    ],
+    [
+     893.7037037037037,
+     207.84
+    ],
+    [
+     909.1111111111111,
+     199.84
+    ],
+    [
+     924.5185185185185,
+     207.84
+    ],
+    [
+     939.9259259259259,
+     199.84
+    ],
+    [
+     955.3333333333333,
+     207.84
+    ],
+    [
+     970.7407407407408,
+     199.84
+    ],
+    [
+     986.1481481481482,
+     207.84
+    ],
+    [
+     1001.5555555555555,
+     199.84
+    ],
+    [
+     1016.962962962963,
+     207.84
+    ],
+    [
+     1032.3703703703704,
+     199.84
+    ],
+    [
+     1047.7777777777778,
+     207.84
+    ],
+    [
+     1063.1851851851852,
+     199.84
+    ],
+    [
+     1078.5925925925926,
+     207.84
+    ],
+    [
+     1094,
+     199.84
     ]
    ]
   },
@@ -1913,56 +2663,116 @@
    "smooth": true,
    "points": [
     [
-     782,
-     232.4
+     678,
+     225.6
     ],
     [
-     798,
-     224.4
+     693.4074074074074,
+     217.6
     ],
     [
-     814,
-     232.4
+     708.8148148148148,
+     225.6
     ],
     [
-     830,
-     224.4
+     724.2222222222222,
+     217.6
     ],
     [
-     846,
-     232.4
+     739.6296296296297,
+     225.6
     ],
     [
-     862,
-     224.4
+     755.0370370370371,
+     217.6
     ],
     [
-     878,
-     232.4
+     770.4444444444445,
+     225.6
     ],
     [
-     894,
-     224.4
+     785.8518518518518,
+     217.6
     ],
     [
-     910,
-     232.4
+     801.2592592592592,
+     225.6
     ],
     [
-     926,
-     224.4
+     816.6666666666666,
+     217.6
     ],
     [
-     942,
-     232.4
+     832.0740740740741,
+     225.6
     ],
     [
-     958,
-     224.4
+     847.4814814814815,
+     217.6
     ],
     [
-     974,
-     232.4
+     862.8888888888889,
+     225.6
+    ],
+    [
+     878.2962962962963,
+     217.6
+    ],
+    [
+     893.7037037037037,
+     225.6
+    ],
+    [
+     909.1111111111111,
+     217.6
+    ],
+    [
+     924.5185185185185,
+     225.6
+    ],
+    [
+     939.9259259259259,
+     217.6
+    ],
+    [
+     955.3333333333333,
+     225.6
+    ],
+    [
+     970.7407407407408,
+     217.6
+    ],
+    [
+     986.1481481481482,
+     225.6
+    ],
+    [
+     1001.5555555555555,
+     217.6
+    ],
+    [
+     1016.962962962963,
+     225.6
+    ],
+    [
+     1032.3703703703704,
+     217.6
+    ],
+    [
+     1047.7777777777778,
+     225.6
+    ],
+    [
+     1063.1851851851852,
+     217.6
+    ],
+    [
+     1078.5925925925926,
+     225.6
+    ],
+    [
+     1094,
+     217.6
     ]
    ]
   },
@@ -1970,10 +2780,10 @@
    "tool": "draw_gradient",
    "layer": "water",
    "shape": "rounded_rectangle",
-   "x": 774,
-   "y": 244,
-   "width": 208,
-   "height": 52,
+   "x": 670,
+   "y": 236,
+   "width": 432,
+   "height": 48,
    "radius": 4,
    "color": "#5AA9E6"
   },
@@ -1987,56 +2797,116 @@
    "smooth": true,
    "points": [
     [
-     782,
-     265.16
+     678,
+     255.84
     ],
     [
-     798,
-     257.16
+     693.4074074074074,
+     247.84
     ],
     [
-     814,
-     265.16
+     708.8148148148148,
+     255.84
     ],
     [
-     830,
-     257.16
+     724.2222222222222,
+     247.84
     ],
     [
-     846,
-     265.16
+     739.6296296296297,
+     255.84
     ],
     [
-     862,
-     257.16
+     755.0370370370371,
+     247.84
     ],
     [
-     878,
-     265.16
+     770.4444444444445,
+     255.84
     ],
     [
-     894,
-     257.16
+     785.8518518518518,
+     247.84
     ],
     [
-     910,
-     265.16
+     801.2592592592592,
+     255.84
     ],
     [
-     926,
-     257.16
+     816.6666666666666,
+     247.84
     ],
     [
-     942,
-     265.16
+     832.0740740740741,
+     255.84
     ],
     [
-     958,
-     257.16
+     847.4814814814815,
+     247.84
     ],
     [
-     974,
-     265.16
+     862.8888888888889,
+     255.84
+    ],
+    [
+     878.2962962962963,
+     247.84
+    ],
+    [
+     893.7037037037037,
+     255.84
+    ],
+    [
+     909.1111111111111,
+     247.84
+    ],
+    [
+     924.5185185185185,
+     255.84
+    ],
+    [
+     939.9259259259259,
+     247.84
+    ],
+    [
+     955.3333333333333,
+     255.84
+    ],
+    [
+     970.7407407407408,
+     247.84
+    ],
+    [
+     986.1481481481482,
+     255.84
+    ],
+    [
+     1001.5555555555555,
+     247.84
+    ],
+    [
+     1016.962962962963,
+     255.84
+    ],
+    [
+     1032.3703703703704,
+     247.84
+    ],
+    [
+     1047.7777777777778,
+     255.84
+    ],
+    [
+     1063.1851851851852,
+     247.84
+    ],
+    [
+     1078.5925925925926,
+     255.84
+    ],
+    [
+     1094,
+     247.84
     ]
    ]
   },
@@ -2050,56 +2920,116 @@
    "smooth": true,
    "points": [
     [
-     782,
-     284.4
+     678,
+     273.6
     ],
     [
-     798,
-     276.4
+     693.4074074074074,
+     265.6
     ],
     [
-     814,
-     284.4
+     708.8148148148148,
+     273.6
     ],
     [
-     830,
-     276.4
+     724.2222222222222,
+     265.6
     ],
     [
-     846,
-     284.4
+     739.6296296296297,
+     273.6
     ],
     [
-     862,
-     276.4
+     755.0370370370371,
+     265.6
     ],
     [
-     878,
-     284.4
+     770.4444444444445,
+     273.6
     ],
     [
-     894,
-     276.4
+     785.8518518518518,
+     265.6
     ],
     [
-     910,
-     284.4
+     801.2592592592592,
+     273.6
     ],
     [
-     926,
-     276.4
+     816.6666666666666,
+     265.6
     ],
     [
-     942,
-     284.4
+     832.0740740740741,
+     273.6
     ],
     [
-     958,
-     276.4
+     847.4814814814815,
+     265.6
     ],
     [
-     974,
-     284.4
+     862.8888888888889,
+     273.6
+    ],
+    [
+     878.2962962962963,
+     265.6
+    ],
+    [
+     893.7037037037037,
+     273.6
+    ],
+    [
+     909.1111111111111,
+     265.6
+    ],
+    [
+     924.5185185185185,
+     273.6
+    ],
+    [
+     939.9259259259259,
+     265.6
+    ],
+    [
+     955.3333333333333,
+     273.6
+    ],
+    [
+     970.7407407407408,
+     265.6
+    ],
+    [
+     986.1481481481482,
+     273.6
+    ],
+    [
+     1001.5555555555555,
+     265.6
+    ],
+    [
+     1016.962962962963,
+     273.6
+    ],
+    [
+     1032.3703703703704,
+     265.6
+    ],
+    [
+     1047.7777777777778,
+     273.6
+    ],
+    [
+     1063.1851851851852,
+     265.6
+    ],
+    [
+     1078.5925925925926,
+     273.6
+    ],
+    [
+     1094,
+     265.6
     ]
    ]
   },
@@ -2107,10 +3037,10 @@
    "tool": "draw_gradient",
    "layer": "water",
    "shape": "rounded_rectangle",
-   "x": 774,
-   "y": 400,
-   "width": 208,
-   "height": 52,
+   "x": 94,
+   "y": 428,
+   "width": 336,
+   "height": 48,
    "radius": 4,
    "color": "#5AA9E6"
   },
@@ -2124,56 +3054,92 @@
    "smooth": true,
    "points": [
     [
-     782,
-     421.16
+     102,
+     447.84
     ],
     [
-     798,
-     413.16
+     117.23809523809524,
+     439.84
     ],
     [
-     814,
-     421.16
+     132.47619047619048,
+     447.84
     ],
     [
-     830,
-     413.16
+     147.71428571428572,
+     439.84
     ],
     [
-     846,
-     421.16
+     162.95238095238096,
+     447.84
     ],
     [
-     862,
-     413.16
+     178.1904761904762,
+     439.84
     ],
     [
-     878,
-     421.16
+     193.42857142857144,
+     447.84
     ],
     [
-     894,
-     413.16
+     208.66666666666669,
+     439.84
     ],
     [
-     910,
-     421.16
+     223.9047619047619,
+     447.84
     ],
     [
-     926,
-     413.16
+     239.14285714285714,
+     439.84
     ],
     [
-     942,
-     421.16
+     254.38095238095238,
+     447.84
     ],
     [
-     958,
-     413.16
+     269.6190476190476,
+     439.84
     ],
     [
-     974,
-     421.16
+     284.8571428571429,
+     447.84
+    ],
+    [
+     300.0952380952381,
+     439.84
+    ],
+    [
+     315.33333333333337,
+     447.84
+    ],
+    [
+     330.57142857142856,
+     439.84
+    ],
+    [
+     345.8095238095238,
+     447.84
+    ],
+    [
+     361.04761904761904,
+     439.84
+    ],
+    [
+     376.2857142857143,
+     447.84
+    ],
+    [
+     391.5238095238095,
+     439.84
+    ],
+    [
+     406.76190476190476,
+     447.84
+    ],
+    [
+     422,
+     439.84
     ]
    ]
   },
@@ -2187,56 +3153,719 @@
    "smooth": true,
    "points": [
     [
-     782,
-     440.4
+     102,
+     465.6
     ],
     [
-     798,
-     432.4
+     117.23809523809524,
+     457.6
     ],
     [
-     814,
-     440.4
+     132.47619047619048,
+     465.6
     ],
     [
-     830,
-     432.4
+     147.71428571428572,
+     457.6
     ],
     [
-     846,
-     440.4
+     162.95238095238096,
+     465.6
     ],
     [
-     862,
-     432.4
+     178.1904761904762,
+     457.6
     ],
     [
-     878,
-     440.4
+     193.42857142857144,
+     465.6
     ],
     [
-     894,
-     432.4
+     208.66666666666669,
+     457.6
     ],
     [
-     910,
-     440.4
+     223.9047619047619,
+     465.6
     ],
     [
-     926,
-     432.4
+     239.14285714285714,
+     457.6
     ],
     [
-     942,
-     440.4
+     254.38095238095238,
+     465.6
     ],
     [
-     958,
-     432.4
+     269.6190476190476,
+     457.6
     ],
     [
-     974,
-     440.4
+     284.8571428571429,
+     465.6
+    ],
+    [
+     300.0952380952381,
+     457.6
+    ],
+    [
+     315.33333333333337,
+     465.6
+    ],
+    [
+     330.57142857142856,
+     457.6
+    ],
+    [
+     345.8095238095238,
+     465.6
+    ],
+    [
+     361.04761904761904,
+     457.6
+    ],
+    [
+     376.2857142857143,
+     465.6
+    ],
+    [
+     391.5238095238095,
+     457.6
+    ],
+    [
+     406.76190476190476,
+     465.6
+    ],
+    [
+     422,
+     457.6
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "water",
+   "shape": "rounded_rectangle",
+   "x": 94,
+   "y": 476,
+   "width": 336,
+   "height": 48,
+   "radius": 4,
+   "color": "#5AA9E6"
+  },
+  {
+   "tool": "stroke",
+   "layer": "water",
+   "brush": "pen",
+   "size": 2,
+   "color": "#ffffff",
+   "opacity": 0.8,
+   "smooth": true,
+   "points": [
+    [
+     102,
+     495.84
+    ],
+    [
+     117.23809523809524,
+     487.84
+    ],
+    [
+     132.47619047619048,
+     495.84
+    ],
+    [
+     147.71428571428572,
+     487.84
+    ],
+    [
+     162.95238095238096,
+     495.84
+    ],
+    [
+     178.1904761904762,
+     487.84
+    ],
+    [
+     193.42857142857144,
+     495.84
+    ],
+    [
+     208.66666666666669,
+     487.84
+    ],
+    [
+     223.9047619047619,
+     495.84
+    ],
+    [
+     239.14285714285714,
+     487.84
+    ],
+    [
+     254.38095238095238,
+     495.84
+    ],
+    [
+     269.6190476190476,
+     487.84
+    ],
+    [
+     284.8571428571429,
+     495.84
+    ],
+    [
+     300.0952380952381,
+     487.84
+    ],
+    [
+     315.33333333333337,
+     495.84
+    ],
+    [
+     330.57142857142856,
+     487.84
+    ],
+    [
+     345.8095238095238,
+     495.84
+    ],
+    [
+     361.04761904761904,
+     487.84
+    ],
+    [
+     376.2857142857143,
+     495.84
+    ],
+    [
+     391.5238095238095,
+     487.84
+    ],
+    [
+     406.76190476190476,
+     495.84
+    ],
+    [
+     422,
+     487.84
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "water",
+   "brush": "pen",
+   "size": 2,
+   "color": "#ffffff",
+   "opacity": 0.8,
+   "smooth": true,
+   "points": [
+    [
+     102,
+     513.6
+    ],
+    [
+     117.23809523809524,
+     505.6
+    ],
+    [
+     132.47619047619048,
+     513.6
+    ],
+    [
+     147.71428571428572,
+     505.6
+    ],
+    [
+     162.95238095238096,
+     513.6
+    ],
+    [
+     178.1904761904762,
+     505.6
+    ],
+    [
+     193.42857142857144,
+     513.6
+    ],
+    [
+     208.66666666666669,
+     505.6
+    ],
+    [
+     223.9047619047619,
+     513.6
+    ],
+    [
+     239.14285714285714,
+     505.6
+    ],
+    [
+     254.38095238095238,
+     513.6
+    ],
+    [
+     269.6190476190476,
+     505.6
+    ],
+    [
+     284.8571428571429,
+     513.6
+    ],
+    [
+     300.0952380952381,
+     505.6
+    ],
+    [
+     315.33333333333337,
+     513.6
+    ],
+    [
+     330.57142857142856,
+     505.6
+    ],
+    [
+     345.8095238095238,
+     513.6
+    ],
+    [
+     361.04761904761904,
+     505.6
+    ],
+    [
+     376.2857142857143,
+     513.6
+    ],
+    [
+     391.5238095238095,
+     505.6
+    ],
+    [
+     406.76190476190476,
+     513.6
+    ],
+    [
+     422,
+     505.6
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "water",
+   "shape": "rounded_rectangle",
+   "x": 94,
+   "y": 524,
+   "width": 336,
+   "height": 48,
+   "radius": 4,
+   "color": "#5AA9E6"
+  },
+  {
+   "tool": "stroke",
+   "layer": "water",
+   "brush": "pen",
+   "size": 2,
+   "color": "#ffffff",
+   "opacity": 0.8,
+   "smooth": true,
+   "points": [
+    [
+     102,
+     543.84
+    ],
+    [
+     117.23809523809524,
+     535.84
+    ],
+    [
+     132.47619047619048,
+     543.84
+    ],
+    [
+     147.71428571428572,
+     535.84
+    ],
+    [
+     162.95238095238096,
+     543.84
+    ],
+    [
+     178.1904761904762,
+     535.84
+    ],
+    [
+     193.42857142857144,
+     543.84
+    ],
+    [
+     208.66666666666669,
+     535.84
+    ],
+    [
+     223.9047619047619,
+     543.84
+    ],
+    [
+     239.14285714285714,
+     535.84
+    ],
+    [
+     254.38095238095238,
+     543.84
+    ],
+    [
+     269.6190476190476,
+     535.84
+    ],
+    [
+     284.8571428571429,
+     543.84
+    ],
+    [
+     300.0952380952381,
+     535.84
+    ],
+    [
+     315.33333333333337,
+     543.84
+    ],
+    [
+     330.57142857142856,
+     535.84
+    ],
+    [
+     345.8095238095238,
+     543.84
+    ],
+    [
+     361.04761904761904,
+     535.84
+    ],
+    [
+     376.2857142857143,
+     543.84
+    ],
+    [
+     391.5238095238095,
+     535.84
+    ],
+    [
+     406.76190476190476,
+     543.84
+    ],
+    [
+     422,
+     535.84
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "water",
+   "brush": "pen",
+   "size": 2,
+   "color": "#ffffff",
+   "opacity": 0.8,
+   "smooth": true,
+   "points": [
+    [
+     102,
+     561.6
+    ],
+    [
+     117.23809523809524,
+     553.6
+    ],
+    [
+     132.47619047619048,
+     561.6
+    ],
+    [
+     147.71428571428572,
+     553.6
+    ],
+    [
+     162.95238095238096,
+     561.6
+    ],
+    [
+     178.1904761904762,
+     553.6
+    ],
+    [
+     193.42857142857144,
+     561.6
+    ],
+    [
+     208.66666666666669,
+     553.6
+    ],
+    [
+     223.9047619047619,
+     561.6
+    ],
+    [
+     239.14285714285714,
+     553.6
+    ],
+    [
+     254.38095238095238,
+     561.6
+    ],
+    [
+     269.6190476190476,
+     553.6
+    ],
+    [
+     284.8571428571429,
+     561.6
+    ],
+    [
+     300.0952380952381,
+     553.6
+    ],
+    [
+     315.33333333333337,
+     561.6
+    ],
+    [
+     330.57142857142856,
+     553.6
+    ],
+    [
+     345.8095238095238,
+     561.6
+    ],
+    [
+     361.04761904761904,
+     553.6
+    ],
+    [
+     376.2857142857143,
+     561.6
+    ],
+    [
+     391.5238095238095,
+     553.6
+    ],
+    [
+     406.76190476190476,
+     561.6
+    ],
+    [
+     422,
+     553.6
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "water",
+   "shape": "rounded_rectangle",
+   "x": 94,
+   "y": 572,
+   "width": 336,
+   "height": 48,
+   "radius": 4,
+   "color": "#5AA9E6"
+  },
+  {
+   "tool": "stroke",
+   "layer": "water",
+   "brush": "pen",
+   "size": 2,
+   "color": "#ffffff",
+   "opacity": 0.8,
+   "smooth": true,
+   "points": [
+    [
+     102,
+     591.84
+    ],
+    [
+     117.23809523809524,
+     583.84
+    ],
+    [
+     132.47619047619048,
+     591.84
+    ],
+    [
+     147.71428571428572,
+     583.84
+    ],
+    [
+     162.95238095238096,
+     591.84
+    ],
+    [
+     178.1904761904762,
+     583.84
+    ],
+    [
+     193.42857142857144,
+     591.84
+    ],
+    [
+     208.66666666666669,
+     583.84
+    ],
+    [
+     223.9047619047619,
+     591.84
+    ],
+    [
+     239.14285714285714,
+     583.84
+    ],
+    [
+     254.38095238095238,
+     591.84
+    ],
+    [
+     269.6190476190476,
+     583.84
+    ],
+    [
+     284.8571428571429,
+     591.84
+    ],
+    [
+     300.0952380952381,
+     583.84
+    ],
+    [
+     315.33333333333337,
+     591.84
+    ],
+    [
+     330.57142857142856,
+     583.84
+    ],
+    [
+     345.8095238095238,
+     591.84
+    ],
+    [
+     361.04761904761904,
+     583.84
+    ],
+    [
+     376.2857142857143,
+     591.84
+    ],
+    [
+     391.5238095238095,
+     583.84
+    ],
+    [
+     406.76190476190476,
+     591.84
+    ],
+    [
+     422,
+     583.84
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "water",
+   "brush": "pen",
+   "size": 2,
+   "color": "#ffffff",
+   "opacity": 0.8,
+   "smooth": true,
+   "points": [
+    [
+     102,
+     609.6
+    ],
+    [
+     117.23809523809524,
+     601.6
+    ],
+    [
+     132.47619047619048,
+     609.6
+    ],
+    [
+     147.71428571428572,
+     601.6
+    ],
+    [
+     162.95238095238096,
+     609.6
+    ],
+    [
+     178.1904761904762,
+     601.6
+    ],
+    [
+     193.42857142857144,
+     609.6
+    ],
+    [
+     208.66666666666669,
+     601.6
+    ],
+    [
+     223.9047619047619,
+     609.6
+    ],
+    [
+     239.14285714285714,
+     601.6
+    ],
+    [
+     254.38095238095238,
+     609.6
+    ],
+    [
+     269.6190476190476,
+     601.6
+    ],
+    [
+     284.8571428571429,
+     609.6
+    ],
+    [
+     300.0952380952381,
+     601.6
+    ],
+    [
+     315.33333333333337,
+     609.6
+    ],
+    [
+     330.57142857142856,
+     601.6
+    ],
+    [
+     345.8095238095238,
+     609.6
+    ],
+    [
+     361.04761904761904,
+     601.6
+    ],
+    [
+     376.2857142857143,
+     609.6
+    ],
+    [
+     391.5238095238095,
+     601.6
+    ],
+    [
+     406.76190476190476,
+     609.6
+    ],
+    [
+     422,
+     601.6
     ]
    ]
   },
@@ -2248,12 +3877,12 @@
    "color": "#8E8E8E",
    "points": [
     [
-     1164,
-     322
+     1222,
+     452
     ],
     [
-     1164,
-     270
+     1222,
+     212
     ]
    ]
   },
@@ -2265,20 +3894,41 @@
    "color": "#8E8E8E",
    "points": [
     [
-     748,
-     686
+     1126,
+     692
     ],
     [
-     748,
-     634
+     1126,
+     356
     ],
     [
-     696,
-     634
+     838,
+     356
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "paths",
+   "brush": "dashed",
+   "size": 3,
+   "color": "#8E8E8E",
+   "points": [
+    [
+     1126,
+     692
     ],
     [
-     696,
-     582
+     1126,
+     356
+    ],
+    [
+     454,
+     356
+    ],
+    [
+     454,
+     548
     ]
    ]
   },
@@ -2291,64 +3941,56 @@
    "join": true,
    "points": [
     [
-     124,
-     218
+     166,
+     740
     ],
     [
-     436,
-     218
+     406,
+     740
     ],
     [
-     436,
-     270
+     406,
+     788
     ],
     [
-     748,
-     270
+     406,
+     740
     ],
     [
-     748,
-     322
+     646,
+     740
     ],
     [
-     1216,
-     322
+     646,
+     788
     ],
     [
-     1216,
-     218
+     838,
+     788
     ],
     [
-     1112,
-     218
+     838,
+     692
     ],
     [
-     1112,
-     530
+     1222,
+     692
     ],
     [
-     956,
-     530
+     1222,
+     452
     ],
     [
-     956,
-     686
+     1126,
+     452
     ],
     [
-     748,
-     686
+     1126,
+     356
     ],
     [
-     748,
-     738
-    ],
-    [
-     228,
-     738
-    ],
-    [
-     228,
-     790
+     262,
+     356
     ]
    ]
   },
@@ -2358,16 +4000,16 @@
    "shape": "polygon",
    "points": [
     [
-     439,
-     218
+     406,
+     791
     ],
     [
-     428,
-     224.05
+     399.95,
+     780
     ],
     [
-     428,
-     211.95
+     412.05,
+     780
     ]
    ],
    "color": "#ffffff"
@@ -2381,16 +4023,16 @@
    "closed": true,
    "points": [
     [
-     439,
-     218
+     406,
+     791
     ],
     [
-     428,
-     224.05
+     399.95,
+     780
     ],
     [
-     428,
-     211.95
+     412.05,
+     780
     ]
    ]
   },
@@ -2400,16 +4042,16 @@
    "shape": "polygon",
    "points": [
     [
-     751,
-     270
+     646,
+     791
     ],
     [
-     740,
-     276.05
+     639.95,
+     780
     ],
     [
-     740,
-     263.95
+     652.05,
+     780
     ]
    ],
    "color": "#ffffff"
@@ -2423,16 +4065,16 @@
    "closed": true,
    "points": [
     [
-     751,
-     270
+     646,
+     791
     ],
     [
-     740,
-     276.05
+     639.95,
+     780
     ],
     [
-     740,
-     263.95
+     652.05,
+     780
     ]
    ]
   },
@@ -2442,16 +4084,16 @@
    "shape": "polygon",
    "points": [
     [
-     1063,
-     322
+     889,
+     692
     ],
     [
-     1052,
-     328.05
+     878,
+     698.05
     ],
     [
-     1052,
-     315.95
+     878,
+     685.95
     ]
    ],
    "color": "#ffffff"
@@ -2465,16 +4107,16 @@
    "closed": true,
    "points": [
     [
-     1063,
-     322
+     889,
+     692
     ],
     [
-     1052,
-     328.05
+     878,
+     698.05
     ],
     [
-     1052,
-     315.95
+     878,
+     685.95
     ]
    ]
   },
@@ -2484,16 +4126,16 @@
    "shape": "polygon",
    "points": [
     [
-     1109,
-     218
+     1225,
+     692
     ],
     [
-     1120,
-     211.95
+     1214,
+     698.05
     ],
     [
-     1120,
-     224.05
+     1214,
+     685.95
     ]
    ],
    "color": "#ffffff"
@@ -2507,16 +4149,16 @@
    "closed": true,
    "points": [
     [
-     1109,
-     218
+     1225,
+     692
     ],
     [
-     1120,
-     211.95
+     1214,
+     698.05
     ],
     [
-     1120,
-     224.05
+     1214,
+     685.95
     ]
    ]
   },
@@ -2526,16 +4168,16 @@
    "shape": "polygon",
    "points": [
     [
-     1057,
-     530
+     1123,
+     452
     ],
     [
-     1068,
-     523.95
+     1134,
+     445.95
     ],
     [
-     1068,
-     536.05
+     1134,
+     458.05
     ]
    ],
    "color": "#ffffff"
@@ -2549,16 +4191,16 @@
    "closed": true,
    "points": [
     [
-     1057,
-     530
+     1123,
+     452
     ],
     [
-     1068,
-     523.95
+     1134,
+     445.95
     ],
     [
-     1068,
-     536.05
+     1134,
+     458.05
     ]
    ]
   },
@@ -2568,16 +4210,16 @@
    "shape": "polygon",
    "points": [
     [
-     849,
-     686
+     883,
+     356
     ],
     [
-     860,
-     679.95
+     894,
+     349.95
     ],
     [
-     860,
-     692.05
+     894,
+     362.05
     ]
    ],
    "color": "#ffffff"
@@ -2591,16 +4233,16 @@
    "closed": true,
    "points": [
     [
-     849,
-     686
+     883,
+     356
     ],
     [
-     860,
-     679.95
+     894,
+     349.95
     ],
     [
-     860,
-     692.05
+     894,
+     362.05
     ]
    ]
   },
@@ -2610,16 +4252,16 @@
    "shape": "polygon",
    "points": [
     [
-     537,
-     738
+     547,
+     356
     ],
     [
-     548,
-     731.95
+     558,
+     349.95
     ],
     [
-     548,
-     744.05
+     558,
+     362.05
     ]
    ],
    "color": "#ffffff"
@@ -2633,16 +4275,16 @@
    "closed": true,
    "points": [
     [
-     537,
-     738
+     547,
+     356
     ],
     [
-     548,
-     731.95
+     558,
+     349.95
     ],
     [
-     548,
-     744.05
+     558,
+     362.05
     ]
    ]
   },
@@ -2652,16 +4294,16 @@
    "shape": "polygon",
    "points": [
     [
-     228,
-     790
+     262,
+     356
     ],
     [
-     219.75,
-     775
+     277,
+     347.75
     ],
     [
-     236.25,
-     775
+     277,
+     364.25
     ]
    ],
    "color": "#E63946"
@@ -2675,16 +4317,16 @@
    "closed": true,
    "points": [
     [
-     228,
-     790
+     262,
+     356
     ],
     [
-     219.75,
-     775
+     277,
+     347.75
     ],
     [
-     236.25,
-     775
+     277,
+     364.25
     ]
    ]
   },
@@ -2692,144 +4334,10 @@
    "tool": "draw_gradient",
    "layer": "objects",
    "shape": "ellipse",
-   "cx": 124,
-   "cy": 218,
-   "rx": 18.72,
-   "ry": 18.72,
-   "color": "#2E9E4F"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "ellipse",
-   "cx": 124,
-   "cy": 218,
-   "rx": 18.72,
-   "ry": 18.72
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "S",
-   "x": 124,
-   "y": 207.08,
-   "size": 21,
-   "align": "center",
-   "font": "round",
-   "color": "#ffffff"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "rounded_rectangle",
-   "x": 261.28,
-   "y": 203.024,
-   "width": 37.44,
-   "height": 29.951999999999998,
-   "radius": 5,
-   "color": "#FFD166"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "rounded_rectangle",
-   "x": 261.28,
-   "y": 203.024,
-   "width": 37.44,
-   "height": 29.951999999999998,
-   "radius": 5
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "T",
-   "x": 280,
-   "y": 207.08,
-   "size": 21,
-   "align": "center",
-   "font": "round",
-   "color": "#44302f"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "ellipse",
-   "cx": 1216,
-   "cy": 218,
-   "rx": 17.784,
-   "ry": 17.784,
-   "color": "#F2B705"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "ellipse",
-   "cx": 1216,
-   "cy": 218,
-   "rx": 17.784,
-   "ry": 17.784
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "K2",
-   "x": 1216,
-   "y": 210.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#44302f"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "ellipse",
-   "cx": 592,
-   "cy": 270,
-   "rx": 17.784,
-   "ry": 17.784,
-   "color": "#F2B705"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "ellipse",
-   "cx": 592,
-   "cy": 270,
-   "rx": 17.784,
-   "ry": 17.784
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "K1",
-   "x": 592,
-   "y": 262.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#44302f"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "ellipse",
-   "cx": 1164,
-   "cy": 270,
-   "rx": 14.975999999999999,
-   "ry": 14.975999999999999,
+   "cx": 1222,
+   "cy": 212,
+   "rx": 13.824000000000002,
+   "ry": 13.824000000000002,
    "color": "#FF8FAB"
   },
   {
@@ -2839,18 +4347,18 @@
    "size": 2,
    "color": "#44302f",
    "shape": "ellipse",
-   "cx": 1164,
-   "cy": 270,
-   "rx": 14.975999999999999,
-   "ry": 14.975999999999999
+   "cx": 1222,
+   "cy": 212,
+   "rx": 13.824000000000002,
+   "ry": 13.824000000000002
   },
   {
    "tool": "draw_text",
    "layer": "objtext",
    "text": "+",
-   "x": 1164,
-   "y": 257.52,
-   "size": 24,
+   "x": 1222,
+   "y": 200.56,
+   "size": 22,
    "align": "center",
    "font": "round",
    "color": "#44302f"
@@ -2858,369 +4366,19 @@
   {
    "tool": "draw_gradient",
    "layer": "objects",
-   "shape": "rounded_rectangle",
-   "x": 782.216,
-   "y": 304.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6,
-   "color": "#8D5524"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "rounded_rectangle",
-   "x": 782.216,
-   "y": 304.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "L1",
-   "x": 800,
-   "y": 314.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#ffffff"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "rounded_rectangle",
-   "x": 834.216,
-   "y": 304.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6,
-   "color": "#8D5524"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "rounded_rectangle",
-   "x": 834.216,
-   "y": 304.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "L1",
-   "x": 852,
-   "y": 314.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#ffffff"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "rounded_rectangle",
-   "x": 886.216,
-   "y": 304.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6,
-   "color": "#8D5524"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "rounded_rectangle",
-   "x": 886.216,
-   "y": 304.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "L1",
-   "x": 904,
-   "y": 314.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#ffffff"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "rounded_rectangle",
-   "x": 938.216,
-   "y": 304.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6,
-   "color": "#8D5524"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "rounded_rectangle",
-   "x": 938.216,
-   "y": 304.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "L1",
-   "x": 956,
-   "y": 314.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#ffffff"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "rounded_rectangle",
-   "x": 782.216,
-   "y": 356.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6,
-   "color": "#8D5524"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "rounded_rectangle",
-   "x": 782.216,
-   "y": 356.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "L1",
-   "x": 800,
-   "y": 366.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#ffffff"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "rounded_rectangle",
-   "x": 834.216,
-   "y": 356.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6,
-   "color": "#8D5524"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "rounded_rectangle",
-   "x": 834.216,
-   "y": 356.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "L1",
-   "x": 852,
-   "y": 366.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#ffffff"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "rounded_rectangle",
-   "x": 886.216,
-   "y": 356.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6,
-   "color": "#8D5524"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "rounded_rectangle",
-   "x": 886.216,
-   "y": 356.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "L1",
-   "x": 904,
-   "y": 366.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#ffffff"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "rounded_rectangle",
-   "x": 938.216,
-   "y": 356.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6,
-   "color": "#8D5524"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "rounded_rectangle",
-   "x": 938.216,
-   "y": 356.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "L1",
-   "x": 956,
-   "y": 366.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#ffffff"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "rounded_rectangle",
-   "x": 1094.216,
-   "y": 460.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6,
-   "color": "#8D5524"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "rounded_rectangle",
-   "x": 1094.216,
-   "y": 460.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "L2",
-   "x": 1112,
-   "y": 470.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#ffffff"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "rounded_rectangle",
-   "x": 1146.216,
-   "y": 460.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6,
-   "color": "#8D5524"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "shape": "rounded_rectangle",
-   "x": 1146.216,
-   "y": 460.216,
-   "width": 35.568,
-   "height": 35.568,
-   "radius": 6
-  },
-  {
-   "tool": "draw_text",
-   "layer": "objtext",
-   "text": "L2",
-   "x": 1164,
-   "y": 470.2,
-   "size": 15,
-   "align": "center",
-   "font": "round",
-   "color": "#ffffff"
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
    "shape": "polygon",
    "points": [
     [
-     156.344,
-     599.784
+     147.856,
+     324.416
     ],
     [
-     176,
-     561.408
+     166,
+     288.992
     ],
     [
-     195.656,
-     599.784
+     184.144,
+     324.416
     ]
    ],
    "color": "#7B2CBF"
@@ -3234,16 +4392,16 @@
    "closed": true,
    "points": [
     [
-     156.344,
-     599.784
+     147.856,
+     324.416
     ],
     [
-     176,
-     561.408
+     166,
+     288.992
     ],
     [
-     195.656,
-     599.784
+     184.144,
+     324.416
     ]
    ]
   },
@@ -3251,9 +4409,9 @@
    "tool": "draw_text",
    "layer": "objtext",
    "text": "L",
-   "x": 176,
-   "y": 578.256,
-   "size": 18,
+   "x": 166,
+   "y": 304.86400000000003,
+   "size": 16,
    "align": "center",
    "font": "round",
    "color": "#ffffff"
@@ -3261,12 +4419,13 @@
   {
    "tool": "draw_gradient",
    "layer": "objects",
-   "shape": "ellipse",
-   "cx": 696,
-   "cy": 582,
-   "rx": 14.975999999999999,
-   "ry": 14.975999999999999,
-   "color": "#FF8FAB"
+   "shape": "rounded_rectangle",
+   "x": 341.584,
+   "y": 291.584,
+   "width": 32.832,
+   "height": 32.832,
+   "radius": 6,
+   "color": "#8D5524"
   },
   {
    "tool": "stroke",
@@ -3274,22 +4433,23 @@
    "brush": "pen",
    "size": 2,
    "color": "#44302f",
-   "shape": "ellipse",
-   "cx": 696,
-   "cy": 582,
-   "rx": 14.975999999999999,
-   "ry": 14.975999999999999
+   "shape": "rounded_rectangle",
+   "x": 341.584,
+   "y": 291.584,
+   "width": 32.832,
+   "height": 32.832,
+   "radius": 6
   },
   {
    "tool": "draw_text",
    "layer": "objtext",
-   "text": "+",
-   "x": 696,
-   "y": 569.52,
-   "size": 24,
+   "text": "L2",
+   "x": 358,
+   "y": 301.24,
+   "size": 13,
    "align": "center",
    "font": "round",
-   "color": "#44302f"
+   "color": "#ffffff"
   },
   {
    "tool": "draw_gradient",
@@ -3297,20 +4457,20 @@
    "shape": "polygon",
    "points": [
     [
-     644,
-     614.344
+     598,
+     289.856
     ],
     [
-     661.784,
-     634
+     614.416,
+     308
     ],
     [
-     644,
-     653.656
+     598,
+     326.144
     ],
     [
-     626.216,
-     634
+     581.584,
+     308
     ]
    ],
    "color": "#D00000"
@@ -3324,20 +4484,20 @@
    "closed": true,
    "points": [
     [
-     644,
-     614.344
+     598,
+     289.856
     ],
     [
-     661.784,
-     634
+     614.416,
+     308
     ],
     [
-     644,
-     653.656
+     598,
+     326.144
     ],
     [
-     626.216,
-     634
+     581.584,
+     308
     ]
    ]
   },
@@ -3345,9 +4505,9 @@
    "tool": "draw_text",
    "layer": "objtext",
    "text": "E",
-   "x": 644,
-   "y": 625.16,
-   "size": 17,
+   "x": 598,
+   "y": 300.2,
+   "size": 15,
    "align": "center",
    "font": "round",
    "color": "#ffffff"
@@ -3358,16 +4518,16 @@
    "shape": "polygon",
    "points": [
     [
-     625.28,
-     700.976
+     628.72,
+     321.824
     ],
     [
-     644,
-     669.152
+     646,
+     292.448
     ],
     [
-     662.72,
-     700.976
+     663.28,
+     321.824
     ]
    ],
    "color": "#E4572E"
@@ -3381,75 +4541,16 @@
    "closed": true,
    "points": [
     [
-     625.28,
-     700.976
+     628.72,
+     321.824
     ],
     [
-     644,
-     669.152
+     646,
+     292.448
     ],
     [
-     662.72,
-     700.976
-    ]
-   ]
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "hazards",
-   "shape": "polygon",
-   "points": [
-    [
-     677.28,
-     700.976
-    ],
-    [
-     696,
-     669.152
-    ],
-    [
-     714.72,
-     700.976
-    ]
-   ],
-   "color": "#E4572E"
-  },
-  {
-   "tool": "stroke",
-   "layer": "hazards",
-   "brush": "pen",
-   "size": 2,
-   "color": "#44302f",
-   "closed": true,
-   "points": [
-    [
-     677.28,
-     700.976
-    ],
-    [
-     696,
-     669.152
-    ],
-    [
-     714.72,
-     700.976
-    ]
-   ]
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 3,
-   "color": "#2E9E4F",
-   "points": [
-    [
-     998.64,
-     756.72
-    ],
-    [
-     998.64,
-     719.28
+     663.28,
+     321.824
     ]
    ]
   },
@@ -3459,86 +4560,44 @@
    "shape": "polygon",
    "points": [
     [
-     998.64,
-     719.28
+     262,
+     336.64639999999997
     ],
     [
-     1024.848,
-     730.512
+     268.29729607896064,
+     347.33251552906455
     ],
     [
-     998.64,
-     741.744
-    ]
-   ],
-   "color": "#ffffff"
-  },
-  {
-   "tool": "stroke",
-   "layer": "objects",
-   "brush": "pen",
-   "size": 3,
-   "color": "#2E9E4F",
-   "closed": true,
-   "points": [
-    [
-     998.64,
-     719.28
+     280.40636739376987,
+     350.019408697665
     ],
     [
-     1024.848,
-     730.512
+     272.18923909297973,
+     359.3106844709354
     ],
     [
-     998.64,
-     741.744
-    ]
-   ]
-  },
-  {
-   "tool": "draw_gradient",
-   "layer": "objects",
-   "shape": "polygon",
-   "points": [
-    [
-     228,
-     769.0336
+     273.3757606587676,
+     371.657391302335
     ],
     [
-     234.82207075220737,
-     780.6102251564866
+     262,
+     366.7136
     ],
     [
-     247.9402313432507,
-     783.5210260891371
+     250.6242393412324,
+     371.657391302335
     ],
     [
-     239.03834235072807,
-     793.5865748435134
+     251.81076090702024,
+     359.3106844709354
     ],
     [
-     240.3237407136649,
-     806.9621739108629
+     243.5936326062301,
+     350.019408697665
     ],
     [
-     228,
-     801.6064
-    ],
-    [
-     215.6762592863351,
-     806.9621739108629
-    ],
-    [
-     216.96165764927193,
-     793.5865748435134
-    ],
-    [
-     208.0597686567493,
-     783.5210260891371
-    ],
-    [
-     221.17792924779263,
-     780.6102251564866
+     255.70270392103936,
+     347.33251552906455
     ]
    ],
    "color": "#F2B705"
@@ -3550,10 +4609,10 @@
    "size": 1,
    "color": "#F2B705",
    "shape": "ellipse",
-   "cx": 228,
-   "cy": 790,
-   "rx": 3.7439999999999998,
-   "ry": 3.7439999999999998
+   "cx": 262,
+   "cy": 356,
+   "rx": 3.4560000000000004,
+   "ry": 3.4560000000000004
   },
   {
    "tool": "stroke",
@@ -3564,44 +4623,44 @@
    "closed": true,
    "points": [
     [
-     228,
-     769.0336
+     262,
+     336.64639999999997
     ],
     [
-     234.82207075220737,
-     780.6102251564866
+     268.29729607896064,
+     347.33251552906455
     ],
     [
-     247.9402313432507,
-     783.5210260891371
+     280.40636739376987,
+     350.019408697665
     ],
     [
-     239.03834235072807,
-     793.5865748435134
+     272.18923909297973,
+     359.3106844709354
     ],
     [
-     240.3237407136649,
-     806.9621739108629
+     273.3757606587676,
+     371.657391302335
     ],
     [
-     228,
-     801.6064
+     262,
+     366.7136
     ],
     [
-     215.6762592863351,
-     806.9621739108629
+     250.6242393412324,
+     371.657391302335
     ],
     [
-     216.96165764927193,
-     793.5865748435134
+     251.81076090702024,
+     359.3106844709354
     ],
     [
-     208.0597686567493,
-     783.5210260891371
+     243.5936326062301,
+     350.019408697665
     ],
     [
-     221.17792924779263,
-     780.6102251564866
+     255.70270392103936,
+     347.33251552906455
     ]
    ]
   },
@@ -3609,9 +4668,661 @@
    "tool": "draw_text",
    "layer": "objtext",
    "text": "G",
-   "x": 228,
-   "y": 780.6,
-   "size": 20,
+   "x": 262,
+   "y": 347.64,
+   "size": 18,
+   "align": "center",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "rounded_rectangle",
+   "x": 341.584,
+   "y": 339.584,
+   "width": 32.832,
+   "height": 32.832,
+   "radius": 6,
+   "color": "#8D5524"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 341.584,
+   "y": 339.584,
+   "width": 32.832,
+   "height": 32.832,
+   "radius": 6
+  },
+  {
+   "tool": "draw_text",
+   "layer": "objtext",
+   "text": "L2",
+   "x": 358,
+   "y": 349.24,
+   "size": 13,
+   "align": "center",
+   "font": "round",
+   "color": "#ffffff"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "polygon",
+   "points": [
+    [
+     598,
+     337.856
+    ],
+    [
+     614.416,
+     356
+    ],
+    [
+     598,
+     374.144
+    ],
+    [
+     581.584,
+     356
+    ]
+   ],
+   "color": "#D00000"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "closed": true,
+   "points": [
+    [
+     598,
+     337.856
+    ],
+    [
+     614.416,
+     356
+    ],
+    [
+     598,
+     374.144
+    ],
+    [
+     581.584,
+     356
+    ]
+   ]
+  },
+  {
+   "tool": "draw_text",
+   "layer": "objtext",
+   "text": "E",
+   "x": 598,
+   "y": 348.2,
+   "size": 15,
+   "align": "center",
+   "font": "round",
+   "color": "#ffffff"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "hazards",
+   "shape": "polygon",
+   "points": [
+    [
+     628.72,
+     369.824
+    ],
+    [
+     646,
+     340.448
+    ],
+    [
+     663.28,
+     369.824
+    ]
+   ],
+   "color": "#E4572E"
+  },
+  {
+   "tool": "stroke",
+   "layer": "hazards",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "closed": true,
+   "points": [
+    [
+     628.72,
+     369.824
+    ],
+    [
+     646,
+     340.448
+    ],
+    [
+     663.28,
+     369.824
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "ellipse",
+   "cx": 838,
+   "cy": 356,
+   "rx": 13.824000000000002,
+   "ry": 13.824000000000002,
+   "color": "#FF8FAB"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "ellipse",
+   "cx": 838,
+   "cy": 356,
+   "rx": 13.824000000000002,
+   "ry": 13.824000000000002
+  },
+  {
+   "tool": "draw_text",
+   "layer": "objtext",
+   "text": "+",
+   "x": 838,
+   "y": 344.56,
+   "size": 22,
+   "align": "center",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2E9E4F",
+   "points": [
+    [
+     925.36,
+     373.28
+    ],
+    [
+     925.36,
+     338.72
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "polygon",
+   "points": [
+    [
+     925.36,
+     338.72
+    ],
+    [
+     949.552,
+     349.088
+    ],
+    [
+     925.36,
+     359.456
+    ]
+   ],
+   "color": "#ffffff"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2E9E4F",
+   "closed": true,
+   "points": [
+    [
+     925.36,
+     338.72
+    ],
+    [
+     949.552,
+     349.088
+    ],
+    [
+     925.36,
+     359.456
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "ellipse",
+   "cx": 1222,
+   "cy": 452,
+   "rx": 16.416,
+   "ry": 16.416,
+   "color": "#F2B705"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "ellipse",
+   "cx": 1222,
+   "cy": 452,
+   "rx": 16.416,
+   "ry": 16.416
+  },
+  {
+   "tool": "draw_text",
+   "layer": "objtext",
+   "text": "K2",
+   "x": 1222,
+   "y": 445.24,
+   "size": 13,
+   "align": "center",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "ellipse",
+   "cx": 454,
+   "cy": 548,
+   "rx": 13.824000000000002,
+   "ry": 13.824000000000002,
+   "color": "#FF8FAB"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "ellipse",
+   "cx": 454,
+   "cy": 548,
+   "rx": 13.824000000000002,
+   "ry": 13.824000000000002
+  },
+  {
+   "tool": "draw_text",
+   "layer": "objtext",
+   "text": "+",
+   "x": 454,
+   "y": 536.56,
+   "size": 22,
+   "align": "center",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "hazards",
+   "shape": "polygon",
+   "points": [
+    [
+     1108.72,
+     609.824
+    ],
+    [
+     1126,
+     580.448
+    ],
+    [
+     1143.28,
+     609.824
+    ]
+   ],
+   "color": "#E4572E"
+  },
+  {
+   "tool": "stroke",
+   "layer": "hazards",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "closed": true,
+   "points": [
+    [
+     1108.72,
+     609.824
+    ],
+    [
+     1126,
+     580.448
+    ],
+    [
+     1143.28,
+     609.824
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "hazards",
+   "shape": "polygon",
+   "points": [
+    [
+     1156.72,
+     609.824
+    ],
+    [
+     1174,
+     580.448
+    ],
+    [
+     1191.28,
+     609.824
+    ]
+   ],
+   "color": "#E4572E"
+  },
+  {
+   "tool": "stroke",
+   "layer": "hazards",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "closed": true,
+   "points": [
+    [
+     1156.72,
+     609.824
+    ],
+    [
+     1174,
+     580.448
+    ],
+    [
+     1191.28,
+     609.824
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "hazards",
+   "shape": "polygon",
+   "points": [
+    [
+     1204.72,
+     609.824
+    ],
+    [
+     1222,
+     580.448
+    ],
+    [
+     1239.28,
+     609.824
+    ]
+   ],
+   "color": "#E4572E"
+  },
+  {
+   "tool": "stroke",
+   "layer": "hazards",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "closed": true,
+   "points": [
+    [
+     1204.72,
+     609.824
+    ],
+    [
+     1222,
+     580.448
+    ],
+    [
+     1239.28,
+     609.824
+    ]
+   ]
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2E9E4F",
+   "points": [
+    [
+     1165.36,
+     661.28
+    ],
+    [
+     1165.36,
+     626.72
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "polygon",
+   "points": [
+    [
+     1165.36,
+     626.72
+    ],
+    [
+     1189.552,
+     637.088
+    ],
+    [
+     1165.36,
+     647.456
+    ]
+   ],
+   "color": "#ffffff"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 3,
+   "color": "#2E9E4F",
+   "closed": true,
+   "points": [
+    [
+     1165.36,
+     626.72
+    ],
+    [
+     1189.552,
+     637.088
+    ],
+    [
+     1165.36,
+     647.456
+    ]
+   ]
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "rounded_rectangle",
+   "x": 437.584,
+   "y": 675.584,
+   "width": 32.832,
+   "height": 32.832,
+   "radius": 6,
+   "color": "#8D5524"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 437.584,
+   "y": 675.584,
+   "width": 32.832,
+   "height": 32.832,
+   "radius": 6
+  },
+  {
+   "tool": "draw_text",
+   "layer": "objtext",
+   "text": "L1",
+   "x": 454,
+   "y": 685.24,
+   "size": 13,
+   "align": "center",
+   "font": "round",
+   "color": "#ffffff"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "ellipse",
+   "cx": 166,
+   "cy": 740,
+   "rx": 17.28,
+   "ry": 17.28,
+   "color": "#2E9E4F"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "ellipse",
+   "cx": 166,
+   "cy": 740,
+   "rx": 17.28,
+   "ry": 17.28
+  },
+  {
+   "tool": "draw_text",
+   "layer": "objtext",
+   "text": "S",
+   "x": 166,
+   "y": 730.12,
+   "size": 19,
+   "align": "center",
+   "font": "round",
+   "color": "#ffffff"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "rounded_rectangle",
+   "x": 292.72,
+   "y": 726.176,
+   "width": 34.56,
+   "height": 27.648000000000003,
+   "radius": 5,
+   "color": "#FFD166"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 292.72,
+   "y": 726.176,
+   "width": 34.56,
+   "height": 27.648000000000003,
+   "radius": 5
+  },
+  {
+   "tool": "draw_text",
+   "layer": "objtext",
+   "text": "T",
+   "x": 310,
+   "y": 730.12,
+   "size": 19,
+   "align": "center",
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "rounded_rectangle",
+   "x": 437.584,
+   "y": 723.584,
+   "width": 32.832,
+   "height": 32.832,
+   "radius": 6,
+   "color": "#8D5524"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "rounded_rectangle",
+   "x": 437.584,
+   "y": 723.584,
+   "width": 32.832,
+   "height": 32.832,
+   "radius": 6
+  },
+  {
+   "tool": "draw_text",
+   "layer": "objtext",
+   "text": "L1",
+   "x": 454,
+   "y": 733.24,
+   "size": 13,
+   "align": "center",
+   "font": "round",
+   "color": "#ffffff"
+  },
+  {
+   "tool": "draw_gradient",
+   "layer": "objects",
+   "shape": "ellipse",
+   "cx": 406,
+   "cy": 788,
+   "rx": 16.416,
+   "ry": 16.416,
+   "color": "#F2B705"
+  },
+  {
+   "tool": "stroke",
+   "layer": "objects",
+   "brush": "pen",
+   "size": 2,
+   "color": "#44302f",
+   "shape": "ellipse",
+   "cx": 406,
+   "cy": 788,
+   "rx": 16.416,
+   "ry": 16.416
+  },
+  {
+   "tool": "draw_text",
+   "layer": "objtext",
+   "text": "K1",
+   "x": 406,
+   "y": 781.24,
+   "size": 13,
    "align": "center",
    "font": "round",
    "color": "#44302f"
@@ -3624,12 +5335,12 @@
    "color": "#7B2CBF",
    "points": [
     [
-     696,
-     738
+     550,
+     308
     ],
     [
-     193.43243839102496,
-     587.2297315173075
+     182.8,
+     308
     ]
    ]
   },
@@ -3639,16 +5350,16 @@
    "shape": "polygon",
    "points": [
     [
-     185.96139336629997,
-     584.98841800989
+     175.6,
+     308
     ],
     [
-     201.58354007825696,
-     581.636026011616
+     189.6,
+     300.3
     ],
     [
-     197.15838264053522,
-     596.3865508040217
+     189.6,
+     315.7
     ]
    ],
    "color": "#7B2CBF"
@@ -3662,16 +5373,16 @@
    "closed": true,
    "points": [
     [
-     185.96139336629997,
-     584.98841800989
+     175.6,
+     308
     ],
     [
-     201.58354007825696,
-     581.636026011616
+     189.6,
+     300.3
     ],
     [
-     197.15838264053522,
-     596.3865508040217
+     189.6,
+     315.7
     ]
    ]
   },
@@ -3683,12 +5394,12 @@
    "color": "#7B2CBF",
    "points": [
     [
-     1060,
-     582
+     502,
+     260
     ],
     [
-     194.2,
-     582
+     277.59840840687235,
+     349.7606366372511
     ]
    ]
   },
@@ -3698,16 +5409,16 @@
    "shape": "polygon",
    "points": [
     [
-     186.4,
-     582
+     270.9133762324985,
+     352.4346495070006
     ],
     [
-     200.4,
-     574.3
+     281.0523416969655,
+     340.08590951822663
     ],
     [
-     200.4,
-     589.7
+     286.7717581128187,
+     354.3844505578597
     ]
    ],
    "color": "#7B2CBF"
@@ -3721,16 +5432,16 @@
    "closed": true,
    "points": [
     [
-     186.4,
-     582
+     270.9133762324985,
+     352.4346495070006
     ],
     [
-     200.4,
-     574.3
+     281.0523416969655,
+     340.08590951822663
     ],
     [
-     200.4,
-     589.7
+     286.7717581128187,
+     354.3844505578597
     ]
    ]
   },
@@ -3738,8 +5449,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 264.4,
-   "cy": 254.4,
+   "cx": 247.6,
+   "cy": 677.6,
    "rx": 14,
    "ry": 14,
    "color": "#ffffff"
@@ -3748,8 +5459,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 264.4,
-   "cy": 254.4,
+   "cx": 247.6,
+   "cy": 677.6,
    "rx": 12,
    "ry": 12,
    "color": "#000000"
@@ -3758,8 +5469,8 @@
    "tool": "draw_text",
    "layer": "beattext",
    "text": "1",
-   "x": 264.4,
-   "y": 248.16,
+   "x": 247.6,
+   "y": 671.36,
    "size": 12,
    "align": "center",
    "font": "round",
@@ -3769,8 +5480,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 368.4,
-   "cy": 358.4,
+   "cx": 391.6,
+   "cy": 725.6,
    "rx": 14,
    "ry": 14,
    "color": "#ffffff"
@@ -3779,8 +5490,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 368.4,
-   "cy": 358.4,
+   "cx": 391.6,
+   "cy": 725.6,
    "rx": 12,
    "ry": 12,
    "color": "#000000"
@@ -3789,8 +5500,8 @@
    "tool": "draw_text",
    "layer": "beattext",
    "text": "2",
-   "x": 368.4,
-   "y": 352.15999999999997,
+   "x": 391.6,
+   "y": 719.36,
    "size": 12,
    "align": "center",
    "font": "round",
@@ -3800,8 +5511,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 628.4,
-   "cy": 254.4,
+   "cx": 775.6,
+   "cy": 725.6,
    "rx": 14,
    "ry": 14,
    "color": "#ffffff"
@@ -3810,8 +5521,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 628.4,
-   "cy": 254.4,
+   "cx": 775.6,
+   "cy": 725.6,
    "rx": 12,
    "ry": 12,
    "color": "#000000"
@@ -3820,8 +5531,8 @@
    "tool": "draw_text",
    "layer": "beattext",
    "text": "3",
-   "x": 628.4,
-   "y": 248.16,
+   "x": 775.6,
+   "y": 719.36,
    "size": 12,
    "align": "center",
    "font": "round",
@@ -3831,8 +5542,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 1044.4,
-   "cy": 306.4,
+   "cx": 1159.6,
+   "cy": 533.6,
    "rx": 14,
    "ry": 14,
    "color": "#ffffff"
@@ -3841,8 +5552,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 1044.4,
-   "cy": 306.4,
+   "cx": 1159.6,
+   "cy": 533.6,
    "rx": 12,
    "ry": 12,
    "color": "#000000"
@@ -3851,8 +5562,8 @@
    "tool": "draw_text",
    "layer": "beattext",
    "text": "4",
-   "x": 1044.4,
-   "y": 300.15999999999997,
+   "x": 1159.6,
+   "y": 527.36,
    "size": 12,
    "align": "center",
    "font": "round",
@@ -3862,8 +5573,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 1044.4,
-   "cy": 618.4,
+   "cx": 727.6,
+   "cy": 293.6,
    "rx": 14,
    "ry": 14,
    "color": "#ffffff"
@@ -3872,8 +5583,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 1044.4,
-   "cy": 618.4,
+   "cx": 727.6,
+   "cy": 293.6,
    "rx": 12,
    "ry": 12,
    "color": "#000000"
@@ -3882,8 +5593,8 @@
    "tool": "draw_text",
    "layer": "beattext",
    "text": "5",
-   "x": 1044.4,
-   "y": 612.16,
+   "x": 727.6,
+   "y": 287.36,
    "size": 12,
    "align": "center",
    "font": "round",
@@ -3893,8 +5604,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 680.4,
-   "cy": 722.4,
+   "cx": 151.6,
+   "cy": 245.6,
    "rx": 14,
    "ry": 14,
    "color": "#ffffff"
@@ -3903,8 +5614,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 680.4,
-   "cy": 722.4,
+   "cx": 151.6,
+   "cy": 245.6,
    "rx": 12,
    "ry": 12,
    "color": "#000000"
@@ -3913,8 +5624,8 @@
    "tool": "draw_text",
    "layer": "beattext",
    "text": "6",
-   "x": 680.4,
-   "y": 716.16,
+   "x": 151.6,
+   "y": 239.35999999999999,
    "size": 12,
    "align": "center",
    "font": "round",
@@ -3924,8 +5635,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 368.4,
-   "cy": 670.4,
+   "cx": 199.6,
+   "cy": 245.6,
    "rx": 14,
    "ry": 14,
    "color": "#ffffff"
@@ -3934,8 +5645,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 368.4,
-   "cy": 670.4,
+   "cx": 199.6,
+   "cy": 245.6,
    "rx": 12,
    "ry": 12,
    "color": "#000000"
@@ -3944,8 +5655,8 @@
    "tool": "draw_text",
    "layer": "beattext",
    "text": "7",
-   "x": 368.4,
-   "y": 664.16,
+   "x": 199.6,
+   "y": 239.35999999999999,
    "size": 12,
    "align": "center",
    "font": "round",
@@ -3955,8 +5666,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 264.4,
-   "cy": 722.4,
+   "cx": 295.6,
+   "cy": 389.6,
    "rx": 14,
    "ry": 14,
    "color": "#ffffff"
@@ -3965,8 +5676,8 @@
    "tool": "draw_gradient",
    "layer": "beats",
    "shape": "ellipse",
-   "cx": 264.4,
-   "cy": 722.4,
+   "cx": 295.6,
+   "cy": 389.6,
    "rx": 12,
    "ry": 12,
    "color": "#000000"
@@ -3975,8 +5686,8 @@
    "tool": "draw_text",
    "layer": "beattext",
    "text": "8",
-   "x": 264.4,
-   "y": 716.16,
+   "x": 295.6,
+   "y": 383.36,
    "size": 12,
    "align": "center",
    "font": "round",
@@ -3986,8 +5697,8 @@
    "tool": "draw_gradient",
    "layer": "zonelbl",
    "shape": "rounded_rectangle",
-   "x": 104,
-   "y": 179,
+   "x": 100,
+   "y": 607,
    "width": 210,
    "height": 24,
    "radius": 12,
@@ -3997,8 +5708,8 @@
    "tool": "draw_gradient",
    "layer": "zonelbl",
    "shape": "rounded_rectangle",
-   "x": 107,
-   "y": 182,
+   "x": 103,
+   "y": 610,
    "width": 18,
    "height": 18,
    "radius": 9,
@@ -4011,8 +5722,8 @@
    "size": 2,
    "color": "#44302f",
    "shape": "rounded_rectangle",
-   "x": 104,
-   "y": 179,
+   "x": 100,
+   "y": 607,
    "width": 210,
    "height": 24,
    "radius": 12
@@ -4021,8 +5732,8 @@
    "tool": "draw_text",
    "layer": "uitext",
    "text": "KI  Learn to lift",
-   "x": 132,
-   "y": 184,
+   "x": 128,
+   "y": 612,
    "size": 14,
    "font": "round",
    "color": "#44302f"
@@ -4031,9 +5742,9 @@
    "tool": "draw_gradient",
    "layer": "zonelbl",
    "shape": "rounded_rectangle",
-   "x": 520,
-   "y": 179,
-   "width": 190,
+   "x": 484,
+   "y": 415,
+   "width": 440,
    "height": 24,
    "radius": 12,
    "color": "#fbf3e4"
@@ -4042,8 +5753,8 @@
    "tool": "draw_gradient",
    "layer": "zonelbl",
    "shape": "rounded_rectangle",
-   "x": 523,
-   "y": 182,
+   "x": 487,
+   "y": 418,
    "width": 18,
    "height": 18,
    "radius": 9,
@@ -4056,18 +5767,18 @@
    "size": 2,
    "color": "#44302f",
    "shape": "rounded_rectangle",
-   "x": 520,
-   "y": 179,
-   "width": 190,
+   "x": 484,
+   "y": 415,
+   "width": 440,
    "height": 24,
    "radius": 12
   },
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "SHO  Boat chain",
-   "x": 548,
-   "y": 184,
+   "text": "SHO  Quay, gust street and washing lines",
+   "x": 512,
+   "y": 420,
    "size": 14,
    "font": "round",
    "color": "#44302f"
@@ -4076,9 +5787,9 @@
    "tool": "draw_gradient",
    "layer": "zonelbl",
    "shape": "rounded_rectangle",
-   "x": 520,
-   "y": 491,
-   "width": 190,
+   "x": 388,
+   "y": 175,
+   "width": 180,
    "height": 24,
    "radius": 12,
    "color": "#fbf3e4"
@@ -4087,8 +5798,8 @@
    "tool": "draw_gradient",
    "layer": "zonelbl",
    "shape": "rounded_rectangle",
-   "x": 523,
-   "y": 494,
+   "x": 391,
+   "y": 178,
    "width": 18,
    "height": 18,
    "radius": 9,
@@ -4101,18 +5812,18 @@
    "size": 2,
    "color": "#44302f",
    "shape": "rounded_rectangle",
-   "x": 520,
-   "y": 491,
-   "width": 190,
+   "x": 388,
+   "y": 175,
+   "width": 180,
    "height": 24,
    "radius": 12
   },
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "TEN  Gusty lane",
-   "x": 548,
-   "y": 496,
+   "text": "TEN  Gust gate",
+   "x": 416,
+   "y": 180,
    "size": 14,
    "font": "round",
    "color": "#44302f"
@@ -4121,8 +5832,8 @@
    "tool": "draw_gradient",
    "layer": "zonelbl",
    "shape": "rounded_rectangle",
-   "x": 104,
-   "y": 491,
+   "x": 100,
+   "y": 175,
    "width": 270,
    "height": 24,
    "radius": 12,
@@ -4132,8 +5843,8 @@
    "tool": "draw_gradient",
    "layer": "zonelbl",
    "shape": "rounded_rectangle",
-   "x": 107,
-   "y": 494,
+   "x": 103,
+   "y": 178,
    "width": 18,
    "height": 18,
    "radius": 9,
@@ -4146,8 +5857,8 @@
    "size": 2,
    "color": "#44302f",
    "shape": "rounded_rectangle",
-   "x": 104,
-   "y": 491,
+   "x": 100,
+   "y": 175,
    "width": 270,
    "height": 24,
    "radius": 12
@@ -4156,8 +5867,8 @@
    "tool": "draw_text",
    "layer": "uitext",
    "text": "KETSU  Lighthouse point",
-   "x": 132,
-   "y": 496,
+   "x": 128,
+   "y": 180,
    "size": 14,
    "font": "round",
    "color": "#44302f"
@@ -4198,7 +5909,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Verb: lift    |    top-down    |    1 cell = 2 m    |    48 x 28 m",
+   "text": "Verb: lift    |    top-down    |    1 cell = 2 m    |    52 x 30 m",
    "x": 74,
    "y": 86,
    "size": 17,
@@ -4309,9 +6020,9 @@
    "layer": "ui",
    "shape": "rounded_rectangle",
    "x": 39,
-   "y": 892,
+   "y": 884,
    "width": 1268,
-   "height": 158,
+   "height": 166,
    "radius": 16,
    "color": "#44302f",
    "opacity": 0.22
@@ -4321,9 +6032,9 @@
    "layer": "ui",
    "shape": "rounded_rectangle",
    "x": 34,
-   "y": 886,
+   "y": 878,
    "width": 1268,
-   "height": 158,
+   "height": 166,
    "radius": 16,
    "color": "#fdfaf3"
   },
@@ -4335,9 +6046,9 @@
    "color": "#44302f",
    "shape": "rounded_rectangle",
    "x": 34,
-   "y": 886,
+   "y": 878,
    "width": 1268,
-   "height": 158,
+   "height": 166,
    "radius": 16
   },
   {
@@ -4345,7 +6056,7 @@
    "layer": "uitext",
    "text": "BEATS IN THIS LEVEL",
    "x": 52,
-   "y": 896,
+   "y": 888,
    "size": 16,
    "font": "bold",
    "color": "#44302f"
@@ -4355,7 +6066,7 @@
    "layer": "ui",
    "shape": "ellipse",
    "cx": 65,
-   "cy": 933,
+   "cy": 925,
    "rx": 13,
    "ry": 13,
    "color": "#000000"
@@ -4365,7 +6076,7 @@
    "layer": "uitext",
    "text": "1",
    "x": 65,
-   "y": 926.24,
+   "y": 918.24,
    "size": 13,
    "align": "center",
    "font": "round",
@@ -4376,7 +6087,7 @@
    "layer": "uitext",
    "text": "Peek over the pier",
    "x": 86,
-   "y": 921,
+   "y": 913,
    "size": 17,
    "font": "bold",
    "color": "#44302f"
@@ -4386,7 +6097,7 @@
    "layer": "uitext",
    "text": "Lift one stranded boat back into",
    "x": 86,
-   "y": 942,
+   "y": 934,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4396,7 +6107,7 @@
    "layer": "uitext",
    "text": "the harbour",
    "x": 86,
-   "y": 958,
+   "y": 950,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4406,7 +6117,7 @@
    "layer": "ui",
    "shape": "ellipse",
    "cx": 374.5,
-   "cy": 933,
+   "cy": 925,
    "rx": 13,
    "ry": 13,
    "color": "#000000"
@@ -4416,7 +6127,7 @@
    "layer": "uitext",
    "text": "2",
    "x": 374.5,
-   "y": 926.24,
+   "y": 918.24,
    "size": 13,
    "align": "center",
    "font": "round",
@@ -4427,7 +6138,7 @@
    "layer": "uitext",
    "text": "Look out below",
    "x": 395.5,
-   "y": 921,
+   "y": 913,
    "size": 17,
    "font": "bold",
    "color": "#44302f"
@@ -4437,7 +6148,7 @@
    "layer": "uitext",
    "text": "Tiptoe around a tiny townsperson",
    "x": 395.5,
-   "y": 942,
+   "y": 934,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4447,7 +6158,7 @@
    "layer": "ui",
    "shape": "ellipse",
    "cx": 684,
-   "cy": 933,
+   "cy": 925,
    "rx": 13,
    "ry": 13,
    "color": "#000000"
@@ -4457,7 +6168,7 @@
    "layer": "uitext",
    "text": "3",
    "x": 684,
-   "y": 926.24,
+   "y": 918.24,
    "size": 13,
    "align": "center",
    "font": "round",
@@ -4468,7 +6179,7 @@
    "layer": "uitext",
    "text": "Boat chain",
    "x": 705,
-   "y": 921,
+   "y": 913,
    "size": 17,
    "font": "bold",
    "color": "#44302f"
@@ -4476,9 +6187,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Move three boats in order to clear",
+   "text": "Move three boats in order, between",
    "x": 705,
-   "y": 942,
+   "y": 934,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4486,9 +6197,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "a street",
+   "text": "gusts",
    "x": 705,
-   "y": 958,
+   "y": 950,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4498,7 +6209,7 @@
    "layer": "ui",
    "shape": "ellipse",
    "cx": 993.5,
-   "cy": 933,
+   "cy": 925,
    "rx": 13,
    "ry": 13,
    "color": "#000000"
@@ -4508,7 +6219,7 @@
    "layer": "uitext",
    "text": "4",
    "x": 993.5,
-   "y": 926.24,
+   "y": 918.24,
    "size": 13,
    "align": "center",
    "font": "round",
@@ -4517,9 +6228,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Washing line maze",
+   "text": "First gust",
    "x": 1014.5,
-   "y": 921,
+   "y": 913,
    "size": 17,
    "font": "bold",
    "color": "#44302f"
@@ -4527,9 +6238,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Weave between lines of washing and",
+   "text": "Cross the east street between",
    "x": 1014.5,
-   "y": 942,
+   "y": 934,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4537,9 +6248,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "sleeping cats",
+   "text": "gusts, catch a boat",
    "x": 1014.5,
-   "y": 958,
+   "y": 950,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4549,7 +6260,7 @@
    "layer": "ui",
    "shape": "ellipse",
    "cx": 65,
-   "cy": 991,
+   "cy": 987,
    "rx": 13,
    "ry": 13,
    "color": "#000000"
@@ -4559,7 +6270,7 @@
    "layer": "uitext",
    "text": "5",
    "x": 65,
-   "y": 984.24,
+   "y": 980.24,
    "size": 13,
    "align": "center",
    "font": "round",
@@ -4568,9 +6279,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Squall returns",
+   "text": "Short way or safe way",
    "x": 86,
-   "y": 979,
+   "y": 975,
    "size": 17,
    "font": "bold",
    "color": "#44302f"
@@ -4578,9 +6289,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Gusts knock a boat loose; catch it",
+   "text": "Tiptoe past sleeping Zig, or loop",
    "x": 86,
-   "y": 1000,
+   "y": 996,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4588,9 +6299,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "before it lands",
+   "text": "the washing lines",
    "x": 86,
-   "y": 1016,
+   "y": 1012,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4600,7 +6311,7 @@
    "layer": "ui",
    "shape": "ellipse",
    "cx": 374.5,
-   "cy": 991,
+   "cy": 987,
    "rx": 13,
    "ry": 13,
    "color": "#000000"
@@ -4610,7 +6321,7 @@
    "layer": "uitext",
    "text": "6",
    "x": 374.5,
-   "y": 984.24,
+   "y": 980.24,
    "size": 13,
    "align": "center",
    "font": "round",
@@ -4619,9 +6330,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Lighthouse with a keeper",
+   "text": "Lighthouse keeper",
    "x": 395.5,
-   "y": 979,
+   "y": 975,
    "size": 17,
    "font": "bold",
    "color": "#44302f"
@@ -4629,9 +6340,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Raise the tilted lighthouse with",
+   "text": "Raise the tilted lighthouse, Pip",
    "x": 395.5,
-   "y": 1000,
+   "y": 996,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4639,9 +6350,9 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "Pip still inside",
+   "text": "inside",
    "x": 395.5,
-   "y": 1016,
+   "y": 1012,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4651,7 +6362,7 @@
    "layer": "ui",
    "shape": "ellipse",
    "cx": 684,
-   "cy": 991,
+   "cy": 987,
    "rx": 13,
    "ry": 13,
    "color": "#000000"
@@ -4661,7 +6372,7 @@
    "layer": "uitext",
    "text": "7",
    "x": 684,
-   "y": 984.24,
+   "y": 980.24,
    "size": 13,
    "align": "center",
    "font": "round",
@@ -4672,7 +6383,7 @@
    "layer": "uitext",
    "text": "Lamp relit",
    "x": 705,
-   "y": 979,
+   "y": 975,
    "size": 17,
    "font": "bold",
    "color": "#44302f"
@@ -4682,7 +6393,7 @@
    "layer": "uitext",
    "text": "Set the lighthouse upright on its",
    "x": 705,
-   "y": 1000,
+   "y": 996,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4692,7 +6403,7 @@
    "layer": "uitext",
    "text": "base",
    "x": 705,
-   "y": 1016,
+   "y": 1012,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -4702,7 +6413,7 @@
    "layer": "ui",
    "shape": "ellipse",
    "cx": 993.5,
-   "cy": 991,
+   "cy": 987,
    "rx": 13,
    "ry": 13,
    "color": "#000000"
@@ -4712,7 +6423,7 @@
    "layer": "uitext",
    "text": "8",
    "x": 993.5,
-   "y": 984.24,
+   "y": 980.24,
    "size": 13,
    "align": "center",
    "font": "round",
@@ -4723,7 +6434,7 @@
    "layer": "uitext",
    "text": "Tea on the pier",
    "x": 1014.5,
-   "y": 979,
+   "y": 975,
    "size": 17,
    "font": "bold",
    "color": "#44302f"
@@ -4733,7 +6444,7 @@
    "layer": "uitext",
    "text": "Wave back at the townsfolk",
    "x": 1014.5,
-   "y": 1000,
+   "y": 996,
    "size": 12,
    "font": "round",
    "color": "#72615c"
@@ -5796,7 +7507,7 @@
    "shape": "rectangle",
    "x": 1368,
    "y": 570,
-   "width": 46.800000000000004,
+   "width": 43.2,
    "height": 14,
    "color": "#44302f"
   },
@@ -5804,9 +7515,9 @@
    "tool": "draw_gradient",
    "layer": "ui",
    "shape": "rectangle",
-   "x": 1414.8,
+   "x": 1411.2,
    "y": 570,
-   "width": 46.800000000000004,
+   "width": 43.2,
    "height": 14,
    "color": "#fbf3e4"
   },
@@ -5814,9 +7525,9 @@
    "tool": "draw_gradient",
    "layer": "ui",
    "shape": "rectangle",
-   "x": 1461.6,
+   "x": 1454.4,
    "y": 570,
-   "width": 46.800000000000004,
+   "width": 43.2,
    "height": 14,
    "color": "#44302f"
   },
@@ -5824,9 +7535,9 @@
    "tool": "draw_gradient",
    "layer": "ui",
    "shape": "rectangle",
-   "x": 1508.4,
+   "x": 1497.6,
    "y": 570,
-   "width": 46.800000000000004,
+   "width": 43.2,
    "height": 14,
    "color": "#fbf3e4"
   },
@@ -5834,9 +7545,9 @@
    "tool": "draw_gradient",
    "layer": "ui",
    "shape": "rectangle",
-   "x": 1555.2,
+   "x": 1540.8,
    "y": 570,
-   "width": 46.800000000000004,
+   "width": 43.2,
    "height": 14,
    "color": "#44302f"
   },
@@ -5849,7 +7560,7 @@
    "shape": "rectangle",
    "x": 1368,
    "y": 570,
-   "width": 234.00000000000003,
+   "width": 216,
    "height": 14
   },
   {
@@ -5876,7 +7587,7 @@
    "tool": "draw_text",
    "layer": "uitext",
    "text": "10 m  (5 cells)",
-   "x": 1602,
+   "x": 1584,
    "y": 589,
    "size": 13,
    "align": "right",
@@ -5977,7 +7688,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "55 cells  (110 m)",
+   "text": "54 cells  (108 m)",
    "x": 1540,
    "y": 690,
    "size": 14,
@@ -5997,7 +7708,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "75% of 218 walkable cells",
+   "text": "74% of 211 walkable cells",
    "x": 1540,
    "y": 720,
    "size": 14,
@@ -6037,7 +7748,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "0 hazard/enemy cells (max 3)",
+   "text": "3 hazard/enemy cells (max 3)",
    "x": 1540,
    "y": 780,
    "size": 14,
@@ -6093,7 +7804,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "U route: ki, harbour channel, hatch street,",
+   "text": "Fork at the pier head: the gust gate and",
    "x": 1362,
    "y": 886,
    "size": 18,
@@ -6103,7 +7814,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "gusty lane, lighthouse point. Key 1 (first",
+   "text": "Zig's sleeping cloud (3 risky cells in all)",
    "x": 1362,
    "y": 911,
    "size": 18,
@@ -6113,7 +7824,7 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "boat) bridges channel A; key 2 (lamp lens)",
+   "text": "is short; the washing-line maze is 18 cells",
    "x": 1362,
    "y": 936,
    "size": 18,
@@ -6123,9 +7834,19 @@
   {
    "tool": "draw_text",
    "layer": "uitext",
-   "text": "opens street B.",
+   "text": "longer and safe. Lamp posts (!) are soft",
    "x": 1362,
    "y": 961,
+   "size": 18,
+   "font": "round",
+   "color": "#44302f"
+  },
+  {
+   "tool": "draw_text",
+   "layer": "uitext",
+   "text": "resets. Key 2 opens B at the lighthouse.",
+   "x": 1362,
+   "y": 986,
    "size": 18,
    "font": "round",
    "color": "#44302f"

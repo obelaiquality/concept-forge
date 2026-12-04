@@ -12,7 +12,7 @@
     "Every lift is a small kindness",
     "Soft puzzles, no fail screens"
   ],
-  "core_loop": "lift a toppled thing -> set it back in its place -> unlock the next street to tidy",
+  "core_loop": "lift a toppled thing -> set it back, or catch it in a gust -> open a street between gusts",
   "structure": "kishotenketsu",
   "light": "top-left",
   "palette": {
@@ -228,9 +228,9 @@
       "n": 3,
       "step": "sho",
       "title": "Boat chain",
-      "player_does": "Move three boats in order to clear a street",
-      "learns_feels": "Plan the order of lifts",
-      "loop_change": "Chains of objects",
+      "player_does": "Move three boats in order, between gusts",
+      "learns_feels": "Plan the lift order and wait for the lull",
+      "loop_change": "Chains where lift order and gust timing matter",
       "intensity": 3,
       "minutes": 2,
       "color": "mint",
@@ -240,11 +240,11 @@
     {
       "n": 4,
       "step": "sho",
-      "title": "Washing line maze",
-      "player_does": "Weave between lines of washing and sleeping cats",
-      "learns_feels": "Space is tight, patience pays",
-      "loop_change": "Narrow lanes",
-      "intensity": 3,
+      "title": "First gust",
+      "player_does": "Cross the east street between gusts, catch a boat",
+      "learns_feels": "Lifting can also catch; waiting is a choice",
+      "loop_change": "Lifted things can be caught mid-fall; a reset is soft",
+      "intensity": 4,
       "minutes": 2,
       "color": "sky",
       "level": "L1",
@@ -253,10 +253,10 @@
     {
       "n": 5,
       "step": "ten",
-      "title": "Squall returns",
-      "player_does": "Gusts knock a boat loose; catch it before it lands",
-      "learns_feels": "Lifting can also catch",
-      "loop_change": "Lifted objects can be caught mid-fall",
+      "title": "Short way or safe way",
+      "player_does": "Tiptoe past sleeping Zig, or loop the washing lines",
+      "learns_feels": "Short and risky, or long and calm",
+      "loop_change": "A short risky route or a long safe loop; a reset is soft",
       "intensity": 4,
       "minutes": 2,
       "color": "storm",
@@ -265,16 +265,16 @@
     },
     {
       "n": 6,
-      "step": "ten",
-      "title": "Lighthouse with a keeper",
-      "player_does": "Raise the tilted lighthouse with Pip still inside",
+      "step": "ketsu",
+      "title": "Lighthouse keeper",
+      "player_does": "Raise the tilted lighthouse, Pip inside",
       "learns_feels": "Slow, steady lifting beats speed",
       "loop_change": "Heavy lift needs slow input",
       "intensity": 5,
       "minutes": 2,
       "color": "coral",
       "level": "L1",
-      "zone": "ten"
+      "zone": "ketsu"
     },
     {
       "n": 7,
@@ -356,13 +356,13 @@
       },
       {
         "id": "5.1",
-        "beat": 5,
+        "beat": 4,
         "shot": "MS",
         "angle": "low",
         "camera_move": "dolly_in",
         "subject_move": "Zig swells over the hill",
         "action": "Zig the Squall Imp puffs up and aims a gust",
-        "caption": "Zig is not done yet.",
+        "caption": "Zig is not done yet. Wait for the lull.",
         "color": "storm",
         "image": "out/p05.png"
       },
@@ -412,120 +412,121 @@
       "view": "top-down",
       "cell_m": 2,
       "grid": [
-        "########################",
-        "#S..T...#.....~~~~....2#",
-        "#.........1...~~~~...*.#",
-        "#..##.........AAAA.....#",
-        "#.......#.....AAAA.....#",
-        "#.......#.....~~~~.....#",
-        "####################BB##",
-        "#.......#.......#......#",
-        "#.L.....#...*...#......#",
-        "#.......#..E....#......#",
-        "#..........^^..........#",
-        "#.................!....#",
-        "#..G....#.......#......#",
-        "########################"
+        "##########################",
+        "#.....#.....#~~~~~~~~~..*#",
+        "#.....#.....#~~~~~~~~~...#",
+        "#.L...B....E^............#",
+        "#...G.B....E^...*.!......#",
+        "#.....#...############...#",
+        "#~~~~~~~...#...#...#....2#",
+        "#~~~~~~~...#.#.#.#.#.#...#",
+        "#~~~~~~~*..#.#.#.#.#.#...#",
+        "#~~~~~~~.....#...#...#^^^#",
+        "#.......##############.!.#",
+        "#.......A....#...........#",
+        "#.S..T..A....#...#.......#",
+        "#......1#........#.......#",
+        "##########################"
       ],
       "zones": [
         {
           "step": "ki",
           "label": "Learn to lift",
           "x": 1,
-          "y": 1,
+          "y": 10,
           "w": 7,
-          "h": 5
+          "h": 4
         },
         {
           "step": "sho",
-          "label": "Boat chain",
+          "label": "Quay, gust street and washing lines",
           "x": 9,
-          "y": 1,
-          "w": 14,
-          "h": 5
+          "y": 6,
+          "w": 16,
+          "h": 8
         },
         {
           "step": "ten",
-          "label": "Gusty lane",
-          "x": 9,
-          "y": 7,
-          "w": 14,
-          "h": 6
+          "label": "Gust gate",
+          "x": 7,
+          "y": 1,
+          "w": 18,
+          "h": 5
         },
         {
           "step": "ketsu",
           "label": "Lighthouse point",
           "x": 1,
-          "y": 7,
-          "w": 7,
-          "h": 6
+          "y": 1,
+          "w": 5,
+          "h": 5
         }
       ],
       "beats": [
         {
           "n": 1,
           "x": 4,
-          "y": 2
+          "y": 11
         },
         {
           "n": 2,
-          "x": 6,
-          "y": 4
+          "x": 7,
+          "y": 12
         },
         {
           "n": 3,
-          "x": 11,
-          "y": 2
+          "x": 15,
+          "y": 12
         },
         {
           "n": 4,
-          "x": 19,
-          "y": 3
+          "x": 23,
+          "y": 8
         },
         {
           "n": 5,
-          "x": 19,
-          "y": 9
+          "x": 14,
+          "y": 3
         },
         {
           "n": 6,
-          "x": 12,
-          "y": 11
+          "x": 2,
+          "y": 2
         },
         {
           "n": 7,
-          "x": 6,
-          "y": 10
+          "x": 3,
+          "y": 2
         },
         {
           "n": 8,
-          "x": 4,
-          "y": 11
+          "x": 5,
+          "y": 5
         }
       ],
       "sightlines": [
         {
           "from": [
-            12,
-            11
+            10,
+            3
           ],
           "to": [
             2,
-            8
+            3
           ]
         },
         {
           "from": [
-            19,
-            8
+            9,
+            2
           ],
           "to": [
-            2,
-            8
+            4,
+            4
           ]
         }
       ],
-      "notes": "U route: ki, harbour channel, hatch street, gusty lane, lighthouse point. Key 1 (first boat) bridges channel A; key 2 (lamp lens) opens street B."
+      "notes": "Fork at the pier head: the gust gate and Zig's sleeping cloud (3 risky cells in all) is short; the washing-line maze is 18 cells longer and safe. Lamp posts (!) are soft resets. Key 2 opens B at the lighthouse."
     }
   ]
 }

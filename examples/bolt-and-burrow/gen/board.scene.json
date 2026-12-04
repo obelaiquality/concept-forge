@@ -1,7 +1,7 @@
 {
  "canvas": {
   "width": 2450,
-  "height": 1244,
+  "height": 1295,
   "subject": "Bolt & Burrow storyboard",
   "background": "#ece0c4"
  },
@@ -21,7 +21,7 @@
    "x": 40,
    "y": 196,
    "width": 582,
-   "height": 489.8,
+   "height": 515.4,
    "radius": 14,
    "color": "#ffffff",
    "opacity": 0.55
@@ -33,7 +33,7 @@
    "x": 636,
    "y": 196,
    "width": 582,
-   "height": 489.8,
+   "height": 515.4,
    "radius": 14,
    "color": "#ffffff",
    "opacity": 0.55
@@ -45,7 +45,7 @@
    "x": 1232,
    "y": 196,
    "width": 582,
-   "height": 489.8,
+   "height": 515.4,
    "radius": 14,
    "color": "#ffffff",
    "opacity": 0.55
@@ -57,7 +57,7 @@
    "x": 1828,
    "y": 196,
    "width": 582,
-   "height": 489.8,
+   "height": 515.4,
    "radius": 14,
    "color": "#ffffff",
    "opacity": 0.55
@@ -67,9 +67,9 @@
    "layer": "cards",
    "shape": "rounded_rectangle",
    "x": 40,
-   "y": 699.8,
+   "y": 725.4,
    "width": 582,
-   "height": 489.8,
+   "height": 515.4,
    "radius": 14,
    "color": "#ffffff",
    "opacity": 0.55
@@ -79,9 +79,9 @@
    "layer": "cards",
    "shape": "rounded_rectangle",
    "x": 636,
-   "y": 699.8,
+   "y": 725.4,
    "width": 582,
-   "height": 489.8,
+   "height": 515.4,
    "radius": 14,
    "color": "#ffffff",
    "opacity": 0.55
@@ -91,9 +91,9 @@
    "layer": "cards",
    "shape": "rounded_rectangle",
    "x": 1232,
-   "y": 699.8,
+   "y": 725.4,
    "width": 582,
-   "height": 489.8,
+   "height": 515.4,
    "radius": 14,
    "color": "#ffffff",
    "opacity": 0.55
@@ -103,9 +103,9 @@
    "layer": "cards",
    "shape": "rounded_rectangle",
    "x": 1828,
-   "y": 699.8,
+   "y": 725.4,
    "width": 582,
-   "height": 489.8,
+   "height": 515.4,
    "radius": 14,
    "color": "#ffffff",
    "opacity": 0.55
@@ -166,7 +166,7 @@
    "path": "../out/p05.png",
    "layer": "panels",
    "x": 62,
-   "y": 771.8,
+   "y": 797.4,
    "width": 520,
    "height": 293,
    "placeholder": true
@@ -176,7 +176,7 @@
    "path": "../out/p06.png",
    "layer": "panels",
    "x": 658,
-   "y": 771.8,
+   "y": 797.4,
    "width": 520,
    "height": 293,
    "placeholder": true
@@ -186,7 +186,7 @@
    "path": "../out/p07.png",
    "layer": "panels",
    "x": 1254,
-   "y": 771.8,
+   "y": 797.4,
    "width": 520,
    "height": 293,
    "placeholder": true
@@ -196,7 +196,7 @@
    "path": "../out/p08.png",
    "layer": "panels",
    "x": 1850,
-   "y": 771.8,
+   "y": 797.4,
    "width": 520,
    "height": 293,
    "placeholder": true
@@ -245,7 +245,7 @@
   {
    "tool": "draw_text",
    "layer": "text",
-   "text": "A square repair robot and a near-sighted mole relight the lanterns of sunken Lowlamp before the spiky Gloom devours the last shadows.",
+   "text": "A square repair robot and a near-sighted mole relight sunken Lowlamp before the spiky Gloom devours the last shadows.",
    "x": 68,
    "y": 100,
    "size": 19,
@@ -389,7 +389,7 @@
    "layer": "text",
    "text": "The pair stand at the mouth of dark Lowlamp Street",
    "x": 62,
-   "y": 644.6,
+   "y": 670.2,
    "size": 15,
    "font": "sans",
    "align": "left",
@@ -459,7 +459,7 @@
   {
    "tool": "draw_text",
    "layer": "text",
-   "text": "One flame. The dark steps back.",
+   "text": "One flame. The dark steps back and a door lights.",
    "x": 658,
    "y": 613,
    "size": 20,
@@ -473,7 +473,7 @@
    "layer": "text",
    "text": "Bolt reaches up and the first lantern catches",
    "x": 658,
-   "y": 644.6,
+   "y": 670.2,
    "size": 15,
    "font": "sans",
    "align": "left",
@@ -543,7 +543,7 @@
   {
    "tool": "draw_text",
    "layer": "text",
-   "text": "Gloom feeds on whatever is not lit.",
+   "text": "Gloom grows toward whatever is not lit.",
    "x": 1254,
    "y": 613,
    "size": 20,
@@ -557,7 +557,7 @@
    "layer": "text",
    "text": "A Gloom shard creeps toward the new flame",
    "x": 1254,
-   "y": 644.6,
+   "y": 670.2,
    "size": 15,
    "font": "sans",
    "align": "left",
@@ -800,7 +800,7 @@
    "layer": "text",
    "text": "Mull presses his star-nose to the stone",
    "x": 1850,
-   "y": 644.6,
+   "y": 670.2,
    "size": 15,
    "font": "sans",
    "align": "left",
@@ -813,7 +813,7 @@
    "layer": "text",
    "text": "5.1",
    "x": 62,
-   "y": 709.8,
+   "y": 735.4,
    "size": 32,
    "font": "round",
    "align": "left",
@@ -824,7 +824,7 @@
    "layer": "text",
    "text": "MS  high",
    "x": 150,
-   "y": 714.8,
+   "y": 740.4,
    "size": 24,
    "font": "mono",
    "align": "left",
@@ -835,7 +835,7 @@
    "layer": "text",
    "text": "TILT DOWN",
    "x": 540,
-   "y": 714.8,
+   "y": 740.4,
    "size": 24,
    "font": "mono",
    "align": "right",
@@ -846,7 +846,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 548,
-   "y": 709.8,
+   "y": 735.4,
    "width": 34,
    "height": 34,
    "radius": 9,
@@ -860,7 +860,7 @@
    "color": "#160e1c",
    "shape": "rounded_rectangle",
    "x": 548,
-   "y": 709.8,
+   "y": 735.4,
    "width": 34,
    "height": 34,
    "radius": 9
@@ -873,7 +873,7 @@
    "color": "#160e1c",
    "shape": "rounded_rectangle",
    "x": 62,
-   "y": 771.8,
+   "y": 797.4,
    "width": 520,
    "height": 293,
    "radius": 6
@@ -887,11 +887,11 @@
    "points": [
     [
      606,
-     789.8
+     815.4
     ],
     [
      606,
-     1034.9
+     1060.5
     ]
    ]
   },
@@ -902,15 +902,15 @@
    "points": [
     [
      606,
-     1046.8
+     1072.4
     ],
     [
      596.7,
-     1029.8
+     1055.4
     ],
     [
      615.4,
-     1029.8
+     1055.4
     ]
    ],
    "color": "#160e1c"
@@ -918,9 +918,9 @@
   {
    "tool": "draw_text",
    "layer": "text",
-   "text": "Bolt lets go of the spark.",
+   "text": "Bolt holds still and lets go of the spark.",
    "x": 62,
-   "y": 1116.8,
+   "y": 1142.4,
    "size": 20,
    "font": "round",
    "align": "left",
@@ -932,7 +932,7 @@
    "layer": "text",
    "text": "Bolt kneels and holds its lamp out to Mull",
    "x": 62,
-   "y": 1148.4,
+   "y": 1199.6,
    "size": 15,
    "font": "sans",
    "align": "left",
@@ -945,7 +945,7 @@
    "layer": "text",
    "text": "6.1",
    "x": 658,
-   "y": 709.8,
+   "y": 735.4,
    "size": 32,
    "font": "round",
    "align": "left",
@@ -956,7 +956,7 @@
    "layer": "text",
    "text": "CU  low",
    "x": 746,
-   "y": 714.8,
+   "y": 740.4,
    "size": 24,
    "font": "mono",
    "align": "left",
@@ -967,7 +967,7 @@
    "layer": "text",
    "text": "DOLLY IN",
    "x": 1136,
-   "y": 714.8,
+   "y": 740.4,
    "size": 24,
    "font": "mono",
    "align": "right",
@@ -978,7 +978,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 1144,
-   "y": 709.8,
+   "y": 735.4,
    "width": 34,
    "height": 34,
    "radius": 9,
@@ -992,7 +992,7 @@
    "color": "#160e1c",
    "shape": "rounded_rectangle",
    "x": 1144,
-   "y": 709.8,
+   "y": 735.4,
    "width": 34,
    "height": 34,
    "radius": 9
@@ -1005,7 +1005,7 @@
    "color": "#160e1c",
    "shape": "rounded_rectangle",
    "x": 658,
-   "y": 771.8,
+   "y": 797.4,
    "width": 520,
    "height": 293,
    "radius": 6
@@ -1019,11 +1019,11 @@
    "points": [
     [
      643.2,
-     757
+     782.6
     ],
     [
      648.5,
-     762.3
+     787.9
     ]
    ]
   },
@@ -1034,15 +1034,15 @@
    "points": [
     [
      654.5,
-     768.3
+     793.9
     ],
     [
      641.3,
-     764.4
+     790
     ],
     [
      650.6,
-     755.1
+     780.7
     ]
    ],
    "color": "#160e1c"
@@ -1056,11 +1056,11 @@
    "points": [
     [
      1192.8,
-     757
+     782.6
     ],
     [
      1187.5,
-     762.3
+     787.9
     ]
    ]
   },
@@ -1071,15 +1071,15 @@
    "points": [
     [
      1181.5,
-     768.3
+     793.9
     ],
     [
      1185.4,
-     755.1
+     780.7
     ],
     [
      1194.7,
-     764.4
+     790
     ]
    ],
    "color": "#160e1c"
@@ -1093,11 +1093,11 @@
    "points": [
     [
      643.2,
-     1079.6
+     1105.2
     ],
     [
      648.5,
-     1074.3
+     1099.9
     ]
    ]
   },
@@ -1108,15 +1108,15 @@
    "points": [
     [
      654.5,
-     1068.3
+     1093.9
     ],
     [
      650.6,
-     1081.5
+     1107.1
     ],
     [
      641.3,
-     1072.2
+     1097.8
     ]
    ],
    "color": "#160e1c"
@@ -1130,11 +1130,11 @@
    "points": [
     [
      1192.8,
-     1079.6
+     1105.2
     ],
     [
      1187.5,
-     1074.3
+     1099.9
     ]
    ]
   },
@@ -1145,15 +1145,15 @@
    "points": [
     [
      1181.5,
-     1068.3
+     1093.9
     ],
     [
      1194.7,
-     1072.2
+     1097.8
     ],
     [
      1185.4,
-     1081.5
+     1107.1
     ]
    ],
    "color": "#160e1c"
@@ -1163,7 +1163,7 @@
    "layer": "text",
    "text": "Held still, the light bites back.",
    "x": 658,
-   "y": 1116.8,
+   "y": 1142.4,
    "size": 20,
    "font": "round",
    "align": "left",
@@ -1175,7 +1175,7 @@
    "layer": "text",
    "text": "The Gloom shard recoils from a steady beam",
    "x": 658,
-   "y": 1148.4,
+   "y": 1199.6,
    "size": 15,
    "font": "sans",
    "align": "left",
@@ -1188,7 +1188,7 @@
    "layer": "text",
    "text": "7.1",
    "x": 1254,
-   "y": 709.8,
+   "y": 735.4,
    "size": 32,
    "font": "round",
    "align": "left",
@@ -1199,7 +1199,7 @@
    "layer": "text",
    "text": "MS  eye",
    "x": 1342,
-   "y": 714.8,
+   "y": 740.4,
    "size": 24,
    "font": "mono",
    "align": "left",
@@ -1210,7 +1210,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 1740,
-   "y": 709.8,
+   "y": 735.4,
    "width": 34,
    "height": 34,
    "radius": 9,
@@ -1224,7 +1224,7 @@
    "color": "#160e1c",
    "shape": "rounded_rectangle",
    "x": 1740,
-   "y": 709.8,
+   "y": 735.4,
    "width": 34,
    "height": 34,
    "radius": 9
@@ -1237,7 +1237,7 @@
    "color": "#160e1c",
    "shape": "rounded_rectangle",
    "x": 1254,
-   "y": 771.8,
+   "y": 797.4,
    "width": 520,
    "height": 293,
    "radius": 6
@@ -1247,7 +1247,7 @@
    "layer": "text",
    "text": "Two small lights, one big flame.",
    "x": 1254,
-   "y": 1116.8,
+   "y": 1142.4,
    "size": 20,
    "font": "round",
    "align": "left",
@@ -1259,7 +1259,7 @@
    "layer": "text",
    "text": "Bolt and Mull crank the great lantern together",
    "x": 1254,
-   "y": 1148.4,
+   "y": 1199.6,
    "size": 15,
    "font": "sans",
    "align": "left",
@@ -1272,7 +1272,7 @@
    "layer": "text",
    "text": "8.1",
    "x": 1850,
-   "y": 709.8,
+   "y": 735.4,
    "size": 32,
    "font": "round",
    "align": "left",
@@ -1283,7 +1283,7 @@
    "layer": "text",
    "text": "WS  high",
    "x": 1938,
-   "y": 714.8,
+   "y": 740.4,
    "size": 24,
    "font": "mono",
    "align": "left",
@@ -1294,7 +1294,7 @@
    "layer": "text",
    "text": "ZOOM OUT",
    "x": 2328,
-   "y": 714.8,
+   "y": 740.4,
    "size": 24,
    "font": "mono",
    "align": "right",
@@ -1305,7 +1305,7 @@
    "layer": "chips",
    "shape": "rounded_rectangle",
    "x": 2336,
-   "y": 709.8,
+   "y": 735.4,
    "width": 34,
    "height": 34,
    "radius": 9,
@@ -1319,7 +1319,7 @@
    "color": "#160e1c",
    "shape": "rounded_rectangle",
    "x": 2336,
-   "y": 709.8,
+   "y": 735.4,
    "width": 34,
    "height": 34,
    "radius": 9
@@ -1332,7 +1332,7 @@
    "color": "#160e1c",
    "shape": "rounded_rectangle",
    "x": 1850,
-   "y": 771.8,
+   "y": 797.4,
    "width": 520,
    "height": 293,
    "radius": 6
@@ -1346,11 +1346,11 @@
    "points": [
     [
      1846.5,
-     768.3
+     793.9
     ],
     [
      1841.1,
-     762.9
+     788.5
     ]
    ]
   },
@@ -1361,15 +1361,15 @@
    "points": [
     [
      1835.2,
-     757
+     782.6
     ],
     [
      1848.3,
-     760.8
+     786.4
     ],
     [
      1839,
-     770.1
+     795.7
     ]
    ],
    "color": "#160e1c"
@@ -1383,11 +1383,11 @@
    "points": [
     [
      2373.5,
-     768.3
+     793.9
     ],
     [
      2378.9,
-     762.9
+     788.5
     ]
    ]
   },
@@ -1398,15 +1398,15 @@
    "points": [
     [
      2384.8,
-     757
+     782.6
     ],
     [
      2381,
-     770.1
+     795.7
     ],
     [
      2371.7,
-     760.8
+     786.4
     ]
    ],
    "color": "#160e1c"
@@ -1420,11 +1420,11 @@
    "points": [
     [
      1846.5,
-     1068.3
+     1093.9
     ],
     [
      1841.1,
-     1073.7
+     1099.3
     ]
    ]
   },
@@ -1435,15 +1435,15 @@
    "points": [
     [
      1835.2,
-     1079.6
+     1105.2
     ],
     [
      1839,
-     1066.5
+     1092.1
     ],
     [
      1848.3,
-     1075.8
+     1101.4
     ]
    ],
    "color": "#160e1c"
@@ -1457,11 +1457,11 @@
    "points": [
     [
      2373.5,
-     1068.3
+     1093.9
     ],
     [
      2378.9,
-     1073.7
+     1099.3
     ]
    ]
   },
@@ -1472,15 +1472,15 @@
    "points": [
     [
      2384.8,
-     1079.6
+     1105.2
     ],
     [
      2371.7,
-     1075.8
+     1101.4
     ],
     [
      2381,
-     1066.5
+     1092.1
     ]
    ],
    "color": "#160e1c"
@@ -1490,7 +1490,7 @@
    "layer": "text",
    "text": "Lowlamp wakes.",
    "x": 1850,
-   "y": 1116.8,
+   "y": 1142.4,
    "size": 20,
    "font": "round",
    "align": "left",
@@ -1502,7 +1502,7 @@
    "layer": "text",
    "text": "Every lantern blazes; two small shapes at the centre",
    "x": 1850,
-   "y": 1148.4,
+   "y": 1199.6,
    "size": 15,
    "font": "sans",
    "align": "left",

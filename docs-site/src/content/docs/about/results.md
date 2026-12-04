@@ -9,12 +9,27 @@ Every score on this page comes from a blind critic: a separate agent that sees o
 
 | Concept | Track | Image gates | Critic passes | Rounds |
 |---|---|---|---|---|
-| Mossy and the Rain Bell (pilot) | cartoon | 12/12 | 6 of 8 pages | 3 |
-| Bolt & Burrow | cartoon | 13/13 | 2 of 8 pages | 3 |
-| Tidy Kaiju | cartoon | 13/13 | 1 of 8 pages | 3 |
+| Mossy and the Rain Bell (pilot) | cartoon | 12/12 | 3 of 8 pages | 5 |
+| Bolt & Burrow | cartoon | 13/13 | 1 of 8 pages | 5 |
+| Tidy Kaiju | cartoon | 13/13 | 2 of 8 pages | 5 |
 | Saltline | realism | 13/13 | 0 of 8 pages (mean 3.05 to 3.43) | 4 + one pass after tool fixes |
 
 The low pass counts are the point of the blind critic. In the first packs, an author scored 8 of 8 of their own pages as passing where the blind critic passed 2. Two clean builds of the same concept give byte-identical PNGs (`repro.mjs`, checked on the pilot and on Tidy Kaiju).
+
+## Play review: would a player have fun?
+
+The art critic scores each page. A second review scores the whole pack as a game: two blind critics, a target player and a genre fan, play a first session on the level grid and score 8 criteria (see [the review loop](/concept-forge/guides/review-loop/#the-play-review-would-a-player-have-fun)). Round 1 ran on the packs as they were. The fixers then changed only existing data (the loop wording, the beats and the level grid), and round 2 used fresh critics.
+
+| Pack | Newcomer, round 1 to 2 | Genre fan, round 1 to 2 | Pass |
+|---|---|---|---|
+| Mossy and the Rain Bell | 2.75 to 3.25 | 2.88 to 2.50 | 0 of 2 |
+| Bolt & Burrow | 2.50 to 2.75 | 2.50 to 2.63 | 0 of 2 |
+| Tidy Kaiju | 2.88 to 3.00 | 2.75 to 2.63 | 0 of 2 |
+| Saltline | 2.63 to 2.75 | 2.50 to 2.75 | 0 of 2 |
+
+No persona passes, and only one moved by 0.5 or more (one critic's taste varies by about that much from run to run). In round 1 every critic named the same faults: one forced route with no risk on it, and a loop verb that the grid never shows. The fixes gave each level its own layout, a fork with risk on the critical path, and the loop's verb in the beats. In round 2, 7 of 8 critics still said the verb's object (the seed, the jar, the boat, the lantern) has no cell on the grid. The grid legend has no symbol for it, so a data-only fix cannot show it. That is a limit of the tool, not of the packs. Rounds 1 and 2 also showed the critics an example score line, which may have anchored low scores for `choices` and `replay`. The skill now gives critics only the persona, evidence, criteria and pass-rule sections.
+
+The level changes cost a little art score. In a blind side-by-side check of old and new pages, the beats pages scored the same and the new level maps scored 0.1 to 0.3 lower: they hold more symbols in less space. The page pass counts above also fell for the pilot (6 to 3 of 8), mostly because a stricter critic prompt (look for cut-off text and overlaps) scored the board and beats pages lower in rounds 4 and 5.
 
 ## Saltline: critic scores by round
 
