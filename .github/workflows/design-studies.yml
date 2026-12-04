@@ -38,4 +38,5 @@ jobs:
           path: |
             browser-study-screenshots/
             docs-site/public/studies/creative-studio/
+            docs-site/public/studies/art-direction/
           if-no-files-found: ignore

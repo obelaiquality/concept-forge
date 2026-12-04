@@ -7,7 +7,7 @@ description: Agentic game pre-production and creative iteration. Use for game id
 
 Create or refine the requested creative artefact. The living design document is the presentation and discussion surface; Drawing MCP is the artistic engine. Three.js is an optional medium for spatial or interactive questions, never a replacement for artwork. Do not build production gameplay, force a full pack, or treat critic scores as approval.
 
-FORGE is the repository root. Preserve existing concept.json, scenes, artwork, and user-approved decisions. Read the target project and its current design.json (if present) before writing. Read [creative-iteration](references/creative-iteration.md) and the relevant specialist guide. For visual development, read [creative-studio](references/creative-studio.md).
+FORGE is the repository root. Preserve existing concept.json, scenes, artwork, and user-approved decisions. Read the target project and its current design.json (if present) before writing. Read [art-direction](references/art-direction.md) for perspective, materials, lighting and character construction. Read [creative-iteration](references/creative-iteration.md) and the relevant specialist guide. For visual development, read [creative-studio](references/creative-studio.md).
 
 ## Workflow
 

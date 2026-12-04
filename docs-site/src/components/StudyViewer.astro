@@ -19,6 +19,7 @@ const spec=STUDY_CONTROLS[study.kind];
       </label>)}
       {study.kind==='spatial'&&['geometry','references','routes','sightlines','annotations'].map(v=><label><input type="checkbox" data-layer={v} checked />{v}</label>)}
       {['projectile','ability'].includes(study.kind)&&<button type="button" data-play>Play study</button>}
+      {study.kind==='spatial'&&<><button type="button" data-capture>Capture PNG reference</button><button type="button" data-camera-export>Export composition reference</button></>}
       <button type="button" data-reset>Reset to saved variant</button><button type="button" data-export>Export proposal</button>
       <label>Import proposal <input type="file" accept=".json,application/json" data-import /></label>
       <button type="button" data-close>Close 3D</button>

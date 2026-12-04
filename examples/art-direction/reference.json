@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "kind": "composition-reference",
+  "identity": {
+    "project": "art-direction",
+    "artefact": "observatory-composition",
+    "variant": "blockout"
+  },
+  "study": {
+    "kind": "spatial",
+    "parameters": {
+      "wallHeight": 1
+    },
+    "scene": {
+      "objects": [
+        {
+          "id": "terrace",
+          "type": "platform",
+          "position": [
+            0,
+            -0.5,
+            0
+          ],
+          "size": [
+            14,
+            0.5,
+            12
+          ],
+          "color": "#7f857c",
+          "label": "Rock terrace"
+        },
+        {
+          "id": "archive",
+          "type": "box",
+          "position": [
+            -1,
+            0,
+            -1
+          ],
+          "size": [
+            7,
+            3.4,
+            5
+          ],
+          "color": "#b1a78f",
+          "label": "Observatory annex"
+        },
+        {
+          "id": "tower",
+          "type": "box",
+          "position": [
+            1,
+            3.4,
+            -1.5
+          ],
+          "size": [
+            4.2,
+            2.2,
+            3.5
+          ],
+          "color": "#9ba49b",
+          "label": "Observation tower"
+        },
+        {
+          "id": "roof-lower",
+          "type": "box",
+          "position": [
+            1,
+            5.6,
+            -1.5
+          ],
+          "size": [
+            4.5,
+            0.35,
+            3.8
+          ],
+          "color": "#738d8a"
+        },
+        {
+          "id": "roof-upper",
+          "type": "box",
+          "position": [
+            1,
+            5.95,
+            -1.5
+          ],
+          "size": [
+            3,
+            0.5,
+            2.6
+          ],
+          "color": "#849e9c"
+        },
+        {
+          "id": "roof-cap",
+          "type": "box",
+          "position": [
+            1,
+            6.45,
+            -1.5
+          ],
+          "size": [
+            1.65,
+            0.5,
+            1.65
+          ],
+          "color": "#a5b7aa"
+        },
+        {
+          "id": "entrance",
+          "type": "prop",
+          "position": [
+            -1,
+            0,
+            1.57
+          ],
+          "size": [
+            1.5,
+            2.45,
+            0.12
+          ],
+          "color": "#d0a15b",
+          "label": "Warm entrance"
+        },
+        {
+          "id": "lintel",
+          "type": "box",
+          "position": [
+            -1,
+            2.45,
+            1.68
+          ],
+          "size": [
+            1.9,
+            0.22,
+            0.35
+          ],
+          "color": "#6b746d"
+        },
+        {
+          "id": "left-pier",
+          "type": "box",
+          "position": [
+            -2.02,
+            0,
+            1.64
+          ],
+          "size": [
+            0.3,
+            2.7,
+            0.34
+          ],
+          "color": "#928b79"
+        },
+        {
+          "id": "right-pier",
+          "type": "box",
+          "position": [
+            0.02,
+            0,
+            1.64
+          ],
+          "size": [
+            0.3,
+            2.7,
+            0.34
+          ],
+          "color": "#928b79"
+        },
+        {
+          "id": "window-one",
+          "type": "prop",
+          "position": [
+            -3,
+            1.5,
+            1.57
+          ],
+          "size": [
+            0.85,
+            1.2,
+            0.11
+          ],
+          "color": "#486e73"
+        },
+        {
+          "id": "window-two",
+          "type": "prop",
+          "position": [
+            1.2,
+            1.5,
+            1.57
+          ],
+          "size": [
+            0.85,
+            1.2,
+            0.11
+          ],
+          "color": "#486e73"
+        },
+        {
+          "id": "slit",
+          "type": "prop",
+          "position": [
+            1,
+            4.05,
+            0.28
+          ],
+          "size": [
+            1.8,
+            0.55,
+            0.11
+          ],
+          "color": "#37545b",
+          "label": "Observation slit"
+        },
+        {
+          "id": "buttress",
+          "type": "box",
+          "position": [
+            2.6,
+            0,
+            -0.4
+          ],
+          "size": [
+            0.6,
+            3.1,
+            2.7
+          ],
+          "color": "#8c907f"
+        },
+        {
+          "id": "rail-left",
+          "type": "wall",
+          "position": [
+            -4.7,
+            0,
+            3.1
+          ],
+          "size": [
+            0.25,
+            0.95,
+            4.5
+          ],
+          "color": "#777f78"
+        },
+        {
+          "id": "rail-right",
+          "type": "wall",
+          "position": [
+            4.7,
+            0,
+            3.1
+          ],
+          "size": [
+            0.25,
+            0.95,
+            4.5
+          ],
+          "color": "#777f78"
+        },
+        {
+          "id": "landing",
+          "type": "platform",
+          "position": [
+            -1,
+            0.02,
+            2.7
+          ],
+          "size": [
+            2.7,
+            0.18,
+            2.4
+          ],
+          "color": "#a6a18b"
+        },
+        {
+          "id": "supply-crate",
+          "type": "prop",
+          "position": [
+            2.2,
+            0,
+            2.1
+          ],
+          "size": [
+            0.9,
+            0.8,
+            0.85
+          ],
+          "color": "#8c7458"
+        },
+        {
+          "id": "traveller",
+          "type": "person",
+          "position": [
+            -2.3,
+            0,
+            4.2
+          ],
+          "size": [
+            0.55,
+            1.8,
+            0.55
+          ],
+          "color": "#677f76",
+          "label": "Scale reference"
+        }
+      ],
+      "routes": [
+        {
+          "label": "Approach",
+          "points": [
+            [
+              -2.3,
+              0.1,
+              5.6
+            ],
+            [
+              -1,
+              0.1,
+              3.7
+            ],
+            [
+              -1,
+              0.2,
+              1.8
+            ]
+          ]
+        }
+      ],
+      "cameras": [
+        {
+          "label": "Approach composition",
+          "position": [
+            10,
+            5.6,
+            15
+          ],
+          "target": [
+            0,
+            2.8,
+            0
+          ]
+        },
+        {
+          "label": "Entrance composition",
+          "position": [
+            -4,
+            2.4,
+            8
+          ],
+          "target": [
+            -1,
+            2.3,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "camera": {
+    "position": [
+      10,
+      5.6,
+      15
+    ],
+    "target": [
+      0,
+      2.8,
+      0
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "fov": 45,
+    "width": 1120,
+    "height": 630
+  },
+  "layers": {
+    "geometry": true,
+    "references": true,
+    "routes": false,
+    "sightlines": false,
+    "annotations": false
+  }
+}

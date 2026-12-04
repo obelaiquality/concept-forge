@@ -68,5 +68,16 @@ try{
  assert.match(await animatic.nth(1).locator('[data-caption]').innerText(),/Cold open/);
  await page.locator('#opening-animatic').screenshot({path:join(dir,'animatic-variants.png')});
  console.log('PASS: native creative images, distinct alternatives, motion frame stepping, timeline, playback and storyboard ordering');
+ await page.goto('http://127.0.0.1:4321/concept-forge/examples/art-direction/');
+ const comp=page.locator('#observatory-composition .cf-study');await open(comp);
+ await comp.locator('[data-camera="0"]').click();
+ for(const name of ['routes','sightlines','annotations'])await comp.locator('[data-layer='+name+']').uncheck();
+ const jsonEvent=page.waitForEvent('download');await comp.locator('[data-camera-export]').click();const jsonDownload=await jsonEvent;
+ const ref=JSON.parse(readFileSync(await jsonDownload.path(),'utf8'));assert.equal(ref.kind,'composition-reference');assert.equal(ref.identity.project,'art-direction');assert.equal(ref.layers.annotations,false);assert.equal(ref.camera.fov,45);
+ const pngEvent=page.waitForEvent('download');await comp.locator('[data-capture]').click();const png=await pngEvent;assert.equal(readFileSync(await png.path()).subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+ await comp.locator('[data-close]').click();
+ const artDirection=page.locator('#lighting-directions');for(const img of await artDirection.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(e=>e.decode());assert.ok(await img.evaluate(e=>e.naturalWidth>0));}
+ await artDirection.screenshot({path:join(dir,'observatory-lighting.png')});
+ console.log('PASS: composition JSON, PNG capture and native art direction outputs');
  assert.deepEqual(errors,[]);console.log('PASS: projectile variants, saved defaults, parameter export/import/reset, close/reopen, spatial camera and layers');
 }finally{await browser?.close();server.close();}
