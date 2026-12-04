@@ -25,6 +25,7 @@
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { createHash } from 'node:crypto';
+import { engineFingerprint } from './lib/engine-fingerprint.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { dirname, resolve, relative, join, basename, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,7 +34,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const SERVER = process.env.FORGE_DRAWING_MCP || join(ROOT, 'vendor', 'drawing-mcp', 'src', 'server.js');
 // The cache key covers the drawing engine and this runner: a change to either rebuilds everything.
-const SERVER_VERSION = hashFiles(['tools.js', 'canvas.js', 'text.js', 'svg.js', 'png.js', 'gif.js', 'curves.js', 'color.js', 'procedural.js', 'pose.js', 'recorder.js', 'video.js', 'webp.js', 'preview.js', 'server.js', 'tile-captions.js'].map((f) => join(dirname(SERVER), f)).concat(fileURLToPath(import.meta.url))).slice(0, 12);
+const SERVER_VERSION = engineFingerprint(SERVER, fileURLToPath(import.meta.url)).slice(0, 12);
 
 // ---------- MCP client ----------
 export async function connect({ cwd }) {

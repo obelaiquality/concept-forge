@@ -12,6 +12,10 @@ permissions:
   contents: read
 jobs:
   validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [vendored, enhanced]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -19,6 +23,16 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - uses: actions/checkout@v4
+        if: matrix.engine == 'enhanced'
+        with:
+          repository: obelaiquality/drawing-mcp
+          ref: be28dd1de121a238aa9f60d85928a170b134898a
+          path: .studio-engine
+          persist-credentials: false
+      - name: Select enhanced engine
+        if: matrix.engine == 'enhanced'
+        run: echo "FORGE_DRAWING_MCP=$GITHUB_WORKSPACE/.studio-engine/src/server.js" >> "$GITHUB_ENV"
       - run: node --test test/*.test.mjs
       - run: npm ci
         working-directory: docs-site
@@ -34,7 +48,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: study-screenshots
+          name: study-screenshots-${{ matrix.engine }}
           path: |
             browser-study-screenshots/
             docs-site/public/studies/creative-studio/
