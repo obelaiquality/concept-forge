@@ -19,3 +19,12 @@ export function segmentError(r,j){
  return Math.max(...[['frontArm','upperArm','forearm'],['rearArm','upperArm','forearm'],['frontLeg','thigh','shin'],['rearLeg','thigh','shin']].flatMap(([k,a,b])=>[Math.abs(dist(j[k][0],j[k][1])-r[a]),Math.abs(dist(j[k][1],j[k][2])-r[b])]));
 }
 export function quantiseScene(s){return JSON.parse(JSON.stringify(s,(_,v)=>typeof v==='number'?Math.round(v*10000)/10000:v));}
+
+export function reachArm(r,shoulder,target,bend=1){
+ validateRig(r);need([shoulder,target].every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)),'Invalid reach target');
+ need(bend===1||bend===-1,'Invalid bend direction');
+ const dx=target[0]-shoulder[0],dy=target[1]-shoulder[1],d=Math.hypot(dx,dy),a=r.upperArm,b=r.forearm;
+ need(d>Math.abs(a-b)+1e-6&&d<a+b+1e-6,'Target outside arm reach');
+ const along=(a*a-b*b+d*d)/(2*d),off=Math.sqrt(Math.max(0,a*a-along*along)),ux=dx/d,uy=dy/d;
+ return [shoulder,[shoulder[0]+along*ux-bend*off*uy,shoulder[1]+along*uy+bend*off*ux],target.slice()];
+}
