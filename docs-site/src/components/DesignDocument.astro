@@ -32,6 +32,7 @@ const labels={'vision':'Vision and ideation','art-direction':'Art direction','wo
           {b.kind==='image' && <figure><a href={asset(b.path)}><img loading="lazy" src={asset(b.path)} alt={b.alt}/></a><figcaption>{b.alt}</figcaption></figure>}
           {b.kind==='gallery' && <div class="cf-gallery">{b.images.map(img=><figure><a href={asset(img.path)}><img loading="lazy" src={asset(img.path)} alt={img.alt}/></a><figcaption>{img.alt}</figcaption></figure>)}</div>}
           {b.kind==='motion' && <MotionViewer frames={b.frames.map(frame=>({...frame,path:asset(frame.path)}))} gif={b.gif?asset(b.gif):undefined} />}
+          {b.scene && <p><a href={'https://github.com/obelaiquality/concept-forge/blob/HEAD/examples/'+id+'/'+b.scene}>Drawing source</a></p>}
           {b.kind==='study' && <StudyViewer study={b.study} identity={{project:id,artefact:a.id,variant:v.id}} level={concept.levels?.find(l=>l.id===b.study.level)} />}
         </div>)}
         {v.study && <StudyViewer study={v.study} identity={{project:id,artefact:a.id,variant:v.id}} level={concept.levels?.find(l=>l.id===v.study.level)} />}

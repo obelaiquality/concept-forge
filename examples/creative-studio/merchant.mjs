@@ -46,7 +46,7 @@ export function buildMerchant(){
  const scenes={};
  for(const id of ['peddler','wayfarer','courier']){scenes[id]=merchant(id).save('out/'+id+'.png');scenes[id+'-silhouette']=merchant(id,{silhouette:true}).save('out/'+id+'-silhouette.png');}
  scenes.materials=materials();
- // Smaller animation frames reduce native rendering cost. Preserve original composition.
+ // Authored key poses at the same resolution as the reference design.
  const frames=[0,1,2,3,2,1,0].map((gesture,i)=>({ms:[250,100,100,250,120,120,250][i],steps:merchant('wayfarer',{gesture,caption:false}).steps,path:'out/lantern-'+i+'.png'}));
  scenes.lantern=motionScene({width:640,height:480,background:paper,frames,gif:'out/lantern.gif'});
  return scenes;
